@@ -2,7 +2,7 @@
 # that another div here, or an earlier lab site, already defines
 # (Morrison-Lab/gha#2371). Link the existing definition instead, or add
 # <!-- local-definition-ok: how this one differs --> in the div.
-# `sites` lists the earlier sites in the course sequence (ccds builds on mds);
+# `sites` lists the earlier sites in the course sequence (acc builds on mds);
 # only sites that publish an anchor-index.json can be named.
 name: Check duplicate definitions
 

@@ -19,16 +19,16 @@ jobs:
         with:
           persist-credentials: false
 
-      # `ccds` is a self-referential symlink (`ccds -> .`, see CLAUDE.md) that
-      # lets include paths written as `ccds/...` resolve when this repo
+      # `acc` is a self-referential symlink (`acc -> .`, see CLAUDE.md) that
+      # lets include paths written as `acc/...` resolve when this repo
       # renders standalone. lintr's own directory walk follows symlinks and
       # has no config-level way to exclude it without also excluding the
       # real files it aliases (normalize_path() collapses the two onto the
       # same path -- see .lintr.R). Remove it before linting so lintr never
       # walks into it; nothing under it is content distinct from what's
       # already linted at the repo root, and this job never renders the site.
-      - name: Remove self-referential ccds symlink before linting
-        run: rm -f ccds
+      - name: Remove self-referential acc symlink before linting
+        run: rm -f acc
 
       - uses: r-lib/actions/setup-r@v2
         with:

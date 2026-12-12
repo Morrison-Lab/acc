@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the reading lists from data/resources.yml (ccds#37).
+"""Write the reading lists from data/resources.yml (acc#37).
 
 Writes the home page's "Starting materials" list to
 _subfiles/_starting-materials.qmd, and one Read box per topic page to

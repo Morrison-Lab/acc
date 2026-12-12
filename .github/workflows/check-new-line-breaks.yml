@@ -26,8 +26,8 @@ jobs:
       # this site's prose lives in `.qmd`.
       globs: '*.md *.qmd'
       # `_extensions/` is vendored third-party code, `latex-macros/` is a
-      # submodule owned by Morrison-Lab/macros, and `ccds/` is the
+      # submodule owned by Morrison-Lab/macros, and `acc/` is the
       # self-referential symlink (see CLAUDE.md).
-      paths-ignore: '_extensions/**,latex-macros/**,ccds/**'
+      paths-ignore: '_extensions/**,latex-macros/**,acc/**'
       # Blocking, as in every lab repo (Ezra, 2026-10-16).
       fail: true

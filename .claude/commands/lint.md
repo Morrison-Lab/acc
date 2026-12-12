@@ -1,14 +1,14 @@
 ---
 description: Lint all R source files and report issues
 allowed-tools:
-  - Bash(rm -f ccds)
+  - Bash(rm -f acc)
   - Bash(Rscript -e 'lintr::lint*')
 ---
 
-First run `rm -f ccds` to remove the repo's self-referential `ccds -> .` symlink
+First run `rm -f acc` to remove the repo's self-referential `acc -> .` symlink
 (see CLAUDE.md) from the working tree. `lintr::lint_dir()`'s own directory
 walk follows symlinks and has no config-level way to skip it (any
-`.lintr.R` exclusion naming `ccds` collapses onto the real files it aliases
+`.lintr.R` exclusion naming `acc` collapses onto the real files it aliases
 and silently excludes them too --- see `.lintr.R`'s comment), so with the
 symlink present every real lint is duplicated dozens of times over. Removing
 it first is safe: it only deletes the symlink, never the directory it points
@@ -16,7 +16,7 @@ into.
 
 Then run `Rscript -e 'lintr::lint_dir()'` to check all R source files against `.lintr.R`.
 Afterwards, whether or not lint succeeds, restore the symlink with
-`git checkout -- ccds`, so the deletion is never committed.
+`git checkout -- acc`, so the deletion is never committed.
 
 Report all lint issues grouped by file, including:
 

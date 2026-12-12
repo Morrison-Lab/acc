@@ -1,7 +1,7 @@
 # Fails when a committed file that a script writes from a data file is stale:
 # the home page's "Starting materials" list and each topic page's Read box
 # (_subfiles/_starting-materials.qmd and _subfiles/_read-*.qmd) are written
-# from data/resources.yml by tools/reading_list.py (ccds#37).
+# from data/resources.yml by tools/reading_list.py (acc#37).
 # Fix: edit the YAML, then run `python3 tools/reading_list.py`.
 name: Check generated files
 

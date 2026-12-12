@@ -1,11 +1,11 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# ccds (Computability and Complexity)
+# acc (Algorithmic Computability and Complexity)
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-`ccds` collects the computability and complexity
+`acc` collects the computability and complexity
 that computer science and data science courses use,
 as [Quarto](https://quarto.org/) fragments.
 It renders on its own as a website,
@@ -14,8 +14,8 @@ and course sites link to its pages by URL.
 ## Using these notes in another site
 
 Link to the pages by URL.
-A host site that keeps a copy of this repository at its root, named `ccds`,
-can also include fragments with paths that start with `ccds/`.
+A host site that keeps a copy of this repository at its root, named `acc`,
+can also include fragments with paths that start with `acc/`.
 
 Quarto resolves `@id` cross-references only within one rendered page,
 so a host site that links to a result here
@@ -27,8 +27,8 @@ This repository uses the `latex-macros` submodule for its LaTeX macros,
 so clone it with submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/Morrison-Lab/ccds.git
-cd ccds
+git clone --recurse-submodules https://github.com/Morrison-Lab/acc.git
+cd acc
 quarto preview
 ```
 

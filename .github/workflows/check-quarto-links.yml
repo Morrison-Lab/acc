@@ -5,8 +5,8 @@
 # relative links out of .qmd files, so nothing else in CI goes red over them.
 # It reads source files and renders nothing, so it takes seconds.
 #
-# Known gap: the topic pages include their fragments through the `ccds/`
-# symlink (`ccds/_subfiles/...`), which git does not list, so the check skips
+# Known gap: the topic pages include their fragments through the `acc/`
+# symlink (`acc/_subfiles/...`), which git does not list, so the check skips
 # the links inside `_subfiles/` as unincluded files. It still checks every
 # topic page's own links.
 
@@ -29,5 +29,5 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-quarto-links.yml@v3
     with:
       # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
-      paths-ignore: '_extensions/**,latex-macros/**,ccds/**'
+      paths-ignore: '_extensions/**,latex-macros/**,acc/**'
       check-fragments: true

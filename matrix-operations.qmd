@@ -22,35 +22,35 @@ so that a claim such as "fitting costs $\asymub{nD^2}$" has a derivation to poin
 
 <!-- No slidebreak here: the heading shares its slide with the exm-matrix-vector-cost div. -->
 
-{{< include ccds/_subfiles/_exm-matrix-vector-cost.qmd >}}
+{{< include acc/_subfiles/_exm-matrix-vector-cost.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_exm-matrix-product-cost.qmd >}}
+{{< include acc/_subfiles/_exm-matrix-product-cost.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_rem-strassen.qmd >}}
+{{< include acc/_subfiles/_rem-strassen.qmd >}}
 
 ## Linear systems and least squares {#sec-linear-systems}
 
 <!-- No slidebreak here: the heading shares its slide with the thm-linear-system-cost div. -->
 
-{{< include ccds/_subfiles/_thm-linear-system-cost.qmd >}}
+{{< include acc/_subfiles/_thm-linear-system-cost.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_exm-least-squares-cost.qmd >}}
+{{< include acc/_subfiles/_exm-least-squares-cost.qmd >}}
 
 ## Exercises {#sec-matrix-operations-exercises}
 
 <!-- No slidebreak here: the heading shares its slide with the exr-matrix-product-order div. -->
 
-{{< include ccds/_subfiles/_exr-matrix-product-order.qmd >}}
+{{< include acc/_subfiles/_exr-matrix-product-order.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_sol-matrix-product-order.qmd >}}
+{{< include acc/_subfiles/_sol-matrix-product-order.qmd >}}
 
 ## References {.unnumbered}
 

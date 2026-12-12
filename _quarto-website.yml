@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: _site
   # Writes dependency-graph.json: the prerequisite graph of the definitions and results (#15).
-  pre-render: python3 tools/build_dependency_graph.py --pages . --site ccds --out dependency-graph.json
+  pre-render: python3 tools/build_dependency_graph.py --pages . --site acc --out dependency-graph.json
   resources:
     - dependency-graph.js
     - dependency-graph.json
@@ -16,12 +16,12 @@ project:
     # directly: macros-table.qmd uses DT::datatable() (an HTML widget) that
     # errors when the project also renders to PDF.
     - "!latex-macros/"
-    - "!ccds/"
+    - "!acc/"
 
 website:
-  title: "Computability and Complexity"
-  site-url: https://morrison-lab.github.io/ccds/
-  description: "Computability and complexity for computer science and data science courses"
+  title: "Algorithmic Computability and Complexity"
+  site-url: https://morrison-lab.github.io/acc/
+  description: "Algorithmic computability and complexity for computer science and data science courses"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
   page-footer:
@@ -33,7 +33,7 @@ website:
   # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
   search:
     keyboard-shortcut: ["/"]
-  repo-url: https://github.com/Morrison-Lab/ccds
+  repo-url: https://github.com/Morrison-Lab/acc
   repo-actions: [edit, issue, source]
   navbar:
     # The left-hand menus below mirror the sidebar's `contents` one-for-one
@@ -60,7 +60,7 @@ website:
         href: kolmogorov-complexity.qmd
     right:
       - icon: github
-        href: https://github.com/Morrison-Lab/ccds
+        href: https://github.com/Morrison-Lab/acc
         aria-label: GitHub
   sidebar:
     # Topic pages in reading order, grouped into sections, each group
@@ -174,7 +174,7 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
-  # The "Read" box each topic page ends with (ccds#37), written by
+  # The "Read" box each topic page ends with (acc#37), written by
   # tools/reading_list.py; title, icon and color as in mcs and lds.
   reading:
     title: "Read"

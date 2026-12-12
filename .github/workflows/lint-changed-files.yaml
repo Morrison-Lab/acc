@@ -27,17 +27,17 @@ jobs:
         with:
           persist-credentials: false
 
-      # `ccds` is a self-referential symlink (`ccds -> .`, see CLAUDE.md). Left
+      # `acc` is a self-referential symlink (`acc -> .`, see CLAUDE.md). Left
       # in place, `all_files` below would also list every real file a second
-      # time under `ccds/...`, and lintr's exclusions field always resolves
+      # time under `acc/...`, and lintr's exclusions field always resolves
       # through normalize_path() (see .lintr.R), which follows symlinks: a
-      # `ccds/<changed-file>` entry in `all_files` normalizes onto the exact
+      # `acc/<changed-file>` entry in `all_files` normalizes onto the exact
       # same path as the real changed file, so `setdiff(all_files,
       # changed_files)` -- which only strips the real path, never its
-      # ccds-prefixed alias -- ends up excluding the real changed file too.
+      # acc-prefixed alias -- ends up excluding the real changed file too.
       # Removing the symlink up front avoids both problems.
-      - name: Remove self-referential ccds symlink before linting
-        run: rm -f ccds
+      - name: Remove self-referential acc symlink before linting
+        run: rm -f acc
 
       - uses: r-lib/actions/setup-r@v2
         with:

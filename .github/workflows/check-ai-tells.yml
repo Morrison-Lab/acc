@@ -25,5 +25,5 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-ai-tells.yml@v3
     with:
       base-ref: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
-      paths-ignore: '_extensions/*,latex-macros/*,mds/*,ccds/*'
+      paths-ignore: '_extensions/*,latex-macros/*,mds/*,acc/*'
       fail: false

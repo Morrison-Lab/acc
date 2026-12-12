@@ -23,4 +23,4 @@ jobs:
     with:
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
       terms-from: none
-      paths-ignore: '_extensions/**,latex-macros/**,mds/**,ccds/**'
+      paths-ignore: '_extensions/**,latex-macros/**,mds/**,acc/**'

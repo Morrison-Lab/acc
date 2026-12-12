@@ -4,8 +4,9 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`ccds` holds the computability and complexity that Morrison-Lab computer science and data science courses use, as [Quarto](https://quarto.org/) fragments.
-The address keeps the name `ccds` from its earlier title, *Computational Complexity for Data Science*, so incoming links keep working.
+`acc` (*Algorithmic Computability and Complexity*) holds the computability and complexity that Morrison-Lab computer science and data science courses use, as [Quarto](https://quarto.org/) fragments.
+The repository was renamed from `ccds` (*Computational Complexity for Data Science*) to `acc` on 2026-12-12, at Ezra's choice.
+GitHub Pages does not redirect the old `ccds` address, so links to it were repointed in the course sites.
 It renders on its own as a website, and course sites such as `dsa`, `afl` and `csci201` link to its pages by URL,
 so a page's path and its `#id` anchors are an interface: renaming either breaks those links.
 The scaffolding came from the `qwt` template, with the fragment-library setup of [`pds`](https://github.com/Morrison-Lab/pds).
@@ -27,27 +28,27 @@ Authoritative style guides:
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
-- `ccds` --- a self-referential symlink (`ccds -> .`), so include paths written
-  as `ccds/...` (the paths a host site that keeps a copy of this repo at its root would use)
+- `acc` --- a self-referential symlink (`acc -> .`), so include paths written
+  as `acc/...` (the paths a host site that keeps a copy of this repo at its root would use)
   also resolve when this repo renders standalone. This creates an unbounded
-  `ccds/ccds/ccds/...` path loop; `_quarto-website.yml`'s `!ccds/` render
+  `acc/acc/acc/...` path loop; `_quarto-website.yml`'s `!acc/` render
   exclusion keeps Quarto's own render-list glob from walking into it, but the
   symlink is not otherwise sandboxed --- avoid recursive/symlink-following
   operations (`find -L`, `rsync -a --copy-links`, unscoped `grep -r`) rooted
   at the repo root; scope such commands to real subdirectories instead.
   **lintr cannot be pointed away from it via `.lintr.R`'s `exclusions` field**:
   `lintr::normalize_exclusions()` always resolves exclusion paths with
-  `normalize_path()`, which follows symlinks, so any exclusion naming `ccds`
+  `normalize_path()`, which follows symlinks, so any exclusion naming `acc`
   (the directory, or a file under it) collapses onto the exact same absolute
   path as the real file it aliases and silently excludes that real file too
   --- there is no exclusions-list syntax that can single out the symlinked
   duplicate without also matching the original. `lint-project.yaml` and
-  `lint-changed-files.yaml` instead `rm -f ccds` right after checkout, before
+  `lint-changed-files.yaml` instead `rm -f acc` right after checkout, before
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
 - `filters/watch-callouts.lua` --- folds and anchors each Read (`.reading`) callout.
   It is a copy of lds's filter, as mcs keeps, so change it there and copy it back
-- `data/resources.yml`, `tools/reading_list.py` --- the books and course pages the notes draw on (ccds#37);
+- `data/resources.yml`, `tools/reading_list.py` --- the books and course pages the notes draw on (acc#37);
   the script writes the home page's "Starting materials" list (`_subfiles/_starting-materials.qmd`)
   and each topic page's Read box (`_subfiles/_read-<page>.qmd`) from the YAML,
   so edit the YAML and rerun it (`check-generated-files.yml` fails on stale output)

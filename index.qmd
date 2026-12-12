@@ -1,5 +1,5 @@
 ---
-title: "Computability and Complexity"
+title: "Algorithmic Computability and Complexity"
 format:
   html: default
   revealjs:
@@ -64,16 +64,16 @@ their main statement, and the other links to them.
 
 These notes are written fresh, but they draw on the following books and Stanford course pages.
 
-{{< include ccds/_subfiles/_starting-materials.qmd >}}
+{{< include acc/_subfiles/_starting-materials.qmd >}}
 
 ## Using these notes in another site {.unnumbered}
 
 Course sites link to these pages by URL.
 They do not include this repository as a git submodule.
-A host site that keeps a copy of this repository at its root, named `ccds`,
-can still include fragments with paths that start with `ccds/`. <!-- check-term-links: allow: file paths, not graph paths -->
+A host site that keeps a copy of this repository at its root, named `acc`,
+can still include fragments with paths that start with `acc/`. <!-- check-term-links: allow: file paths, not graph paths -->
 This site includes its own fragments the same way,
-through a `ccds` symlink that points at the repository root.
+through an `acc` symlink that points at the repository root.
 
 Quarto resolves `@id` cross-references only within one rendered page,
 so a host site that links to a result here

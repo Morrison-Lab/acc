@@ -12,7 +12,7 @@ _freeze/
 ^\.github$
 ^README\.Rmd$
 ^data-raw$
-^ccds$
+^acc$
 ^\.quarto$
 ^AGENTS\.md$
 ^CLAUDE\.md$

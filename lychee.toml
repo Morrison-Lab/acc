@@ -37,7 +37,7 @@ exclude = [
   "https?://infolab.stanford.edu/.*",
 ]
 
-# `ccds` is a symlink to the repository root, so include paths read
-# `ccds/...` both here and in a host site that keeps a copy at its root.
-# Without this exclusion lychee follows it recursively (ccds/ccds/ccds/...).
-exclude_path = ["^(\\./)?ccds/"]
+# `acc` is a symlink to the repository root, so include paths read
+# `acc/...` both here and in a host site that keeps a copy at its root.
+# Without this exclusion lychee follows it recursively (acc/acc/acc/...).
+exclude_path = ["^(\\./)?acc/"]

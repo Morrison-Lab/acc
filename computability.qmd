@@ -27,83 +27,83 @@ and the universal machine.
 
 <!-- No slidebreak here: the heading shares its slide with the def-decidable div. -->
 
-{{< include ccds/_subfiles/_def-decidable.qmd >}}
+{{< include acc/_subfiles/_def-decidable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_exm-decidable.qmd >}}
+{{< include acc/_subfiles/_exm-decidable.qmd >}}
 
 ## An undecidable problem {#sec-diagonal-problem}
 
 <!-- No slidebreak here: the heading shares its slide with the def-diagonal-problem div. -->
 
-{{< include ccds/_subfiles/_def-diagonal-problem.qmd >}}
+{{< include acc/_subfiles/_def-diagonal-problem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_exm-diagonal-problem.qmd >}}
+{{< include acc/_subfiles/_exm-diagonal-problem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_thm-uc-undecidable.qmd >}}
+{{< include acc/_subfiles/_thm-uc-undecidable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_rem-diagonalization.qmd >}}
+{{< include acc/_subfiles/_rem-diagonalization.qmd >}}
 
 ## The halting problem {#sec-halting-problem}
 
 <!-- No slidebreak here: the heading shares its slide with the def-halting-problem div. -->
 
-{{< include ccds/_subfiles/_def-halting-problem.qmd >}}
+{{< include acc/_subfiles/_def-halting-problem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_exm-halting-problem.qmd >}}
+{{< include acc/_subfiles/_exm-halting-problem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_thm-halting-undecidable.qmd >}}
+{{< include acc/_subfiles/_thm-halting-undecidable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_rem-halting-in-practice.qmd >}}
+{{< include acc/_subfiles/_rem-halting-in-practice.qmd >}}
 
 ## The time hierarchy theorem {#sec-time-hierarchy}
 
 <!-- No slidebreak here: the heading shares its slide with the def-dtime div. -->
 
-{{< include ccds/_subfiles/_def-dtime.qmd >}}
+{{< include acc/_subfiles/_def-dtime.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_exm-dtime.qmd >}}
+{{< include acc/_subfiles/_exm-dtime.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_thm-time-hierarchy.qmd >}}
+{{< include acc/_subfiles/_thm-time-hierarchy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_thm-time-hierarchy-general.qmd >}}
+{{< include acc/_subfiles/_thm-time-hierarchy-general.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_rem-time-hierarchy-general.qmd >}}
+{{< include acc/_subfiles/_rem-time-hierarchy-general.qmd >}}
 
 ## Exercises {#sec-computability-exercises}
 
 <!-- No slidebreak here: the heading shares its slide with the exr-bounded-halting div. -->
 
-{{< include ccds/_subfiles/_exr-bounded-halting.qmd >}}
+{{< include acc/_subfiles/_exr-bounded-halting.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ccds/_subfiles/_sol-bounded-halting.qmd >}}
+{{< include acc/_subfiles/_sol-bounded-halting.qmd >}}
 
 ## Further reading {.unnumbered}
 
-{{< include ccds/_subfiles/_read-computability.qmd >}}
+{{< include acc/_subfiles/_read-computability.qmd >}}
 
 ## References {.unnumbered}
 

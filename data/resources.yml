@@ -1,4 +1,4 @@
-# The books and course pages these notes draw on, in one place (ccds#37).
+# The books and course pages these notes draw on, in one place (acc#37).
 # tools/reading_list.py writes the home page's "Starting materials" list and
 # each topic page's Read box from this file; edit it here, then rerun
 # `python3 tools/reading_list.py`.

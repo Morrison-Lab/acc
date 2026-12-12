@@ -19,4 +19,4 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-definite-antecedents.yml@v3
     with:
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
-      paths-ignore: '_extensions/**,latex-macros/**,mds/**,ccds/**'
+      paths-ignore: '_extensions/**,latex-macros/**,mds/**,acc/**'

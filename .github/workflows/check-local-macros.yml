@@ -20,7 +20,7 @@ jobs:
     with:
       submodules: 'true'
       library: 'latex-macros/macros.qmd'
-      # Vendored Quarto extensions are not ours to edit, and `ccds/` is the
+      # Vendored Quarto extensions are not ours to edit, and `acc/` is the
       # self-referential symlink.
-      paths-ignore: '_extensions/**,ccds/**'
+      paths-ignore: '_extensions/**,acc/**'
       fail: true
