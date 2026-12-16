@@ -9,9 +9,9 @@ Computing it takes $D$ multiplications, one for each product $x_d z_d$,
 and $D - 1$ additions to sum the $D$ products:
 $2D - 1$ arithmetic operations in all.
 Since $2D - 1 \le 2D$ for every $D \ge 1$,
-the cost is $\asymub{D}$, with $D$ in the role of $n$, $c = 2$ and $N = 1$ in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
-Since $2D - 1 \ge D$ for every $D \ge 1$, it is also $\asymlb{D}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)),
-so it is $\asymtb{D}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)).
+the cost is $\asymub{D}$, with $D$ in the role of $n$, $c = 2$ and $N = 1$ in the definition of [big-O](@mcs:def-big-o).
+Since $2D - 1 \ge D$ for every $D \ge 1$, it is also $\asymlb{D}$ ([big-Omega](@mcs:def-big-omega)),
+so it is $\asymtb{D}$ ([big-Theta](@mcs:def-big-theta)).
 When a machine learning text says an inner product "costs $\asymub{D}$",
 it means this count of operations, up to a constant factor.
 

@@ -17,6 +17,10 @@ execute:
   freeze: auto
 
 filters:
+  # Turns @mcs:def-big-o, a label on another lab notes site, into a link to
+  # the page of that site that holds it now (qwt#230), so a link survives the
+  # id moving to another page; first, so later filters see links, not citations.
+  - cross-site-xrefs.lua
   - div-anchors
   - slidebreak
   - equation-anchors
