@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 10:27:31 (PST)
+Last modified: 2026-12-15 18:47:32 (PST)
 
 Some problems have no algorithm at all, however much time is allowed. No [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) whether a program [halts](models-of-computation.llms.md#def-turing-machine). The proof uses an argument called diagonalization, and the same argument shows that more time lets machines decide more problems. These results build on the [models of computation](models-of-computation.llms.md) page, which defines Turing machines, their [descriptions](models-of-computation.llms.md#def-tm-description) as strings, and the universal machine.
 
@@ -85,7 +85,7 @@ Some problems have no algorithm at all, however much time is allowed. No [Turing
 
 > **NOTE:**
 >
-> **Definition 4 (Time complexity class)** Let $T$ be a function from the nonnegative integers to the nonnegative real numbers. The class ${\mathrm{DTIME}\mathopen{}\left(T(n)\right)\mathclose{}}$ is the set of [decision problems](p-and-np.llms.md#def-decision-problem) $L$ such that some [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) $L$ and [runs in time](p-and-np.llms.md#def-runs-in-time) $T'(n)$ for some function $T'$ with $T'(n) = {O\mathopen{}\left(T(n)\right)\mathclose{}}$ ([big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o)) (adapted from [Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)).
+> **Definition 4 (Time complexity class)** Let $T$ be a function from the nonnegative integers to the nonnegative real numbers. The class ${\mathrm{DTIME}\mathopen{}\left(T(n)\right)\mathclose{}}$ is the set of [decision problems](p-and-np.llms.md#def-decision-problem) $L$ such that some [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) $L$ and [runs in time](p-and-np.llms.md#def-runs-in-time) $T'(n)$ for some function $T'$ with $T'(n) = {O\mathopen{}\left(T(n)\right)\mathclose{}}$ ([big-O notation](https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o)) (adapted from [Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)).
 
 > **NOTE:**
 >
@@ -110,7 +110,7 @@ Some problems have no algorithm at all, however much time is allowed. No [Turing
 
 > **NOTE:**
 >
-> **Theorem 4 (The time hierarchy theorem)** Let $f$ and $g$ be [time-constructible functions](models-of-computation.llms.md#def-time-constructible) with $f(n) \log_2 f(n) = o(g(n))$ ([little-o notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o)). Then the [time complexity class](#def-dtime) ${\mathrm{DTIME}\mathopen{}\left(f(n)\right)\mathclose{}}$ is a proper subset of ${\mathrm{DTIME}\mathopen{}\left(g(n)\right)\mathclose{}}$ ([Arora and Barak 2009, sec. 3.1](#ref-arora2009computational)).
+> **Theorem 4 (The time hierarchy theorem)** Let $f$ and $g$ be [time-constructible functions](models-of-computation.llms.md#def-time-constructible) with $f(n) \log_2 f(n) = o(g(n))$ ([little-o notation](https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-little-o)). Then the [time complexity class](#def-dtime) ${\mathrm{DTIME}\mathopen{}\left(f(n)\right)\mathclose{}}$ is a proper subset of ${\mathrm{DTIME}\mathopen{}\left(g(n)\right)\mathclose{}}$ ([Arora and Barak 2009, sec. 3.1](#ref-arora2009computational)).
 
 > **NOTE:**
 >

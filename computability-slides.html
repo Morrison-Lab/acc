@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 10:27:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 18:47:32 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -361,7 +361,7 @@
 <h2><span class="header-section-number">4</span> The time hierarchy theorem</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-dtime div. -->
 <div id="def-dtime" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Time complexity class)</strong></span> Let <span class="math inline">\(T\)</span> be a function from the nonnegative integers to the nonnegative real numbers. The class <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(T(n)\right)\mathclose{}}\)</span> is the set of <a href="./p-and-np.html#def-decision-problem">decision problems</a> <span class="math inline">\(L\)</span> such that some <a href="./models-of-computation.html#def-turing-machine">Turing machine</a> <a href="./models-of-computation.html#def-tm-computes">decides</a> <span class="math inline">\(L\)</span> and <a href="./p-and-np.html#def-runs-in-time">runs in time</a> <span class="math inline">\(T'(n)\)</span> for some function <span class="math inline">\(T'\)</span> with <span class="math inline">\(T'(n) = {O\mathopen{}\left(T(n)\right)\mathclose{}}\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o">big-O notation</a>) <span class="citation" data-cites="arora2009computational">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 1.6</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Time complexity class)</strong></span> Let <span class="math inline">\(T\)</span> be a function from the nonnegative integers to the nonnegative real numbers. The class <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(T(n)\right)\mathclose{}}\)</span> is the set of <a href="./p-and-np.html#def-decision-problem">decision problems</a> <span class="math inline">\(L\)</span> such that some <a href="./models-of-computation.html#def-turing-machine">Turing machine</a> <a href="./models-of-computation.html#def-tm-computes">decides</a> <span class="math inline">\(L\)</span> and <a href="./p-and-np.html#def-runs-in-time">runs in time</a> <span class="math inline">\(T'(n)\)</span> for some function <span class="math inline">\(T'\)</span> with <span class="math inline">\(T'(n) = {O\mathopen{}\left(T(n)\right)\mathclose{}}\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref">big-O notation</a>) <span class="citation" data-cites="arora2009computational">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 1.6</a>)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -393,7 +393,7 @@ B(n) \stackrel{\text{def}}{=}C \mathopen{}\left(n + c \, n \log_2 (c \, n + 1)\r
 <section class="slide level2">
 
 <div id="thm-time-hierarchy-general" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (The time hierarchy theorem)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./models-of-computation.html#def-time-constructible">time-constructible functions</a> with <span class="math inline">\(f(n) \log_2 f(n) = o(g(n))\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o">little-o notation</a>). Then the <a href="#/def-dtime">time complexity class</a> <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(f(n)\right)\mathclose{}}\)</span> is a proper subset of <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(g(n)\right)\mathclose{}}\)</span> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 3.1</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 4 (The time hierarchy theorem)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./models-of-computation.html#def-time-constructible">time-constructible functions</a> with <span class="math inline">\(f(n) \log_2 f(n) = o(g(n))\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-little-o" class="cross-site-xref">little-o notation</a>). Then the <a href="#/def-dtime">time complexity class</a> <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(f(n)\right)\mathclose{}}\)</span> is a proper subset of <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(g(n)\right)\mathclose{}}\)</span> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 3.1</a>)</span>.</p>
 </div>
 </section>
 <section class="slide level2">

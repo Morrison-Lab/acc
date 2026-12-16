@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 10:27:31 (PST)
+Last modified: 2026-12-15 18:47:32 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the [class P](p-and-np.llms.md#def-class-p) of problems with fast algorithms, and the [class NP](p-and-np.llms.md#def-class-np) of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -26,7 +26,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Definition 2 (Runs in time** $T(n)$, polynomial time) Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$, that is, if on every input $x$ it [halts](models-of-computation.llms.md#def-turing-machine) within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = {O\mathopen{}\left(n^c\right)\mathclose{}}$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
+> **Definition 2 (Runs in time** $T(n)$, polynomial time) Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$, that is, if on every input $x$ it [halts](models-of-computation.llms.md#def-turing-machine) within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = {O\mathopen{}\left(n^c\right)\mathclose{}}$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o).
 
 ## 2 The class P
 

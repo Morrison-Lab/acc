@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 10:27:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 18:47:32 (PST)</p>
 </section><section class="slide level2"><p>Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the <a href="./p-and-np.html#def-class-p">class P</a> of problems with fast algorithms, and the <a href="./p-and-np.html#def-class-np">class NP</a> of problems whose yes answers can be checked fast, measuring speed with <a href="./asymptotic-notation.html">asymptotic notation</a>.</p>
 </section><section id="sec-decision-problems" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Decision problems and running time</h2>
@@ -341,7 +341,7 @@
 </div>
 </section><section class="slide level2"><p><span id="def-running-time"></span></p>
 <div id="def-runs-in-time" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Runs in time <span class="math inline">\(T(n)\)</span>, polynomial time)</strong></span> Let <span class="math inline">\(T\)</span> be a function from the nonnegative integers to the nonnegative integers. An algorithm <strong>runs in time</strong> <span class="math inline">\(T(n)\)</span> if its <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time">running time</a> is at most <span class="math inline">\(T(n)\)</span> for every <span class="math inline">\(n\)</span>, that is, if on every input <span class="math inline">\(x\)</span> it <a href="./models-of-computation.html#def-turing-machine">halts</a> within <span class="math inline">\(T(|x|)\)</span> steps. It runs in <strong>polynomial time</strong> if it runs in time <span class="math inline">\(T(n)\)</span> with <span class="math inline">\(T(n) = {O\mathopen{}\left(n^c\right)\mathclose{}}\)</span> for some constant <span class="math inline">\(c\)</span>, where <span class="math inline">\(O\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o">big-O notation</a>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Runs in time <span class="math inline">\(T(n)\)</span>, polynomial time)</strong></span> Let <span class="math inline">\(T\)</span> be a function from the nonnegative integers to the nonnegative integers. An algorithm <strong>runs in time</strong> <span class="math inline">\(T(n)\)</span> if its <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time">running time</a> is at most <span class="math inline">\(T(n)\)</span> for every <span class="math inline">\(n\)</span>, that is, if on every input <span class="math inline">\(x\)</span> it <a href="./models-of-computation.html#def-turing-machine">halts</a> within <span class="math inline">\(T(|x|)\)</span> steps. It runs in <strong>polynomial time</strong> if it runs in time <span class="math inline">\(T(n)\)</span> with <span class="math inline">\(T(n) = {O\mathopen{}\left(n^c\right)\mathclose{}}\)</span> for some constant <span class="math inline">\(c\)</span>, where <span class="math inline">\(O\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref">big-O notation</a>.</p>
 </div>
 </section><section id="sec-class-p" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> The class P</h2>
