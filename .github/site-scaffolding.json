@@ -1,0 +1,20 @@
+{
+  "source_repo": "Morrison-Lab/qwt",
+  "source_ref": "main",
+  "files": [
+    {
+      "path": "anchor-index.py",
+      "source_path": "anchor-index.py",
+      "commit": "714fa956ba47d78513e867144c08ed8f6f88ad4c",
+      "sha256": "4a5918b930035c31bc6ca679378892ce3c69bb0cbab1b1b3a34acbe0dd0d8105",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/714fa956ba47d78513e867144c08ed8f6f88ad4c/anchor-index.py"
+    },
+    {
+      "path": "cross-site-xrefs.lua",
+      "source_path": "cross-site-xrefs.lua",
+      "commit": "714fa956ba47d78513e867144c08ed8f6f88ad4c",
+      "sha256": "3db92a365b10807a1aaf88a6e07ebac28283002addd9a1d5801e7e410d2e9cdd",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/714fa956ba47d78513e867144c08ed8f6f88ad4c/cross-site-xrefs.lua"
+    }
+  ]
+}

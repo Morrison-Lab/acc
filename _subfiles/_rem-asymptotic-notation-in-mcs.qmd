@@ -7,22 +7,22 @@ These notes use the asymptotic notation that the
 [*Math for Computer Science*](https://morrison-lab.github.io/mcs/) defines.
 In each, a bound holds for every integer $n$ from some threshold $N$ on:
 
-- [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o),
+- [big-O](@mcs:def-big-o),
   written $f(n) = \asymub{g(n)}$:
   $f$ is at most a constant multiple of $g$;
-- [big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega),
+- [big-Omega](@mcs:def-big-omega),
   written $f(n) = \asymlb{g(n)}$:
   $f$ is at least a positive constant multiple of $g$;
-- [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta),
+- [big-Theta](@mcs:def-big-theta),
   written $f(n) = \asymtb{g(n)}$:
   both the big-O and the big-Omega bound at once;
-- [little-o](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o),
+- [little-o](@mcs:def-little-o),
   written $f(n) = o(g(n))$:
   $f$ is at most any fixed fraction of $g$.
   Then we say that $g$ dominates $f$.
 
 The equals sign in this notation
-[is one-way](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#rem-big-o-equals-sign).
+[is one-way](@mcs:rem-big-o-equals-sign).
 So $n = \asymub{n^2}$ is true.
 But $n^2 = \asymub{n}$ is false.
 

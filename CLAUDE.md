@@ -48,6 +48,11 @@ Authoritative style guides:
 - `_extensions/` --- vendored Quarto extensions
 - `filters/watch-callouts.lua` --- folds and anchors each Read (`.reading`) callout.
   It is a copy of lds's filter, as mcs keeps, so change it there and copy it back
+- `cross-site-xrefs.lua`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
+  The filter turns `@mcs:def-big-o` or `[big-O](@mcs:def-big-o)` into a link to the page of mcs that holds the id now, read from mcs's published `anchor-index.json`,
+  so a link to another lab site survives the id moving to another page.
+  Write a link to another lab site that way, not as a `page.html#id` URL.
+  The `post-render` step `anchor-index.py` writes this site's own `_site/anchor-index.json`, so other sites can link here as `@acc:id`
 - `data/resources.yml`, `tools/reading_list.py` --- the books and course pages the notes draw on (acc#37);
   the script writes the home page's "Starting materials" list (`_subfiles/_starting-materials.qmd`)
   and each topic page's Read box (`_subfiles/_read-<page>.qmd`) from the YAML,

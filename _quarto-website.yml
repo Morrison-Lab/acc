@@ -3,6 +3,10 @@ project:
   output-dir: _site
   # Writes dependency-graph.json: the prerequisite graph of the definitions and results (#15).
   pre-render: python3 tools/build_dependency_graph.py --pages . --site acc --out dependency-graph.json
+  # Writes _site/anchor-index.json, which page holds each id, so other lab
+  # sites can link here as @acc:def-foo (cross-site-xrefs.lua).
+  post-render:
+    - anchor-index.py
   resources:
     - dependency-graph.js
     - dependency-graph.json

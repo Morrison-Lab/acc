@@ -23,7 +23,7 @@ simulate each other with at most a polynomial increase in
 It ends with the universal machine,
 one Turing machine that can run every other.
 The $\asymub{\cdot}$ notation used here is
-[big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
+[big-O notation](@mcs:def-big-o).
 
 ## Turing machines {#sec-turing-machines}
 
