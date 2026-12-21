@@ -1,0 +1,14 @@
+# Algorithmic Computability and Complexity
+
+> Algorithmic computability and complexity for computer science and data science courses
+
+## Pages
+
+- [Reductions and NP-completeness](https://morrison-lab.github.io/acc/reductions.llms.md)
+- [Models of computation](https://morrison-lab.github.io/acc/models-of-computation.llms.md)
+- [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.llms.md)
+- [Computability](https://morrison-lab.github.io/acc/computability.llms.md)
+- [Asymptotic notation](https://morrison-lab.github.io/acc/asymptotic-notation.llms.md)
+- [Algorithmic Computability and Complexity](https://morrison-lab.github.io/acc/index.llms.md)
+- [The cost of matrix operations](https://morrison-lab.github.io/acc/matrix-operations.llms.md)
+- [P and NP](https://morrison-lab.github.io/acc/p-and-np.llms.md)

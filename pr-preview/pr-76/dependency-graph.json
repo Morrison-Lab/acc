@@ -1,0 +1,702 @@
+{
+ "site": "acc",
+ "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "nodes": [
+  {
+   "id": "acc/computability#def-decidable",
+   "site": "acc",
+   "page": "computability",
+   "div": "def-decidable",
+   "kind": "def",
+   "title": "Decidable problem",
+   "external": false
+  },
+  {
+   "id": "acc/computability#def-diagonal-problem",
+   "site": "acc",
+   "page": "computability",
+   "div": "def-diagonal-problem",
+   "kind": "def",
+   "title": "The diagonal problem",
+   "external": false
+  },
+  {
+   "id": "acc/computability#def-dtime",
+   "site": "acc",
+   "page": "computability",
+   "div": "def-dtime",
+   "kind": "def",
+   "title": "Time complexity class",
+   "external": false
+  },
+  {
+   "id": "acc/computability#def-halting-problem",
+   "site": "acc",
+   "page": "computability",
+   "div": "def-halting-problem",
+   "kind": "def",
+   "title": "The halting problem",
+   "external": false
+  },
+  {
+   "id": "acc/computability#thm-halting-undecidable",
+   "site": "acc",
+   "page": "computability",
+   "div": "thm-halting-undecidable",
+   "kind": "thm",
+   "title": "The halting problem is undecidable",
+   "external": false
+  },
+  {
+   "id": "acc/computability#thm-time-hierarchy",
+   "site": "acc",
+   "page": "computability",
+   "div": "thm-time-hierarchy",
+   "kind": "thm",
+   "title": "More time decides more problems",
+   "external": false
+  },
+  {
+   "id": "acc/computability#thm-time-hierarchy-general",
+   "site": "acc",
+   "page": "computability",
+   "div": "thm-time-hierarchy-general",
+   "kind": "thm",
+   "title": "The time hierarchy theorem",
+   "external": false
+  },
+  {
+   "id": "acc/computability#thm-uc-undecidable",
+   "site": "acc",
+   "page": "computability",
+   "div": "thm-uc-undecidable",
+   "kind": "thm",
+   "title": "The diagonal problem is undecidable",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "def-conditional-kolmogorov-complexity",
+   "kind": "def",
+   "title": "Conditional Kolmogorov complexity",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#def-kolmogorov-complexity",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "def-kolmogorov-complexity",
+   "kind": "def",
+   "title": "Kolmogorov complexity",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#thm-incompressible-strings",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "thm-incompressible-strings",
+   "kind": "thm",
+   "title": "Most strings are incompressible",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "thm-kolmogorov-entropy",
+   "kind": "thm",
+   "title": "Expected Kolmogorov complexity per symbol approaches the entropy",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#thm-kolmogorov-invariance",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "thm-kolmogorov-invariance",
+   "kind": "thm",
+   "title": "The choice of computer changes $\\kolm$ by at most a constant",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#thm-kolmogorov-uncomputable",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "thm-kolmogorov-uncomputable",
+   "kind": "thm",
+   "title": "Kolmogorov complexity cannot be computed",
+   "external": false
+  },
+  {
+   "id": "acc/kolmogorov-complexity#thm-kolmogorov-upper-bound",
+   "site": "acc",
+   "page": "kolmogorov-complexity",
+   "div": "thm-kolmogorov-upper-bound",
+   "kind": "thm",
+   "title": "A string is never much more complex than its length",
+   "external": false
+  },
+  {
+   "id": "acc/matrix-operations#thm-linear-system-cost",
+   "site": "acc",
+   "page": "matrix-operations",
+   "div": "thm-linear-system-cost",
+   "kind": "thm",
+   "title": "Solving a linear system takes cubic time",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#def-pair-encoding",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "def-pair-encoding",
+   "kind": "def",
+   "title": "Pair encoding",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#def-time-constructible",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "def-time-constructible",
+   "kind": "def",
+   "title": "Time-constructible function",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#def-tm-computes",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "def-tm-computes",
+   "kind": "def",
+   "title": "Computing a function",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#def-tm-description",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "def-tm-description",
+   "kind": "def",
+   "title": "Machines as strings",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#def-turing-machine",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "def-turing-machine",
+   "kind": "def",
+   "title": "Turing machine",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#thm-tm-robustness",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "thm-tm-robustness",
+   "kind": "thm",
+   "title": "The details of the model change running time only polynomially",
+   "external": false
+  },
+  {
+   "id": "acc/models-of-computation#thm-universal-tm",
+   "site": "acc",
+   "page": "models-of-computation",
+   "div": "thm-universal-tm",
+   "kind": "thm",
+   "title": "A universal Turing machine",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#def-class-np",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "def-class-np",
+   "kind": "def",
+   "title": "The class NP",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#def-class-p",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "def-class-p",
+   "kind": "def",
+   "title": "The class P",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#def-decision-problem",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "def-decision-problem",
+   "kind": "def",
+   "title": "Decision problem",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#def-indset",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "def-indset",
+   "kind": "def",
+   "title": "The independent set problem INDSET",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#def-path",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "def-path",
+   "kind": "def",
+   "title": "The reachability problem PATH",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#def-runs-in-time",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "def-runs-in-time",
+   "kind": "def",
+   "title": "Runs in time $T(n)$, polynomial time",
+   "external": false
+  },
+  {
+   "id": "acc/p-and-np#thm-p-subset-np",
+   "site": "acc",
+   "page": "p-and-np",
+   "div": "thm-p-subset-np",
+   "kind": "thm",
+   "title": "P is contained in NP",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#def-clique",
+   "site": "acc",
+   "page": "reductions",
+   "div": "def-clique",
+   "kind": "def",
+   "title": "The clique problem CLIQUE",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#def-complement-graph",
+   "site": "acc",
+   "page": "reductions",
+   "div": "def-complement-graph",
+   "kind": "def",
+   "title": "Complement of a graph",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#def-np-complete",
+   "site": "acc",
+   "page": "reductions",
+   "div": "def-np-complete",
+   "kind": "def",
+   "title": "NP-hard and NP-complete",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#def-reduction",
+   "site": "acc",
+   "page": "reductions",
+   "div": "def-reduction",
+   "kind": "def",
+   "title": "Polynomial-time reduction",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#def-sat",
+   "site": "acc",
+   "page": "reductions",
+   "div": "def-sat",
+   "kind": "def",
+   "title": "The satisfiability problem SAT",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#def-vertex-cover",
+   "site": "acc",
+   "page": "reductions",
+   "div": "def-vertex-cover",
+   "kind": "def",
+   "title": "The vertex cover problem VERTEX-COVER",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#thm-cook-levin",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-cook-levin",
+   "kind": "thm",
+   "title": "Cook--Levin theorem",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#thm-indset-np-complete",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-indset-np-complete",
+   "kind": "thm",
+   "title": "Independent set is NP-complete",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#thm-np-complete-by-reduction",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-np-complete-by-reduction",
+   "kind": "thm",
+   "title": "New NP-complete problems from old",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#thm-np-complete-in-p",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-np-complete-in-p",
+   "kind": "thm",
+   "title": "One NP-hard problem in P puts all of NP in P",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#thm-reduction-preserves-p",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-reduction-preserves-p",
+   "kind": "thm",
+   "title": "Reductions carry polynomial-time algorithms back",
+   "external": false
+  },
+  {
+   "id": "acc/reductions#thm-reduction-transitive",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-reduction-transitive",
+   "kind": "thm",
+   "title": "Reductions compose",
+   "external": false
+  },
+  {
+   "id": "lads/linear-algebra-least-squares#def-lu",
+   "site": "lads",
+   "page": "linear-algebra-least-squares",
+   "div": "def-lu",
+   "kind": "def",
+   "title": "lu",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-invertible-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-invertible-matrix",
+   "kind": "def",
+   "title": "invertible matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix"
+  },
+  {
+   "id": "pds/entropy#def-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-entropy",
+   "kind": "def",
+   "title": "entropy",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-entropy"
+  }
+ ],
+ "edges": [
+  [
+   "acc/computability#def-decidable",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/computability#def-decidable",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/computability#def-decidable",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/computability#def-diagonal-problem",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/computability#def-diagonal-problem",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/computability#def-diagonal-problem",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/computability#def-dtime",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/computability#def-dtime",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/computability#def-dtime",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/computability#def-dtime",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/computability#def-halting-problem",
+   "acc/models-of-computation#def-pair-encoding"
+  ],
+  [
+   "acc/computability#def-halting-problem",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/computability#def-halting-problem",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/computability#def-decidable"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/computability#def-halting-problem"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy",
+   "acc/computability#def-dtime"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy-general",
+   "acc/computability#def-dtime"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy-general",
+   "acc/models-of-computation#def-time-constructible"
+  ],
+  [
+   "acc/computability#thm-uc-undecidable",
+   "acc/computability#def-decidable"
+  ],
+  [
+   "acc/computability#thm-uc-undecidable",
+   "acc/computability#def-diagonal-problem"
+  ],
+  [
+   "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "acc/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/kolmogorov-complexity#def-kolmogorov-complexity",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-invariance",
+   "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-invariance",
+   "acc/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "acc/matrix-operations#thm-linear-system-cost",
+   "lads/linear-algebra-least-squares#def-lu"
+  ],
+  [
+   "acc/matrix-operations#thm-linear-system-cost",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "acc/models-of-computation#def-time-constructible",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/models-of-computation#def-time-constructible",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/models-of-computation#def-tm-computes",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/models-of-computation#def-tm-computes",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/models-of-computation#def-tm-description",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/models-of-computation#thm-tm-robustness",
+   "acc/models-of-computation#def-time-constructible"
+  ],
+  [
+   "acc/models-of-computation#thm-tm-robustness",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/models-of-computation#thm-tm-robustness",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/models-of-computation#thm-universal-tm",
+   "acc/models-of-computation#def-pair-encoding"
+  ],
+  [
+   "acc/models-of-computation#thm-universal-tm",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/models-of-computation#thm-universal-tm",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/p-and-np#def-class-np",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/p-and-np#def-class-np",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/p-and-np#def-class-p",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/p-and-np#def-class-p",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/p-and-np#def-class-p",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/p-and-np#def-decision-problem",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/p-and-np#def-indset",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/p-and-np#def-path",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/p-and-np#def-runs-in-time",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/p-and-np#thm-p-subset-np",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/p-and-np#thm-p-subset-np",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/p-and-np#thm-p-subset-np",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#def-clique",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#def-np-complete",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/reductions#def-np-complete",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#def-np-complete",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/reductions#def-reduction",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#def-reduction",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/reductions#def-sat",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#def-vertex-cover",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#thm-cook-levin",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/reductions#thm-cook-levin",
+   "acc/reductions#def-sat"
+  ],
+  [
+   "acc/reductions#thm-indset-np-complete",
+   "acc/p-and-np#def-indset"
+  ],
+  [
+   "acc/reductions#thm-indset-np-complete",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/reductions#thm-np-complete-by-reduction",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/reductions#thm-np-complete-by-reduction",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/reductions#thm-np-complete-by-reduction",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/reductions#thm-np-complete-in-p",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/reductions#thm-np-complete-in-p",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/reductions#thm-reduction-preserves-p",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/reductions#thm-reduction-preserves-p",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/reductions#thm-reduction-transitive",
+   "acc/reductions#def-reduction"
+  ]
+ ],
+ "cycles": [],
+ "forwardReferences": []
+}
