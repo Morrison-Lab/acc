@@ -1,5 +1,6 @@
--- decompose: allow vendored copy of lds filters/watch-callouts.lua, as tools/build_dependency_graph.py is; change it in lds and copy it back
 -- watch-callouts.lua
+-- The shared copy for the lab's notes sites (qwx#12): a site lists it by path,
+-- `_extensions/Morrison-Lab/qwx/watch-callouts.lua`, before custom-callout.
 -- Makes each "Watch" (`.videos`) and "Read" (`.reading`) callout foldable and
 -- anchored. Runs before coatless-quarto/custom-callout, which turns the div
 -- into a callout and drops the div's own id.

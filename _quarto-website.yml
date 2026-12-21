@@ -190,8 +190,8 @@ format:
     filters:
       - sun123zxy/callouty-theorem
       # Folds and anchors each Read (`.reading`) callout;
-      # must precede custom-callout. A copy of lds's filter, as mcs keeps.
-      - filters/watch-callouts.lua
+      # must precede custom-callout. From the qwx extension (qwx#12).
+      - _extensions/Morrison-Lab/qwx/watch-callouts.lua
       - coatless-quarto/custom-callout
     theme:
       light: [cosmo, offwhite.scss]
