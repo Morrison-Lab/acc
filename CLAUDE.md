@@ -46,8 +46,10 @@ Authoritative style guides:
   `lint-changed-files.yaml` instead `rm -f acc` right after checkout, before
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
-- `filters/watch-callouts.lua` --- folds and anchors each Read (`.reading`) callout.
-  It is a copy of lds's filter, as mcs keeps, so change it there and copy it back
+- `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
+  fix them in qwx and run `quarto update Morrison-Lab/qwx`).
+  Only `watch-callouts.lua` runs here, listed by path before custom-callout, to fold and anchor each Read (`.reading`) callout;
+  it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)
 - `cross-site-xrefs.lua`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
   The filter turns `@mcs:def-big-o` or `[big-O](@mcs:def-big-o)` into a link to the page of mcs that holds the id now, read from mcs's published `anchor-index.json`,
   so a link to another lab site survives the id moving to another page.
