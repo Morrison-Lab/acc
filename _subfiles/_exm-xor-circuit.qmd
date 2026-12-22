@@ -21,7 +21,8 @@ The output gate then gives $1 \land 1$, which is $1$.
 ```{r}
 #| label: fig-xor-circuit
 #| fig-cap: >-
-#|   A Boolean circuit of size 6 that computes the exclusive or of $x_1$ and $x_2$.
+#|   A Boolean circuit of size 6 that computes
+#|   the exclusive or of $x_1$ and $x_2$.
 #|   Each vertex shows its value on the input $x = 10$.
 #|   Each arrow points from a vertex to a gate that reads it.
 #| fig-alt: >-
