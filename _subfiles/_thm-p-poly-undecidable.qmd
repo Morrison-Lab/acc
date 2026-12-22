@@ -12,7 +12,7 @@ $z_n$ is the string left after deleting the leading $1$ from $n$ written in bina
 and [HALT](computability.qmd#def-halting-problem) is the [halting problem](computability.qmd#def-halting-problem).
 Then UHALT is in [$\classP/\mathrm{poly}$](#def-p-poly),
 and UHALT is [undecidable](computability.qmd#def-decidable)
-[@arora2009computational, section 6.1.1].
+[@arora2009computational, chapter 6].
 
 :::
 

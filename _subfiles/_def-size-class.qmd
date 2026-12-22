@@ -13,6 +13,6 @@ $$
 \mathrm{SIZE}\paren{T(n)} \eqdef \set{L : \text{some circuit family with } |C_n| = \asymub{T(n)} \text{ decides } L}
 $$ {#eq-size-class}
 
-[adapted from @arora2009computational, section 6.1].
+[adapted from @arora2009computational, chapter 6].
 
 :::

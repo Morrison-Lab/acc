@@ -9,7 +9,7 @@ $$
 |C| \le n 2^n + 2n
 $$ {#eq-every-function-circuit-size}
 
-[adapted from @arora2009computational, section 6.1].
+[adapted from @arora2009computational, chapter 6].
 
 :::
 
