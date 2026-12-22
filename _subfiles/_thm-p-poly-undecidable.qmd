@@ -18,7 +18,8 @@ and UHALT is [undecidable](computability.qmd#def-decidable)
 
 ::: {.proof}
 For each $n$,
-let $C_n$ be the circuit of @exm-all-ones-family if $1^n$ is in UHALT.
+let $C_n$ be the circuit of @exm-all-ones-family
+if $1^n$ is in UHALT.
 Otherwise, let $C_n$ have the $n$ input vertices and one constant vertex $0$,
 which is the output.
 In the first case $C_n(x) = 1$

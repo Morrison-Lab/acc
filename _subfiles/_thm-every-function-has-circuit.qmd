@@ -26,8 +26,10 @@ which gives $2n$ vertices.
 For each $a \in \set{0, 1}^n$ with $f(a) = 1$,
 and for each $i = 1, \dots, n$,
 let $a_i$ be the $i$th bit of $a$,
-and let $y_i$ be the vertex $x_i$ if $a_i = 1$
-and the NOT gate on $x_i$ if $a_i = 0$.
+and let $y_i$ be the vertex $x_i$
+if $a_i = 1$
+and the NOT gate on $x_i$
+if $a_i = 0$.
 Let $g_1 = y_1$,
 and for $k = 2, \dots, n$ add an AND gate $g_k$ that reads $g_{k - 1}$ and $y_k$.
 This uses $n - 1$ AND gates,

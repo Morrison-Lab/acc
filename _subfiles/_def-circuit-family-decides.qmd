@@ -11,7 +11,9 @@ $$
 C_n(x) = \indicp{x \in L},
 $$ {#eq-circuit-family-decides}
 
-where the indicator $\indicp{x \in L}$ is $1$ if $x \in L$ and $0$ otherwise
+where the indicator $\indicp{x \in L}$ is $1$
+if $x \in L$
+and $0$ otherwise
 [adapted from @arora2009computational, section 6.1].
 <!-- local-definition-ok: a circuit family decides a problem one input length at a time, while def-decision-problem defines deciding by one algorithm for all lengths -->
 
