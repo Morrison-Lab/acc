@@ -9,7 +9,7 @@ $$
 |C| \le \frac{2^n}{10 n}
 $$ {#eq-shannon-counting-bound}
 
-[adapted from @arora2009computational, chapter 6].
+[adapted from @arora2009computational, section 6.5].
 
 :::
 

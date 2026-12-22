@@ -16,6 +16,6 @@ each constant vertex takes its own value,
 and each gate takes the value of its operation applied to the values of the vertices
 on its incoming edges.
 Let $C(x)$ denote the value of the output vertex of the circuit $C$
-[adapted from @arora2009computational, chapter 6].
+[adapted from @arora2009computational, section 6.1].
 
 :::

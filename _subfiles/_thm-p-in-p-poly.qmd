@@ -9,7 +9,7 @@ $$
 \classP \subseteq \classP/\mathrm{poly}
 $$ {#eq-p-in-p-poly}
 
-[@arora2009computational, chapter 6].
+[@arora2009computational, section 6.1.1].
 
 :::
 

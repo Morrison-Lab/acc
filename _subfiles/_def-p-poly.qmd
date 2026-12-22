@@ -9,6 +9,6 @@ $$
 \classP/\mathrm{poly} \eqdef \bigcup_{c \ge 1} \mathrm{SIZE}\paren{n^c}
 $$ {#eq-p-poly}
 
-[@arora2009computational, chapter 6].
+[@arora2009computational, section 6.1].
 
 :::

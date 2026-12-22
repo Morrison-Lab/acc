@@ -9,7 +9,7 @@ $$
 C(x) = f(x) \quad \text{for every } x \in \set{0, 1}^n
 $$ {#eq-circuit-computes}
 
-[@arora2009computational, chapter 6].
+[@arora2009computational, section 6.1].
 <!-- local-definition-ok: a circuit computes a function of n bits, while def-tm-computes defines computing by a Turing machine on every input length -->
 
 :::

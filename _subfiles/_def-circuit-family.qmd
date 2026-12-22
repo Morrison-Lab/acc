@@ -4,6 +4,6 @@
 A **circuit family** is a sequence $C_0, C_1, C_2, \dots$
 of [Boolean circuits](#def-boolean-circuit)
 in which each circuit $C_n$ has $n$ inputs
-[adapted from @arora2009computational, chapter 6].
+[adapted from @arora2009computational, section 6.1].
 
 :::
