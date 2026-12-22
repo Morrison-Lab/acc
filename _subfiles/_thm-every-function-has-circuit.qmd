@@ -1,0 +1,37 @@
+:::{#thm-every-function-has-circuit}
+#### Every Boolean function has a circuit
+
+Let $n$ be a positive integer.
+Every function $f$ from $\set{0, 1}^n$ to $\set{0, 1}$
+is [computed](#def-boolean-circuit) by a [Boolean circuit](#def-boolean-circuit) $C$ with
+
+$$
+|C| \le n 2^n + 2n
+$$ {#eq-every-function-circuit-size}
+
+[adapted from @arora2009computational, section 6.1].
+
+:::
+
+::: {.proof}
+If $f(a) = 0$ for every $a \in \set{0, 1}^n$,
+take the $n$ input vertices and the constant vertex $0$ as the output,
+a circuit of size $n + 1$.
+
+Otherwise, start with the $n$ input vertices $x_1, \dots, x_n$
+and add a NOT gate on each one,
+which gives $2n$ vertices.
+For each $a \in \set{0, 1}^n$ with $f(a) = 1$,
+join the $n$ vertices $y_1, \dots, y_n$
+with a chain of $n - 1$ AND gates,
+where $y_i$ is $x_i$ if $a_i = 1$ and $\lnot x_i$ if $a_i = 0$.
+The last gate of the chain is $1$ on the input $x$ exactly when $x = a$.
+Then join the last gates of these chains,
+of which there are $m \le 2^n$,
+with a chain of $m - 1$ OR gates, and mark the last one as the output.
+The output is $1$ on $x$ exactly when $x$ equals some $a$ with $f(a) = 1$,
+that is, when $f(x) = 1$.
+The circuit has at most $2n + (n - 1) 2^n + (2^n - 1)$ vertices,
+which is less than $n 2^n + 2n$.
+
+:::

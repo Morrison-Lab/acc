@@ -1,0 +1,10 @@
+::: {#exr-parity-circuit}
+#### A circuit for parity
+
+A string $x \in \set{0, 1}^n$ has *parity* $1$
+when it has an odd number of $1$s, and parity $0$ otherwise.
+For $n \ge 1$, build a [Boolean circuit](#def-boolean-circuit)
+that computes the parity of $n$ bits and has size $5 n - 4$.
+Use the circuit of @exm-xor-circuit.
+
+:::

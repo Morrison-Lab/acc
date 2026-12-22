@@ -1,0 +1,13 @@
+:::{#def-p-poly}
+#### The class P/poly
+
+**P/poly**, written $\classP/\mathrm{poly}$,
+is the set of [decision problems](p-and-np.qmd#def-decision-problem) that are in
+[$\mathrm{SIZE}\paren{n^c}$](#def-size-class)
+for some constant $c \ge 1$.
+That is, a decision problem is in $\classP/\mathrm{poly}$
+when some [circuit family](#def-circuit-family) whose sizes grow at most polynomially in $n$
+[decides](#def-circuit-family) it
+[@arora2009computational, section 6.1].
+
+:::

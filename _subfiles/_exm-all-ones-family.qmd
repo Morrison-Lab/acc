@@ -1,0 +1,74 @@
+:::{#exm-all-ones-family}
+#### A circuit family for the all-ones strings
+
+Let $L$ be the [decision problem](p-and-np.qmd#def-decision-problem)
+whose yes inputs are the strings of all $1$s, including the empty string.
+Let $C_0$ be the circuit whose only vertex is the constant $1$,
+let $C_1$ be the circuit whose output is its input vertex $x_1$,
+and, for $n \ge 2$,
+let $C_n$ join $x_1, \dots, x_n$ with a chain of $n - 1$ AND gates.
+Each $C_n$ outputs $1$ exactly when every input bit is $1$,
+so this [circuit family](#def-circuit-family) [decides](#def-circuit-family) $L$.
+For $n \ge 1$ the circuit $C_n$ has $n$ input vertices and $n - 1$ gates,
+so $|C_n| = 2n - 1$, which is $\asymub{n}$,
+and $L$ is in [$\mathrm{SIZE}\paren{n}$](#def-size-class).
+@fig-all-ones-family draws the circuit $C_4$ on the input $1101$.
+
+```{r}
+#| label: fig-all-ones-family
+#| fig-cap: >-
+#|   The circuit $C_4$ of the family that decides the all-ones strings,
+#|   with the value of each vertex on the input $1101$.
+#|   Each arrow points from a vertex to a gate that reads it.
+#|   The circuit has 4 input vertices and 3 AND gates, so its size is 7.
+#| fig-alt: >-
+#|   Four input boxes in a row, x1 = 1, x2 = 1, x3 = 0 and x4 = 1,
+#|   above a chain of three AND gates.
+#|   The first AND gate reads x1 and x2 and has value 1.
+#|   The second reads the first gate and x3 and has value 0.
+#|   The third, the output, reads the second gate and x4 and has value 0.
+#| fig-height: 3
+
+# the vertices label themselves, so the figure needs no legend
+input_bits <- c(1, 1, 0, 1)
+and_values <- cumprod(input_bits)[-1]
+vertices <- tibble::tibble(
+  name = c("x1", "x2", "x3", "x4", "g1", "g2", "g3"),
+  label = c(
+    paste0("x", 1:4, " = ", input_bits),
+    paste0("AND: ", and_values[1:2]),
+    paste0("AND (output): ", and_values[3])
+  ),
+  x = c(0, 1, 2, 3, 0.5, 1.5, 2.5),
+  y = c(2, 2, 2, 2, 1, 0.5, 0)
+)
+from <- c("x1", "x2", "g1", "x3", "g2", "x4")
+to <- c("g1", "g1", "g2", "g2", "g3", "g3")
+from_row <- match(from, vertices$name)
+to_row <- match(to, vertices$name)
+# stop each arrow short of the box it points to
+shorten <- 0.75
+edges <- tibble::tibble(
+  x = vertices$x[from_row],
+  y = vertices$y[from_row],
+  xend = x + shorten * (vertices$x[to_row] - x),
+  yend = y + shorten * (vertices$y[to_row] - y)
+)
+arrow_head <- ggplot2::arrow(length = ggplot2::unit(0.08, "inches"))
+
+ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    data = edges,
+    mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+    arrow = arrow_head
+  ) +
+  ggplot2::geom_label(
+    data = vertices,
+    mapping = ggplot2::aes(x = x, y = y, label = label)
+  ) +
+  ggplot2::scale_x_continuous(expand = ggplot2::expansion(add = 0.6)) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.3)) +
+  ggplot2::theme_void()
+```
+
+:::

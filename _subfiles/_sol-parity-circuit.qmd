@@ -1,0 +1,19 @@
+::: {#sol-parity-circuit}
+
+For $n = 1$, the parity of $x$ is $x_1$,
+so the circuit whose output is its input vertex has size $1 = 5 \cdot 1 - 4$.
+
+For $n \ge 2$,
+the parity of $x_1, \dots, x_k$ is the exclusive or
+of the parity of $x_1, \dots, x_{k - 1}$ and $x_k$.
+Let $p_1$ be the vertex $x_1$.
+For $k = 2, \dots, n$,
+add a copy of the 4 gates of @exm-xor-circuit
+that reads $p_{k - 1}$ and $x_k$ in place of $x_1$ and $x_2$,
+and let $p_k$ be its last AND gate.
+Then $p_k$ is the parity of $x_1, \dots, x_k$,
+so $p_n$, the output, is the parity of $x$.
+The circuit has $n$ input vertices and $4 (n - 1)$ gates,
+so its size is $n + 4 (n - 1) = 5 n - 4$.
+
+:::

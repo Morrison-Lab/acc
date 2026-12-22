@@ -1,0 +1,54 @@
+:::{#thm-shannon-counting}
+#### Some Boolean function has no small circuit
+
+For every positive integer $n$,
+some function $f$ from $\set{0, 1}^n$ to $\set{0, 1}$
+is not [computed](#def-boolean-circuit) by any [Boolean circuit](#def-boolean-circuit) $C$ with
+
+$$
+|C| \le \frac{2^n}{10 n}
+$$ {#eq-shannon-counting-bound}
+
+[adapted from @arora2009computational, section 6.5].
+
+:::
+
+::: {.proof}
+Let $S = \floor{2^n / (10 n)}$.
+If $S = 0$, the claim holds, since every circuit has at least one vertex.
+Otherwise $S \ge 1$.
+Describe a circuit of size $s \le S$ by numbering its vertices $1$ to $s$
+and listing, for each vertex,
+its type (one of the $n$ inputs, one of the $2$ constants, AND, OR, or NOT)
+and an ordered pair of vertices it reads
+(the pair is ignored where the vertex reads fewer),
+followed by the number of the output vertex.
+There are $n + 5$ types,
+so there are at most $(n + 5)^s s^{2s} s$ descriptions of size $s$, <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
+and the number $N$ of descriptions of size at most $S$ satisfies <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
+
+$$
+N \le S (n + 5)^S S^{2S + 1}.
+$$ {#eq-shannon-circuit-count}
+
+Since $S \le 2^n$, $\log_2 S \le n$,
+and $\log_2 (n + 5) \le 3 n$ for $n \ge 1$.
+Taking $\log_2$ of @eq-shannon-circuit-count then gives
+
+$$
+\begin{aligned}
+\log_2 N
+&\le S \log_2 (n + 5) + (2 S + 2) \log_2 S \\
+&\le 3 S n + (2 S + 2) n \\
+&\le 7 S n &&\text{since } S \ge 1 \\
+&\le \frac{7}{10} 2^n &&\text{since } S \le \frac{2^n}{10 n} \\
+&< 2^n.
+\end{aligned}
+$$ {#eq-shannon-log-count}
+
+Each description gives at most one function, <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
+so [circuits](#def-boolean-circuit) of size at most $S$ compute fewer than $2^{2^n}$ functions.
+There are $2^{2^n}$ functions from $\set{0, 1}^n$ to $\set{0, 1}$,
+so some function has no such circuit.
+
+:::

@@ -1,0 +1,16 @@
+::: {#rem-circuit-lower-bounds}
+#### Circuit lower bounds and P versus NP
+
+By @thm-p-in-p-poly, every problem in [P](p-and-np.qmd#def-class-p)
+is in [$\classP/\mathrm{poly}$](#def-p-poly).
+So a proof that some problem in [NP](p-and-np.qmd#def-class-np)
+is not in $\classP/\mathrm{poly}$
+would prove that $\classP \ne \classNP$.
+@thm-shannon-counting shows that some function of $n$ bits needs
+[circuits](#def-boolean-circuit) of size more than $2^n / (10 n)$,
+but its counting argument names no particular function.
+As of 2009, the largest lower bound proved for the circuit size
+of a problem in NP grew only linearly in $n$
+[@arora2009computational, section 6.5].
+
+:::

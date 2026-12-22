@@ -1,0 +1,38 @@
+:::{#thm-p-poly-undecidable}
+#### P/poly contains an undecidable problem
+
+Let UHALT be the [decision problem](p-and-np.qmd#def-decision-problem)
+
+$$
+\text{UHALT} \eqdef \set{1^n : n \ge 1 \text{ and } z_n \in \text{HALT}},
+$$ {#eq-uhalt}
+
+where $1^n$ is the string of $n$ copies of $1$,
+$z_n$ is the string left after deleting the leading $1$ from $n$ written in binary,
+and [HALT](computability.qmd#def-halting-problem) is the [halting problem](computability.qmd#def-halting-problem).
+Then UHALT is in [$\classP/\mathrm{poly}$](#def-p-poly),
+and UHALT is [undecidable](computability.qmd#def-decidable)
+[@arora2009computational, section 6.1.1].
+
+:::
+
+::: {.proof}
+For each $n$,
+let $C_n$ be the circuit of @exm-all-ones-family if $1^n$ is in UHALT,
+and the circuit whose output is the constant vertex $0$ otherwise.
+In the first case $C_n(x) = 1$ exactly when $x = 1^n$,
+and in the second case $C_n(x) = 0$ for every $x$ and no string of length $n$ is in UHALT.
+So this [circuit family](#def-circuit-family) [decides](#def-circuit-family) UHALT.
+Each circuit $C_n$ has at most $2n + 1$ vertices,
+so UHALT is in $\mathrm{SIZE}\paren{n}$.
+
+Suppose a [Turing machine](models-of-computation.qmd#def-turing-machine) $U$
+[decides](models-of-computation.qmd#def-tm-computes) UHALT.
+On an input $z$, a machine can compute the number $n$ whose binary form is $1z$,
+write $1^n$ on a work tape, and run $U$ on it.
+The answer is $1$ exactly when $z$ is in [HALT](computability.qmd#def-halting-problem),
+so this machine decides HALT,
+which contradicts [the undecidability of HALT](computability.qmd#thm-halting-undecidable).
+So no Turing machine decides UHALT.
+
+:::
