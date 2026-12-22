@@ -1,7 +1,8 @@
 :::{#def-circuit-computes}
 #### Computing a Boolean function
 
-Let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$.
+Let $n$ be a nonnegative integer,
+and let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$.
 A [Boolean circuit](#def-boolean-circuit) $C$ with $n$ inputs **computes** $f$
 if
 

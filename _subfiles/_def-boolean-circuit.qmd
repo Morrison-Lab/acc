@@ -2,7 +2,7 @@
 #### Boolean circuit
 
 Let $n$ be a nonnegative integer.
-A **Boolean circuit** with $n$ inputs is a
+A **Boolean circuit** with $n$ inputs is a finite
 [directed graph with no cycles](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
 whose vertices each have one of the following types:
 

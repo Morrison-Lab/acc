@@ -19,28 +19,37 @@ If $S = 0$,
 the claim holds,
 since every circuit has at least one vertex.
 Otherwise $S \ge 1$.
-Describe a circuit of [size](#def-circuit-size) $s$,
-where $s \in \set{1, \dots, S}$,
-by numbering its vertices $1$ to $s$
-and listing, for each vertex,
-its type (one of the $n$ inputs, one of the $2$ constants, AND, OR, or NOT)
+For $s \in \set{1, \dots, S}$,
+call a *list of length $s$* any sequence that gives,
+for each of the vertex numbers $1$ to $s$,
+a type (one of the $n$ inputs, one of the $2$ constants, AND, OR, or NOT)
 and an ordered pair of vertex numbers,
-followed by the number of the output vertex.
+followed by the number of an output vertex.
+There are $n + 5$ types and $s^2$ pairs for each vertex,
+and $s$ choices of output vertex,
+so there are exactly $(n + 5)^s s^{2s} s$ lists of length $s$.
+
+A [Boolean circuit](#def-boolean-circuit) of [size](#def-circuit-size) $s$
+gives a list of length $s$
+once its vertices are numbered $1$ to $s$.
 An AND or OR gate reads both vertices of its pair,
 a NOT gate reads only the first,
 and an input or constant vertex reads neither.
 So the list fixes every edge of the circuit,
 and two [circuits](#def-boolean-circuit) with the same list compute the same function.
-There are $n + 5$ types and $s^2$ pairs for each vertex,
-and $s$ choices of output vertex,
-so there are at most $(n + 5)^s s^{2s} s$ descriptions of size $s$. <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
-Each term grows with $s$,
-so the number $N$ of descriptions of size at most $S$ satisfies <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
+A list that comes from no circuit gives no function.
+So each list gives at most one function.
+
+Let $N$ be the number of lists of length at most $S$.
+Summing over the lengths $s$,
+and bounding each term by the last one,
+since each term grows with $s$,
+gives
 
 $$
 \begin{aligned}
 N
-&\le \sum_{s = 1}^{S} (n + 5)^s s^{2s + 1} \\
+&= \sum_{s = 1}^{S} (n + 5)^s s^{2s + 1} \\
 &\le S (n + 5)^S S^{2S + 1} \\
 &= (n + 5)^S S^{2S + 2}.
 \end{aligned}
@@ -50,6 +59,9 @@ Since $S \le 2^n$,
 $\log_2 S \le n$.
 For $n \ge 1$, $n + 5 \le 6 n \le 8^n = 2^{3 n}$,
 so $\log_2 (n + 5) \le 3 n$. <!-- inline-ok -->
+Since $S \ge 1$,
+$N \ge 1$,
+so $\log_2 N$ is defined.
 Taking $\log_2$ of @eq-shannon-circuit-count then gives
 
 $$
@@ -71,8 +83,9 @@ $$
 N < 2^{2^n}.
 $$ {#eq-shannon-count-bound}
 
-Each description gives at most one function, <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
-so [circuits](#def-boolean-circuit) of size at most $S$ compute fewer than $2^{2^n}$ functions.
+Every circuit of size at most $S$ gives one of these $N$ lists,
+and each list gives at most one function,
+so circuits of size at most $S$ compute fewer than $2^{2^n}$ functions.
 There are $2^{2^n}$ functions from $\set{0, 1}^n$ to $\set{0, 1}$,
 so some function has no such circuit.
 

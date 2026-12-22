@@ -18,7 +18,7 @@ Let $L$ be in P.
 Some [Turing machine](models-of-computation.qmd#def-turing-machine) [decides](p-and-np.qmd#def-decision-problem) $L$
 and [runs in time](p-and-np.qmd#def-runs-in-time) $T(n) = a n^k + a$
 for some positive integers $a$ and $k$.
-Raising $k$ only raises $T$,
+Raising $k$ never lowers $T(n)$,
 so we may take $k \ge 2$.
 This $T$ is [time-constructible](models-of-computation.qmd#def-time-constructible).
 Since $k \ge 2$,
@@ -34,11 +34,11 @@ so they are $\asymub{T(n)}$.
 By [the robustness theorem](models-of-computation.qmd#thm-tm-robustness), part 2,
 a single-tape machine $M$ decides $L$
 and runs in time $t(n)$,
-an integer for each $n$,
+a nonnegative integer for each $n$,
 with
 
 $$
-t(n) = \asymub{T(n)^2} = \asymub{n^{2k}} = \asymub{n^c},
+t(n) = \asymub{(T(n))^2} = \asymub{n^{2k}} = \asymub{n^c},
 \quad \text{where } c = 2k.
 $$ {#eq-p-in-p-poly-time}
 
@@ -67,9 +67,11 @@ so the entry in row $r + 1$ and column $j$
 depends only on the entries in row $r$ and columns $j - 1$, $j$, and $j + 1$.
 That dependence is one function $D$ from $\set{0, 1}^{3b}$ to $\set{0, 1}^b$,
 the same for every row and column.
-Once $M$ is in its halting state,
-$D$ leaves every entry unchanged,
-so $D$ also copies the last row into the rows below.
+$D$ leaves column $j$ unchanged
+when no head is in columns $j - 1$, $j$, and $j + 1$,
+and when the head there is in the halting state.
+So once $M$ halts,
+$D$ copies the last row into the rows below.
 Columns $0$ and $W - 1$ have only one neighbor in the table.
 In place of the missing neighbor they read constant vertices
 holding the entry for a blank cell without the head,
@@ -106,7 +108,7 @@ Build $C_n$ as follows:
 Then $C_n(x) = 1$
 exactly when $x \in L$.
 The copies of $D$ add at most $t(n) \cdot W \cdot d$ vertices,
-and row $0$ and the output test add $\asymub{n + W}$ more.
+and row $0$, the constant vertices for the missing neighbors, and the output test add $\asymub{n + W}$ more.
 By @eq-p-in-p-poly-time, $W = n + t(n) + 3 = \asymub{n^c}$,
 since $c \ge 1$,
 so
