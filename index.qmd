@@ -44,6 +44,10 @@ The pages written so far are:
 - [Reductions and NP-completeness](reductions.qmd):
   [polynomial-time reductions](reductions.qmd#def-reduction), [NP-complete](reductions.qmd#def-np-complete) problems,
   and why sparse regression is computationally hard
+- [Boolean circuits](circuits.qmd): <!-- check-title-references: allow -->
+  [circuits](circuits.qmd#def-boolean-circuit) of AND, OR, and NOT gates,
+  [the class P/poly](circuits.qmd#def-p-poly) of problems with polynomial-size circuits,
+  and why some functions need large circuits
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,

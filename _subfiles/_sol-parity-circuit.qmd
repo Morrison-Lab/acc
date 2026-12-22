@@ -1,0 +1,24 @@
+::: {#sol-parity-circuit}
+
+For $n = 1$, $f(x) = x_1$,
+so the circuit whose output is its input vertex has [size](#def-circuit-size) $1 = 5 \cdot 1 - 4$.
+
+<!-- hybrid-ok: a step of a construction, not a result to restate as a formula -->
+For $n \ge 2$, build vertices $p_1, \dots, p_n$
+such that $p_k$ is $1$
+exactly when $x_1, \dots, x_k$ hold an odd number of $1$s.
+Let $p_1$ be the vertex $x_1$.
+For $k = 2, \dots, n$,
+the bits $x_1, \dots, x_k$ hold an odd number of $1$s
+exactly when one of the following is true, but not both:
+$x_1, \dots, x_{k - 1}$ hold an odd number of $1$s,
+or $x_k = 1$.
+So add a copy of the 4 gates of @exm-xor-circuit
+that reads $p_{k - 1}$ and $x_k$ in place of $x_1$ and $x_2$,
+and let $p_k$ be the copy of its output AND gate.
+Mark $p_n$ as the output,
+so the circuit computes $f$.
+The circuit has $n$ input vertices and $4 (n - 1)$ gates,
+so its size is $n + 4 (n - 1) = n + 4 n - 4 = 5 n - 4$.
+
+:::

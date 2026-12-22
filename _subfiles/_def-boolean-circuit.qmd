@@ -1,0 +1,25 @@
+:::{#def-boolean-circuit}
+#### Boolean circuit
+
+Let $n$ be a nonnegative integer.
+A **Boolean circuit** with $n$ inputs is a finite
+[directed graph with no cycles](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
+whose vertices each have one of the following types:
+
+- *input* vertices $x_1, \dots, x_n$, one for each input bit, with no incoming edges
+  (none when $n = 0$);
+- *constant* vertices, each with a label in $\set{0, 1}$ and no incoming edges
+  (a circuit may have any number of them);
+- *gates* labeled AND ($\land$) or OR ($\lor$), each with two incoming edges,
+  and gates labeled NOT ($\lnot$), each with one incoming edge.
+
+One vertex is marked as the *output*.
+On an input $x \in \set{0, 1}^n$,
+each input vertex $x_i$ takes the value of the $i$th bit of $x$,
+each constant vertex takes its own value,
+and each gate takes the value of its operation applied to the values of the vertices
+on its incoming edges.
+Let $C(x)$ denote the value of the output vertex of the circuit $C$
+[adapted from @arora2009computational, section 6.1].
+
+:::

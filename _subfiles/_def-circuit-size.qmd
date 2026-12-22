@@ -1,0 +1,9 @@
+:::{#def-circuit-size}
+#### Circuit size
+
+The **size** $|C|$ of a [Boolean circuit](#def-boolean-circuit) $C$
+is its number of vertices.
+The count includes the input vertices and the constant vertices
+[adapted from @arora2009computational, section 6.1].
+
+:::

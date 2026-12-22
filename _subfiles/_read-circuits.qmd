@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [chapter 6]: [Boolean circuits](circuits.qmd#def-boolean-circuit), [the class P/poly](circuits.qmd#def-p-poly), and lower bounds on [circuit size](circuits.qmd#def-circuit-size).
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+:::
