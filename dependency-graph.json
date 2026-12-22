@@ -3,6 +3,105 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "nodes": [
   {
+   "id": "acc/circuits#def-boolean-circuit",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-boolean-circuit",
+   "kind": "def",
+   "title": "Boolean circuit",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#def-circuit-computes",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-circuit-computes",
+   "kind": "def",
+   "title": "Computing a Boolean function",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#def-circuit-family",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-circuit-family",
+   "kind": "def",
+   "title": "Circuit family",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#def-circuit-family-decides",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-circuit-family-decides",
+   "kind": "def",
+   "title": "Deciding a problem with a circuit family",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#def-circuit-size",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-circuit-size",
+   "kind": "def",
+   "title": "Circuit size",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#def-p-poly",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-p-poly",
+   "kind": "def",
+   "title": "The class P/poly",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#def-size-class",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-size-class",
+   "kind": "def",
+   "title": "Circuit size class",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#thm-every-function-has-circuit",
+   "site": "acc",
+   "page": "circuits",
+   "div": "thm-every-function-has-circuit",
+   "kind": "thm",
+   "title": "Every Boolean function has a circuit",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#thm-p-in-p-poly",
+   "site": "acc",
+   "page": "circuits",
+   "div": "thm-p-in-p-poly",
+   "kind": "thm",
+   "title": "Polynomial-time problems have polynomial-size circuits",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#thm-p-poly-undecidable",
+   "site": "acc",
+   "page": "circuits",
+   "div": "thm-p-poly-undecidable",
+   "kind": "thm",
+   "title": "P/poly contains an undecidable problem",
+   "external": false
+  },
+  {
+   "id": "acc/circuits#thm-shannon-counting",
+   "site": "acc",
+   "page": "circuits",
+   "div": "thm-shannon-counting",
+   "kind": "thm",
+   "title": "Some Boolean function has no small circuit",
+   "external": false
+  },
+  {
    "id": "acc/computability#def-decidable",
    "site": "acc",
    "page": "computability",
@@ -412,6 +511,94 @@
   }
  ],
  "edges": [
+  [
+   "acc/circuits#def-circuit-computes",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#def-circuit-family",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#def-circuit-family-decides",
+   "acc/circuits#def-circuit-family"
+  ],
+  [
+   "acc/circuits#def-circuit-family-decides",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/circuits#def-circuit-size",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#def-p-poly",
+   "acc/circuits#def-size-class"
+  ],
+  [
+   "acc/circuits#def-p-poly",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/circuits#def-size-class",
+   "acc/circuits#def-circuit-family"
+  ],
+  [
+   "acc/circuits#def-size-class",
+   "acc/circuits#def-circuit-family-decides"
+  ],
+  [
+   "acc/circuits#def-size-class",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/circuits#def-size-class",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/circuits#thm-every-function-has-circuit",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#thm-every-function-has-circuit",
+   "acc/circuits#def-circuit-computes"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/circuits#def-p-poly"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/circuits#def-p-poly"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/computability#def-decidable"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/computability#def-halting-problem"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/circuits#thm-shannon-counting",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#thm-shannon-counting",
+   "acc/circuits#def-circuit-computes"
+  ],
   [
    "acc/computability#def-decidable",
    "acc/models-of-computation#def-tm-computes"
