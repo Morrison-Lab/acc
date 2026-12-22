@@ -16,7 +16,8 @@ On the input $x = 10$,
 the OR gate gives $1$.
 The AND gate that reads both inputs gives $0$,
 so the NOT gate gives $1$.
-The output gate then gives $1 \land 1$, which is $1$.
+The output gate then gives $1 \land 1$,
+which is $1$.
 
 ```{r}
 #| label: fig-xor-circuit

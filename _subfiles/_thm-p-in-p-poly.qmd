@@ -25,7 +25,8 @@ by arithmetic on numbers of $\asymub{\log_2 n}$ bits.
 By [the robustness theorem](models-of-computation.qmd#thm-tm-robustness), part 2,
 a single-tape machine $M$ decides $L$
 and runs in time $t(n)$
-for a function $t$ with $t(n) = \asymub{n^c}$, where $c = 2k$.
+for a function $t$ with $t(n) = \asymub{n^c}$,
+where $c = 2k$.
 Fix $n$, and let $W = n + t(n) + 3$.
 In $t(n)$ steps the head of $M$ never moves past cell $t(n)$,
 and the input fills cells $1$ to $n$,
@@ -63,7 +64,8 @@ Build $C_n$ as follows:
 3. Let the output be $1$ when the last row has a $1$ in column $1$
    and a symbol other than $0$ or $1$ in column $2$,
    that is, when the [output](models-of-computation.qmd#def-turing-machine) of $M$ is the string $1$.
-   This test reads a fixed number of bits, so it has a circuit of fixed size.
+   This test reads a fixed number of bits,
+   so it has a circuit of fixed size.
 
 Then $C_n(x) = 1$ exactly when $x \in L$,
 and $C_n$ has at most $t(n) \cdot W \cdot d$ gates in the copies of $D$,
