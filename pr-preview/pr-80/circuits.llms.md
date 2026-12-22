@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 00:41:47 (PST)
+Last modified: 2026-12-22 00:56:37 (PST)
 
 A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inputs of every length with one finite program. A [Boolean circuit](#def-boolean-circuit) is a fixed network of AND, OR, and NOT gates that handles inputs of one length only, so a problem needs one circuit for each input length. The [size](#def-circuit-size) of those circuits, the number of their inputs, constants, and gates, gives a second measure of cost, alongside the [running time](p-and-np.llms.md#def-running-time) of a machine. Every problem in [P](p-and-np.llms.md#def-class-p) is decided by a [circuit family](#def-circuit-family) of polynomial size, so proving that no circuit family of polynomial size [decides](#def-circuit-family-decides) some problem in [NP](p-and-np.llms.md#def-class-np) would show that $\mathrm{P}\ne \mathrm{NP}$.
 
@@ -22,7 +22,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 
 > **NOTE:**
 >
-> **Definition 1 (Boolean circuit)** Let $n$ be a nonnegative integer. A **Boolean circuit** with $n$ inputs is a [directed graph with no cycles](https://en.wikipedia.org/wiki/Directed_acyclic_graph) whose vertices each have one of the following types:
+> **Definition 1 (Boolean circuit)** Let $n$ be a nonnegative integer. A **Boolean circuit** with $n$ inputs is a finite [directed graph with no cycles](https://en.wikipedia.org/wiki/Directed_acyclic_graph) whose vertices each have one of the following types:
 >
 > - *input* vertices $x_1, \dots, x_n$, one for each input bit, with no incoming edges (none when $n = 0$);
 > - *constant* vertices, each with a label in ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ and no incoming edges (a circuit may have any number of them);
@@ -32,7 +32,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 
 > **NOTE:**
 >
-> **Definition 2 (Computing a Boolean function)** Let $f$ be a function from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$. A [Boolean circuit](#def-boolean-circuit) $C$ with $n$ inputs **computes** $f$ if
+> **Definition 2 (Computing a Boolean function)** Let $n$ be a nonnegative integer, and let $f$ be a function from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$. A [Boolean circuit](#def-boolean-circuit) $C$ with $n$ inputs **computes** $f$ if
 >
 > $$C(x) = f(x) \quad \text{for every } x \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
 > \tag{1}$$
@@ -218,9 +218,9 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 
 > **NOTE:**
 >
-> *Proof*. Let $L$ be in P. Some [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](p-and-np.llms.md#def-decision-problem) $L$ and [runs in time](p-and-np.llms.md#def-runs-in-time) $T(n) = a n^k + a$ for some positive integers $a$ and $k$. Raising $k$ only raises $T$, so we may take $k \ge 2$. This $T$ is [time-constructible](models-of-computation.llms.md#def-time-constructible). Since $k \ge 2$, $T(n) \ge n^2$, so $T(n) \ge n$. A machine can count the input length $n$ in binary with a counter of ${\mathopen{}\left\lceil\log_2 (n + 2)\right\rceil\mathclose{}}$ bits, using ${O\mathopen{}\left(n \log_2 (n + 2)\right)\mathclose{}}$ steps, and then compute $a n^k + a$ by arithmetic on numbers of ${O\mathopen{}\left(\log_2 (n + 2)\right)\mathclose{}}$ bits, using a number of steps polynomial in $\log_2 (n + 2)$. Both counts are ${O\mathopen{}\left(n^2\right)\mathclose{}}$, so they are ${O\mathopen{}\left(T(n)\right)\mathclose{}}$. By [the robustness theorem](models-of-computation.llms.md#thm-tm-robustness), part 2, a single-tape machine $M$ decides $L$ and runs in time $t(n)$, an integer for each $n$, with
+> *Proof*. Let $L$ be in P. Some [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](p-and-np.llms.md#def-decision-problem) $L$ and [runs in time](p-and-np.llms.md#def-runs-in-time) $T(n) = a n^k + a$ for some positive integers $a$ and $k$. Raising $k$ never lowers $T(n)$, so we may take $k \ge 2$. This $T$ is [time-constructible](models-of-computation.llms.md#def-time-constructible). Since $k \ge 2$, $T(n) \ge n^2$, so $T(n) \ge n$. A machine can count the input length $n$ in binary with a counter of ${\mathopen{}\left\lceil\log_2 (n + 2)\right\rceil\mathclose{}}$ bits, using ${O\mathopen{}\left(n \log_2 (n + 2)\right)\mathclose{}}$ steps, and then compute $a n^k + a$ by arithmetic on numbers of ${O\mathopen{}\left(\log_2 (n + 2)\right)\mathclose{}}$ bits, using a number of steps polynomial in $\log_2 (n + 2)$. Both counts are ${O\mathopen{}\left(n^2\right)\mathclose{}}$, so they are ${O\mathopen{}\left(T(n)\right)\mathclose{}}$. By [the robustness theorem](models-of-computation.llms.md#thm-tm-robustness), part 2, a single-tape machine $M$ decides $L$ and runs in time $t(n)$, a nonnegative integer for each $n$, with
 >
-> $$t(n) = {O\mathopen{}\left(T(n)^2\right)\mathclose{}} = {O\mathopen{}\left(n^{2k}\right)\mathclose{}} = {O\mathopen{}\left(n^c\right)\mathclose{}},
+> $$t(n) = {O\mathopen{}\left((T(n))^2\right)\mathclose{}} = {O\mathopen{}\left(n^{2k}\right)\mathclose{}} = {O\mathopen{}\left(n^c\right)\mathclose{}},
 > \quad \text{where } c = 2k.
 > \tag{9}$$
 >
@@ -228,7 +228,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 >
 > Picture the run of $M$ on an input $x$ of length $n$ as a table with rows $0, 1, \dots, t(n)$ and columns $0, 1, \dots, W - 1$. Row $r$ records the tape after $r$ steps: the entry in column $j$ gives the symbol in cell $j$, whether the head is on cell $j$, and, if it is, the state of $M$. If $M$ [halts](models-of-computation.llms.md#def-turing-machine) before step $t(n)$, copy its last row into the rows below. Each entry fits in a fixed number $b$ of bits, which depends on $M$ but not on $n$. Choose the encoding so that the entries for a cell without the head holding $0$ and holding $1$ differ only in one bit, and that bit equals the symbol.
 >
-> The head moves at most one cell per step, so the entry in row $r + 1$ and column $j$ depends only on the entries in row $r$ and columns $j - 1$, $j$, and $j + 1$. That dependence is one function $D$ from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{3b}$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^b$, the same for every row and column. Once $M$ is in its halting state, $D$ leaves every entry unchanged, so $D$ also copies the last row into the rows below. Columns $0$ and $W - 1$ have only one neighbor in the table. In place of the missing neighbor they read constant vertices holding the entry for a blank cell without the head, so no head enters from outside the table.
+> The head moves at most one cell per step, so the entry in row $r + 1$ and column $j$ depends only on the entries in row $r$ and columns $j - 1$, $j$, and $j + 1$. That dependence is one function $D$ from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{3b}$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^b$, the same for every row and column. $D$ leaves column $j$ unchanged when no head is in columns $j - 1$, $j$, and $j + 1$, and when the head there is in the halting state. So once $M$ halts, $D$ copies the last row into the rows below. Columns $0$ and $W - 1$ have only one neighbor in the table. In place of the missing neighbor they read constant vertices holding the entry for a blank cell without the head, so no head enters from outside the table.
 >
 > Each of the $b$ output bits of $D$ is a function of $3b$ bits, so it has a [Boolean circuit](#def-boolean-circuit) of fixed [size](#def-circuit-size), by [Theorem 1](#thm-every-function-has-circuit). Put the $b$ [circuits](#def-boolean-circuit) side by side, and let them share their $3b$ input vertices. Let $d$ be the number of vertices of these $b$ circuits other than their input vertices. This $d$ depends on $M$ but not on $n$. A copy of $D$ for one entry of row $r + 1$ uses the vertices of row $r$ in columns $j - 1$, $j$, and $j + 1$ as its $3b$ inputs, so each copy adds at most $d$ vertices.
 >
@@ -238,7 +238,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 > 2.  Build each of the rows $1$ to $t(n)$ from the row above, with one copy of $D$ per entry.
 > 3.  Let the output be $1$ when the last row has a $1$ in column $1$ and a symbol other than $0$ or $1$ in column $2$, that is, when the [output](models-of-computation.llms.md#def-turing-machine) of $M$ is the string $1$. This test reads a fixed number of bits, so it has a circuit of fixed size.
 >
-> Then $C_n(x) = 1$ exactly when $x \in L$. The copies of $D$ add at most $t(n) \cdot W \cdot d$ vertices, and row $0$ and the output test add ${O\mathopen{}\left(n + W\right)\mathclose{}}$ more. By [Equation 9](#eq-p-in-p-poly-time), $W = n + t(n) + 3 = {O\mathopen{}\left(n^c\right)\mathclose{}}$, since $c \ge 1$, so
+> Then $C_n(x) = 1$ exactly when $x \in L$. The copies of $D$ add at most $t(n) \cdot W \cdot d$ vertices, and row $0$, the constant vertices for the missing neighbors, and the output test add ${O\mathopen{}\left(n + W\right)\mathclose{}}$ more. By [Equation 9](#eq-p-in-p-poly-time), $W = n + t(n) + 3 = {O\mathopen{}\left(n^c\right)\mathclose{}}$, since $c \ge 1$, so
 >
 > $$|C_n| \le t(n) \cdot W \cdot d + {O\mathopen{}\left(n + W\right)\mathclose{}}
 > = {O\mathopen{}\left(n^c \cdot n^c\right)\mathclose{}}
@@ -260,7 +260,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 >
 > *Proof*. For each $n$, let $C_n$ be the circuit of [Example 2](#exm-all-ones-family) if $1^n$ is in UHALT. Otherwise, let $C_n$ have the $n$ input vertices and one constant vertex $0$, which is the output. In the first case $C_n(x) = 1$ exactly when $x = 1^n$, and in the second case $C_n(x) = 0$ for every $x$, and no string of length $n$ is in UHALT. So this [circuit family](#def-circuit-family) [decides](#def-circuit-family-decides) UHALT. In the first case $|C_n| = 2n - 1$ for $n \ge 1$, and in the second case $|C_n| = n + 1$. Both are at most $2n + 1 = {O\mathopen{}\left(n\right)\mathclose{}}$, so UHALT is in $\mathrm{SIZE}\mathopen{}\left(n\right)\mathclose{}$, and taking $c = 1$ in [Equation 7](#eq-p-poly) shows that UHALT is in $\mathrm{P}/\mathrm{poly}$.
 >
-> Suppose a [Turing machine](models-of-computation.llms.md#def-turing-machine) $U$ [decides](computability.llms.md#def-decidable) UHALT. On an input $z$, a machine can compute the number $n$ whose binary form is $1z$, write $1^n$ on a work tape, and run $U$ on $1^n$. Deleting the leading $1$ from $n$ in binary gives back $z$, so $z_n$ is $z$. Then $1^n$ is in UHALT exactly when $z$ is in [HALT](computability.llms.md#def-halting-problem). So the answer is $1$ exactly when $z$ is in HALT, and this machine decides HALT, which contradicts [the undecidability of HALT](computability.llms.md#thm-halting-undecidable). So no Turing machine decides UHALT.
+> Suppose a [Turing machine](models-of-computation.llms.md#def-turing-machine) $U$ [decides](computability.llms.md#def-decidable) UHALT. On an input $z$, a machine can compute the number $n$ whose binary form is $1z$, write $1^n$ on a work tape, and return the output of $U$ on $1^n$. The binary form of $n$ starts with $1$, so $n \ge 1$. Deleting that leading $1$ gives back $z$, so $z_n$ is $z$. Then $1^n$ is in UHALT exactly when $z$ is in [HALT](computability.llms.md#def-halting-problem). So this machine outputs $1$ exactly when $z$ is in HALT, and this machine decides HALT, which contradicts [the undecidability of HALT](computability.llms.md#thm-halting-undecidable). So no Turing machine decides UHALT.
 
 > **NOTE:**
 >
@@ -279,17 +279,21 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 
 > **NOTE:**
 >
-> *Proof*. Let $S = \mathopen{}\left\lfloor 2^n / (10 n)\right\rfloor\mathclose{}$. If $S = 0$, the claim holds, since every circuit has at least one vertex. Otherwise $S \ge 1$. Describe a circuit of [size](#def-circuit-size) $s$, where $s \in {\mathopen{}\left\{1, \dots, S\right\}\mathclose{}}$, by numbering its vertices $1$ to $s$ and listing, for each vertex, its type (one of the $n$ inputs, one of the $2$ constants, AND, OR, or NOT) and an ordered pair of vertex numbers, followed by the number of the output vertex. An AND or OR gate reads both vertices of its pair, a NOT gate reads only the first, and an input or constant vertex reads neither. So the list fixes every edge of the circuit, and two [circuits](#def-boolean-circuit) with the same list compute the same function. There are $n + 5$ types and $s^2$ pairs for each vertex, and $s$ choices of output vertex, so there are at most $(n + 5)^s s^{2s} s$ descriptions of size $s$. Each term grows with $s$, so the number $N$ of descriptions of size at most $S$ satisfies
+> *Proof*. Let $S = \mathopen{}\left\lfloor 2^n / (10 n)\right\rfloor\mathclose{}$. If $S = 0$, the claim holds, since every circuit has at least one vertex. Otherwise $S \ge 1$. For $s \in {\mathopen{}\left\{1, \dots, S\right\}\mathclose{}}$, call a *list of length* $s$ any sequence that gives, for each of the vertex numbers $1$ to $s$, a type (one of the $n$ inputs, one of the $2$ constants, AND, OR, or NOT) and an ordered pair of vertex numbers, followed by the number of an output vertex. There are $n + 5$ types and $s^2$ pairs for each vertex, and $s$ choices of output vertex, so there are exactly $(n + 5)^s s^{2s} s$ lists of length $s$.
+>
+> A [Boolean circuit](#def-boolean-circuit) of [size](#def-circuit-size) $s$ gives a list of length $s$ once its vertices are numbered $1$ to $s$. An AND or OR gate reads both vertices of its pair, a NOT gate reads only the first, and an input or constant vertex reads neither. So the list fixes every edge of the circuit, and two [circuits](#def-boolean-circuit) with the same list compute the same function. A list that comes from no circuit gives no function. So each list gives at most one function.
+>
+> Let $N$ be the number of lists of length at most $S$. Summing over the lengths $s$, and bounding each term by the last one, since each term grows with $s$, gives
 >
 > $$\begin{aligned}
 > N
-> &\le \sum_{s = 1}^{S} (n + 5)^s s^{2s + 1} \\
+> &= \sum_{s = 1}^{S} (n + 5)^s s^{2s + 1} \\
 > &\le S (n + 5)^S S^{2S + 1} \\
 > &= (n + 5)^S S^{2S + 2}.
 > \end{aligned}
 > \tag{13}$$
 >
-> Since $S \le 2^n$, $\log_2 S \le n$. For $n \ge 1$, $n + 5 \le 6 n \le 8^n = 2^{3 n}$, so $\log_2 (n + 5) \le 3 n$. Taking $\log_2$ of [Equation 13](#eq-shannon-circuit-count) then gives
+> Since $S \le 2^n$, $\log_2 S \le n$. For $n \ge 1$, $n + 5 \le 6 n \le 8^n = 2^{3 n}$, so $\log_2 (n + 5) \le 3 n$. Since $S \ge 1$, $N \ge 1$, so $\log_2 N$ is defined. Taking $\log_2$ of [Equation 13](#eq-shannon-circuit-count) then gives
 >
 > $$\begin{aligned}
 > \log_2 N
@@ -308,7 +312,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 > $$N < 2^{2^n}.
 > \tag{15}$$
 >
-> Each description gives at most one function, so [circuits](#def-boolean-circuit) of size at most $S$ compute fewer than $2^{2^n}$ functions. There are $2^{2^n}$ functions from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$, so some function has no such circuit.
+> Every circuit of size at most $S$ gives one of these $N$ lists, and each list gives at most one function, so circuits of size at most $S$ compute fewer than $2^{2^n}$ functions. There are $2^{2^n}$ functions from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$, so some function has no such circuit.
 
 > **NOTE:**
 >
