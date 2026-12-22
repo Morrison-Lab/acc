@@ -21,13 +21,16 @@ for some positive integers $a$ and $k$.
 Raising $k$ only raises $T$,
 so we may take $k \ge 2$.
 This $T$ is [time-constructible](models-of-computation.qmd#def-time-constructible).
-Since $k \ge 2$, $T(n) \ge n^2$, so $T(n) \ge n$. <!-- inline-ok -->
+Since $k \ge 2$,
+$T(n) \ge n^2$,
+so $T(n) \ge n$. <!-- inline-ok -->
 A machine can count the input length $n$ in binary
 with a counter of $\ceil{\log_2 (n + 2)}$ bits,
 using $\asymub{n \log_2 (n + 2)}$ steps,
 and then compute $a n^k + a$ by arithmetic on numbers of $\asymub{\log_2 (n + 2)}$ bits,
 using a number of steps polynomial in $\log_2 (n + 2)$.
-Both counts are $\asymub{n^2}$, so they are $\asymub{T(n)}$.
+Both counts are $\asymub{n^2}$,
+so they are $\asymub{T(n)}$.
 By [the robustness theorem](models-of-computation.qmd#thm-tm-robustness), part 2,
 a single-tape machine $M$ decides $L$
 and runs in time $t(n)$,
@@ -101,7 +104,9 @@ Build $C_n$ as follows:
 Then $C_n(x) = 1$ exactly when $x \in L$.
 The copies of $D$ add at most $t(n) \cdot W \cdot d$ vertices,
 and row $0$ and the output test add $\asymub{n + W}$ more.
-By @eq-p-in-p-poly-time, $W = n + t(n) + 3 = \asymub{n^c}$, since $c \ge 1$, so
+By @eq-p-in-p-poly-time, $W = n + t(n) + 3 = \asymub{n^c}$,
+since $c \ge 1$,
+so
 
 $$
 |C_n| \le t(n) \cdot W \cdot d + \asymub{n + W}

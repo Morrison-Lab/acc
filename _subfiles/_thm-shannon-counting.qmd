@@ -44,7 +44,8 @@ N
 \end{aligned}
 $$ {#eq-shannon-circuit-count}
 
-Since $S \le 2^n$, $\log_2 S \le n$.
+Since $S \le 2^n$,
+$\log_2 S \le n$.
 For $n \ge 1$, $n + 5 \le 6 n \le 8^n = 2^{3 n}$,
 so $\log_2 (n + 5) \le 3 n$. <!-- inline-ok -->
 Taking $\log_2$ of @eq-shannon-circuit-count then gives
@@ -62,7 +63,12 @@ $$
 \end{aligned}
 $$ {#eq-shannon-log-count}
 
-so $N < 2^{2^n}$. <!-- inline-ok -->
+so
+
+$$
+N < 2^{2^n}.
+$$ {#eq-shannon-count-bound}
+
 Each description gives at most one function, <!-- check-term-links: allow: a list that describes a circuit, not a Turing machine description -->
 so [circuits](#def-boolean-circuit) of size at most $S$ compute fewer than $2^{2^n}$ functions.
 There are $2^{2^n}$ functions from $\set{0, 1}^n$ to $\set{0, 1}$,

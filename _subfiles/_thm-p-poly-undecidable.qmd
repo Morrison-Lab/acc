@@ -34,9 +34,9 @@ Suppose a [Turing machine](models-of-computation.qmd#def-turing-machine) $U$
 [decides](computability.qmd#def-decidable) UHALT.
 On an input $z$, a machine can compute the number $n$ whose binary form is $1z$,
 write $1^n$ on a work tape, and run $U$ on $1^n$.
-<!-- hybrid-ok: the math names the strings the step compares -->
-Deleting the leading $1$ from $n$ in binary gives back $z$, so $z_n = z$,
-and $1^n$ is in UHALT exactly when $z$ is in [HALT](computability.qmd#def-halting-problem).
+Deleting the leading $1$ from $n$ in binary gives back $z$,
+so $z_n$ is $z$.
+Then $1^n$ is in UHALT exactly when $z$ is in [HALT](computability.qmd#def-halting-problem).
 So the answer is $1$ exactly when $z$ is in HALT,
 and this machine decides HALT,
 which contradicts [the undecidability of HALT](computability.qmd#thm-halting-undecidable).

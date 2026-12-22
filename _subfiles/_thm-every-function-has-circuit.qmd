@@ -19,7 +19,6 @@ take the $n$ input vertices and the constant vertex $0$ as the output,
 a circuit of [size](#def-circuit-size) $n + 1$,
 which is at most $n 2^n + 2n$ since $n \ge 1$.
 
-<!-- hybrid-ok: the math names the vertices each step adds -->
 Otherwise, start with the $n$ input vertices $x_1, \dots, x_n$
 and add a NOT gate on each one,
 which gives $2n$ vertices.
@@ -33,7 +32,8 @@ This uses $n - 1$ AND gates,
 and $g_n$ is $1$ on the input $x$ exactly when $x = a$.
 Call $g_n$ the vertex for $a$.
 Let $m$ be the number of strings $a$ with $f(a) = 1$.
-Some such string exists and there are $2^n$ strings in all,
+Some such string exists,
+and there are $2^n$ strings in all,
 so $m \in \set{1, \dots, 2^n}$.
 List the vertices for these strings as $v_1, \dots, v_m$.
 Let $h_1 = v_1$,
