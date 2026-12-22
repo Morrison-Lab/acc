@@ -18,8 +18,9 @@ Let $L$ be in P.
 Some [Turing machine](models-of-computation.qmd#def-turing-machine) [decides](p-and-np.qmd#def-decision-problem) $L$
 and [runs in time](p-and-np.qmd#def-runs-in-time) $T(n) = a n^k + a$
 for some positive integers $a$ and $k$.
-This $T$ is [time-constructible](models-of-computation.qmd#def-time-constructible),
-since $T(n) \ge n$ and a machine can compute $T(n)$ in binary from $1^n$
+This $T$ is [time-constructible](models-of-computation.qmd#def-time-constructible).
+It satisfies $T(n) \ge n$.
+A machine can compute $T(n)$ in binary from any input of length $n$
 by arithmetic on numbers of $\asymub{\log_2 n}$ bits.
 By [the robustness theorem](models-of-computation.qmd#thm-tm-robustness), part 2,
 a single-tape machine $M$ decides $L$
