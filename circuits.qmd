@@ -24,7 +24,7 @@ Every problem in [P](p-and-np.qmd#def-class-p) has [circuits](#def-boolean-circu
 so proving that some problem in [NP](p-and-np.qmd#def-class-np) has no circuits of polynomial size
 would show that $\classP \ne \classNP$.
 
-## Boolean circuits {#sec-boolean-circuits}
+# Circuits for one input length {#sec-boolean-circuits}
 
 <!-- No slidebreak here: the heading shares its slide with the def-boolean-circuit div. -->
 
@@ -46,7 +46,7 @@ would show that $\classP \ne \classNP$.
 
 {{< include acc/_subfiles/_thm-every-function-has-circuit.qmd >}}
 
-## Circuit families and P/poly {#sec-p-poly}
+# Circuit families and P/poly {#sec-p-poly}
 
 <!-- No slidebreak here: the heading shares its slide with the def-circuit-family div. -->
 
@@ -80,7 +80,7 @@ would show that $\classP \ne \classNP$.
 
 {{< include acc/_subfiles/_rem-nonuniform.qmd >}}
 
-## Circuit lower bounds {#sec-circuit-lower-bounds}
+# Circuit lower bounds {#sec-circuit-lower-bounds}
 
 <!-- No slidebreak here: the heading shares its slide with the thm-shannon-counting div. -->
 
@@ -90,7 +90,7 @@ would show that $\classP \ne \classNP$.
 
 {{< include acc/_subfiles/_rem-circuit-lower-bounds.qmd >}}
 
-## Exercises {#sec-circuits-exercises}
+# Exercises {#sec-circuits-exercises}
 
 <!-- No slidebreak here: the heading shares its slide with the exr-parity-circuit div. -->
 
@@ -100,11 +100,11 @@ would show that $\classP \ne \classNP$.
 
 {{< include acc/_subfiles/_sol-parity-circuit.qmd >}}
 
-## Further reading {.unnumbered}
+# Further reading {.unnumbered}
 
 {{< include acc/_subfiles/_read-circuits.qmd >}}
 
-## References {.unnumbered}
+# References {.unnumbered}
 
 ::: {#refs}
 :::
