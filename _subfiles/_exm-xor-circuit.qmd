@@ -1,17 +1,17 @@
 :::{#exm-xor-circuit}
 #### A circuit for exclusive or
 
-Two bits $x_1$ and $x_2$ have exclusive or $1$ exactly when one of them is $1$.
+Two bits $x_1$ and $x_2$ have exclusive or $1$ when exactly one of them is $1$.
 Their exclusive or equals
 
 $$
-(x_1 \lor x_2) \land \lnot (x_1 \land x_2)
+(x_1 \lor x_2) \land (\lnot (x_1 \land x_2))
 $$ {#eq-xor-circuit}
 
 since the first factor says that at least one bit is $1$
 and the second says that not both are.
 @fig-xor-circuit draws @eq-xor-circuit as a [Boolean circuit](#def-boolean-circuit).
-It has 2 input vertices and 4 gates, so its [size](#def-circuit-size) is 6.
+The circuit has 2 input vertices and 4 gates, so its [size](#def-circuit-size) is 6.
 On the input $x = 10$,
 the OR gate gives $1$.
 The AND gate that reads both inputs gives $0$,

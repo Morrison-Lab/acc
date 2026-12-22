@@ -10,7 +10,7 @@ would prove that $\classP \ne \classNP$.
 [circuits](#def-boolean-circuit) of [size](#def-circuit-size) more than $2^n / (10 n)$,
 but its counting argument names no particular function.
 As of 2009, the largest lower bound proved for the [circuit size](#def-circuit-size)
-of a problem in NP grew only linearly in $n$
+needed to [decide](#def-circuit-family-decides) a problem in NP grew only linearly in $n$
 [@arora2009computational, section 6.5].
 
 :::

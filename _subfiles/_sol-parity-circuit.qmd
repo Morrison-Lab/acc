@@ -13,9 +13,9 @@ exactly when one of the following is true, but not both:
 $x_1, \dots, x_{k - 1}$ hold an odd number of $1$s, or $x_k = 1$.
 So add a copy of the 4 gates of @exm-xor-circuit
 that reads $p_{k - 1}$ and $x_k$ in place of $x_1$ and $x_2$,
-and let $p_k$ be its last AND gate.
+and let $p_k$ be the copy of its output AND gate.
 Mark $p_n$ as the output, so the circuit computes $f$.
 The circuit has $n$ input vertices and $4 (n - 1)$ gates,
-so its size is $n + 4 (n - 1) = 5 n - 4$.
+so its size is $n + 4 (n - 1) = n + 4 n - 4 = 5 n - 4$.
 
 :::

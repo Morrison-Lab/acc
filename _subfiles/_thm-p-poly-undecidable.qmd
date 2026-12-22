@@ -18,20 +18,27 @@ and UHALT is [undecidable](computability.qmd#def-decidable)
 
 ::: {.proof}
 For each $n$,
-let $C_n$ be the circuit of @exm-all-ones-family if $1^n$ is in UHALT,
-and the circuit whose output is the constant vertex $0$ otherwise.
+let $C_n$ be the circuit of @exm-all-ones-family if $1^n$ is in UHALT.
+Otherwise, let $C_n$ have the $n$ input vertices and one constant vertex $0$,
+which is the output.
 In the first case $C_n(x) = 1$ exactly when $x = 1^n$,
 and in the second case $C_n(x) = 0$ for every $x$ and no string of length $n$ is in UHALT.
 So this [circuit family](#def-circuit-family) [decides](#def-circuit-family-decides) UHALT.
-Each circuit $C_n$ has at most $2n + 1$ vertices,
-so UHALT is in $\mathrm{SIZE}\paren{n}$.
+In the first case $|C_n| = 2n - 1$ for $n \ge 1$,
+and in the second case $|C_n| = n + 1$.
+Both are at most $2n + 1 = \asymub{n}$,
+so UHALT is in [$\mathrm{SIZE}\paren{n}$](#def-size-class),
+and taking $c = 1$ in @eq-p-poly shows that UHALT is in $\classP/\mathrm{poly}$.
 
 Suppose a [Turing machine](models-of-computation.qmd#def-turing-machine) $U$
-[decides](models-of-computation.qmd#def-tm-computes) UHALT.
+[decides](computability.qmd#def-decidable) UHALT.
 On an input $z$, a machine can compute the number $n$ whose binary form is $1z$,
-write $1^n$ on a work tape, and run $U$ on it.
-The answer is $1$ exactly when $z$ is in [HALT](computability.qmd#def-halting-problem),
-so this machine decides HALT,
+write $1^n$ on a work tape, and run $U$ on $1^n$.
+<!-- hybrid-ok: the math names the strings the step compares -->
+Deleting the leading $1$ from $n$ in binary gives back $z$, so $z_n = z$,
+and $1^n$ is in UHALT exactly when $z$ is in [HALT](computability.qmd#def-halting-problem).
+So the answer is $1$ exactly when $z$ is in HALT,
+and this machine decides HALT,
 which contradicts [the undecidability of HALT](computability.qmd#thm-halting-undecidable).
 So no Turing machine decides UHALT.
 

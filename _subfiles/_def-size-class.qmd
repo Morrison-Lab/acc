@@ -10,7 +10,7 @@ and has [size](#def-circuit-size) $|C_n| = \asymub{T(n)}$
 ([big-O notation](@mcs:def-big-o)):
 
 $$
-\mathrm{SIZE}\paren{T(n)} \eqdef \set{L : \text{some circuit family with } |C_n| = \asymub{T(n)} \text{ decides } L}
+\mathrm{SIZE}\paren{T(n)} \eqdef \set{L : \text{some circuit family } C_0, C_1, \dots \text{ with } |C_n| = \asymub{T(n)} \text{ decides } L}
 $$ {#eq-size-class}
 
 [adapted from @arora2009computational, section 6.1].

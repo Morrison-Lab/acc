@@ -7,6 +7,6 @@ whose value on $x$ is $1$ when $x$ has an odd number of $1$s, and $0$ otherwise.
 
 Build a [Boolean circuit](#def-boolean-circuit)
 that [computes](#def-circuit-computes) $f$ and has [size](#def-circuit-size) $5 n - 4$,
-using copies of the circuit of @exm-xor-circuit.
+using copies of the 4 gates of @exm-xor-circuit.
 
 :::

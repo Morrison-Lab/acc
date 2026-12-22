@@ -1,11 +1,15 @@
 :::{#def-boolean-circuit}
 #### Boolean circuit
 
-A **Boolean circuit** with $n$ inputs is a directed graph with no cycles
+Let $n$ be a nonnegative integer.
+A **Boolean circuit** with $n$ inputs is a
+[directed graph with no cycles](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
 whose vertices each have one of the following types:
 
-- *input* vertices $x_1, \dots, x_n$, one for each input bit, with no incoming edges;
-- *constant* vertices $0$ and $1$, with no incoming edges;
+- *input* vertices $x_1, \dots, x_n$, one for each input bit, with no incoming edges
+  (none when $n = 0$);
+- *constant* vertices, each with a label in $\set{0, 1}$ and no incoming edges
+  (a circuit may have any number of them);
 - *gates* labeled AND ($\land$) or OR ($\lor$), each with two incoming edges,
   and gates labeled NOT ($\lnot$), each with one incoming edge.
 
