@@ -8,10 +8,11 @@ let $C_1$ be the circuit whose output is its input vertex $x_1$,
 and, for $n \ge 2$,
 let $C_n$ join $x_1, \dots, x_n$ with a chain of $n - 1$ AND gates.
 Each $C_n$ outputs $1$ exactly when every input bit is $1$,
-so this [circuit family](#def-circuit-family) [decides](#def-circuit-family) $L$.
+so this [circuit family](#def-circuit-family) [decides](#def-circuit-family-decides) $L$.
 For $n \ge 1$ the circuit $C_n$ has $n$ input vertices and $n - 1$ gates,
 so $|C_n| = 2n - 1$, which is $\asymub{n}$,
 and $L$ is in [$\mathrm{SIZE}\paren{n}$](#def-size-class).
+Taking $c = 1$ in @eq-p-poly shows that $L$ is in [P/poly](#def-p-poly).
 @fig-all-ones-family draws the circuit $C_4$ on the input $1101$.
 
 ```{r}

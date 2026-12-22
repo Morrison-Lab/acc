@@ -3,7 +3,7 @@
 
 For every positive integer $n$,
 some function $f$ from $\set{0, 1}^n$ to $\set{0, 1}$
-is not [computed](#def-boolean-circuit) by any [Boolean circuit](#def-boolean-circuit) $C$ with
+is not [computed](#def-circuit-computes) by any [Boolean circuit](#def-boolean-circuit) $C$ with
 
 $$
 |C| \le \frac{2^n}{10 n}
@@ -17,7 +17,7 @@ $$ {#eq-shannon-counting-bound}
 Let $S = \floor{2^n / (10 n)}$.
 If $S = 0$, the claim holds, since every circuit has at least one vertex.
 Otherwise $S \ge 1$.
-Describe a circuit of size $s \le S$ by numbering its vertices $1$ to $s$
+Describe a circuit of [size](#def-circuit-size) $s \le S$ by numbering its vertices $1$ to $s$
 and listing, for each vertex,
 its type (one of the $n$ inputs, one of the $2$ constants, AND, OR, or NOT)
 and an ordered pair of vertices it reads

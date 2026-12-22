@@ -47,7 +47,7 @@ The pages written so far are:
 - [Boolean circuits](circuits.qmd): <!-- check-title-references: allow: this list names each page by its title, like the entries around it -->
   [circuits](circuits.qmd#def-boolean-circuit) of AND, OR, and NOT gates,
   [the class P/poly](circuits.qmd#def-p-poly) of problems with polynomial-size circuits,
-  and why most functions need large circuits
+  and why some functions need large circuits
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,

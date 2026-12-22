@@ -7,9 +7,9 @@ So a proof that some problem in [NP](p-and-np.qmd#def-class-np)
 is not in $\classP/\mathrm{poly}$
 would prove that $\classP \ne \classNP$.
 @thm-shannon-counting shows that some function of $n$ bits needs
-[circuits](#def-boolean-circuit) of size more than $2^n / (10 n)$,
+[circuits](#def-boolean-circuit) of [size](#def-circuit-size) more than $2^n / (10 n)$,
 but its counting argument names no particular function.
-As of 2009, the largest lower bound proved for the circuit size
+As of 2009, the largest lower bound proved for the [circuit size](#def-circuit-size)
 of a problem in NP grew only linearly in $n$
 [@arora2009computational, section 6.5].
 

@@ -11,10 +11,10 @@ $$ {#eq-xor-circuit}
 since the first factor says that at least one bit is $1$
 and the second says that not both are.
 @fig-xor-circuit draws @eq-xor-circuit as a [Boolean circuit](#def-boolean-circuit).
-It has 2 input vertices and 4 gates, so its size is 6.
+It has 2 input vertices and 4 gates, so its [size](#def-circuit-size) is 6.
 On the input $x = 10$,
 the OR gate gives $1$.
-The lower AND gate gives $0$,
+The AND gate that reads both inputs gives $0$,
 so the NOT gate gives $1$.
 The output gate then gives $1 \land 1$, which is $1$.
 

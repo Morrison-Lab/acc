@@ -8,9 +8,11 @@ but no algorithm can write it down,
 since choosing $C_n$ needs the answer to a question about
 the [halting problem HALT](computability.qmd#def-halting-problem).
 For this reason circuit families are called a *nonuniform* model of computation.
-If a [Turing machine](models-of-computation.qmd#def-turing-machine)
-must print $C_n$ from the input $1^n$ in [polynomial time](p-and-np.qmd#def-runs-in-time),
-the problems the family [decides](#def-circuit-family) are exactly the problems in [P](p-and-np.qmd#def-class-p)
+Consider the circuit families $C_0, C_1, \dots$
+that some [Turing machine](models-of-computation.qmd#def-turing-machine)
+prints, $C_n$ from the input $1^n$, in [polynomial time](p-and-np.qmd#def-runs-in-time).
+The problems that such families [decide](#def-circuit-family-decides)
+are exactly the problems in [P](p-and-np.qmd#def-class-p)
 [@arora2009computational, section 6.2].
 
 :::

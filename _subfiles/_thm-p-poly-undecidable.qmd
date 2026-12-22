@@ -22,7 +22,7 @@ let $C_n$ be the circuit of @exm-all-ones-family if $1^n$ is in UHALT,
 and the circuit whose output is the constant vertex $0$ otherwise.
 In the first case $C_n(x) = 1$ exactly when $x = 1^n$,
 and in the second case $C_n(x) = 0$ for every $x$ and no string of length $n$ is in UHALT.
-So this [circuit family](#def-circuit-family) [decides](#def-circuit-family) UHALT.
+So this [circuit family](#def-circuit-family) [decides](#def-circuit-family-decides) UHALT.
 Each circuit $C_n$ has at most $2n + 1$ vertices,
 so UHALT is in $\mathrm{SIZE}\paren{n}$.
 

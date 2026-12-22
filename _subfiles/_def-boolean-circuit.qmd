@@ -15,12 +15,7 @@ each input vertex $x_i$ takes the value of the $i$th bit of $x$,
 each constant vertex takes its own value,
 and each gate takes the value of its operation applied to the values of the vertices
 on its incoming edges.
-The circuit has no cycles, so these rules give every vertex one value.
-Let $C(x)$ denote the value of the output vertex of the circuit $C$.
-The circuit $C$ *computes* a function $f$ from $\set{0, 1}^n$ to $\set{0, 1}$
-if $C(x) = f(x)$ for every $x \in \set{0, 1}^n$.
-The *size* $|C|$ of $C$ is its number of vertices.
-The count includes the input vertices and the constant vertices
+Let $C(x)$ denote the value of the output vertex of the circuit $C$
 [adapted from @arora2009computational, section 6.1].
 
 :::

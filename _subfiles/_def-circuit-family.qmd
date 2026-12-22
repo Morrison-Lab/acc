@@ -3,10 +3,7 @@
 
 A **circuit family** is a sequence $C_0, C_1, C_2, \dots$
 of [Boolean circuits](#def-boolean-circuit)
-in which each circuit $C_n$ has $n$ inputs.
-The family *decides* a [decision problem](p-and-np.qmd#def-decision-problem) $L$
-if each circuit $C_n$ outputs $1$ on the strings of length $n$ in $L$
-and $0$ on the other strings of length $n$
+in which each circuit $C_n$ has $n$ inputs
 [adapted from @arora2009computational, section 6.1].
 
 :::

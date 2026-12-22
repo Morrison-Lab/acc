@@ -2,11 +2,17 @@
 #### Circuit size class
 
 Let $T$ be a function from the nonnegative integers to the nonnegative real numbers.
-The class $\mathrm{SIZE}\paren{T(n)}$ is the set of
+The **circuit size class** $\mathrm{SIZE}\paren{T(n)}$ is the set of
 [decision problems](p-and-np.qmd#def-decision-problem) $L$
 such that some [circuit family](#def-circuit-family) $C_0, C_1, \dots$
-[decides](#def-circuit-family) $L$ and has $|C_n| = \asymub{T(n)}$
-([big-O notation](@mcs:def-big-o))
+[decides](#def-circuit-family-decides) $L$
+and has [size](#def-circuit-size) $|C_n| = \asymub{T(n)}$
+([big-O notation](@mcs:def-big-o)):
+
+$$
+\mathrm{SIZE}\paren{T(n)} \eqdef \set{L : \text{some circuit family with } |C_n| = \asymub{T(n)} \text{ decides } L}
+$$ {#eq-size-class}
+
 [adapted from @arora2009computational, section 6.1].
 
 :::
