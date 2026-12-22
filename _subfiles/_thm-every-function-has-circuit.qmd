@@ -17,7 +17,8 @@ $$ {#eq-every-function-circuit-size}
 If $f(a) = 0$ for every $a \in \set{0, 1}^n$,
 take the $n$ input vertices and the constant vertex $0$ as the output,
 a circuit of [size](#def-circuit-size) $n + 1$,
-which is at most $n 2^n + 2n$ since $n \ge 1$.
+which is at most $n 2^n + 2n$
+since $n \ge 1$.
 
 Otherwise, start with the $n$ input vertices $x_1, \dots, x_n$
 and add a NOT gate on each one,
@@ -25,11 +26,13 @@ which gives $2n$ vertices.
 For each $a \in \set{0, 1}^n$ with $f(a) = 1$,
 and for each $i = 1, \dots, n$,
 let $a_i$ be the $i$th bit of $a$,
-and let $y_i$ be the vertex $x_i$ if $a_i = 1$ and the NOT gate on $x_i$ if $a_i = 0$.
+and let $y_i$ be the vertex $x_i$ if $a_i = 1$
+and the NOT gate on $x_i$ if $a_i = 0$.
 Let $g_1 = y_1$,
 and for $k = 2, \dots, n$ add an AND gate $g_k$ that reads $g_{k - 1}$ and $y_k$.
 This uses $n - 1$ AND gates,
-and $g_n$ is $1$ on the input $x$ exactly when $x = a$.
+and $g_n$ is $1$ on the input $x$
+exactly when $x = a$.
 Call $g_n$ the vertex for $a$.
 Let $m$ be the number of strings $a$ with $f(a) = 1$.
 Some such string exists,
@@ -40,7 +43,8 @@ Let $h_1 = v_1$,
 and for $k = 2, \dots, m$ add an OR gate $h_k$ that reads $h_{k - 1}$ and $v_k$.
 This uses $m - 1$ OR gates.
 Mark $h_m$ as the output.
-The output is $1$ on $x$ exactly when $x$ equals some $a$ with $f(a) = 1$,
+The output is $1$ on $x$
+exactly when $x$ equals some $a$ with $f(a) = 1$,
 that is, when $f(x) = 1$.
 Counting the input vertices and NOT gates,
 the AND gates for each of the $m$ strings,

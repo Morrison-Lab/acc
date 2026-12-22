@@ -3,7 +3,9 @@
 
 Let $n$ be a positive integer,
 and let $f$ be the function from $\set{0, 1}^n$ to $\set{0, 1}$
-whose value on $x$ is $1$ when $x$ has an odd number of $1$s, and $0$ otherwise.
+whose value on $x$ is $1$
+when $x$ has an odd number of $1$s,
+and $0$ otherwise.
 
 Build a [Boolean circuit](#def-boolean-circuit)
 that [computes](#def-circuit-computes) $f$ and has [size](#def-circuit-size) $5 n - 4$,

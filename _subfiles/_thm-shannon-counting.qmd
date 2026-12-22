@@ -15,7 +15,9 @@ $$ {#eq-shannon-counting-bound}
 
 ::: {.proof}
 Let $S = \floor{2^n / (10 n)}$.
-If $S = 0$, the claim holds, since every circuit has at least one vertex.
+If $S = 0$,
+the claim holds,
+since every circuit has at least one vertex.
 Otherwise $S \ge 1$.
 Describe a circuit of [size](#def-circuit-size) $s$,
 where $s \in \set{1, \dots, S}$,

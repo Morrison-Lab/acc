@@ -9,7 +9,8 @@ and let $C_1$ be the circuit whose output is its input vertex $x_1$.
 For $n \ge 2$,
 let $C_n$ join $x_1, \dots, x_n$ with a chain of $n - 1$ AND gates,
 and let the last AND gate be the output.
-Each $C_n$ outputs $1$ exactly when every input bit is $1$,
+Each $C_n$ outputs $1$
+exactly when every input bit is $1$,
 so this [circuit family](#def-circuit-family) [decides](#def-circuit-family-decides) $L$.
 For $n \ge 1$ the circuit $C_n$ has $n$ input vertices and $n - 1$ gates,
 so its [size](#def-circuit-size) is $|C_n| = n + (n - 1) = 2n - 1$,
