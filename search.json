@@ -517,6 +517,18 @@
     ]
   },
   {
+    "objectID": "matrix-operations.html#further-reading",
+    "href": "matrix-operations.html#further-reading",
+    "title": "The cost of matrix operations",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\n\nCormen et al. (2009, secs. 4.2 and chapter 28): Strassen’s algorithm for matrix multiplication, solving systems of linear equations by LUP decomposition, and least-squares solutions.",
+    "crumbs": [
+      "Circuits",
+      "Measuring cost",
+      "The cost of matrix operations"
+    ]
+  },
+  {
     "objectID": "matrix-operations.html#references",
     "href": "matrix-operations.html#references",
     "title": "The cost of matrix operations",

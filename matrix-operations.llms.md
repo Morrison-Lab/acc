@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 01:05:24 (PST)
+Last modified: 2026-12-24 05:47:16 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -118,6 +118,12 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 > $$n^3 \le \mathopen{}\left(n^2 + n\right)\mathclose{} (2n - 1) \le 4n^3,$$
 >
 > and this order costs ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$. Multiplying the vector first takes fewer operations, by a factor of order $n$.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Cormen et al. ([2009, secs. 4.2 and chapter 28](#ref-cormen2009introduction)): Strassen’s algorithm for matrix multiplication, solving systems of linear equations by LUP decomposition, and least-squares solutions.
 
 ## References
 

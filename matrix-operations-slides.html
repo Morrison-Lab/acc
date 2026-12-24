@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 01:05:24 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 05:47:16 (PST)</p>
 </section><section class="slide level2"><p>Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the <a href="./asymptotic-notation.html">asymptotic notation</a> of the previous page, so that a claim such as “fitting costs <span class="math inline">\({O\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>” has a derivation to point to.</p>
 </section><section id="sec-matrix-products" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Products</h2>
@@ -422,6 +422,14 @@ Figure&nbsp;1: Measured time of one product of two random <span class="math inli
 <p>By <a href="#/exm-matrix-product-cost" class="quarto-xref">Example&nbsp;2</a> with <span class="math inline">\(m = D = n\)</span>, the product <span class="math inline">\(\mathbf{A} \mathbf{A}\)</span> takes <span class="math inline">\(n^2 (2n - 1)\)</span> operations, and multiplying the result by <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> takes <span class="math inline">\(n (2n - 1)\)</span> more, so <span class="math inline">\(\mathopen{}\left(n^2 + n\right)\mathclose{} (2n - 1)\)</span> in all. For every <span class="math inline">\(n \ge 1\)</span>, <span class="math inline">\(n^2 + n \le 2n^2\)</span> and <span class="math inline">\(2n - 1 \le 2n\)</span> give the upper bound, and <span class="math inline">\(n^2 + n \ge n^2\)</span> and <span class="math inline">\(2n - 1 \ge n\)</span> give the lower bound:</p>
 <p><span class="math display">\[n^3 \le \mathopen{}\left(n^2 + n\right)\mathclose{} (2n - 1) \le 4n^3,\]</span></p>
 <p>and this order costs <span class="math inline">\({\Theta\mathopen{}\left(n^3\right)\mathclose{}}\)</span>. Multiplying the vector first takes fewer operations, by a factor of order <span class="math inline">\(n\)</span>.</p>
+</div>
+</section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="cormen2009introduction">Cormen et al. (<a href="#/references" role="doc-biblioref" onclick="">2009, secs. 4.2 and chapter 28</a>)</span>: Strassen’s algorithm for matrix multiplication, solving systems of linear equations by LUP decomposition, and least-squares solutions.</li>
+</ul>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
