@@ -94,6 +94,10 @@ Reductions compare the difficulty of the problems in
 
 {{< include acc/_subfiles/_rem-best-subset-hard.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-kmeans-hard.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include acc/_subfiles/_read-reductions.qmd >}}
