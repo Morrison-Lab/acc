@@ -1,0 +1,21 @@
+::: {#rem-kmeans-hard}
+#### k-means clustering is NP-hard
+
+The k-means problem splits data points into a given number of groups, called clusters,
+so that the points in each cluster lie close to the mean of that cluster.
+Its decision version asks:
+given points $\dsn{\vx}$ in $\reals^d$, an integer $k$ and a number $c$,
+can the points be split into $k$ clusters
+so that the sum of the squared distances from each point to the mean of its cluster is at most $c$?
+@aloise2009np showed that this [decision problem](p-and-np.qmd#def-decision-problem) is [NP-hard](reductions.qmd#def-np-complete)
+even for two clusters, when the dimension $d$ is part of the input.
+@mahajan2009planar showed that it stays NP-hard for points in the plane,
+when the number of clusters $k$ is part of the input.
+As with sparse regression in @rem-best-subset-hard,
+an algorithm that finds the best clusters in [polynomial time](p-and-np.qmd#def-runs-in-time) would decide this problem,
+so @thm-np-complete-in-p would put every problem in NP into P,
+and since [P is contained in NP](p-and-np.qmd#thm-p-subset-np), P would equal NP.
+This hardness is one reason the methods used in practice are local searches,
+which can stop at clusters that are not the best.
+
+:::
