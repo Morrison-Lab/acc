@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 08:55:16 (PST)
+Last modified: 2026-12-24 00:45:35 (PST)
 
 ## Welcome
 
@@ -18,6 +18,7 @@ These notes collect the computability and complexity that computer science and d
 - [Computability](computability.llms.md): problems that no algorithm [decides](models-of-computation.llms.md#def-tm-computes), such as the [halting problem](computability.llms.md#def-halting-problem), and the theorem that more time decides more problems
 - [P and NP](p-and-np.llms.md): [decision problems](p-and-np.llms.md#def-decision-problem), polynomial [running time](p-and-np.llms.md#def-running-time), and the classes P and NP
 - [Reductions and NP-completeness](reductions.llms.md): [polynomial-time reductions](reductions.llms.md#def-reduction), [NP-complete](reductions.llms.md#def-np-complete) problems, and why sparse regression is computationally hard
+- [Boolean circuits](circuits.llms.md): [circuits](circuits.llms.md#def-boolean-circuit) of AND, OR, and NOT gates, [the class P/poly](circuits.llms.md#def-p-poly) of problems with polynomial-size circuits, and why some functions need large circuits
 - [Kolmogorov complexity](kolmogorov-complexity.llms.md): the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 
 The planned topics still to come are:
