@@ -1,7 +1,7 @@
 ::: {#rem-kmeans-hard}
 #### k-means clustering is NP-hard
 
-The k-means problem splits data points into a given number of groups, called clusters,
+A k-means clustering splits data points into a given number of groups, called clusters,
 so that the points in each cluster lie close to the mean of that cluster.
 Its decision version asks:
 given points $\dsn{\vx}$, a number of clusters and a bound,
