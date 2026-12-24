@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 05:54:19 (PST)
+Last modified: 2026-12-24 07:34:10 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
 
@@ -218,7 +218,7 @@ A reduction turns every question about one problem into a question about another
 
 ## References
 
-Aloise, Daniel, Amit Deshpande, Pierre Hansen, and Preyas Popat. 2009. “NP-Hardness of Euclidean Sum-of-Squares Clustering.” *Machine Learning* 75 (2): 245–49. <https://doi.org/10.1007/s10994-009-5103-0>.
+Aloise, Daniel, Amit Deshpande, Pierre Hansen, and Preyas Popat. 2009. “NP-Hardness of Euclidean Sum-of-Squares Clustering.” *Machine Learning* 75 (2): 245–48. <https://doi.org/10.1007/s10994-009-5103-0>.
 
 Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
 

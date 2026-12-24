@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 05:54:19 (PST)
+Last modified: 2026-12-24 07:34:10 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
