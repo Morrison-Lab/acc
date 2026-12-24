@@ -52,6 +52,10 @@ so that a claim such as "fitting costs $\asymub{nD^2}$" has a derivation to poin
 
 {{< include acc/_subfiles/_sol-matrix-product-order.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-matrix-operations.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
