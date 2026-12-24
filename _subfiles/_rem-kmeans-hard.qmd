@@ -12,7 +12,7 @@ even for two clusters, when the dimension of the points is part of the input.
 @mahajan2009planar showed that it stays NP-hard for points in the plane,
 when the number of clusters is part of the input.
 As with sparse regression in @rem-best-subset-hard,
-an algorithm that finds the best clusters in [polynomial time](p-and-np.qmd#def-runs-in-time) would decide this problem,
+an algorithm that finds the best clusters in [polynomial time](p-and-np.qmd#def-runs-in-time) would [decide](models-of-computation.qmd#def-tm-computes) this problem,
 so @thm-np-complete-in-p would put every problem in NP into P,
 and the [theorem](p-and-np.qmd#thm-p-subset-np) that P is contained in NP would then make P equal NP.
 This hardness is one reason the methods used in practice are local searches,
