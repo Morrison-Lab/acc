@@ -1,0 +1,5 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cormen2009introduction [{section 4.2 and chapter 28}]: Strassen's algorithm for matrix multiplication, solving systems of linear equations by LUP decomposition, and least-squares solutions.
+:::

@@ -48,6 +48,12 @@ resources:
       asymptotic-notation:
         locator: chapter 3
         covers: asymptotic notation and the growth of common functions.
+      matrix-operations:
+        locator: section 4.2 and chapter 28
+        covers: >-
+          Strassen's algorithm for matrix multiplication,
+          solving systems of linear equations by LUP decomposition,
+          and least-squares solutions.
 
   - key: cover2006elements
     pages:
