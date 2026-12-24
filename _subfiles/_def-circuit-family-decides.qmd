@@ -1,0 +1,20 @@
+:::{#def-circuit-family-decides}
+#### Deciding a problem with a circuit family
+
+A [circuit family](#def-circuit-family) $C_0, C_1, \dots$
+**decides** a [decision problem](p-and-np.qmd#def-decision-problem) $L$
+if each circuit $C_n$ outputs $1$ on the strings of length $n$ in $L$
+and $0$ on the other strings of length $n$.
+That is, for every $n \ge 0$ and every $x \in \set{0, 1}^n$,
+
+$$
+C_n(x) = \indicp{x \in L},
+$$ {#eq-circuit-family-decides}
+
+where the indicator $\indicp{x \in L}$ is $1$
+if $x \in L$
+and $0$ otherwise
+[adapted from @arora2009computational, section 6.1].
+<!-- local-definition-ok: a circuit family decides a problem one input length at a time, while def-decision-problem defines deciding by one algorithm for all lengths -->
+
+:::

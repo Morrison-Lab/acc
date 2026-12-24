@@ -1,0 +1,53 @@
+:::{#thm-p-poly-undecidable}
+#### P/poly contains an undecidable problem
+
+Let UHALT be the [decision problem](p-and-np.qmd#def-decision-problem)
+
+$$
+\text{UHALT} \eqdef \set{1^n : n \ge 1 \text{ and } z_n \in \text{HALT}},
+$$ {#eq-uhalt}
+
+where $1^n$ is the string of $n$ copies of $1$,
+$z_n$ is the string left after deleting the leading $1$ from $n$ written in binary,
+and [HALT](computability.qmd#def-halting-problem) is the [halting problem](computability.qmd#def-halting-problem).
+Then UHALT is in [$\classP/\mathrm{poly}$](#def-p-poly),
+and UHALT is [undecidable](computability.qmd#def-decidable)
+[@arora2009computational, section 6.1.1].
+
+:::
+
+::: {.proof}
+For each $n$,
+let $C_n$ be the circuit of @exm-all-ones-family
+if $1^n$ is in UHALT.
+Otherwise, let $C_n$ have the $n$ input vertices and one constant vertex $0$,
+which is the output.
+In the first case $C_n(x) = 1$
+exactly when $x = 1^n$,
+and in the second case $C_n(x) = 0$ for every $x$,
+and no string of length $n$ is in UHALT.
+So this [circuit family](#def-circuit-family) [decides](#def-circuit-family-decides) UHALT.
+In the first case $|C_n| = 2n - 1$ for $n \ge 1$,
+and in the second case $|C_n| = n + 1$.
+Both are at most $2n + 1 = \asymub{n}$,
+so UHALT is in [$\mathrm{SIZE}\paren{n}$](#def-size-class),
+and taking $c = 1$ in @eq-p-poly shows that UHALT is in $\classP/\mathrm{poly}$.
+
+Suppose a [Turing machine](models-of-computation.qmd#def-turing-machine) $U$
+[decides](computability.qmd#def-decidable) UHALT.
+On an input $z$, a machine can compute the number $n$ whose binary form is $1z$,
+write $1^n$ on a work tape,
+and return the output of $U$ on $1^n$.
+The binary form of $n$ starts with $1$,
+so $n \ge 1$. <!-- inline-ok -->
+Deleting that leading $1$ gives back $z$,
+so $z_n$ is $z$.
+Then $1^n$ is in UHALT
+exactly when $z$ is in [HALT](computability.qmd#def-halting-problem).
+So this machine outputs $1$
+exactly when $z$ is in HALT,
+and this machine decides HALT,
+which contradicts [the undecidability of HALT](computability.qmd#thm-halting-undecidable).
+So no Turing machine decides UHALT.
+
+:::

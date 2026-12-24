@@ -36,6 +36,12 @@ resources:
       reductions:
         locator: sections 2.2 to 2.4
         covers: reductions and NP-completeness.
+      circuits:
+        locator: chapter 6
+        covers: >-
+          [Boolean circuits](circuits.qmd#def-boolean-circuit),
+          [the class P/poly](circuits.qmd#def-p-poly),
+          and lower bounds on [circuit size](circuits.qmd#def-circuit-size).
 
   - key: cormen2009introduction
     pages:

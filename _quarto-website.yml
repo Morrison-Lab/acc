@@ -60,6 +60,8 @@ website:
         menu:
           - models-of-computation.qmd
           - computability.qmd
+      - text: "Circuits"
+        href: circuits.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
     right:
@@ -85,6 +87,8 @@ website:
         contents:
           - models-of-computation.qmd
           - computability.qmd
+      - text: "Circuits"
+        href: circuits.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
 
