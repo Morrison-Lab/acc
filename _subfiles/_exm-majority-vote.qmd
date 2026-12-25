@@ -57,7 +57,10 @@ ggplot2::ggplot(votes, ggplot2::aes(x = runs, y = exact)) +
   ) +
   ggplot2::geom_point(size = 1) +
   ggplot2::scale_y_log10() +
-  ggplot2::labs(x = "number of runs k", y = "probability of a wrong output") +
+  ggplot2::labs(
+    x = "number of runs k",
+    y = "probability of a wrong output"
+  ) +
   ggplot2::theme_minimal()
 ```
 
