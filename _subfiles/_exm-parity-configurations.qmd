@@ -1,0 +1,30 @@
+:::{#exm-parity-configurations}
+#### Counting the configurations of a parity machine
+
+A [Turing machine](models-of-computation.qmd#def-turing-machine) with two tapes (input and output)
+[decides](models-of-computation.qmd#def-tm-computes) whether its input holds an odd number of $1$s:
+
+1. Move both heads right, off $\triangleright$, and go to the state *even*.
+2. Read the input from left to right,
+   and switch between the states *even* and *odd* at each $1$.
+3. At the first blank, write $0$ in the state *even* or $1$ in the state *odd*, and [halt](models-of-computation.qmd#def-turing-machine).
+
+The machine visits 2 cells of its output tape,
+so it [runs in space](#def-runs-in-space) $S(n) = 2$, whatever the length of the input.
+It has $k = 2$ tapes, 4 states, and an alphabet of 4 symbols.
+Let $N$ be the number of [configurations](#def-configuration) it can reach on an input of length $n$.
+The first line of @eq-count-configurations then gives
+
+$$
+N \le 4 \, (n + 2) \cdot 2 \cdot 4^2 = 128 \, (n + 2).
+$$ {#eq-parity-configurations}
+
+The machine takes $n + 2$ steps:
+one for the first move, one for each input symbol, and one to write the answer.
+So it passes through $n + 3$ configurations, counting the one it starts in.
+The bound is far larger because it counts every combination of state, head positions, and tape contents,
+and the machine reaches few of them.
+
+<!-- no-figure: the example compares two linear formulas, which the text states -->
+
+:::

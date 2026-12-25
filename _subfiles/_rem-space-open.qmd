@@ -1,0 +1,17 @@
+::: {#rem-space-open}
+#### At least one inclusion in the chain is strict
+
+[L](#def-class-l), [P](p-and-np.qmd#def-class-p), [NP](p-and-np.qmd#def-class-np), and [PSPACE](#def-class-pspace) form a chain,
+by @cor-l-p-pspace, @thm-np-in-pspace, and the [theorem](p-and-np.qmd#thm-p-subset-np) that P is contained in NP:
+
+$$
+\mathrm{L} \subseteq \classP \subseteq \classNP \subseteq \mathrm{PSPACE}.
+$$ {#eq-space-chain}
+
+An analog of [the time hierarchy theorem](computability.qmd#thm-time-hierarchy) for [space](#def-space-used)
+shows that L is not equal to PSPACE
+[@arora2009computational, chapter 4].
+So at least one of the three inclusions is strict.
+As of 2009, no one had proved which.
+
+:::

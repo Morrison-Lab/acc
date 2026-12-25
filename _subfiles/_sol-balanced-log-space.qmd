@@ -1,0 +1,21 @@
+::: {#sol-balanced-log-space}
+
+A string is balanced
+exactly when no prefix has more $1$s than $0$s
+and the whole string has as many $1$s as $0$s.
+
+A machine reads the input once from left to right,
+and keeps one counter in binary on a work tape,
+which holds the number of $0$s read so far minus the number of $1$s.
+It starts at $0$, goes up by $1$ at each $0$, and goes down by $1$ at each $1$.
+If a $1$ arrives when the counter is $0$,
+some prefix has more $1$s than $0$s,
+so the machine outputs $0$ and [halts](models-of-computation.qmd#def-turing-machine).
+At the end of the input, it outputs $1$ if the counter is $0$, and $0$ otherwise.
+
+On an input of length $n$ the counter is an integer from $0$ to $n$,
+so it has at most $\ceil{\log_2 (n + 1)}$ digits, or one digit if $n = 0$.
+So the machine [runs in space](#def-runs-in-space) $\asymub{\log_2 (n + 1)}$,
+and the problem is in [L](#def-class-l).
+
+:::

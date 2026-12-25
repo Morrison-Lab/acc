@@ -1,0 +1,32 @@
+:::{#cor-l-p-pspace}
+#### L is contained in P, and P in PSPACE
+
+Every problem in [L](#def-class-l) is in [P](p-and-np.qmd#def-class-p),
+and every problem in P is in [PSPACE](#def-class-pspace):
+
+$$
+\mathrm{L} \subseteq \classP \subseteq \mathrm{PSPACE}
+$$ {#eq-l-p-pspace}
+
+[@arora2009computational, chapter 4].
+
+:::
+
+::: {.proof}
+Let $L$ be a [decision problem](p-and-np.qmd#def-decision-problem) in the class $\mathrm{L}$.
+The bound $S(n) = \log_2 (n + 1)$ is at least $\log_2 n$,
+so by @thm-time-vs-space some machine [decides](models-of-computation.qmd#def-tm-computes) $L$
+in time $\asymub{2^{d \log_2 (n + 1)}}$ for some positive integer $d$.
+That bound is a polynomial:
+
+$$
+2^{d \log_2 (n + 1)} = (n + 1)^d = \asymub{n^d}.
+$$ {#eq-log-space-polynomial-time}
+
+Now let $L$ be in P.
+Some machine decides $L$ in time $\asymub{n^c}$ for some positive integer $c$,
+so $L$ is in $\dtimeclassf{n^c}$.
+By @thm-time-vs-space, it is in $\mathrm{DSPACE}(n^c)$,
+which is contained in [PSPACE](#def-class-pspace).
+
+:::

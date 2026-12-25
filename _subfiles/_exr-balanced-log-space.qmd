@@ -1,0 +1,11 @@
+::: {#exr-balanced-log-space}
+#### Balanced parentheses in logarithmic space
+
+Read a binary string as a string of parentheses, with $0$ for "(" and $1$ for ")".
+The string is *balanced*
+if every ")" closes an earlier "(" and every "(" is closed.
+For example, $0011$ and $0101$ are balanced, and $011$ and $10$ are not.
+
+Show that the problem of recognizing balanced strings is in [L](#def-class-l).
+
+:::

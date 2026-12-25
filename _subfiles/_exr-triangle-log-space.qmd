@@ -1,0 +1,9 @@
+::: {#exr-triangle-log-space}
+#### Finding a triangle in logarithmic space
+
+A *triangle* in a graph is a set of three different vertices, each joined to the other two by an edge.
+The input is a graph with $m$ vertices, stored as its $m \times m$ adjacency matrix.
+
+Show that the problem of deciding whether the graph has a triangle is in [L](#def-class-l).
+
+:::

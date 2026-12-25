@@ -1,0 +1,22 @@
+::: {#sol-triangle-log-space}
+
+A machine first finds $m$ from the input, with counters in binary.
+It then tries every triple of vertices $u$, $v$, and $w$ with $u < v$ and $v < w$ in turn,
+and keeps the three numbers in binary on work tapes.
+For each triple it looks up three entries of the matrix:
+the ones for $(u, v)$, $(u, w)$, and $(v, w)$.
+If all three are $1$, it outputs $1$ and [halts](models-of-computation.qmd#def-turing-machine).
+If no triple passes, it outputs $0$.
+
+To look up an entry, the machine computes the position of the entry in the input,
+which is a number that is at most the input length $n$,
+and counts down from it while the input head moves right,
+as the counting machine in @exm-palindromes-log-space does.
+
+Every number that the machine stores is at most $n$,
+because the input holds the $m \times m$ matrix.
+The machine stores a fixed number of them, each with $\asymub{\log_2 (n + 1)}$ digits.
+So it [runs in space](#def-runs-in-space) $\asymub{\log_2 (n + 1)}$,
+and the problem is in [L](#def-class-l).
+
+:::

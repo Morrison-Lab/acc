@@ -1,0 +1,17 @@
+:::{#def-space-used}
+#### Space used by a Turing machine
+
+Let $M$ be a [Turing machine](models-of-computation.qmd#def-turing-machine)
+that [halts](models-of-computation.qmd#def-turing-machine) on every input,
+and whose input head never moves to the right of the first blank after the input.
+The **space** that $M$ uses on an input $x$
+is the number of cells that its heads visit on all tapes but the input tape:
+
+$$
+\mathrm{space}_M(x) \eqdef \sum_{j = 2}^{k} \paren{\text{number of cells of tape } j \text{ that head } j \text{ visits on input } x},
+$$ {#eq-space-used}
+
+where $k$ is the number of tapes, and tape 1 is the input tape
+[adapted from @arora2009computational, chapter 4].
+
+:::

@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [chapter 4]: [space-bounded computation](space-complexity.qmd#def-space-used), [PSPACE](space-complexity.qmd#def-class-pspace), and Savitch's theorem.
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+- @savitch1970relationships: the source of [Savitch's algorithm](space-complexity.qmd#thm-path-log-squared-space).
+:::

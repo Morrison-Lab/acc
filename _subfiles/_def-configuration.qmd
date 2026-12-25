@@ -1,0 +1,15 @@
+:::{#def-configuration}
+#### Configuration
+
+A **configuration** of a [Turing machine](models-of-computation.qmd#def-turing-machine) $M$ on an input $x$
+is everything that determines what $M$ does next:
+
+- the state;
+- the position of every head;
+- the contents of every tape but the input tape.
+
+The input tape never changes, so it is left out
+[adapted from @arora2009computational, chapter 4].
+<!-- def-prose-ok: a list of the parts of a machine's current state, not a quantity with a formula -->
+
+:::

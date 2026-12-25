@@ -1,0 +1,71 @@
+:::{#exm-palindromes-log-space}
+#### Checking a palindrome with three numbers
+
+The machine in [the palindrome example](models-of-computation.qmd#exm-palindrome-machine) checks whether its input $x$ is a palindrome
+by copying $x$ onto a work tape,
+so it writes $n$ symbols for an input of length $n$.
+A second machine keeps three numbers in binary instead, each at most $n$:
+
+- the input length $n$;
+- a position $i$, which goes from $1$ to $n$;
+- a counter that the machine uses to walk to a position.
+
+For each $i$, the machine sets the counter to $i$,
+moves the input head to the leftmost cell,
+and moves it right while it counts down to $0$,
+so the head stops on symbol $i$ of $x$.
+It remembers that symbol in its state,
+walks to symbol $n + 1 - i$ in the same way,
+and compares the two.
+It outputs $0$ at the first mismatch,
+and $1$ if there is none.
+
+A positive integer that is at most $n$ has at most $\ceil{\log_2 (n + 1)}$ binary digits,
+so the machine stores at most $3 \ceil{\log_2 (n + 1)}$ digits at a time.
+Each tape also has its start cell,
+and a head may visit the blank after the digits,
+so the machine [runs in space](#def-runs-in-space) $\asymub{\log_2 (n + 1)}$.
+The saving costs time.
+The second machine walks along the input about $2n$ times,
+while the first takes at most $3n + 4$ steps in all.
+
+```{r}
+#| label: fig-palindrome-space
+#| fig-cap: >-
+#|   Symbols that two palindrome machines write on their work tapes
+#|   for an input of length $n$, for $n$ from 1 to 200.
+#|   The copying machine (solid line) writes $n$ symbols.
+#|   The counting machine (dashed line) holds three numbers
+#|   of at most $\lceil \log_2 (n + 1) \rceil$ digits each.
+#| fig-alt: >-
+#|   Two lines against input length n from 1 to 200.
+#|   The solid line rises steadily from 1 to 200.
+#|   The dashed line starts above it, crosses it near n equal to 12,
+#|   and rises in steps to 24.
+
+lengths <- 1:200
+machines <- c("copies the input", "keeps three numbers")
+symbols <- tibble::tibble(
+  length = rep(lengths, times = 2),
+  symbols = c(lengths, 3 * ceiling(log2(lengths + 1))),
+  machine = rep(machines, each = length(lengths))
+)
+
+ggplot2::ggplot(
+  symbols,
+  ggplot2::aes(x = length, y = symbols, linetype = machine)
+) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "input length n",
+    y = "symbols on the work tapes",
+    linetype = "machine"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+@fig-palindrome-space compares the two.
+For short inputs the three numbers take more room than the copy,
+and for long inputs they take far less.
+
+:::

@@ -1,0 +1,94 @@
+:::{#thm-time-vs-space}
+#### Time $T$ gives space $T$, and space $S$ takes time at most exponential in $S$
+
+Let $T$ and $S$ be functions from the nonnegative integers to the nonnegative real numbers,
+and let $S$ be at least logarithmic, meaning that $S(n) \ge \log_2 n$ for every positive integer $n$.
+A [time complexity class](computability.qmd#def-dtime) lies in the [space complexity class](#def-dspace) with the same bound,
+and a space complexity class lies in a union of time complexity classes with exponential bounds:
+
+$$
+\begin{aligned}
+\dtimeclassf{T(n)} &\subseteq \mathrm{DSPACE}\paren{T(n)}, \\
+\mathrm{DSPACE}\paren{S(n)} &\subseteq \bigcup_{d \ge 1} \dtimeclassf{2^{d \, S(n)}}
+\end{aligned}
+$$ {#eq-time-vs-space}
+
+[adapted from @arora2009computational, chapter 4].
+
+:::
+
+::: {.proof}
+*The first inclusion.*
+Let a [Turing machine](models-of-computation.qmd#def-turing-machine) $M$ with $k$ tapes [decide](models-of-computation.qmd#def-tm-computes) $L$
+and [run in time](p-and-np.qmd#def-runs-in-time) $T'(n) = \asymub{T(n)}$.
+[Space](#def-space-used) is defined only for a machine whose input head stops at the first blank after the input,
+so change $M$ as follows.
+Add one work tape.
+When the input head of $M$ would move right from that first blank,
+leave it there and move the new tape's head right instead.
+That head then records how far into the blanks the input head of $M$ would be,
+and the input head moves again only after the new head is back on its leftmost cell.
+The new machine takes the same number of steps as $M$.
+
+A head visits at most one new cell in each step,
+so in $T'(n)$ steps it visits at most $T'(n) + 1$ cells.
+$M$ takes at least one step to [halt](models-of-computation.qmd#def-turing-machine), so $T'(n) \ge 1$. <!-- inline-ok -->
+The new machine has $k$ tapes besides the input tape,
+so the space it uses is at most
+
+$$
+k \paren{T'(n) + 1} \le 2 k \, T'(n) = \asymub{T(n)}.
+$$ {#eq-time-bounds-space}
+
+*The second inclusion.*
+Let a machine $M$ with $k$ tapes and an alphabet of $a$ symbols decide $L$
+and [run in space](#def-runs-in-space) $S'(n) = \asymub{S(n)}$.
+Fix an input $x$ of length $n \ge 1$, and write $s = S'(n)$.
+Every head visits the cell it starts on, so $s$ is at least $1$.
+Count the [configurations](#def-configuration) that $M$ can reach on $x$:
+
+- There are $|Q|$ states.
+- The input head has $n + 2$ possible positions:
+  the start cell, the $n$ input symbols, and the first blank.
+- Each of the other $k - 1$ heads stays within the first $s$ cells of its tape,
+  so it has at most $s$ possible positions.
+- Those first $s$ cells hold at most $a^s$ different strings on each of the $k - 1$ tapes,
+  and every later cell is still blank.
+
+So the number $N$ of configurations that $M$ can reach satisfies
+
+$$
+\begin{aligned}
+N
+&\le |Q| \, (n + 2) \, s^{k - 1} \, a^{(k - 1) s} \\
+&\le |Q| \, (n + 2) \, 2^{(k - 1) s} \, a^{(k - 1) s} &&\text{since } s \le 2^s \\
+&= |Q| \, (n + 2) \, 2^{(k - 1)(1 + \log_2 a) s} &&\text{since } a = 2^{\log_2 a}.
+\end{aligned}
+$$ {#eq-count-configurations}
+
+A configuration determines the next one.
+If $M$ were in the same configuration at two different steps,
+it would repeat the steps between them forever.
+But $M$ halts on $x$,
+so all of its configurations are different,
+and it takes fewer than $N$ steps.
+
+Since $S'(n) = \asymub{S(n)}$,
+there is a constant $c > 0$ with $s \le c \, S(n)$ for every large enough $n$.
+Since $S(n) \ge \log_2 n$,
+
+$$
+\begin{aligned}
+n + 2
+&\le 3 n &&\text{since } n \ge 1 \\
+&\le 3 \cdot 2^{S(n)} &&\text{since } n = 2^{\log_2 n}.
+\end{aligned}
+$$ {#eq-input-positions}
+
+Let $d$ be an integer that is at least $1 + c \, (k - 1)(1 + \log_2 a)$.
+Then for every large enough $n$,
+$N \le 3 \, |Q| \, 2^{d \, S(n)}$, <!-- inline-ok -->
+so $M$ [runs in time](p-and-np.qmd#def-runs-in-time) $\asymub{2^{d \, S(n)}}$
+and $L$ is in $\dtimeclassf{2^{d \, S(n)}}$.
+
+:::

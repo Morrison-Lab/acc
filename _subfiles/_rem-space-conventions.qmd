@@ -1,0 +1,14 @@
+::: {#rem-space-conventions}
+#### The input tape is free, but the input head is confined
+
+A machine can read its input tape but not write on it,
+so that tape holds no memory of the computation.
+Leaving it out of @eq-space-used lets a machine use less [space](#def-space-used) than the length of its input.
+
+The position of the input head is a different matter.
+A head that could move any distance into the blanks after the input
+could store any number as its distance from the input,
+at no cost in @eq-space-used.
+Stopping the head at the first blank removes that free counter.
+
+:::

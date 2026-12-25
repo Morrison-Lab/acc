@@ -1,0 +1,19 @@
+:::{#def-dspace}
+#### Space complexity class
+
+Let $S$ be a function from the nonnegative integers to the nonnegative real numbers.
+The class $\mathrm{DSPACE}\paren{S(n)}$ is the set of
+[decision problems](p-and-np.qmd#def-decision-problem)
+that some [Turing machine](models-of-computation.qmd#def-turing-machine)
+[decides](models-of-computation.qmd#def-tm-computes)
+while [running in space](#def-runs-in-space) that is [big-O](@mcs:def-big-o) of $S(n)$:
+
+$$
+\mathrm{DSPACE}\paren{S(n)} \eqdef
+\set{L : \text{some machine decides } L \text{ and runs in space } S'(n) = \asymub{S(n)}},
+$$ {#eq-dspace}
+
+where $S'$ may be a different function for each $L$
+[adapted from @arora2009computational, chapter 4].
+
+:::

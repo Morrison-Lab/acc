@@ -1,0 +1,14 @@
+:::{#def-class-pspace}
+#### The class PSPACE
+
+**PSPACE** is the set of [decision problems](p-and-np.qmd#def-decision-problem)
+that some [Turing machine](models-of-computation.qmd#def-turing-machine) [decides](models-of-computation.qmd#def-tm-computes)
+in polynomial [space](#def-space-used):
+
+$$
+\mathrm{PSPACE} \eqdef \bigcup_{c \ge 1} \mathrm{DSPACE}(n^c)
+$$ {#eq-class-pspace}
+
+[@arora2009computational, chapter 4].
+
+:::
