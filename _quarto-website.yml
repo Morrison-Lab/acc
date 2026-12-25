@@ -62,6 +62,8 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
+      - text: "Space"
+        href: space-complexity.qmd
       - text: "Randomness"
         href: randomized-computation.qmd
       - text: "Compression"
@@ -91,6 +93,8 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
+      - text: "Space"
+        href: space-complexity.qmd
       - text: "Randomness"
         href: randomized-computation.qmd
       - text: "Compression"

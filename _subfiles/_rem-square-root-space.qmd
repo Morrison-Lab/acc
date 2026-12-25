@@ -1,0 +1,9 @@
+::: {#rem-square-root-space}
+#### A machine can be simulated in much less space than its running time
+
+The first inclusion in @thm-time-vs-space is not the best possible.
+@williams2025simulating showed that for every function $t$ with $t(n) \ge n$,
+a [Turing machine](models-of-computation.qmd#def-turing-machine) that [runs in time](p-and-np.qmd#def-runs-in-time) $t(n)$
+can be simulated in [space](#def-space-used) $\asymub{\sqrt{t(n) \log_2 t(n)}}$.
+
+:::

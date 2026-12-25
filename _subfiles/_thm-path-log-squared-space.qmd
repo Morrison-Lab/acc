@@ -1,0 +1,72 @@
+:::{#thm-path-log-squared-space}
+#### Savitch's algorithm: PATH is in squared logarithmic space
+
+The [reachability problem PATH](p-and-np.qmd#def-path) can be [decided](models-of-computation.qmd#def-tm-computes)
+in [space](#def-space-used) proportional to the square of the logarithm of the input length:
+
+$$
+\mathrm{PATH} \in \mathrm{DSPACE}\paren{\paren{\log_2 (n + 1)}^2}
+$$ {#eq-path-log-squared-space}
+
+[adapted from @savitch1970relationships].
+
+:::
+
+::: {.proof}
+Let $G$ be a graph with $m$ vertices, directed or undirected.
+A *walk* from $u$ to $v$ is a sequence of vertices that starts at $u$
+and ends at $v$,
+in which an edge leads from each vertex to the next.
+It may visit a vertex more than once.
+[PATH](p-and-np.qmd#def-path) asks whether $G$ has a walk from $s$ to $t$,
+because a walk that repeats no vertex is a path,
+and cutting out the part between two visits to the same vertex always leaves a shorter walk.
+Let the input be the matrix followed by $s$ and $t$,
+each written with $\ceil{\log_2 (m + 1)}$ digits.
+The machine first counts the input length $n$,
+then finds $m$ by trying $1, 2, 3, \dots$
+until the length of such an input is at least $n$.
+If that length is not exactly $n$,
+the input has the wrong form
+and the machine outputs $0$.
+These steps take counters of $\asymub{\log_2 (n + 1)}$ digits.
+For vertices $u$ and $v$ and an integer $i \ge 0$,
+let $R(u, v, i)$ be the statement
+that $G$ has a walk from $u$ to $v$ with at most $2^i$ edges.
+
+- $R(u, v, 0)$ is true
+  exactly when $u$ is $v$ or $G$ has an edge from $u$ to $v$,
+  which the machine reads from the adjacency matrix on the input tape.
+- For $i \ge 1$, cut a walk of at most $2^i$ edges at its middle vertex $w$.
+  Each half has at most $2^{i - 1}$ edges.
+  So $R(u, v, i)$ is true
+  exactly when some vertex $w$ makes both $R(u, w, i - 1)$ and $R(w, v, i - 1)$ true.
+
+If $G$ has a walk from $s$ to $t$,
+then a shortest one visits no vertex twice,
+so it has at most $m - 1$ edges.
+So the answer to PATH is $R(s, t, \ell)$ with $\ell = \ceil{\log_2 m}$.
+
+A recursive procedure computes $R(u, v, i)$.
+It tries each $w$ in turn,
+and calls itself for the first half and then for the second.
+While a call at level $i$ waits for a call at level $i - 1$,
+it must remember $u$, $v$, $w$, $i$, and which half it is checking.
+Each of the vertices and levels is an integer from $0$ to $m$,
+so this record takes $\asymub{\log_2 (m + 1)}$ cells.
+Only one call at each level is active at a time,
+and the second half reuses the cells of the first.
+There are $\ell + 1$ levels,
+so the records take
+
+$$
+(\ell + 1) \cdot \asymub{\log_2 (m + 1)} = \asymub{\paren{\log_2 (m + 1)}^2}
+$$ {#eq-savitch-records}
+
+cells.
+Finding an entry of the adjacency matrix takes counters with $\asymub{\log_2 (n + 1)}$ digits.
+The input holds the $m \times m$ matrix,
+so its length $n$ is at least $m$.
+The total is therefore $\asymub{\paren{\log_2 (n + 1)}^2}$ cells.
+
+:::

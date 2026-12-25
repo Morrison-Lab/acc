@@ -1,0 +1,12 @@
+:::{#exm-dspace-palindromes}
+#### Two space classes that hold one problem
+
+Both machines in @exm-palindromes-log-space [decide](models-of-computation.qmd#def-tm-computes) whether a string of length $n$ is a palindrome.
+The copying machine uses [space](#def-space-used) proportional to $n$,
+so the problem is in $\mathrm{DSPACE}(n)$.
+The counting machine [runs in space](#def-runs-in-space) $\asymub{\log_2 (n + 1)}$,
+so the same problem is in the smaller class $\mathrm{DSPACE}\paren{\log_2 (n + 1)}$.
+
+<!-- no-figure: the example places one problem in two complexity classes, which have no quantity to plot -->
+
+:::
