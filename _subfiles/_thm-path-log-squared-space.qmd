@@ -20,8 +20,12 @@ It may visit a vertex more than once.
 [PATH](p-and-np.qmd#def-path) asks whether $G$ has a walk from $s$ to $t$,
 because a walk that repeats no vertex is a path,
 and cutting out the part between two visits to the same vertex always leaves a shorter walk.
-The machine first finds $m$ and $\ceil{\log_2 m}$ from the input,
-with counters of $\asymub{\log_2 (n + 1)}$ digits.
+Let the input be the matrix followed by $s$ and $t$,
+each written with $\ceil{\log_2 (m + 1)}$ digits.
+The machine first counts the input length $n$,
+then finds $m$ by trying $1, 2, 3, \dots$ until the length of such an input is at least $n$.
+If that length is not exactly $n$, the input has the wrong form and the machine outputs $0$.
+These steps take counters of $\asymub{\log_2 (n + 1)}$ digits.
 For vertices $u$ and $v$ and an integer $i \ge 0$,
 let $R(u, v, i)$ be the statement
 that $G$ has a walk from $u$ to $v$ with at most $2^i$ edges.
