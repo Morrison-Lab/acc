@@ -7,8 +7,10 @@ and let $\mu$ be a distribution of the input pair.
 The **$k$-fold version** of $f$ applies $f$ to $k$ separate input pairs:
 
 $$
-f^k\paren{(x_1, \dots, x_k), (y_1, \dots, y_k)}
-= \paren{f(x_1, y_1), \dots, f(x_k, y_k)}
+\begin{aligned}
+&f^k\paren{(x_1, \dots, x_k), (y_1, \dots, y_k)} \\
+&\quad = \paren{f(x_1, y_1), \dots, f(x_k, y_k)}
+\end{aligned}
 $$ {#eq-k-fold-version}
 
 [adapted from @braverman2014information, section 3.2].

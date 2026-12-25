@@ -60,8 +60,8 @@ what Alice learns in $\tau$ is
 $$
 \begin{aligned}
 &\cmutinfof{V}{J, X_{<J}, Y_{>J}, \Pi}{U} \\
-&\quad = \cmutinfof{V}{J, X_{<J}, Y_{>J}}{U}
-  + \cmutinfof{V}{\Pi}{U, J, X_{<J}, Y_{>J}} \\
+&\quad = \cmutinfof{V}{J, X_{<J}, Y_{>J}}{U} \\
+&\qquad + \cmutinfof{V}{\Pi}{U, J, X_{<J}, Y_{>J}} \\
 &\quad = \cmutinfof{V}{\Pi}{U, J, X_{<J}, Y_{>J}} \\
 &\quad = \avgto{j}{k} \cmutinfof{Y_j}{\Pi}{X_j, X_{<j}, Y_{>j}}.
 \end{aligned}
@@ -77,8 +77,8 @@ $$
 \begin{aligned}
 &\cmutinfof{Y_j}{\Pi}{X_j, X_{<j}, Y_{>j}} \\
 &\quad \le \cmutinfof{Y_j}{X_{>j}, \Pi}{X_j, X_{<j}, Y_{>j}} \\
-&\quad = \cmutinfof{Y_j}{X_{>j}}{X_j, X_{<j}, Y_{>j}}
-  + \cmutinfof{Y_j}{\Pi}{X, Y_{>j}} \\
+&\quad = \cmutinfof{Y_j}{X_{>j}}{X_j, X_{<j}, Y_{>j}} \\
+&\qquad + \cmutinfof{Y_j}{\Pi}{X, Y_{>j}} \\
 &\quad = \cmutinfof{Y_j}{\Pi}{X, Y_{>j}}.
 \end{aligned}
 $$ {#eq-information-copies-term}

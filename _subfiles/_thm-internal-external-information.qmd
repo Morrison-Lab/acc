@@ -16,7 +16,7 @@ The proof is adapted from @braverman2014information [section 3.2].
 
 ::: {.proof}
 Let $c$ be the largest number of bits that $\pi$ sends.
-Add $0$s to the end of each [transcript](communication-complexity.qmd#def-transcript) until its length is $c$.
+Add the bit $0$ to the end of each [transcript](communication-complexity.qmd#def-transcript) as often as needed to make its length $c$.
 No transcript is the beginning of a longer one,
 so different transcripts stay different,
 and no information cost changes.
@@ -44,8 +44,10 @@ Let $E$ be the event $\Pi_{<i} = h$.
 We show that
 
 $$
-\cmutinfof{X}{\Pi_i}{Y, E} + \cmutinfof{Y}{\Pi_i}{X, E}
-\le \cmutinfof{X, Y}{\Pi_i}{E}.
+\begin{aligned}
+&\cmutinfof{X}{\Pi_i}{Y, E} + \cmutinfof{Y}{\Pi_i}{X, E} \\
+&\quad \le \cmutinfof{X, Y}{\Pi_i}{E}.
+\end{aligned}
 $$ {#eq-information-one-bit}
 
 - If the [protocol](#def-private-coin-protocol) has stopped,
@@ -58,9 +60,9 @@ $$ {#eq-information-one-bit}
 
   $$
   \begin{aligned}
-  \cmutinfof{X, Y}{\Pi_i}{E}
-  &= \cmutinfof{Y}{\Pi_i}{E} + \cmutinfof{X}{\Pi_i}{Y, E} \\
-  &\ge \cmutinfof{X}{\Pi_i}{Y, E}.
+  &\cmutinfof{X, Y}{\Pi_i}{E} \\
+  &\quad = \cmutinfof{Y}{\Pi_i}{E} + \cmutinfof{X}{\Pi_i}{Y, E} \\
+  &\quad \ge \cmutinfof{X}{\Pi_i}{Y, E}.
   \end{aligned}
   $$ {#eq-information-alice-bit}
 

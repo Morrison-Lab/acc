@@ -9,8 +9,10 @@ over the [private-coin protocols](#def-private-coin-protocol)
 whose output is always right:
 
 $$
-\mathrm{IC}_\mu(f) = \inf \set{\mathrm{IC}_\mu(\pi) :
-\pi(x, y) = f(x, y) \text{ for all } x \text{ and } y}
+\begin{aligned}
+&\mathrm{IC}_\mu(f) = \inf_\pi \mathrm{IC}_\mu(\pi), \\
+&\quad \text{where } \pi(x, y) = f(x, y) \text{ for all } x \text{ and } y
+\end{aligned}
 $$ {#eq-information-complexity}
 
 [adapted from @braverman2014information, section 6.2].
