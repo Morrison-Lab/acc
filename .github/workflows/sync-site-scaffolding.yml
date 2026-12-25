@@ -21,6 +21,7 @@ jobs:
       dest-files: |
         anchor-index.py=anchor-index.py
         cross-site-xrefs.lua=cross-site-xrefs.lua
+        fit-slide-math.html=fit-slide-math.html
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

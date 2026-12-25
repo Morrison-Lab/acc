@@ -268,6 +268,9 @@ format:
     search: false # decks duplicate the HTML pages; without this key search.json lists the *-slides.html decks (checked with Quarto 1.10.19), so the site search would index more than the HTML format
     theme: [simple, styles-reveal.scss]
     include-in-header: qwt-reveal-toggle.html
+    include-after-body:
+      # Shrinks a displayed formula that is wider than its slide.
+      - fit-slide-math.html
     slide-number: true
     chalkboard: false
     preview-links: auto

@@ -15,6 +15,13 @@
       "commit": "714fa956ba47d78513e867144c08ed8f6f88ad4c",
       "sha256": "3db92a365b10807a1aaf88a6e07ebac28283002addd9a1d5801e7e410d2e9cdd",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/714fa956ba47d78513e867144c08ed8f6f88ad4c/cross-site-xrefs.lua"
+    },
+    {
+      "path": "fit-slide-math.html",
+      "source_path": "fit-slide-math.html",
+      "commit": "83a0ac020f0bbbc77da838f81c9dff515d241c17",
+      "sha256": "7f64c038903f2e5b8fac6f9ef73900e368bde73d34f2119844e60ccc9984dcd5",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/83a0ac020f0bbbc77da838f81c9dff515d241c17/fit-slide-math.html"
     }
   ]
 }
