@@ -7,7 +7,8 @@ so it writes $n$ symbols for an input of length $n$.
 A second machine keeps three numbers in binary instead, each at most $n$:
 
 - the input length $n$;
-- a position $i$, which goes from $1$ to $n$;
+- a position $i$,
+  which goes from $1$ to $n$;
 - a counter that the machine uses to walk to a position.
 
 For each $i$,

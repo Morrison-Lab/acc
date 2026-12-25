@@ -4,7 +4,8 @@
 A [Turing machine](models-of-computation.qmd#def-turing-machine) with two tapes (input and output)
 [decides](models-of-computation.qmd#def-tm-computes) whether its input holds an odd number of $1$s:
 
-1. Move both heads right, off $\triangleright$, and go to the state *even*.
+1. Move both heads right, off $\triangleright$,
+   and go to the state *even*.
 2. Read the input from left to right,
    and switch between the states *even* and *odd* at each $1$.
 3. At the first blank, write $0$ in the state *even* or $1$ in the state *odd*,

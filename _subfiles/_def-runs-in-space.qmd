@@ -3,7 +3,8 @@
 
 Let $S$ be a function from the nonnegative integers to the nonnegative integers.
 Let $M$ be a [Turing machine](models-of-computation.qmd#def-turing-machine) that meets the conditions of @def-space-used:
-it [halts](models-of-computation.qmd#def-turing-machine) on every input, and its input head stops at the first blank after the input.
+it [halts](models-of-computation.qmd#def-turing-machine) on every input,
+and its input head stops at the first blank after the input.
 $M$ **runs in space** $S(n)$
 if the [space](#def-space-used) it uses on each input is at most $S$ of the input's length:
 

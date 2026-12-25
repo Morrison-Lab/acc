@@ -2,7 +2,8 @@
 #### Time $T$ gives space $T$, and space $S$ takes time at most exponential in $S$
 
 Let $T$ and $S$ be functions from the nonnegative integers to the nonnegative real numbers,
-and let $S$ be at least logarithmic, meaning that $S(n) \ge \log_2 n$ for every positive integer $n$.
+and let $S$ be at least logarithmic,
+meaning that $S(n) \ge \log_2 n$ for every positive integer $n$.
 A [time complexity class](computability.qmd#def-dtime) lies in the [space complexity class](#def-dspace) with the same bound,
 and a space complexity class lies in a union of time complexity classes with exponential bounds:
 
@@ -25,9 +26,11 @@ and [run in time](p-and-np.qmd#def-runs-in-time) $T'(n) = \asymub{T(n)}$.
 so change $M$ as follows.
 Add one work tape.
 When the input head of $M$ would move right from that first blank,
-leave it there and move the new tape's head right instead.
+leave it there
+and move the new tape's head right instead.
 That head then records how far into the blanks the input head of $M$ would be,
-and the input head moves again only after the new head is back on its leftmost cell.
+and the input head moves again
+only after the new head is back on its leftmost cell.
 The new machine takes the same number of steps as $M$.
 
 A head visits at most one new cell in each step,

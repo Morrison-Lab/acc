@@ -14,7 +14,8 @@ $$ {#eq-path-log-squared-space}
 
 ::: {.proof}
 Let $G$ be a graph with $m$ vertices, directed or undirected.
-A *walk* from $u$ to $v$ is a sequence of vertices that starts at $u$ and ends at $v$,
+A *walk* from $u$ to $v$ is a sequence of vertices that starts at $u$
+and ends at $v$,
 in which an edge leads from each vertex to the next.
 It may visit a vertex more than once.
 [PATH](p-and-np.qmd#def-path) asks whether $G$ has a walk from $s$ to $t$,

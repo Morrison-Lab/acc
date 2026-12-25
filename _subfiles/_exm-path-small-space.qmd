@@ -57,7 +57,8 @@ Breadth-first search handles each of the 7 vertices at most once,
 but it keeps a mark for every vertex it has reached.
 The recursion never has more than `r search_seven$active` calls active,
 and it makes `r search_seven$calls` calls to find that vertex 7 cannot be reached,
-since it forgets the answer to each call and computes it again.
+since it forgets the answer to each call
+and computes it again.
 
 On a graph this small the recursion saves no memory:
 one mark for each vertex takes 7 cells,

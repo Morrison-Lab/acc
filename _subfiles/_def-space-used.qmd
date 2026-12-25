@@ -11,7 +11,8 @@ $$
 \mathrm{space}_M(x) \eqdef \sum_{j = 2}^{k} \paren{\text{number of cells of tape } j \text{ that head } j \text{ visits on input } x},
 $$ {#eq-space-used}
 
-where $k$ is the number of tapes, and tape 1 is the input tape
+where $k$ is the number of tapes,
+and tape 1 is the input tape
 [adapted from @arora2009computational, chapter 4].
 
 :::
