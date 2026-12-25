@@ -36,7 +36,7 @@ but [a problem that exponential time solves and only exponentially large circuit
 
 {{< slidebreak >}}
 
-{{< include acc/_subfiles/_thm-short-seed-distinguished.qmd >}}
+{{< include acc/_subfiles/_prp-short-seed-distinguished.qmd >}}
 
 {{< slidebreak >}}
 

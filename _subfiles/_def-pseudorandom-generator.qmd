@@ -12,7 +12,8 @@ with the following properties for every positive integer $\ell$:
   [computes](models-of-computation.qmd#def-tm-computes) $G(z)$ from each $z \in \set{0, 1}^\ell$
   in $\asymub{2^\ell}$ steps.
 
-The constants $3$ and $1/10$ are a convention
+The time bound is the one in the source,
+and the constants $3$ and $1/10$ are a convention
 [adapted from @arora2009computational, section 20.1].
 <!-- def-prose-ok: the properties are conditions on G, and def-pseudorandom-distribution has the formula -->
 

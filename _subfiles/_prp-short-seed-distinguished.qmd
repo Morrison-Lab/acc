@@ -1,4 +1,4 @@
-:::{#thm-short-seed-distinguished}
+:::{#prp-short-seed-distinguished}
 #### An exponentially large circuit can tell a stretched seed from coins
 
 Let $\ell$ be a positive integer,
