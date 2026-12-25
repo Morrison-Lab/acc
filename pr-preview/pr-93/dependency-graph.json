@@ -102,6 +102,159 @@
    "external": false
   },
   {
+   "id": "acc/communication-complexity#def-communication-complexity",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-communication-complexity",
+   "kind": "def",
+   "title": "Communication complexity",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-communication-protocol",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-communication-protocol",
+   "kind": "def",
+   "title": "Communication protocol",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-equality-function",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-equality-function",
+   "kind": "def",
+   "title": "Equality function",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-fooling-set",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-fooling-set",
+   "kind": "def",
+   "title": "Fooling set",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-monochromatic-rectangle",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-monochromatic-rectangle",
+   "kind": "def",
+   "title": "Monochromatic rectangle",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-protocol-computes",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-protocol-computes",
+   "kind": "def",
+   "title": "Computing a function by a protocol",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-protocol-cost",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-protocol-cost",
+   "kind": "def",
+   "title": "Protocol cost",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-public-coin-error",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-public-coin-error",
+   "kind": "def",
+   "title": "Computing a function with bounded error",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-public-coin-protocol",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-public-coin-protocol",
+   "kind": "def",
+   "title": "Public-coin protocol",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-rectangle",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-rectangle",
+   "kind": "def",
+   "title": "Rectangle",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-transcript",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-transcript",
+   "kind": "def",
+   "title": "Transcript",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-communication-upper-bound",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-communication-upper-bound",
+   "kind": "thm",
+   "title": "The communication complexity of a function is at most one plus the length of each input",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-distinct-count-memory",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-distinct-count-memory",
+   "kind": "thm",
+   "title": "Counting distinct items exactly in one pass requires at least one bit of memory for every two items",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-equality-communication",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-equality-communication",
+   "kind": "thm",
+   "title": "The communication complexity of equality is one plus the length of each input",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-equality-public-coin",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-equality-public-coin",
+   "kind": "thm",
+   "title": "Shared random bits reduce the cost of equality to a number that does not depend on the length of the inputs",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-fooling-set",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-fooling-set",
+   "kind": "thm",
+   "title": "The communication complexity is at least the logarithm of one plus the size of a fooling set",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-protocol-rectangles",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-protocol-rectangles",
+   "kind": "thm",
+   "title": "The input pairs with the same transcript are a monochromatic rectangle",
+   "external": false
+  },
+  {
    "id": "acc/computability#def-decidable",
    "site": "acc",
    "page": "computability",
@@ -171,6 +324,96 @@
    "div": "thm-uc-undecidable",
    "kind": "thm",
    "title": "The diagonal problem is undecidable",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#cor-communication-copies",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "cor-communication-copies",
+   "kind": "cor",
+   "title": "The number of bits sent for the k-fold version is at least k times the information complexity",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-external-information-cost",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-external-information-cost",
+   "kind": "def",
+   "title": "External information cost",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-information-complexity",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-information-complexity",
+   "kind": "def",
+   "title": "Information complexity",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-internal-information-cost",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-internal-information-cost",
+   "kind": "def",
+   "title": "Internal information cost",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-k-fold-version",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-k-fold-version",
+   "kind": "def",
+   "title": "The k-fold version of a function",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-private-coin-protocol",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-private-coin-protocol",
+   "kind": "def",
+   "title": "Private-coin protocol",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#lem-sender-learns-nothing",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "lem-sender-learns-nothing",
+   "kind": "lem",
+   "title": "Given the sender's input and the earlier bits, each bit is independent of the receiver's input",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#thm-external-information-communication",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "thm-external-information-communication",
+   "kind": "thm",
+   "title": "The external information cost is at most the number of bits sent",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#thm-information-copies",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "thm-information-copies",
+   "kind": "thm",
+   "title": "The information complexity of the k-fold version is k times the information complexity",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#thm-internal-external-information",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "thm-internal-external-information",
+   "kind": "thm",
+   "title": "The internal information cost is at most the external information cost",
    "external": false
   },
   {
@@ -696,6 +939,186 @@
    "external": false
   },
   {
+   "id": "acc/space-complexity#cor-l-p-pspace",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "cor-l-p-pspace",
+   "kind": "cor",
+   "title": "L is contained in P, and P in PSPACE",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#def-class-l",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "def-class-l",
+   "kind": "def",
+   "title": "The class L",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#def-class-pspace",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "def-class-pspace",
+   "kind": "def",
+   "title": "The class PSPACE",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#def-configuration",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "def-configuration",
+   "kind": "def",
+   "title": "Configuration",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#def-dspace",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "def-dspace",
+   "kind": "def",
+   "title": "Space complexity class",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#def-runs-in-space",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "def-runs-in-space",
+   "kind": "def",
+   "title": "Runs in space $S(n)$",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#def-space-used",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "def-space-used",
+   "kind": "def",
+   "title": "Space used by a Turing machine",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#thm-np-in-pspace",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "thm-np-in-pspace",
+   "kind": "thm",
+   "title": "NP is contained in PSPACE",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#thm-path-log-squared-space",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "thm-path-log-squared-space",
+   "kind": "thm",
+   "title": "Savitch's algorithm: PATH is in squared logarithmic space",
+   "external": false
+  },
+  {
+   "id": "acc/space-complexity#thm-time-vs-space",
+   "site": "acc",
+   "page": "space-complexity",
+   "div": "thm-time-vs-space",
+   "kind": "thm",
+   "title": "Time $T$ gives space $T$, and space $S$ takes time at most exponential in $S$",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-count-min",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-count-min",
+   "kind": "def",
+   "title": "The Count-Min sketch",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-distinct-count",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-distinct-count",
+   "kind": "def",
+   "title": "Number of distinct items",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-kmv",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-kmv",
+   "kind": "def",
+   "title": "The k-minimum-values sketch",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-random-line-hash",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-random-line-hash",
+   "kind": "def",
+   "title": "Random line hash function",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-stream",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-stream",
+   "kind": "def",
+   "title": "Stream",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-streaming-algorithm",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-streaming-algorithm",
+   "kind": "def",
+   "title": "One-pass streaming algorithm",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#lem-random-line-hash",
+   "site": "acc",
+   "page": "streaming",
+   "div": "lem-random-line-hash",
+   "kind": "lem",
+   "title": "A random line modulo a prime is equally likely to give each pair of different values",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#thm-count-min",
+   "site": "acc",
+   "page": "streaming",
+   "div": "thm-count-min",
+   "kind": "thm",
+   "title": "Count-Min estimates are never too small and rarely much too large",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#thm-exact-distinct",
+   "site": "acc",
+   "page": "streaming",
+   "div": "thm-exact-distinct",
+   "kind": "thm",
+   "title": "Exact counting needs one bit for each possible item",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#thm-kmv",
+   "site": "acc",
+   "page": "streaming",
+   "div": "thm-kmv",
+   "kind": "thm",
+   "title": "The k-minimum-values estimate is probably close to the number of distinct items",
+   "external": false
+  },
+  {
    "id": "lads/linear-algebra-least-squares#def-lu",
    "site": "lads",
    "page": "linear-algebra-least-squares",
@@ -816,6 +1239,122 @@
    "acc/circuits#def-circuit-computes"
   ],
   [
+   "acc/communication-complexity#def-communication-complexity",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-communication-complexity",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#def-communication-complexity",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#def-monochromatic-rectangle",
+   "acc/communication-complexity#def-rectangle"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-computes",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-cost",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-cost",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-error",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-error",
+   "acc/communication-complexity#def-public-coin-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-protocol",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-protocol",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#def-transcript",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-communication-upper-bound",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-public-coin-error"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-public-coin-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-fooling-set"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-monochromatic-rectangle"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
    "acc/computability#def-decidable",
    "acc/models-of-computation#def-tm-computes"
   ],
@@ -894,6 +1433,78 @@
   [
    "acc/computability#thm-uc-undecidable",
    "acc/computability#def-diagonal-problem"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#def-information-complexity"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#def-k-fold-version"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-external-information-cost",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/information-complexity#def-external-information-cost",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-information-complexity",
+   "acc/information-complexity#def-internal-information-cost"
+  ],
+  [
+   "acc/information-complexity#def-information-complexity",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-internal-information-cost",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/information-complexity#def-internal-information-cost",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-private-coin-protocol",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/information-complexity#lem-sender-learns-nothing",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
+   "acc/information-complexity#def-external-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
+   "acc/information-complexity#def-information-complexity"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
+   "acc/information-complexity#def-k-fold-version"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#def-external-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#def-internal-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#def-private-coin-protocol"
   ],
   [
    "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
@@ -1358,6 +1969,186 @@
   [
    "acc/reductions#thm-reduction-transitive",
    "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/space-complexity#cor-l-p-pspace",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/space-complexity#cor-l-p-pspace",
+   "acc/space-complexity#def-class-l"
+  ],
+  [
+   "acc/space-complexity#cor-l-p-pspace",
+   "acc/space-complexity#def-class-pspace"
+  ],
+  [
+   "acc/space-complexity#def-class-l",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/space-complexity#def-class-l",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#def-class-l",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/space-complexity#def-class-l",
+   "acc/space-complexity#def-space-used"
+  ],
+  [
+   "acc/space-complexity#def-class-pspace",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/space-complexity#def-class-pspace",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#def-class-pspace",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/space-complexity#def-class-pspace",
+   "acc/space-complexity#def-space-used"
+  ],
+  [
+   "acc/space-complexity#def-configuration",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#def-dspace",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/space-complexity#def-dspace",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#def-dspace",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/space-complexity#def-dspace",
+   "acc/space-complexity#def-runs-in-space"
+  ],
+  [
+   "acc/space-complexity#def-runs-in-space",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#def-runs-in-space",
+   "acc/space-complexity#def-space-used"
+  ],
+  [
+   "acc/space-complexity#def-space-used",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#thm-np-in-pspace",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/space-complexity#thm-np-in-pspace",
+   "acc/space-complexity#def-class-pspace"
+  ],
+  [
+   "acc/space-complexity#thm-path-log-squared-space",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/space-complexity#thm-path-log-squared-space",
+   "acc/p-and-np#def-path"
+  ],
+  [
+   "acc/space-complexity#thm-path-log-squared-space",
+   "acc/space-complexity#def-space-used"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/computability#def-dtime"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/space-complexity#def-dspace"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#def-distinct-count",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-kmv",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#def-kmv",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-kmv",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#def-streaming-algorithm",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#lem-random-line-hash",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-count-min"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-kmv"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-stream"
   ]
  ],
  "cycles": [],
