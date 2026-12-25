@@ -9,7 +9,8 @@ the $201$ bits $U_{200} \, f(U_{200})$ are $(2^{20} - 1, 2^{-20})$-[pseudorandom
 So a [Boolean circuit](circuits.qmd#def-boolean-circuit) needs a [size](circuits.qmd#def-circuit-size) of about a million
 before its gap on them can reach about one in a million.
 
-The theorem says nothing when $H$ is small.
+The theorem says nothing
+when $H$ is small.
 For the function in @exm-xor-hardness, it covers only the [circuits](circuits.qmd#def-boolean-circuit) of size at most $2$.
 No circuit that small has three inputs.
 
