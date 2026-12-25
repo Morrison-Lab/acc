@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 20:23:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:58:44 (PST)</p>
 </section><section class="slide level2"><p>Some algorithms toss coins, and accept a small chance of a wrong answer in return for a simpler or faster method. A <a href="#/def-probabilistic-turing-machine">probabilistic Turing machine</a> models such an algorithm, and <a href="#/def-class-bpp">BPP</a> is the class of problems that these machines <a href="#/def-bounded-error">decide with bounded error</a> in <a href="#/def-probabilistic-running-time">polynomial time</a>. The bound on the error is a matter of choice: <a href="#/thm-bpp-error-reduction">running the machine many times and taking a majority vote</a> makes the error as small as we like. As of 2009, <a href="#/rem-bpp-vs-p">no one knew</a> whether coins let polynomial-time algorithms solve more problems, but every problem in BPP has <a href="./circuits.html#def-p-poly">circuits of polynomial size</a>.</p>
 </section><section><section id="sec-probabilistic-machines" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Algorithms that toss coins</h1>
@@ -647,8 +647,11 @@ M_k(x) = {\mathbb{1}\mathopen{}\left(\text{more than } \frac{k}{2} \text{ of the
 <span id="cb2-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
 <span id="cb2-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb2-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
-<span id="cb2-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"number of runs k"</span>, <span class="at">y =</span> <span class="st">"probability of a wrong output"</span>) <span class="sc">+</span></span>
-<span id="cb2-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"number of runs k"</span>,</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"probability of a wrong output"</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-majority-vote" class="quarto-float quarto-figure quarto-figure-center" alt="On a logarithmic vertical axis, the points start at one third for k = 1 and fall along a nearly straight path to below two hundred-thousandths at k = 151. A dashed straight line, the bound, starts near 1 and stays above every point.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-majority-vote-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
