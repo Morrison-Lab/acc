@@ -4,6 +4,7 @@ Avi
 Barak
 Boaz
 CLI
+disjointness
 DOCX
 Motwani
 Omer
@@ -49,6 +50,8 @@ Strassen
 Strassen's
 qmd
 subfiles
+PSPACE
+Savitch's
 BPP
 coRP
 Freivalds
@@ -59,3 +62,5 @@ derandomization
 derandomizes
 pseudorandom
 Pseudorandom
+HyperLogLog
+MJRTY

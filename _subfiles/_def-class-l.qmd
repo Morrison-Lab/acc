@@ -1,0 +1,14 @@
+:::{#def-class-l}
+#### The class L
+
+**L** is the set of [decision problems](p-and-np.qmd#def-decision-problem)
+that some [Turing machine](models-of-computation.qmd#def-turing-machine) [decides](models-of-computation.qmd#def-tm-computes)
+in logarithmic [space](#def-space-used):
+
+$$
+\mathrm{L} \eqdef \mathrm{DSPACE}\paren{\log_2 (n + 1)}
+$$ {#eq-class-l}
+
+[adapted from @arora2009computational, chapter 4].
+
+:::

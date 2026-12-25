@@ -1,0 +1,20 @@
+:::{#exm-distinct-count}
+#### A stream of five items with three distinct ones
+
+In the [stream](#def-stream) $7, 3, 7, 7, 5$, the items that occur are $3$, $5$, and $7$.
+So the [number of distinct items](#def-distinct-count) is
+
+$$
+D(7, 3, 7, 7, 5) = \card{\set{3, 5, 7}} = 3.
+$$ {#eq-distinct-count-example}
+
+If $3$ arrives next,
+the number stays $3$.
+If $4$ arrives next,
+it becomes $4$.
+An algorithm must be able to tell these two cases apart,
+so its memory must record in some way which items have already occurred.
+
+<!-- no-figure: the example counts the elements of a set of three numbers -->
+
+:::

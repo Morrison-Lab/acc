@@ -1,0 +1,21 @@
+:::{#def-k-fold-version}
+#### The k-fold version of a function
+
+Let $k$ be a positive integer,
+let $f$ be a [function](@mcs:def-function) of Alice's input and Bob's input,
+and let $\mu$ be a distribution of the input pair.
+The **$k$-fold version** of $f$ applies $f$ to $k$ separate input pairs:
+
+$$
+\begin{aligned}
+&f^k\paren{(x_1, \dots, x_k), (y_1, \dots, y_k)} \\
+&\quad = \paren{f(x_1, y_1), \dots, f(x_k, y_k)}
+\end{aligned}
+$$ {#eq-k-fold-version}
+
+[adapted from @braverman2014information, section 3.2].
+The distribution $\mu^k$ draws the $k$ pairs $(x_j, y_j)$ independently,
+each from $\mu$.
+<!-- no-graph: the inputs are lists -->
+
+:::

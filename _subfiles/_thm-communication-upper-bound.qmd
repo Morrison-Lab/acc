@@ -1,0 +1,23 @@
+:::{#thm-communication-upper-bound}
+#### The communication complexity of a function is at most one plus the length of each input
+
+Let $n$ be a positive integer.
+Every function $f$ from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$
+has [communication complexity](#def-communication-complexity)
+
+$$
+D(f) \le n + 1
+$$ {#eq-communication-upper-bound}
+
+[@arora2009computational, section 13.1].
+
+:::
+
+::: {.proof}
+Alice sends the $n$ bits of $x$.
+Bob now knows both inputs,
+so he computes $f(x, y)$ and sends it.
+The output is the last bit sent.
+This [protocol](#def-communication-protocol) sends $n + 1$ bits on every input.
+
+:::

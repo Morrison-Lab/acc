@@ -1,0 +1,13 @@
+:::{#exm-equality-fooling-set}
+#### The diagonal is a fooling set for equality
+<!-- no-figure: the pairs are named by a rule, and the text links the table that shows them -->
+
+Let $S$ be the set of the eight pairs $(x, x)$ with $x \in \set{0, 1}^3$,
+the diagonal of @fig-equality-matrix.
+The [equality function](#def-equality-function) $\mathrm{EQ}_3$ is $1$ on each of them.
+Swapping the second inputs of two different pairs $(x, x)$ and $(x', x')$
+gives $(x, x')$ and $(x', x)$,
+where $\mathrm{EQ}_3$ is $0$.
+So $S$ is a [fooling set](#def-fooling-set) for $\mathrm{EQ}_3$ with value $1$.
+
+:::

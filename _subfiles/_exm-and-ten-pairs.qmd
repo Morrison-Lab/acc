@@ -1,0 +1,41 @@
+:::{#exm-and-ten-pairs}
+#### Ten pairs of bits cost less than ten times one pair
+<!-- no-figure: a count of bits in two steps -->
+
+One AND of two bits has [communication complexity](communication-complexity.qmd#def-communication-complexity) $2$,
+since its value can depend on either bit,
+so both parties must send something.
+Now let $f$ be the AND,
+and let Alice and Bob compute its [10-fold version](#def-k-fold-version).
+
+1. Alice sends the number $w$ of $1$s in her ten bits.
+   There are $11$ possible values,
+    so $4$ bits are enough.
+2. She sends which of the $\binom{10}{w}$ strings with $w$ ones she holds.
+3. Bob sends his bits at the $w$ positions where she holds a $1$.
+   The answers at the other positions are $0$,
+    so they need no bits.
+
+@tbl-and-ten-pairs counts the bits of steps 2 and 3.
+
+| $w$ | Strings with $w$ ones | Bits in step 2 | Bits in step 3 | Steps 2 and 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| $0$ | $1$ | $0$ | $0$ | $0$ |
+| $1$ | $10$ | $4$ | $1$ | $5$ |
+| $2$ | $45$ | $6$ | $2$ | $8$ |
+| $3$ | $120$ | $7$ | $3$ | $10$ |
+| $4$ | $210$ | $8$ | $4$ | $12$ |
+| $5$ | $252$ | $8$ | $5$ | $13$ |
+| $6$ | $210$ | $8$ | $6$ | $14$ |
+| $7$ | $120$ | $7$ | $7$ | $14$ |
+| $8$ | $45$ | $6$ | $8$ | $14$ |
+| $9$ | $10$ | $4$ | $9$ | $13$ |
+| $10$ | $1$ | $0$ | $10$ | $10$ |
+
+: The bits sent after the count, for each number of ones that Alice may hold. {#tbl-and-ten-pairs}
+
+The largest total is $4 + 14 = 18$ bits,
+which is less than $10 \cd 2 = 20$.
+So the number of bits for many problems can be smaller than the sum over the problems.
+
+:::

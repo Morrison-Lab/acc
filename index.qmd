@@ -48,6 +48,10 @@ The pages written so far are:
   [circuits](circuits.qmd#def-boolean-circuit) of AND, OR, and NOT gates,
   [the class P/poly](circuits.qmd#def-p-poly) of problems with polynomial-size circuits,
   and why some functions need large circuits
+- [Space complexity](space-complexity.qmd): <!-- check-title-references: allow -->
+  the [memory](space-complexity.qmd#def-space-used) that a computation uses,
+  how it limits [running time](p-and-np.qmd#def-running-time) and is limited by it,
+  and the classes [L](space-complexity.qmd#def-class-l) and [PSPACE](space-complexity.qmd#def-class-pspace) <!-- check-serial-comma: allow -->
 - [Randomized computation](randomized-computation.qmd): <!-- check-title-references: allow -->
   [algorithms that toss coins](randomized-computation.qmd#def-probabilistic-turing-machine)
   and may give a wrong answer,
@@ -57,15 +61,22 @@ The pages written so far are:
   strings that [no small circuit can tell from coin tosses](pseudorandom-generators.qmd#def-pseudorandom-distribution),
   how they would [replace the coins of an algorithm](pseudorandom-generators.qmd#thm-generator-derandomizes),
   and how hard functions give them
+- [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
+  what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
+  why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,
+  and [a random algorithm](streaming.qmd#def-kmv) that estimates it with little
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,
   and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
-
-The planned topics still to come are:
-
-- space complexity
-- communication and information complexity
+- [Communication complexity](communication-complexity.qmd): <!-- check-title-references: allow -->
+  the number of bits that two parties must send each other
+  to compute a function of both their inputs,
+  why testing two inputs for [equality](communication-complexity.qmd#def-equality-function) costs so many,
+  and what that says about the memory of an algorithm that reads its data once
+- [Information complexity](information-complexity.qmd): <!-- check-title-references: allow -->
+  how much two parties must learn about each other's inputs to compute a function of both,
+  and why this amount adds up exactly over [many input pairs](information-complexity.qmd#def-k-fold-version)
 
 Information theory has its own library,
 [*Information Theory for Data Science*](https://morrison-lab.github.io/itds/).

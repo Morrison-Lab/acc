@@ -1,0 +1,23 @@
+:::{#def-communication-protocol}
+#### Communication protocol
+
+Let $n$ be a positive integer.
+Alice and Bob are two parties.
+A **communication protocol** is a set of rules by which they compute an output
+from an input $x \in \set{0, 1}^n$ that only Alice sees
+and an input $y \in \set{0, 1}^n$ that only Bob sees.
+They send bits one at a time,
+and both see every bit sent.
+The rules fix the following for each [string](@mcs:def-string) of bits that may have been sent so far:
+
+- whether the protocol stops,
+  and, if it stops, its output,
+  which is $0$ or $1$;
+- if it does not stop, which party sends the next bit,
+  and that bit as a [function](@mcs:def-function) of the sender's own input.
+
+Every run of the protocol stops
+[adapted from @arora2009computational, section 13.1].
+<!-- def-prose-ok: a protocol is a set of rules, and has no formula -->
+
+:::

@@ -1,0 +1,73 @@
+:::{#thm-internal-external-information}
+#### The internal information cost is at most the external information cost
+
+For every [private-coin protocol](#def-private-coin-protocol) $\pi$
+and every distribution $\mu$ of the input pair,
+the [internal information cost](#def-internal-information-cost)
+is at most the [external information cost](#def-external-information-cost):
+
+$$
+\mathrm{IC}_\mu(\pi) \le \mathrm{IC}^{\mathrm{ext}}_\mu(\pi).
+$$ {#eq-internal-external-information}
+
+The proof is adapted from @braverman2014information [section 3.2].
+
+:::
+
+::: {.proof}
+Let $c$ be the largest number of bits that $\pi$ sends.
+Add the bit $0$ to the end of each [transcript](communication-complexity.qmd#def-transcript) as often as needed to make its length $c$.
+No transcript is the beginning of a longer one,
+so different transcripts stay different,
+and no information cost changes.
+Let $\Pi_i$ be bit $i$ of the longer transcript,
+and let $\Pi_{<i}$ be the bits before it.
+By the [chain rule](@itds:thm-mutual-information-chain-rule) theorem for mutual information,
+used once for each bit,
+
+$$
+\begin{aligned}
+\mutinfof{X, Y}{\Pi}
+&= \sumto{i}{c} \cmutinfof{X, Y}{\Pi_i}{\Pi_{<i}}, \\
+\cmutinfof{X}{\Pi}{Y}
+&= \sumto{i}{c} \cmutinfof{X}{\Pi_i}{Y, \Pi_{<i}}, \\
+\cmutinfof{Y}{\Pi}{X}
+&= \sumto{i}{c} \cmutinfof{Y}{\Pi_i}{X, \Pi_{<i}}.
+\end{aligned}
+$$ {#eq-information-by-bits}
+
+The chain rule and the inequalities for mutual information also hold given another variable or an event:
+apply them to the conditional distribution for each value,
+and average.
+So it is enough to compare the terms for one $i$ and one value $h$ of $\Pi_{<i}$,
+and then to average over $h$ and add over $i$.
+Let $E$ be the event $\Pi_{<i} = h$.
+We show that
+
+$$
+\begin{aligned}
+&\cmutinfof{X}{\Pi_i}{Y, E} + \cmutinfof{Y}{\Pi_i}{X, E} \\
+&\quad \le \cmutinfof{X, Y}{\Pi_i}{E}.
+\end{aligned}
+$$ {#eq-information-one-bit}
+
+- If the [protocol](#def-private-coin-protocol) has stopped,
+  then $\Pi_i$ is an added $0$,
+  and all three terms are $0$.
+- If Alice sends $\Pi_i$,
+  then the second term is $0$ by @lem-sender-learns-nothing.
+  The chain rule splits the right side,
+  and [mutual information is at least zero](@itds:thm-mutual-information-nonnegative):
+
+  $$
+  \begin{aligned}
+  &\cmutinfof{X, Y}{\Pi_i}{E} \\
+  &\quad = \cmutinfof{Y}{\Pi_i}{E} + \cmutinfof{X}{\Pi_i}{Y, E} \\
+  &\quad \ge \cmutinfof{X}{\Pi_i}{Y, E}.
+  \end{aligned}
+  $$ {#eq-information-alice-bit}
+
+- If Bob sends $\Pi_i$,
+  the same argument holds with the parties exchanged.
+
+:::

@@ -1,0 +1,18 @@
+:::{#def-monochromatic-rectangle}
+#### Monochromatic rectangle
+
+Let $n$ be a positive integer,
+and let $f$ be a [function](@mcs:def-function) from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$.
+A [rectangle](#def-rectangle) $A \times B$ is **monochromatic** for $f$
+if $f$ takes the same value on all of its pairs:
+
+$$
+\begin{aligned}
+&f(x, y) = f(x', y') \\
+&\quad \text{for all } (x, y), (x', y') \in A \times B
+\end{aligned}
+$$ {#eq-monochromatic-rectangle}
+
+[@arora2009computational, section 13.2].
+
+:::

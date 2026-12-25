@@ -1,0 +1,32 @@
+:::{#cor-communication-copies}
+#### The number of bits sent for the k-fold version is at least k times the information complexity
+
+Let $\pi$ be a [private-coin protocol](#def-private-coin-protocol)
+whose output is always the value of the [$k$-fold version](#def-k-fold-version) of $f$,
+and let $c$ be the largest number of bits that it sends.
+For every distribution $\mu$ of one input pair,
+the [information complexity](#def-information-complexity) of $f$ gives the bound
+
+$$
+c \ge k \, \mathrm{IC}_\mu(f)
+$$ {#eq-communication-copies}
+
+[adapted from @braverman2014information, section 3.2].
+
+:::
+
+::: {.proof}
+By @thm-external-information-communication, @thm-internal-external-information,
+@def-information-complexity, and @thm-information-copies, in that order,
+
+$$
+\begin{aligned}
+c
+&\ge \mathrm{IC}^{\mathrm{ext}}_{\mu^k}(\pi) \\
+&\ge \mathrm{IC}_{\mu^k}(\pi) \\
+&\ge \mathrm{IC}_{\mu^k}(f^k) \\
+&= k \, \mathrm{IC}_\mu(f).
+\end{aligned}
+$$ {#eq-communication-copies-proof}
+
+:::

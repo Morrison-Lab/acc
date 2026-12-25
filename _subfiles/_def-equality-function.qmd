@@ -1,0 +1,18 @@
+:::{#def-equality-function}
+#### Equality function
+
+Let $n$ be a positive integer.
+The **equality function** $\mathrm{EQ}_n$ is the [function](@mcs:def-function)
+that tests whether two inputs of $n$ bits are the same:
+
+$$
+\mathrm{EQ}_n(x, y) =
+\begin{cases}
+1 &\text{if } x = y, \\
+0 &\text{if } x \ne y
+\end{cases}
+$$ {#eq-equality-function}
+
+[@arora2009computational, section 13.2].
+
+:::

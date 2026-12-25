@@ -1,0 +1,55 @@
+:::{#thm-exact-distinct}
+#### Exact counting needs one bit for each possible item
+
+A deterministic [one-pass streaming algorithm](#def-streaming-algorithm)
+that outputs the [number of distinct items](#def-distinct-count) of every [stream](#def-stream) of items from $\universe$
+has at least one bit of memory for each element of $\universe$:
+
+$$
+s \ge \card{\universe}.
+$$ {#eq-exact-distinct}
+
+Some such algorithm has exactly $\card{\universe}$ bits.
+Proposition 3.7 of @alon1999space gives a lower bound of the same order
+that also covers estimates within 10%.
+
+:::
+
+::: {.proof}
+*Lower bound.*
+For each set $A \subseteq \universe$,
+let $q(A) \in \set{0, 1}^s$ be the algorithm's memory
+after it reads the elements of $A$, once each, in some fixed order.
+
+Suppose that $s < \card{\universe}$.
+There are $2^{\card{\universe}}$ sets $A$ and only $2^s$ memory states,
+so by the [pigeonhole principle](@mcs:thm-pigeonhole)
+two different sets $A$ and $B$ have $q(A) = q(B)$.
+The algorithm gives the same output after both,
+so $A$ and $B$ have the same number of elements.
+They are different sets,
+so some item $z$ is in $A$
+but not in $B$.
+
+Now let $z$ arrive next.
+The memory was the same after both [streams](#def-stream),
+so by @eq-stream-update it is the same after $z$ too,
+and so is the output.
+But the correct outputs differ:
+
+$$
+\card{A \cup \set{z}} = \card{A}
+\quad \text{and} \quad
+\card{B \cup \set{z}} = \card{B} + 1 = \card{A} + 1.
+$$ {#eq-fooling-item}
+
+So the algorithm is wrong on at least one of the two streams, a contradiction.
+The argument uses only streams of length at most $\card{\universe} + 1$.
+
+*Upper bound.*
+Keep one bit for each element of $\universe$, starting at $0$.
+When an item arrives,
+set its bit to $1$.
+At the end, output the number of bits that are $1$.
+
+:::

@@ -1,0 +1,19 @@
+:::{#def-protocol-computes}
+#### Computing a function by a protocol
+
+Let $n$ be a positive integer,
+let $f$ be a [function](@mcs:def-function) from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$,
+and let $\pi(x, y)$ denote the output of the [protocol](#def-communication-protocol) $\pi$
+on the input pair $(x, y)$.
+The protocol $\pi$ **computes** $f$ if
+
+$$
+\pi(x, y) = f(x, y)
+\quad \text{for all } x, y \in \set{0, 1}^n
+$$ {#eq-protocol-computes}
+
+[@arora2009computational, section 13.1].
+<!-- no-graph: exm-parity-rectangles and exm-equality-matrix on this page draw such functions as tables -->
+<!-- local-definition-ok: a protocol computes a function of two inputs held by two parties, while def-tm-computes and def-circuit-computes are about one machine or circuit -->
+
+:::

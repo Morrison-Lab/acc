@@ -1,0 +1,12 @@
+:::{#exm-class-l}
+#### Recognizing palindromes is in L
+
+By @exm-dspace-palindromes,
+the problem of recognizing palindromes is in $\mathrm{DSPACE}\paren{\log_2 (n + 1)}$,
+which is [L](#def-class-l).
+The copying machine does not prove that,
+because the [space](#def-space-used) it uses grows in proportion to $n$.
+
+<!-- no-figure: the example places a problem in a complexity class, which has no quantity to plot -->
+
+:::

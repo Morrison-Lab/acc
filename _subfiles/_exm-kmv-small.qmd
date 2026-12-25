@@ -1,0 +1,26 @@
+:::{#exm-kmv-small}
+#### The sketch of a stream of five items
+
+Let $p = 11$, and suppose that the random choice gives $h(x) = (3 x + 4) \bmod 11$.
+On the [stream](#def-stream) $7, 3, 7, 7, 5$,
+the [k-minimum-values sketch](#def-kmv) with $k = 2$ holds the values in @tbl-kmv-small.
+
+| item | hash value | values held after the item |
+|:---:|:---:|:---|
+| 7 | 3 | 3 |
+| 3 | 2 | 2, 3 |
+| 7 | 3 | 2, 3 |
+| 7 | 3 | 2, 3 |
+| 5 | 8 | 2, 3 |
+
+: The k-minimum-values sketch with $k = 2$ after each item of a stream. {#tbl-kmv-small}
+
+At the end $W = 3$,
+so the estimate is $\est{D} = 2 \cdot 11 / (3 + 1) = 5.5$.
+The [number of distinct items](#def-distinct-count) is $3$.
+With $k = 4$, the [sketch](#def-kmv) would hold all three hash values,
+and its output would be exactly $3$.
+
+<!-- no-figure: the table lists every step -->
+
+:::

@@ -1,0 +1,45 @@
+:::{#thm-equality-communication}
+#### The communication complexity of equality is one plus the length of each input
+
+For every positive integer $n$,
+the [equality function](#def-equality-function) has [communication complexity](#def-communication-complexity)
+
+$$
+D(\mathrm{EQ}_n) = n + 1
+$$ {#eq-equality-communication}
+
+[adapted from @arora2009computational, section 13.2.1].
+
+:::
+
+::: {.proof}
+By @thm-communication-upper-bound,
+$D(\mathrm{EQ}_n)$ is at most $n + 1$.
+
+For the lower bound,
+let $S$ be the set of the pairs $(x, x)$ with $x \in \set{0, 1}^n$.
+The [equality function](#def-equality-function) is $1$ on every pair of $S$.
+Swapping the second inputs of two different pairs $(x, x)$ and $(x', x')$ of $S$
+gives the pair $(x, x')$ with $x \ne x'$,
+where the equality function is $0$.
+So $S$ is a [fooling set](#def-fooling-set) with value $1$.
+It has $2^n$ pairs.
+Since $n \ge 1$,
+there are two different inputs,
+so $\mathrm{EQ}_n$ also takes the value $0$.
+By @thm-fooling-set,
+
+$$
+\begin{aligned}
+D(\mathrm{EQ}_n)
+&\ge \log_2 \paren{\card{S} + 1} \\
+&> \log_2 \card{S} \\
+&= \log_2 2^n \\
+&= n.
+\end{aligned}
+$$ {#eq-equality-lower-bound}
+
+The [communication complexity](#def-communication-complexity) is an integer greater than $n$,
+so it is at least $n + 1$.
+
+:::

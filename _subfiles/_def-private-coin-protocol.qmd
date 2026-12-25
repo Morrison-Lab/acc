@@ -1,0 +1,27 @@
+:::{#def-private-coin-protocol}
+#### Private-coin protocol
+
+Let Alice's input $x$ and Bob's input $y$ come from two finite sets,
+and let $R_A$ and $R_B$ be [random variables](@pds:def-random-variable) with finitely many values.
+They are drawn independently of each other and of the inputs.
+Only Alice sees $R_A$,
+and only Bob sees $R_B$.
+A **private-coin protocol** follows the rules of a [communication protocol](communication-complexity.qmd#def-communication-protocol),
+except that each party's bits may also depend on that party's own random variable,
+and that the output may be any string of a fixed length, and not only a single bit.
+After the [string](@mcs:def-string) $h$ of bits has been sent,
+the next bit $B$ is
+
+$$
+B =
+\begin{cases}
+a_h(x, R_A) &\text{if Alice sends it}, \\
+b_h(y, R_B) &\text{if Bob sends it}
+\end{cases}
+$$ {#eq-private-coin-bit}
+
+for some functions $a_h$ and $b_h$ that the rules fix
+[adapted from @braverman2014information, section 3.2].
+<!-- no-graph: the functions differ from one protocol to the next -->
+
+:::

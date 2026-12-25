@@ -1,0 +1,10 @@
+::: {#exr-and-information}
+#### The protocol for AND when the two bits are never both 1
+
+In the [protocol](#def-private-coin-protocol) of @exm-and-information,
+Alice sends $x$ and Bob replies with $x \land y$.
+Now let the input pairs $(0, 0)$, $(0, 1)$ and $(1, 0)$ have probability $1/3$ each.
+
+Find the [internal information cost](#def-internal-information-cost) of this protocol.
+
+:::

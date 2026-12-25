@@ -62,12 +62,20 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
+      - text: "Space"
+        href: space-complexity.qmd
       - text: "Randomness"
         menu:
           - randomized-computation.qmd
           - pseudorandom-generators.qmd
+      - text: "Streaming"
+        href: streaming.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
+      - text: "Communication"
+        href: communication-complexity.qmd
+      - text: "Information"
+        href: information-complexity.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/acc
@@ -93,12 +101,20 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
+      - text: "Space"
+        href: space-complexity.qmd
       - section: "Randomness"
         contents:
           - randomized-computation.qmd
           - pseudorandom-generators.qmd
+      - text: "Streaming"
+        href: streaming.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
+      - text: "Communication"
+        href: communication-complexity.qmd
+      - text: "Information"
+        href: information-complexity.qmd
 
 callouty-theorem:
   thm:

@@ -1,0 +1,17 @@
+:::{#exm-noisy-bit}
+#### A noisy answer
+<!-- no-figure: a one-step protocol with two outcomes -->
+
+Alice holds one bit $x$.
+Her random variable $R_A$ is $1$ with probability $1/4$ and $0$ otherwise.
+She sends $x$ if $R_A = 0$,
+and the opposite bit if $R_A = 1$.
+The output is the bit that she sends.
+This one-bit exchange is a [private-coin protocol](#def-private-coin-protocol).
+On the same input,
+it can have two different [transcripts](communication-complexity.qmd#def-transcript).
+Bob sees the bit that she sends,
+but he does not see $R_A$,
+so he cannot be sure of $x$.
+
+:::

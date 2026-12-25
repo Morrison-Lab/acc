@@ -1,0 +1,143 @@
+---
+title: "Information complexity"
+format:
+  html: default
+  revealjs:
+    output-file: information-complexity-slides.html
+  pdf:
+    output-file: information-complexity-handout.pdf
+  docx:
+    output-file: information-complexity.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[Communication complexity](communication-complexity.qmd#def-communication-complexity) counts the bits
+that two parties send each other to compute a function of both their inputs.
+[Information complexity](#def-information-complexity) measures instead
+how much the parties must learn about each other's inputs.
+It is never larger than the largest number of bits sent,
+and it can be much smaller.
+Unlike the number of bits, it adds up exactly over independent problems,
+so it gives a lower bound on the bits needed to solve many of them at once.
+
+# Protocols with private coins {#sec-private-coins}
+
+<!-- No slidebreak here: the heading shares its slide with the def-private-coin-protocol div. -->
+
+{{< include acc/_subfiles/_def-private-coin-protocol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-noisy-bit.qmd >}}
+
+# Two measures of information cost {#sec-information-cost}
+
+<!-- No slidebreak here: the heading shares its slide with the def-internal-information-cost div. -->
+
+{{< include acc/_subfiles/_def-internal-information-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-and-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-external-information-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-shared-input-information.qmd >}}
+
+# Information is at most communication {#sec-information-at-most-communication}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-sender-learns-nothing div. -->
+
+{{< include acc/_subfiles/_lem-sender-learns-nothing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-sender-learns-nothing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-internal-external-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-internal-external-and.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-external-information-communication.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-equality-early-stop.qmd >}}
+
+# The information complexity of a function {#sec-information-complexity}
+
+<!-- No slidebreak here: the heading shares its slide with the def-information-complexity div. -->
+
+{{< include acc/_subfiles/_def-information-complexity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-information-complexity-equality.qmd >}}
+
+# Many problems at once {#sec-information-copies}
+
+<!-- No slidebreak here: the heading shares its slide with the def-k-fold-version div. -->
+
+{{< include acc/_subfiles/_def-k-fold-version.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-k-fold-version.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-and-ten-pairs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-information-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-information-copies-equality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-communication-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-xor-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-information-amortized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-information-disjointness.qmd >}}
+
+# Exercises {#sec-information-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-and-information div. -->
+
+{{< include acc/_subfiles/_exr-and-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-and-information.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-information-complexity.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

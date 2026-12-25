@@ -42,6 +42,12 @@ resources:
           [Boolean circuits](circuits.qmd#def-boolean-circuit),
           [the class P/poly](circuits.qmd#def-p-poly),
           and lower bounds on [circuit size](circuits.qmd#def-circuit-size).
+      space-complexity:
+        locator: chapter 4
+        covers: >-
+          [space-bounded computation](space-complexity.qmd#def-space-used),
+          [PSPACE](space-complexity.qmd#def-class-pspace),
+          and Savitch's theorem.
       randomized-computation:
         locator: sections 7.1 to 7.5
         covers: >-
@@ -56,6 +62,12 @@ resources:
           [pseudorandom generators](pseudorandom-generators.qmd#def-pseudorandom-generator),
           [replacing coins with seeds](pseudorandom-generators.qmd#thm-generator-derandomizes),
           and [functions that are hard on average](pseudorandom-generators.qmd#def-average-case-hardness).
+      communication-complexity:
+        locator: chapter 13
+        covers: >-
+          [protocols](communication-complexity.qmd#def-communication-protocol),
+          four ways to prove lower bounds on their [cost](communication-complexity.qmd#def-protocol-cost),
+          and protocols with more than two parties.
 
   - key: cormen2009introduction
     pages:
@@ -68,6 +80,11 @@ resources:
           Strassen's algorithm for matrix multiplication,
           solving systems of linear equations by LUP decomposition,
           and least-squares solutions.
+      streaming:
+        locator: section 11.3.3
+        covers: >-
+          universal hashing,
+          the source of [the random line hash function](streaming.qmd#def-random-line-hash).
 
   - key: cover2006elements
     pages:
@@ -84,6 +101,31 @@ resources:
         locator: chapters 2 and 6
         covers: plain and prefix Kolmogorov complexity.
 
+  - key: kushilevitz1996communication
+    pages:
+      communication-complexity:
+        covers: >-
+          a whole book on the subject,
+          with protocols that use random bits and many applications.
+
+  - key: braverman2014information
+    free:
+      url: https://arxiv.org/abs/1106.3595
+      text: arXiv, whose section numbers are the ones cited here
+    pages:
+      information-complexity:
+        covers: >-
+          the [internal information cost](information-complexity.qmd#def-internal-information-cost),
+          the [$k$-fold version](information-complexity.qmd#def-k-fold-version) of a function,
+          and why [information complexity](information-complexity.qmd#def-information-complexity) is an average number of bits.
+
+  - key: braverman2011lecture
+    pages:
+      information-complexity:
+        covers: >-
+          a short proof of the lower bound for disjointness,
+          and [protocols](information-complexity.qmd#def-private-coin-protocol) that compress a conversation.
+
   - key: turing1937computable
     pages:
       computability:
@@ -91,6 +133,19 @@ resources:
           [Turing machines](models-of-computation.qmd#def-turing-machine)
           and the first proof that a problem is
           [undecidable](computability.qmd#def-decidable).
+
+  - key: savitch1970relationships
+    pages:
+      space-complexity:
+        covers: >-
+          the source of [Savitch's algorithm](space-complexity.qmd#thm-path-log-squared-space).
+
+  - key: alon1999space
+    pages:
+      streaming:
+        covers: >-
+          estimating the [number of distinct items](streaming.qmd#def-distinct-count)
+          and other statistics of a [stream](streaming.qmd#def-stream), and lower bounds on the memory they need.
 
   - title: "CS154: Introduction to the Theory of Computation"
     url: https://theory.stanford.edu/~liyang/teaching/computability.html

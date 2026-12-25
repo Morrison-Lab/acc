@@ -1,0 +1,21 @@
+:::{#exm-information-complexity-equality}
+#### Equality needs many bits in the worst case, but reveals little on average
+<!-- no-figure: the example compares one constant with one straight line -->
+
+Let all pairs of $n$-bit inputs be equally likely.
+By @exm-equality-early-stop,
+the [information complexity](#def-information-complexity)
+of the [equality function](communication-complexity.qmd#def-equality-function) is less than $4$,
+for every $n$.
+But its [communication complexity](communication-complexity.qmd#def-communication-complexity)
+is [$n + 1$](communication-complexity.qmd#thm-equality-communication).
+
+The two numbers measure different quantities.
+Communication complexity counts the bits sent on the worst input pair,
+while information complexity is an average over random pairs.
+Most random pairs differ in an early position,
+so the [protocol](#def-private-coin-protocol) of @exm-equality-early-stop usually stops after a few bits.
+On the rare pairs where it runs for long,
+the parties learn a lot about each other's inputs.
+
+:::

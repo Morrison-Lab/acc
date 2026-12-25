@@ -1,0 +1,15 @@
+::: {#rem-information-disjointness}
+#### Lower bounds for protocols that may err
+
+The idea of @thm-information-copies also gives lower bounds for [protocols](#def-private-coin-protocol) that may err.
+Two sets have an element in common
+exactly when the AND of their two membership bits is $1$ for some element.
+@baryossef2004information use this fact to prove
+that a protocol for [disjointness](communication-complexity.qmd#rem-disjointness-randomized) with a small error
+must reveal at least a fixed amount of information for each element,
+when the sets are drawn from a suitable distribution.
+So the number of bits sent grows at least in proportion to the number of elements.
+@braverman2011lecture give a short version of the proof,
+where the two membership bits of each element have the distribution of @exr-and-information.
+
+:::

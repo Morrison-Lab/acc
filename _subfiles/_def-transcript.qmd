@@ -1,0 +1,10 @@
+:::{#def-transcript}
+#### Transcript
+
+Let $\pi$ be a [communication protocol](#def-communication-protocol).
+The **transcript** of $\pi$ on the input pair $(x, y)$
+is the [string](@mcs:def-string) of all bits sent, in order,
+when $\pi$ runs on $(x, y)$.
+<!-- def-prose-ok: a transcript is a record of a run, and has no formula -->
+
+:::

@@ -1,0 +1,13 @@
+::: {#rem-disjointness-randomized}
+#### Random bits do not help every function
+
+Shared random bits lower the [cost](#def-protocol-cost) of [equality](#def-equality-function) from $n + 1$
+to a number that does not depend on $n$.
+They do not do so for every function.
+For disjointness,
+which tests whether two subsets of $\set{1, \dots, n}$ have no element in common,
+every [public-coin protocol](#def-public-coin-protocol)
+whose [error is at most](#def-public-coin-error) a fixed number below $1/2$
+still has cost [$\asymlb{n}$](@mcs:def-big-omega) [@kalyanasundaram1992probabilistic].
+
+:::
