@@ -1,0 +1,12 @@
+::: {#rem-coins-as-advice}
+#### The good coin strings exist, but the proof does not find them
+
+The proof of @thm-bpp-in-p-poly counts bad [coin strings](#def-coin-string),
+so it shows that a good $r_n$ exists for each $n$
+without giving a fast way to compute one.
+A [circuit family](circuits.qmd#def-circuit-family) may use a different $r_n$ for each input length,
+even if no fast program produces it.
+So the theorem puts [BPP](#def-class-bpp) inside $\classP/\mathrm{poly}$,
+but it does not show that BPP equals [P](p-and-np.qmd#def-class-p).
+
+:::

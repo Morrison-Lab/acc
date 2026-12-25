@@ -1,0 +1,10 @@
+::: {#rem-steps-without-coins}
+#### A machine can ignore a coin
+
+A [probabilistic Turing machine](#def-probabilistic-turing-machine) tosses a coin at every step,
+but the coin has no effect where $\delta_0$ and $\delta_1$ agree.
+So a machine can take steps that use no randomness,
+and an algorithm that needs only a few random bits
+can still take many steps.
+
+:::

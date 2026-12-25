@@ -1,0 +1,36 @@
+:::{#exm-two-coin-machine}
+#### A machine that outputs 1 only when both of its coins are 1
+
+Let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine)
+that ignores its input and takes two steps:
+
+1. Move the output head off $\triangleright$,
+   and go to a state that records the first coin.
+2. Write $1$ on the output tape if both coins were $1$,
+   and $0$ otherwise,
+   then [halt](models-of-computation.qmd#def-turing-machine).
+
+$M$ [runs in time](#def-probabilistic-running-time) $T(n) = 2$,
+so the [coin strings](#def-coin-string) for every input $x$ are the four strings of two bits:
+
+| $r$ | $M(x; r)$ |
+|:---:|:---------:|
+| $00$ | $0$ |
+| $01$ | $0$ |
+| $10$ | $0$ |
+| $11$ | $1$ |
+
+: The output of the two-coin machine for each of its coin strings. {#tbl-two-coin-machine}
+
+One of the four rows of @tbl-two-coin-machine has output $1$,
+so by @thm-coin-string-probability,
+
+$$
+\Prf{M(x) = 1} = \frac{1}{4}
+\quad \text{and} \quad
+\Prf{M(x) = 0} = \frac{3}{4}.
+$$ {#eq-two-coin-machine}
+
+<!-- no-figure: the table already lists all four coin strings, so a plot would repeat it -->
+
+:::

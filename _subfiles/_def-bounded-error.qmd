@@ -1,0 +1,25 @@
+:::{#def-bounded-error}
+#### Deciding a problem with bounded error
+
+Let $L$ be a [decision problem](p-and-np.qmd#def-decision-problem),
+and let $\eps \in [0, 1/2)$.
+A [probabilistic Turing machine](#def-probabilistic-turing-machine) $M$
+**decides $L$ with error at most $\eps$**
+if, for every input $x \in \set{0, 1}^*$:
+
+- $M$ [halts](models-of-computation.qmd#def-turing-machine) whatever its coins show;
+- $M$ outputs the wrong answer with probability at most $\eps$.
+
+In symbols, the second condition is
+
+$$
+\Prf{M(x) \ne \indicp{x \in L}} \le \eps,
+$$ {#eq-bounded-error}
+
+where the indicator $\indicp{x \in L}$ is $1$
+if $x \in L$
+and $0$ otherwise
+[adapted from @arora2009computational, section 7.1].
+<!-- local-definition-ok: this machine may answer wrongly with small probability, while def-decision-problem defines deciding with no errors -->
+
+:::

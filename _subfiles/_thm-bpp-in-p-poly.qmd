@@ -1,0 +1,77 @@
+:::{#thm-bpp-in-p-poly}
+#### Every problem in BPP has polynomial-size circuits
+
+Every [decision problem](p-and-np.qmd#def-decision-problem) in [BPP](#def-class-bpp)
+is in [$\classP/\mathrm{poly}$](circuits.qmd#def-p-poly):
+
+$$
+\mathrm{BPP} \subseteq \classP/\mathrm{poly}
+$$ {#eq-bpp-in-p-poly}
+
+[@arora2009computational, section 7.5.1].
+
+:::
+
+::: {.proof}
+Let $L$ be in [BPP](#def-class-bpp).
+By @cor-bpp-tiny-error with $c = 1$,
+some [probabilistic Turing machine](#def-probabilistic-turing-machine) $M$
+[runs in time](#def-probabilistic-running-time) $m(n) = a n^k + a$
+for some positive integers $a$ and $k$,
+and is wrong with probability at most $2^{-(n + 1)}$ on every input of length $n$.
+
+**One [coin string](#def-coin-string) works for every input of a given length.**
+Fix $n$, and let $m = m(n)$.
+Call a coin string $r \in \set{0, 1}^m$ *bad* for $x \in \set{0, 1}^n$
+if $M(x; r) \ne \indicp{x \in L}$.
+By @thm-coin-string-probability,
+at most $2^m \cdot 2^{-(n + 1)}$ coin strings are bad for each $x$.
+There are $2^n$ inputs of length $n$,
+so the number of coin strings that are bad for at least one of them is at most
+
+$$
+2^n \cdot 2^m \cdot 2^{-(n + 1)} = 2^{m - 1} < 2^m.
+$$ {#eq-bpp-bad-coins}
+
+So some coin string $r_n \in \set{0, 1}^m$ is bad for no input of length $n$:
+
+$$
+M(x; r_n) = \indicp{x \in L}
+\quad \text{for every } x \in \set{0, 1}^n.
+$$ {#eq-bpp-good-coins}
+
+**Build the coin string into a circuit.**
+Let $L'$ be the set of strings $x r$,
+an input $x$ followed by a coin string $r$ of length $m(|x|)$,
+with $M(x; r) = 1$.
+The length $n + m(n)$ of such a string increases with $n$,
+so it determines $n$,
+and with it where $x$ ends.
+A [Turing machine](models-of-computation.qmd#def-turing-machine) can therefore split the string
+and simulate $M$ on $x$ with coins $r$ in [polynomial time](p-and-np.qmd#def-runs-in-time),
+so $L'$ is in [P](p-and-np.qmd#def-class-p).
+By [the theorem that P lies inside $\classP/\mathrm{poly}$](circuits.qmd#thm-p-in-p-poly),
+a [circuit family](circuits.qmd#def-circuit-family) $D_0, D_1, \dots$
+[decides](circuits.qmd#def-circuit-family-decides) $L'$
+with [size](circuits.qmd#def-circuit-size) $|D_N| = \asymub{N^b}$ for some constant $b$.
+
+For each $n$, take the circuit $D_{n + m(n)}$,
+and replace its last $m(n)$ input vertices by constant vertices that hold the bits of $r_n$.
+Call the result $C_n$.
+It has $n$ inputs,
+and on each $x \in \set{0, 1}^n$ it outputs $1$
+exactly when $M(x; r_n) = 1$,
+which by @eq-bpp-good-coins holds exactly when $x \in L$.
+So $C_0, C_1, \dots$ decides $L$.
+Replacing vertices does not change their number,
+so
+
+$$
+|C_n| = |D_{n + m(n)}|
+= \asymub{(n + a n^k + a)^b}
+= \asymub{n^{k b}}.
+$$ {#eq-bpp-circuit-size}
+
+So $L$ is in [$\classP/\mathrm{poly}$](circuits.qmd#def-p-poly).
+
+:::

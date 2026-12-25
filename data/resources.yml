@@ -42,6 +42,14 @@ resources:
           [Boolean circuits](circuits.qmd#def-boolean-circuit),
           [the class P/poly](circuits.qmd#def-p-poly),
           and lower bounds on [circuit size](circuits.qmd#def-circuit-size).
+      randomized-computation:
+        locator: sections 7.1 to 7.5
+        covers: >-
+          [probabilistic Turing machines](randomized-computation.qmd#def-probabilistic-turing-machine),
+          [BPP](randomized-computation.qmd#def-class-bpp),
+          [RP](randomized-computation.qmd#def-class-rp),
+          error reduction,
+          and [polynomial-size circuits for BPP](randomized-computation.qmd#thm-bpp-in-p-poly).
 
   - key: cormen2009introduction
     pages:

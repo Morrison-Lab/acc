@@ -1,0 +1,14 @@
+:::{#def-probabilistic-turing-machine}
+#### Probabilistic Turing machine
+
+A **probabilistic Turing machine** is a [Turing machine](models-of-computation.qmd#def-turing-machine) $M$
+that has two transition functions, $\delta_0$ and $\delta_1$. <!-- check-serial-comma: allow -->
+At each step it tosses a fair coin,
+[independent](@pds:def-indpt) of its earlier coins,
+to choose which of the two functions it uses for that step
+[adapted from @arora2009computational, section 7.1].
+The output $M(x)$ on an input $x$ depends on the coins,
+so it is random.
+<!-- def-prose-ok: a kind of machine, described by its parts and what it does -->
+
+:::

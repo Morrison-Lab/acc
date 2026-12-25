@@ -1,0 +1,52 @@
+:::{#thm-freivalds}
+#### Freivalds's test: a wrong matrix product is caught at least half the time
+
+Let $\matr{A}$, $\matr{B}$, and $\matr{C}$ be $n \times n$ matrices of real numbers,
+and [choose](@pds:def-random-choice) a vector $\vx \in \set{0, 1}^n$ at random.
+The test passes when $\matr{A} (\matr{B} \vx) = \matr{C} \vx$.
+A correct product always passes the test,
+and a wrong product passes it with probability at most one half:
+
+$$
+\begin{aligned}
+\Prf{\matr{A} (\matr{B} \vx) = \matr{C} \vx} &= 1
+  &&\text{if } \matr{A} \matr{B} = \matr{C}, \\
+\Prf{\matr{A} (\matr{B} \vx) = \matr{C} \vx} &\le \frac{1}{2}
+  &&\text{if } \matr{A} \matr{B} \ne \matr{C}
+\end{aligned}
+$$ {#eq-freivalds}
+
+[adapted from @freivalds1979fast].
+
+:::
+
+::: {.proof}
+Matrix multiplication is associative,
+so $\matr{A} (\matr{B} \vx) = (\matr{A} \matr{B}) \vx$,
+which equals $\matr{C} \vx$ when $\matr{A} \matr{B} = \matr{C}$.
+
+Now suppose $\matr{A} \matr{B} \ne \matr{C}$,
+and let $\matr{D} = \matr{A} \matr{B} - \matr{C}$.
+Then $\matr{A} (\matr{B} \vx) = \matr{C} \vx$
+exactly when $\matr{D} \vx$ is the zero vector.
+Some entry $D_{ij}$ of $\matr{D}$ is not $0$.
+Pair each vector $\vx \in \set{0, 1}^n$ with the vector $\vx'$
+that differs from it only in entry $j$.
+Entry $i$ of $\matr{D} \vx' - \matr{D} \vx$ is
+
+$$
+\sumn{k} D_{ik} (x'_k - x_k)
+= D_{ij} (x'_j - x_j)
+= \pm D_{ij}
+\ne 0,
+$$ {#eq-freivalds-pair}
+
+since $x'_k = x_k$ for every $k \ne j$,
+and one of $x'_j$ and $x_j$ is $1$ and the other is $0$.
+So $\matr{D} \vx$ and $\matr{D} \vx'$ differ,
+and at most one of them is the zero vector.
+The $2^n$ vectors form $2^{n - 1}$ such pairs,
+so at most $2^{n - 1}$ of the $2^n$ equally likely vectors make $\matr{D} \vx$ the zero vector.
+The probability is at most $2^{n - 1} / 2^n = 1/2$.
+
+:::

@@ -1,0 +1,41 @@
+:::{#cor-bpp-tiny-error}
+#### BPP machines can have exponentially small error
+
+Let $L$ be in [BPP](#def-class-bpp),
+and let $c$ be a positive integer.
+Some [probabilistic Turing machine](#def-probabilistic-turing-machine) $M'$
+that [runs in polynomial time](#def-probabilistic-running-time)
+has an error $\Prf{M'(x) \ne \indicp{x \in L}}$ that is exponentially small in the input length:
+
+$$
+\Prf{M'(x) \ne \indicp{x \in L}} \le 2^{-(|x|^c + 1)}
+\quad \text{for every } x \in \set{0, 1}^*
+$$ {#eq-bpp-tiny-error}
+
+[adapted from @arora2009computational, section 7.4.1].
+
+:::
+
+::: {.proof}
+Let $M$ [decide $L$ with error at most](#def-bounded-error) $1/3$ in [polynomial time](#def-probabilistic-running-time).
+On an input $x$ of length $n$,
+let $k$ be the smallest odd integer that is at least $18 (n^c + 1)$,
+and let $M'$ run the [majority-vote machine](#def-majority-machine) $M_k$ on $x$.
+By @thm-bpp-error-reduction,
+
+$$
+\begin{aligned}
+\Prf{M'(x) \ne \indicp{x \in L}}
+&\le \e{-k/18} \\
+&\le \e{-(n^c + 1)} &&\text{since } k \ge 18 (n^c + 1) \\
+&\le 2^{-(n^c + 1)} &&\text{since } \euler \ge 2.
+\end{aligned}
+$$ {#eq-bpp-tiny-error-proof}
+
+Computing $k$ takes a number of steps polynomial in $n$.
+The number of runs is $k = \asymub{n^c}$.
+Each run, with the steps that count its output and reset the tapes,
+takes a number of steps polynomial in $n$.
+So $M'$ [runs in polynomial time](#def-probabilistic-running-time).
+
+:::

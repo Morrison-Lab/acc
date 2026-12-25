@@ -1,0 +1,14 @@
+:::{#def-class-corp}
+#### The class coRP
+
+**coRP** is the set of [decision problems](p-and-np.qmd#def-decision-problem) $L$
+whose [complement](@mcs:def-complement), the set of strings not in $L$,
+is in [RP](#def-class-rp):
+
+$$
+\mathrm{coRP} \eqdef \set{L \subseteq \set{0, 1}^* : \set{0, 1}^* \setminus L \in \mathrm{RP}}
+$$ {#eq-class-corp}
+
+[@arora2009computational, section 7.3].
+
+:::
