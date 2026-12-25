@@ -1,5 +1,9 @@
 ::: {#sol-rp-amplification}
 
+$M$ [runs in polynomial time](#def-probabilistic-running-time),
+so each of the $k$ runs [halts](models-of-computation.qmd#def-turing-machine) whatever its coins show,
+and so does $M'$.
+
 If $x \notin L$,
 each run outputs $1$ with probability $0$,
 so $M'(x) = 0$ with probability $1$,

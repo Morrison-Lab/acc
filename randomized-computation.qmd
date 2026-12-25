@@ -31,6 +31,10 @@ but every problem in BPP has [circuits of polynomial size](circuits.qmd#def-p-po
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_rem-steps-without-coins.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_def-probabilistic-running-time.qmd >}}
 
 {{< slidebreak >}}

@@ -23,8 +23,9 @@ for some positive integers $a$ and $k$.
 
 **[BPP](#def-class-bpp).**
 Change $M$ to output $0$ whenever it would output anything other than $1$.
-This check adds a fixed number of steps per symbol of the output,
-so the changed machine still [runs in polynomial time](#def-probabilistic-running-time).
+In $T(n)$ steps the output head moves at most $T(n)$ cells away from $\triangleright$,
+so moving it back, checking the output, and replacing it adds $\asymub{T(n)}$ steps,
+and the changed machine still [runs in polynomial time](#def-probabilistic-running-time).
 If $x \in L$,
 it is wrong with probability at most $1 - 2/3 = 1/3$.
 If $x \notin L$,

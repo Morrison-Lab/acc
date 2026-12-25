@@ -19,8 +19,8 @@ An input that does not encode three square matrices of the same dimensions also 
 
 For $n \times n$ matrices, the two tests need $2n$ random bits
 and a number of additions, multiplications, and comparisons that is polynomial in $n$.
-If each entry has at most $b$ bits,
-every number that the tests compute is a sum of at most $n^2 + n$ terms,
+Let $b$ be the number of bits in the longest entry.
+Every number that the tests compute is then a sum of at most $n^2 + n$ terms,
 each a product of at most two entries,
 so it has $\asymub{b + \log_2 (n + 1)}$ bits.
 The input is at least as long as $n$ and as $b$,

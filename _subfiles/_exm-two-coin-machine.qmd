@@ -1,5 +1,5 @@
 :::{#exm-two-coin-machine}
-#### A machine that needs two heads in a row
+#### A machine that outputs 1 only when both of its coins are 1
 
 Let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine)
 that ignores its input and takes two steps:
