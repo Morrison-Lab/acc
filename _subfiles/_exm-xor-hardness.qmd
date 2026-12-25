@@ -1,0 +1,50 @@
+:::{#exm-xor-hardness}
+#### The average-case hardness of exclusive or
+
+Let $f(x_1, x_2)$ be the [exclusive or](circuits.qmd#exm-xor-circuit) of two bits.
+Its [average-case hardness](#def-average-case-hardness) is $3$.
+
+- A [Boolean circuit](circuits.qmd#def-boolean-circuit) of [size](circuits.qmd#def-circuit-size) $2$ with two inputs has only its input vertices,
+  so it outputs $x_1$ or $x_2$,
+  which equals $f$ on half of the inputs.
+- A [circuit](circuits.qmd#def-boolean-circuit) of size $3$ has one more vertex.
+  The best choice is an OR gate,
+  which equals $f$ on every input except $11$,
+  so on a share $3/4$ of the inputs.
+- $H = 3$ satisfies @eq-average-case-hardness,
+  since $3/4 < 1/2 + 1/3$.
+- No larger $H$ satisfies it.
+  The OR gate is still allowed,
+  and the bound is at most $1/2 + 1/4$,
+  which is $3/4$.
+
+@fig-xor-hardness shows the comparison for each $H$.
+
+```{r}
+#| label: fig-xor-hardness
+#| fig-cap: >-
+#|   Largest probability that a circuit of size at most $H$
+#|   equals the exclusive or of two fair coins (points),
+#|   and the bound $1/2 + 1/H$ (line).
+#|   The average-case hardness is the largest $H$ with its point below the line.
+#| fig-alt: >-
+#|   Points and a falling line against H from 2 to 8.
+#|   The point is below the line at H equal to 2 and 3,
+#|   on the line at 4, and above it from 5 on.
+
+sizes <- 2:8
+agreement <- tibble::tibble(
+  size = sizes,
+  best = c(1 / 2, 3 / 4, 3 / 4, 3 / 4, 1, 1, 1),
+  bound = 1 / 2 + 1 / sizes
+)
+
+ggplot2::ggplot(agreement, ggplot2::aes(x = size)) +
+  ggplot2::geom_line(ggplot2::aes(y = bound)) +
+  ggplot2::geom_point(ggplot2::aes(y = best), size = 3) +
+  ggplot2::scale_x_continuous(breaks = sizes) +
+  ggplot2::labs(x = "largest circuit size allowed, H", y = "probability of a right answer") +
+  ggplot2::theme_minimal()
+```
+
+:::

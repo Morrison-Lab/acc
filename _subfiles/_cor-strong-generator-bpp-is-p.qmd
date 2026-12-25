@@ -11,7 +11,7 @@ $$
 \mathrm{BPP} = \classP
 $$ {#eq-bpp-equals-p}
 
-[@arora2009computational, section 20.1.1].
+[adapted from @arora2009computational, section 20.1.1].
 
 :::
 
@@ -20,7 +20,7 @@ $$ {#eq-bpp-equals-p}
 so it remains to show that every problem in BPP is in P.
 Let $L$ be in [BPP](randomized-computation.qmd#def-class-bpp),
 and let $q(n) = a n^k + a$ be the polynomial that @thm-generator-derandomizes gives for $L$.
-That proof chose $a \ge 2$,
+That theorem gives $a \ge 2$,
 so $q(n) \ge 2$. <!-- inline-ok -->
 Let
 

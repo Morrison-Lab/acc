@@ -13,6 +13,6 @@ $$
 \mathrm{BPP} = \classP
 $$ {#eq-hardness-derandomizes}
 
-[@arora2009computational, section 20.1.2].
+[adapted from @arora2009computational, section 20.1.2].
 
 :::

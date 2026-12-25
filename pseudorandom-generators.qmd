@@ -18,7 +18,7 @@ into a long string that [no small circuit can tell from coins](#def-pseudorandom
 An algorithm that runs on such strings can [try every seed](#thm-generator-derandomizes) and needs no coins at all.
 A [generator](#def-pseudorandom-generator) that stretches its seed exponentially would show that [BPP equals P](#cor-strong-generator-bpp-is-p).
 As of 2009, [no such generator was known without an unproved assumption](#rem-derandomization-is-conditional),
-but [a problem that needs large circuits](#thm-hardness-derandomizes) would give one.
+but [a problem that exponential time solves and only exponentially large circuits solve](#thm-hardness-derandomizes) would give one.
 
 # Strings that fool circuits {#sec-fooling-circuits}
 
@@ -40,7 +40,15 @@ but [a problem that needs large circuits](#thm-hardness-derandomizes) would give
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-short-seed-distinguished.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_thm-pseudorandom-strings-exist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-pseudorandom-strings-exist.qmd >}}
 
 # Replacing coins with seeds {#sec-derandomization}
 
@@ -50,11 +58,19 @@ but [a problem that needs large circuits](#thm-hardness-derandomizes) would give
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-identity-generator.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_rem-generator-may-be-slow.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_thm-generator-derandomizes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-weaker-generator.qmd >}}
 
 {{< slidebreak >}}
 
@@ -72,6 +88,10 @@ but [a problem that needs large circuits](#thm-hardness-derandomizes) would give
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-xor-hardness.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_rem-hardness-well-defined.qmd >}}
 
 {{< slidebreak >}}
@@ -80,7 +100,15 @@ but [a problem that needs large circuits](#thm-hardness-derandomizes) would give
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-one-hard-bit.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_thm-hardness-derandomizes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-hardness-3sat.qmd >}}
 
 {{< slidebreak >}}
 

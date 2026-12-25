@@ -5,8 +5,8 @@
 The proof of @thm-hardness-derandomizes needs exponentially many bits,
 and @arora2009computational [section 20.2 and chapter 19] give it in two steps:
 
-- They turn a function that is hard to compute on every input
-  into one with large [average-case hardness](#def-average-case-hardness).
+- They start from a function that no small [circuit](circuits.qmd#def-boolean-circuit) computes correctly on all inputs,
+  and turn it into one with large [average-case hardness](#def-average-case-hardness).
 - They evaluate that function on many overlapping pieces of one seed,
   chosen so that any two pieces share few bits.
   This construction is the Nisan--Wigderson [generator](#def-pseudorandom-generator).

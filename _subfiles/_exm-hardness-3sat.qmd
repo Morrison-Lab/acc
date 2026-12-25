@@ -1,0 +1,16 @@
+:::{#exm-hardness-3sat}
+#### 3SAT is believed to be hard enough
+
+**3SAT** is [SAT](reductions.qmd#def-sat)
+for formulas that are an AND of clauses,
+each an OR of at most three variables or negated variables.
+A machine that tries every assignment solves it in exponential time.
+Arora and Barak find it reasonable to believe
+that the [Boolean circuits](circuits.qmd#def-boolean-circuit) that solve it need exponential [size](circuits.qmd#def-circuit-size)
+[@arora2009computational, section 20.1.2].
+If they are right,
+then @thm-hardness-derandomizes gives that [BPP](randomized-computation.qmd#def-class-bpp) equals [P](p-and-np.qmd#def-class-p).
+
+<!-- no-figure: the example names a problem and a belief about it; no circuit sizes are known to plot -->
+
+:::

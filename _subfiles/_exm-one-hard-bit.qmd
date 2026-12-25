@@ -1,0 +1,18 @@
+:::{#exm-one-hard-bit}
+#### A seed of 200 bits
+
+Suppose that a function $f$ from $\set{0, 1}^{200}$ to $\set{0, 1}$
+has [average-case hardness](#def-average-case-hardness) $H = 2^{20}$,
+about a million.
+By @thm-one-hard-bit,
+the $201$ bits $U_{200} \, f(U_{200})$ are $(2^{20} - 1, 2^{-20})$-[pseudorandom](#def-pseudorandom-distribution).
+So a [Boolean circuit](circuits.qmd#def-boolean-circuit) needs a [size](circuits.qmd#def-circuit-size) of about a million
+before its gap on them can reach about one in a million.
+
+The theorem says nothing when $H$ is small.
+For the function in @exm-xor-hardness, it covers only the [circuits](circuits.qmd#def-boolean-circuit) of size at most $2$.
+No circuit that small has three inputs.
+
+<!-- no-figure: the function is assumed, and nothing about it varies -->
+
+:::

@@ -2,7 +2,8 @@
 #### An algorithm's coins can be replaced by trying every seed
 
 Let $L$ be in [BPP](randomized-computation.qmd#def-class-bpp).
-There are positive integers $a$ and $k$, which depend only on $L$,
+There are integers $a \ge 2$ and $k \ge 1$,
+which depend only on $L$,
 with the following property for $q(n) = a n^k + a$.
 Suppose that $G$ is an [$S$-pseudorandom generator](#def-pseudorandom-generator),
 and that $\ell(n)$ is a positive integer for each $n$ with
@@ -34,7 +35,7 @@ $L'$ is in [P](p-and-np.qmd#def-class-p),
 and a [circuit family](circuits.qmd#def-circuit-family) $D_0, D_1, \dots$ of polynomial [size](circuits.qmd#def-circuit-size)
 [decides](circuits.qmd#def-circuit-family-decides) it.
 Then $|D_{n + m(n)}|$ is at most a polynomial in $n$.
-Choose positive integers $a$ and $k$ with $a \ge 2$ so that $q(n) = a n^k + a$ satisfies,
+Choose integers $a \ge 2$ and $k \ge 1$ so that $q(n) = a n^k + a$ satisfies,
 for every $n \ge 0$,
 
 $$
@@ -52,7 +53,8 @@ A machine with no coins does the following:
 
 1. Compute $m$ and $\ell$.
 2. For each seed $z \in \set{0, 1}^\ell$,
-   compute $G(z)$, let $r$ be its first $m$ bits,
+   compute $G(z)$,
+   let $r$ be its first $m$ bits,
    and simulate $M$ on $x$ with coins $r$ to find $M(x; r)$.
 3. Output $1$
    if $M(x; r) = 1$ for more than half of the seeds,
@@ -64,7 +66,7 @@ replace its first $n$ input vertices by constant vertices that hold the bits of 
 and add $S(\ell) - m$ input vertices that no gate reads.
 Call the result $C$.
 It has $S(\ell)$ inputs,
-and it outputs $M(x; r)$,
+and it outputs $1$ exactly when $M(x; r) = 1$,
 where $r$ is the first $m$ bits of its input.
 By @eq-seed-long-enough, $S(\ell) \ge q(n)$,
 which is at least $a$,

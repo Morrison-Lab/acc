@@ -8,15 +8,19 @@ a seed of $\ell = 40$ bits gives $2^{40 / 4} = 1024$ bits.
 Trying every seed takes $2^{40}$ runs, about a trillion,
 while trying every [coin string](randomized-computation.qmd#def-coin-string) takes $2^{1024}$.
 @fig-seeds-vs-coins compares the two exponents for other values of $m$.
-For few coins the seeds are no saving:
+For fewer than $16$ coins the seeds are no saving:
 the seed is longer than the coin string it replaces.
+This comparison covers only the number of coins.
+@thm-generator-derandomizes asks for more:
+the output must also be at least as long as the [size](circuits.qmd#def-circuit-size) of a [circuit](circuits.qmd#def-boolean-circuit) for the algorithm.
 
 ```{r}
 #| label: fig-seeds-vs-coins
 #| fig-cap: >-
 #|   Base-2 logarithm of the number of runs
 #|   needed to try every coin string of $m$ bits (dashed)
-#|   or every seed of a generator with $S(\ell) = \floor{2^{\ell / 4}}$ (solid).
+#|   or every seed of the shortest length $\ell$
+#|   with $\floor{2^{\ell / 4}} \ge m$ (solid).
 #| fig-alt: >-
 #|   Two lines against the number of coins, from 2 to 128.
 #|   The dashed line for coin strings rises straight from 2 to 128.
@@ -27,7 +31,7 @@ coin_counts <- 2:128
 runs <- tibble::tibble(
   coins = rep(coin_counts, times = 2),
   method = rep(c("coin strings", "seeds"), each = length(coin_counts)),
-  exponent = c(coin_counts, 4 * ceiling(log2(coin_counts)))
+  exponent = c(coin_counts, ceiling(4 * log2(coin_counts)))
 )
 
 ggplot2::ggplot(

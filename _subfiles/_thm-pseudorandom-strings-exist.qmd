@@ -38,6 +38,7 @@ $$ {#eq-one-circuit-gap}
 **All small circuits.**
 Circuits that compute the same function have the same gap.
 By [the count of circuits](circuits.qmd#eq-shannon-circuit-count),
+which holds for every positive integer $S$,
 those of [size](circuits.qmd#def-circuit-size) at most $S$ compute at most $N = (m + 5)^S S^{2S + 2}$ functions.
 Since $S$ is at least $m$ and at least $1$,
 $m + 5 \le 6S$,

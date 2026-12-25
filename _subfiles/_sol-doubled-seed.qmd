@@ -5,7 +5,8 @@ that outputs $1$
 when its inputs $x_1$ and $x_{\ell + 1}$ are equal.
 Two bits are equal
 exactly when their exclusive or is $0$,
-so $C$ is [the circuit for exclusive or](circuits.qmd#exm-xor-circuit), which has 4 gates,
+so $C$ is [the circuit for exclusive or](circuits.qmd#exm-xor-circuit),
+which has 4 gates,
 followed by a NOT gate.
 With its $2 \ell$ input vertices,
 the [size](circuits.qmd#def-circuit-size) of $C$ is $2 \ell + 5$.

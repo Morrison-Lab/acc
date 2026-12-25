@@ -1,0 +1,22 @@
+:::{#exm-weaker-generator}
+#### A generator with less stretch
+
+Suppose that an [$S$-pseudorandom generator](#def-pseudorandom-generator) exists
+with $S(\ell) = \floor{2^{\sqrt{\ell}}}$.
+Let $\ell(n) = \ceil{\log_2 q(n)}^2$.
+Then $S(\ell(n)) = 2^{\ceil{\log_2 q(n)}}$,
+which is at least $q(n)$.
+By @thm-generator-derandomizes,
+each problem in [BPP](randomized-computation.qmd#def-class-bpp) has a machine with no coins
+whose number of steps is at most a constant times
+
+$$
+2^{c \ell(n)} \le 2^{c (\log_2 q(n) + 1)^2}.
+$$ {#eq-weaker-generator-time}
+
+This bound grows faster than every polynomial in $n$,
+but slower than $2^{n^\delta}$ for every $\delta > 0$.
+
+<!-- no-figure: the generator is assumed, and the constants c and q(n) are not known -->
+
+:::

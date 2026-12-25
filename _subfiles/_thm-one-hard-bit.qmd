@@ -52,9 +52,11 @@ and guess $B$
 if $C(U \, B) = 1$
 and $1 - B$
 if $C(U \, B) = 0$.
-When $B = f(U)$, the guess is right
+When $B = f(U)$,
+the guess is right
 if $C$ outputs $1$.
-When $B = 1 - f(U)$, the guess is right
+When $B = 1 - f(U)$,
+the guess is right
 if $C$ outputs $0$.
 So the guess is right with probability
 

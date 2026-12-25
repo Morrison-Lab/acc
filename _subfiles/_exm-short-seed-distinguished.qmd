@@ -1,0 +1,14 @@
+:::{#exm-short-seed-distinguished}
+#### The bound for a three-bit string
+
+The string $R$ of @exm-parity-generator has $m = 3$ bits
+and comes from a seed of $\ell = 2$ bits.
+@thm-short-seed-distinguished gives a [Boolean circuit](circuits.qmd#def-boolean-circuit) of [size](circuits.qmd#def-circuit-size) at most $3 \cdot 2^3 = 24$
+with a gap of at least $1/2$ on $R$.
+The [circuit](circuits.qmd#def-boolean-circuit) in @exm-parity-generator has size $12$,
+since it uses the pattern in $R$
+instead of a list of its values.
+
+<!-- no-figure: the example compares two numbers, 24 and 12 -->
+
+:::

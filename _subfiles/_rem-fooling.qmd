@@ -3,8 +3,8 @@
 
 The left side of @eq-pseudorandom-distribution is the *gap* of $C$ on $R$.
 A [circuit](circuits.qmd#def-boolean-circuit) with a large gap tells $R$ apart from fair coin tosses,
-so a [pseudorandom string](#def-pseudorandom-distribution) is one
-that no small circuit tells apart from coins.
+and $R$ *fools* a circuit whose gap is less than $\eps$.
+So a [pseudorandom string](#def-pseudorandom-distribution) fools every small circuit.
 It need not look random to a larger circuit.
 
 :::
