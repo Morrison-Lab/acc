@@ -7,7 +7,7 @@ with [certificates](p-and-np.qmd#def-class-np) as long as the input
 So by @thm-np-in-pspace it is in [PSPACE](#def-class-pspace).
 
 For a graph with 100 vertices, the adjacency matrix alone has $100^2 = 10{,}000$ entries.
-So the machine in the proof may try more than $2^{10{,}000}$ certificates,
+So the machine in the proof may try more than $2^{10{,}000}$ strings in its search for a certificate,
 and it stores one of them at a time,
 in about 10,000 cells.
 

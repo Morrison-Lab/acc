@@ -5,7 +5,9 @@ The machine in @exm-parity-machine visits 2 cells of its output tape,
 so it [runs in space](#def-runs-in-space) $S(n) = 2$, whatever the length of the input.
 It has $k = 2$ tapes, 4 states, and an alphabet of 4 symbols.
 Let $N$ be the number of [configurations](#def-configuration) it can reach on an input of length $n$.
-The first line of @eq-count-configurations then gives
+The first line of @eq-count-configurations holds for every bound on the [space](#def-space-used),
+even one below $\log_2 n$,
+and it gives
 
 $$
 N \le 4 \, (n + 2) \cdot 2 \cdot 4^2 = 128 \, (n + 2).

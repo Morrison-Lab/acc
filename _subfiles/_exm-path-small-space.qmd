@@ -1,5 +1,5 @@
 :::{#exm-path-small-space}
-#### Less memory, more time on one graph
+#### Counting the calls of Savitch's recursion
 
 The code in this example runs the recursion from the proof of @thm-path-log-squared-space
 on the 7-vertex graph of [the breadth-first search example](p-and-np.qmd#exm-path-in-p),
@@ -58,6 +58,13 @@ but it keeps a mark for every vertex it has reached.
 The recursion never has more than `r search_seven$active` calls active,
 and it makes `r search_seven$calls` calls to find that vertex 7 cannot be reached,
 since it forgets the answer to each call and computes it again.
+
+On a graph this small the recursion saves no memory:
+one mark for each vertex takes 7 cells,
+and 4 records of several numbers take more.
+The saving comes when $m$ is large,
+because the marks take $m$ cells
+and the records take $\asymub{\paren{\log_2 (m + 1)}^2}$ (@eq-savitch-records).
 
 <!-- no-figure: the example compares four counts, which the printed table shows -->
 
