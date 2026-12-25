@@ -20,7 +20,7 @@ This count can often be bounded from below by a short proof,
 and such a bound also limits other kinds of computation:
 the section [Memory for data streams](#sec-streaming-memory) uses one to show
 that an algorithm that reads a data stream once
-needs a lot of memory to count the distinct items exactly.
+needs a lot of memory to count the [distinct items](streaming.qmd#def-distinct-count) exactly.
 
 # Protocols {#sec-protocols}
 
