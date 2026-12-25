@@ -705,6 +705,96 @@
    "external": false
   },
   {
+   "id": "acc/streaming#def-count-min",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-count-min",
+   "kind": "def",
+   "title": "The Count-Min sketch",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-distinct-count",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-distinct-count",
+   "kind": "def",
+   "title": "Number of distinct items",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-kmv",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-kmv",
+   "kind": "def",
+   "title": "The k-minimum-values sketch",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-random-line-hash",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-random-line-hash",
+   "kind": "def",
+   "title": "Random line hash function",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-stream",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-stream",
+   "kind": "def",
+   "title": "Stream",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#def-streaming-algorithm",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-streaming-algorithm",
+   "kind": "def",
+   "title": "One-pass streaming algorithm",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#lem-random-line-hash",
+   "site": "acc",
+   "page": "streaming",
+   "div": "lem-random-line-hash",
+   "kind": "lem",
+   "title": "A random line modulo a prime is equally likely to give each pair of different values",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#thm-count-min",
+   "site": "acc",
+   "page": "streaming",
+   "div": "thm-count-min",
+   "kind": "thm",
+   "title": "Count-Min estimates are never too small and rarely much too large",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#thm-exact-distinct",
+   "site": "acc",
+   "page": "streaming",
+   "div": "thm-exact-distinct",
+   "kind": "thm",
+   "title": "Exact counting needs one bit for each possible item",
+   "external": false
+  },
+  {
+   "id": "acc/streaming#thm-kmv",
+   "site": "acc",
+   "page": "streaming",
+   "div": "thm-kmv",
+   "kind": "thm",
+   "title": "The k-minimum-values estimate is probably close to the number of distinct items",
+   "external": false
+  },
+  {
    "id": "lads/linear-algebra-least-squares#def-lu",
    "site": "lads",
    "page": "linear-algebra-least-squares",
@@ -1363,6 +1453,82 @@
   [
    "acc/space-complexity#thm-time-vs-space",
    "acc/space-complexity#def-dspace"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#def-distinct-count",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-kmv",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#def-kmv",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-kmv",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#def-streaming-algorithm",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#lem-random-line-hash",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-count-min"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-kmv"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-stream"
   ]
  ],
  "cycles": [],
