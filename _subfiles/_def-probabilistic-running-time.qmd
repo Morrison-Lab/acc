@@ -1,0 +1,15 @@
+:::{#def-probabilistic-running-time}
+#### Running time of a probabilistic Turing machine
+
+Let $T$ be a function from the nonnegative integers to the nonnegative integers.
+A [probabilistic Turing machine](#def-probabilistic-turing-machine) **runs in time** $T(n)$
+if on every input $x$ it [halts](models-of-computation.qmd#def-turing-machine) within $T(|x|)$ steps,
+whatever its coins show
+[adapted from @arora2009computational, section 7.1].
+It runs in **polynomial time**
+if it runs in time $T(n)$ with $T(n) = \asymub{n^c}$ for some constant $c$
+([big-O notation](@mcs:def-big-o)).
+<!-- local-definition-ok: the time bound holds for every outcome of the coins, while def-runs-in-time is about an algorithm with no coins -->
+<!-- def-prose-ok: a bound on a machine's steps, not a quantity with a formula of its own -->
+
+:::

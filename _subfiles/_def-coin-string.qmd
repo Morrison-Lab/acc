@@ -1,0 +1,20 @@
+:::{#def-coin-string}
+#### Coin string
+
+Let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine)
+that [runs in time](#def-probabilistic-running-time) $T(n)$,
+let $x$ be an input,
+and let $m = T(|x|)$.
+A **coin string** for $x$ is a string of $m$ bits,
+one for each step that $M$ could take:
+
+$$
+r = r_1 r_2 \cdots r_m \in \set{0, 1}^m.
+$$ {#eq-coin-string}
+
+Let $M(x; r)$ denote the output of $M$ on $x$
+when each step $i$ uses the transition function $\delta_{r_i}$.
+Bits after the step at which $M$ [halts](models-of-computation.qmd#def-turing-machine) are ignored
+[adapted from @arora2009computational, section 7.1].
+
+:::

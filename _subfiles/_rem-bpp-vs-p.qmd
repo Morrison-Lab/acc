@@ -1,0 +1,16 @@
+::: {#rem-bpp-vs-p}
+#### Whether coins help is open
+
+As of 2009, no one had proved that [BPP](#def-class-bpp) equals [P](p-and-np.qmd#def-class-p),
+or that it does not.
+Arora and Barak report that many complexity theorists believe that the two are equal,
+so that every [polynomial-time](#def-probabilistic-running-time) algorithm with coins
+that [decides a problem with bounded error](#def-bounded-error)
+could be replaced by one without them
+that is slower by at most a polynomial factor
+[@arora2009computational, section 7.1].
+Even then, coins could still save time within P,
+as the test in @exm-freivalds does
+compared with multiplying the matrices by inner products.
+
+:::

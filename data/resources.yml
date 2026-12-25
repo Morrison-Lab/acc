@@ -48,6 +48,14 @@ resources:
           [space-bounded computation](space-complexity.qmd#def-space-used),
           [PSPACE](space-complexity.qmd#def-class-pspace),
           and Savitch's theorem.
+      randomized-computation:
+        locator: sections 7.1 to 7.5
+        covers: >-
+          [probabilistic Turing machines](randomized-computation.qmd#def-probabilistic-turing-machine),
+          [BPP](randomized-computation.qmd#def-class-bpp),
+          [RP](randomized-computation.qmd#def-class-rp),
+          error reduction,
+          and [polynomial-size circuits for BPP](randomized-computation.qmd#thm-bpp-in-p-poly).
 
   - key: cormen2009introduction
     pages:

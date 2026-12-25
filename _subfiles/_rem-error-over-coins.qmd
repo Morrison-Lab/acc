@@ -1,0 +1,16 @@
+::: {#rem-error-over-coins}
+#### The chance is in the coins, not in the input
+
+The probability in @eq-bounded-error is over the coins of $M$ only.
+The bound must hold for every input $x$,
+so $M$ is right on each one with probability at least $1 - \eps$,
+which is $2/3$ for $\eps = 1/3$
+[@arora2009computational, section 7.1].
+An algorithm with no coins that is right on most inputs is different:
+it fails every time on the other inputs.
+
+The definition keeps $\eps$ below $1/2$
+because a machine that outputs a single coin toss is wrong with probability $1/2$ on every input,
+whatever the problem is.
+
+:::

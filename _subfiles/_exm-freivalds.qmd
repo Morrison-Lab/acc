@@ -1,0 +1,70 @@
+:::{#exm-freivalds}
+#### Checking a matrix product without computing it
+
+Someone hands over three $n \times n$ matrices
+and claims that $\matr{A} \matr{B} = \matr{C}$.
+Computing $\matr{A} \matr{B}$ by inner products
+[costs $\asymtb{n^3}$ operations](matrix-operations.qmd#exm-matrix-product-cost).
+@thm-freivalds gives a cheaper test:
+choose $\vx \in \set{0, 1}^n$ at random,
+and pass the claim if $\matr{A} (\matr{B} \vx) = \matr{C} \vx$.
+The test takes three matrix-vector products,
+which [cost $\asymtb{n^2}$ operations](matrix-operations.qmd#exm-matrix-vector-cost),
+and $n$ comparisons.
+
+A correct claim always passes.
+A wrong claim passes one test with probability at most $1/2$,
+so it passes $k$ [independent](@pds:def-indpt) tests with probability at most $1 / 2^k$.
+
+@fig-freivalds runs the test on a claim that is wrong in one entry.
+That claim passes a test exactly when the entry of $\vx$
+that multiplies the wrong entry is $0$,
+so each test passes it with probability exactly $1/2$,
+and the simulated shares follow the bound.
+
+```{r}
+#| label: fig-freivalds
+#| fig-cap: >-
+#|   Share of 20,000 simulated trials in which a wrong matrix product
+#|   passes all of its first $k$ random-vector tests (points),
+#|   and the bound $1 / 2^k$ (dashed line), on a logarithmic vertical axis.
+#|   The claimed product of two $20 \times 20$ integer matrices
+#|   is wrong in one entry.
+#| fig-alt: >-
+#|   Points at k = 1 to 8 fall along a dashed straight line on a
+#|   logarithmic vertical axis, from one half at k = 1
+#|   to about 0.004 at k = 8.
+
+set.seed(201)
+n <- 20
+a <- matrix(sample(-5:5, n^2, replace = TRUE), n, n)
+b <- matrix(sample(-5:5, n^2, replace = TRUE), n, n)
+claimed <- a %*% b
+claimed[3, 7] <- claimed[3, 7] + 1
+
+trials <- 20000
+max_tests <- 8
+# one random 0-1 vector per column, max_tests columns per trial
+x <- matrix(sample(0:1, n * trials * max_tests, replace = TRUE), nrow = n)
+passes <- colSums(a %*% (b %*% x) != claimed %*% x) == 0
+passes <- matrix(passes, nrow = max_tests)
+passes_all <- apply(passes, 2, cumprod)
+
+shares <- tibble::tibble(
+  tests = seq_len(max_tests),
+  share = rowMeans(passes_all)
+)
+
+ggplot2::ggplot(shares, ggplot2::aes(x = tests, y = share)) +
+  ggplot2::geom_function(fun = function(k) 1 / 2^k, linetype = "dashed") +
+  ggplot2::geom_point() +
+  ggplot2::scale_x_continuous(breaks = shares$tests) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "number of tests k",
+    y = "share passing all k tests"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

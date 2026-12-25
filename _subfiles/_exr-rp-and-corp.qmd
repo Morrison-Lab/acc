@@ -1,0 +1,11 @@
+::: {#exr-rp-and-corp}
+#### Combining the two one-sided errors
+
+Let $L$ be in both [RP](#def-class-rp) and [coRP](#def-class-corp).
+
+Describe a [probabilistic Turing machine](#def-probabilistic-turing-machine)
+that [runs in polynomial time](#def-probabilistic-running-time),
+never gives a wrong answer about whether its input is in $L$,
+and says "don't know" with probability at most $1/3$ on every input.
+
+:::

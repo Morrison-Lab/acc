@@ -64,6 +64,8 @@ website:
         href: circuits.qmd
       - text: "Space"
         href: space-complexity.qmd
+      - text: "Randomness"
+        href: randomized-computation.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
     right:
@@ -93,6 +95,8 @@ website:
         href: circuits.qmd
       - text: "Space"
         href: space-complexity.qmd
+      - text: "Randomness"
+        href: randomized-computation.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
 

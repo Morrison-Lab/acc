@@ -1,0 +1,18 @@
+:::{#def-class-rp}
+#### The class RP
+
+**RP** is the set of [decision problems](p-and-np.qmd#def-decision-problem) $L$
+such that some [probabilistic Turing machine](#def-probabilistic-turing-machine) $M$
+[runs in polynomial time](#def-probabilistic-running-time)
+and, for every input $x \in \set{0, 1}^*$,
+
+$$
+\begin{aligned}
+\Prf{M(x) = 1} &\ge \frac{2}{3} &&\text{if } x \in L, \\
+\Prf{M(x) = 1} &= 0 &&\text{if } x \notin L
+\end{aligned}
+$$ {#eq-class-rp}
+
+[@arora2009computational, section 7.3].
+
+:::

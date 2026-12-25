@@ -52,6 +52,11 @@ The pages written so far are:
   the [memory](space-complexity.qmd#def-space-used) that a computation uses,
   how it limits [running time](p-and-np.qmd#def-running-time) and is limited by it,
   and the classes [L](space-complexity.qmd#def-class-l) and [PSPACE](space-complexity.qmd#def-class-pspace) <!-- check-serial-comma: allow -->
+- [Randomized computation](randomized-computation.qmd): <!-- check-title-references: allow -->
+  [algorithms that toss coins](randomized-computation.qmd#def-probabilistic-turing-machine)
+  and may give a wrong answer,
+  [the class BPP](randomized-computation.qmd#def-class-bpp) of problems that they solve in [polynomial time](randomized-computation.qmd#def-probabilistic-running-time),
+  and why repeating an algorithm makes its error small
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,
@@ -59,7 +64,6 @@ The pages written so far are:
 
 The planned topics still to come are:
 
-- randomized computation
 - communication and information complexity
 
 Information theory has its own library,
