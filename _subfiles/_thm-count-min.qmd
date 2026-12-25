@@ -1,0 +1,75 @@
+:::{#thm-count-min}
+#### Count-Min estimates are never too small and rarely much too large
+
+Let $f(x)$ be the number of times that item $x$ occurs in a [stream](#def-stream) of $n$ items,
+and let $\hat{f}(x)$ be its [Count-Min](#def-count-min) estimate.
+For a fixed stream and a fixed item, the estimate is never less than $f(x)$,
+and it exceeds $f(x)$ by more than $2 n / w$ with probability at most $2^{-d}$ over the random choice of the hash functions:
+
+$$
+\hat{f}(x) \ge f(x)
+\quad \text{and} \quad
+\Prf{\hat{f}(x) > f(x) + \frac{2 n}{w}} \le 2^{-d}.
+$$ {#eq-count-min-error}
+
+The [sketch](#def-count-min) keeps $d w$ counters, each an integer from $0$ to $n$, and $2 d$ integers below $p$
+[adapted from @cormode2005improved].
+
+:::
+
+::: {.proof}
+Fix $x$ and a row $i$.
+Let $Z_i$ be the counter for $x$ in row $i$ minus $f(x)$.
+Every occurrence of $x$ adds $1$ to that counter,
+so $Z_i$ is the number of occurrences of other items that share the counter:
+
+$$
+Z_i = \sum_{y \ne x} f(y) \, \indicp{h_i(y) \bmod w = h_i(x) \bmod w} \ge 0.
+$$ {#eq-count-min-excess}
+
+So every counter for $x$ is at least $f(x)$,
+and so is the smallest of them.
+
+For $y \ne x$, @lem-random-line-hash says that,
+given $h_i(x) = u$, the value $h_i(y)$ is uniformly distributed on the $p - 1$ other elements of $\set{0, \dots, p - 1}$.
+At most $\ceil{p / w}$ elements of $\set{0, \dots, p - 1}$ have the same remainder modulo $w$ as $u$,
+and one of them is $u$ itself.
+Since $\ceil{p / w} \le (p + w - 1) / w$,
+
+$$
+\Prf{h_i(y) \bmod w = h_i(x) \bmod w}
+\le \frac{\ceil{p / w} - 1}{p - 1}
+\le \frac{(p - 1) / w}{p - 1}
+= \frac{1}{w}.
+$$ {#eq-count-min-collision}
+
+By [linearity of expectation](@pds:thm-linearity-expectation), the mean of the excess is at most
+
+$$
+\begin{aligned}
+\E{Z_i}
+&\le \frac{1}{w} \sum_{y \ne x} f(y) &&\text{since each term has mean at most } f(y) / w \text{} \\
+&\le \frac{n}{w} &&\text{since the counts } f(y) \text{ add up to at most } n.
+\end{aligned}
+$$ {#eq-count-min-mean}
+
+If $n = 0$,
+every counter is $0$
+and the estimate is exact.
+Otherwise [Markov's inequality](@pds:thm-markov) gives
+
+$$
+\begin{aligned}
+\Prf{Z_i > \frac{2 n}{w}}
+&\le \frac{\E{Z_i}}{2 n / w} \\
+&\le \frac{n / w}{2 n / w} &&\text{since } \E{Z_i} \le n / w \\
+&= \frac{1}{2}.
+\end{aligned}
+$$ {#eq-count-min-markov}
+
+The estimate exceeds $f(x)$ by more than $2 n / w$
+only when $Z_i > 2 n / w$ in all $d$ rows.
+The rows use [independent](@pds:def-indpt) hash functions,
+so that has probability at most $(1/2)^d = 2^{-d}$.
+
+:::

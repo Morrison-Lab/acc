@@ -1,0 +1,58 @@
+:::{#exm-one-pass-moments}
+#### The sample mean and variance need three numbers
+
+A data set named `diamonds` in the R package ggplot2 records the prices of 53,940 diamonds, in whole dollars.
+Read as a [stream](#def-stream) $a_1, \dots, a_n$,
+the prices have a sample mean $\bar{a}$ and a sample variance $s_a^2$
+that depend on the stream only through its length, its sum, and its sum of squares:
+
+$$
+\bar{a} = \frac{1}{n} \sum_{t = 1}^{n} a_t,
+\qquad
+s_a^2 = \frac{1}{n - 1} \paren{\sum_{t = 1}^{n} a_t^2 - n \bar{a}^2}.
+$$ {#eq-one-pass-moments}
+
+So a [one-pass streaming algorithm](#def-streaming-algorithm) can keep those three integers and nothing else.
+
+The code keeps the three integers in `memory` and updates them once per price.
+The last lines compare the result with `mean()` and `var()`,
+which use the whole data set.
+
+```{r}
+#| label: one-pass-moments
+#| code-fold: show
+
+prices <- as.numeric(ggplot2::diamonds$price)
+
+memory <- c(n = 0, sum = 0, sum_sq = 0)
+for (a in prices) {
+  memory <- memory + c(1, a, a^2)
+}
+
+n <- memory[["n"]]
+one_pass_mean <- memory[["sum"]] / n
+one_pass_var <- (memory[["sum_sq"]] - n * one_pass_mean^2) / (n - 1)
+
+tibble::tibble(
+  statistic = c("mean", "variance"),
+  one_pass = c(one_pass_mean, one_pass_var),
+  all_data = c(mean(prices), var(prices))
+)
+```
+
+```{r}
+#| label: one-pass-bits
+#| include: false
+
+bits <- function(largest) ceiling(log2(largest + 1))
+moment_bits <- sum(bits(memory))
+list_bits <- n * bits(max(prices))
+```
+
+At the end, the three integers take `r moment_bits` bits in binary,
+while a list of all the prices takes `r format(list_bits, big.mark = ",")`,
+at `r bits(max(prices))` bits each.
+
+<!-- no-figure: the example compares two pairs of numbers, which the printed table shows -->
+
+:::

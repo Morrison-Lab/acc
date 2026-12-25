@@ -1,0 +1,146 @@
+---
+title: "Streaming algorithms"
+format:
+  html: default
+  revealjs:
+    output-file: streaming-slides.html
+  pdf:
+    output-file: streaming-handout.pdf
+  docx:
+    output-file: streaming.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Some data sets are too large to store,
+and others arrive one item at a time and are never stored.
+A [one-pass streaming algorithm](#def-streaming-algorithm) reads such data once
+and keeps only a small summary in memory.
+Some statistics, such as the sample mean, need very little memory in that setting.
+Others, such as the exact [number of distinct items](#def-distinct-count),
+need [one bit for every item that could occur](#thm-exact-distinct).
+An algorithm that uses random numbers and gives an approximate answer
+can estimate them with far less.
+
+# Reading the data once {#sec-streaming}
+
+<!-- No slidebreak here: the heading shares its slide with the def-stream div. -->
+
+{{< include acc/_subfiles/_def-stream.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-stream.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-streaming-algorithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-one-pass-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-streaming-model.qmd >}}
+
+# Counting distinct items exactly {#sec-distinct-exact}
+
+<!-- No slidebreak here: the heading shares its slide with the def-distinct-count div. -->
+
+{{< include acc/_subfiles/_def-distinct-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-distinct-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-exact-distinct.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-exact-distinct.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-approximation-needed.qmd >}}
+
+# Estimating the number of distinct items {#sec-distinct-estimate}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-random-line-hash div. -->
+
+{{< include acc/_subfiles/_lem-random-line-hash.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-random-line-hash.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-kmv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-kmv-small.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-kmv-idea.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-kmv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-kmv.qmd >}}
+
+# Estimating how often each item occurs {#sec-frequencies}
+
+<!-- No slidebreak here: the heading shares its slide with the def-count-min div. -->
+
+{{< include acc/_subfiles/_def-count-min.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-count-min-small.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-count-min.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-count-min.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-sketches-practice.qmd >}}
+
+# Exercises {#sec-streaming-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-stream-duplicates div. -->
+
+{{< include acc/_subfiles/_exr-stream-duplicates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-stream-duplicates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-majority-one-pass.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-majority-one-pass.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-streaming.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

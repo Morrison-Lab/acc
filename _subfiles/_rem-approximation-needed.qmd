@@ -1,0 +1,19 @@
+::: {#rem-approximation-needed}
+#### Saving memory takes both randomness and approximation
+
+@thm-exact-distinct rules out a small exact deterministic algorithm.
+Giving up only one of the two properties does not help much.
+@alon1999space proved two lower bounds on the memory $s$ of a [one-pass streaming algorithm](#def-streaming-algorithm)
+for the [number of distinct items](#def-distinct-count),
+both proportional to $\card{\mathcal{U}}$:
+
+- one for every deterministic algorithm whose output is always within 10% of the correct number
+  (their proposition 3.7);
+- one for every randomized algorithm whose output is exactly right
+  with probability at least $1 - \eps$, for a fixed $\eps$ less than $1/2$
+  (their proposition 3.8).
+
+An algorithm that is random and also approximate can use far less memory,
+as @thm-kmv shows.
+
+:::

@@ -1,0 +1,11 @@
+::: {#rem-sketches-practice}
+#### Sketches in practice
+
+The memory in @thm-kmv and @thm-count-min depends on the accuracy asked for,
+and only through logarithms on the number of possible items and the length of the [stream](#def-stream).
+So the saving over exact counting grows with the data.
+HyperLogLog, a later algorithm for the [number of distinct items](#def-distinct-count),
+estimates counts beyond $10^9$ with a typical accuracy of 2%
+in 1.5 kilobytes of memory [@flajolet2007hyperloglog].
+
+:::

@@ -1,0 +1,83 @@
+:::{#exm-count-min}
+#### Finding the most common diamond prices
+
+This example estimates how often each price occurs in the [diamonds data](#exm-one-pass-moments).
+
+```{r}
+#| label: count-min-setup
+
+prices <- ggplot2::diamonds$price
+n_items <- length(prices)
+p <- 32749 # the largest prime below 2^15
+n_rows <- 4
+n_cols <- 2000
+
+price_counts <- dplyr::count(
+  tibble::tibble(price = prices), price,
+  name = "true_count"
+)
+```
+
+The [stream](#def-stream) of `r format(n_items, big.mark = ",")` prices
+has `r format(nrow(price_counts), big.mark = ",")` different prices.
+A [Count-Min sketch](#def-count-min) with $d = `r n_rows`$ rows and $w = 2{,}000$ columns
+keeps `r format(n_rows * n_cols, big.mark = ",")` counters,
+fewer than one for each different price.
+By @thm-count-min, each estimate is more than $2 n / w \approx `r round(2 * n_items / n_cols)`$ too large
+with probability at most $2^{-4} = 1/16$.
+
+```{r}
+#| label: fig-count-min
+#| fig-cap: >-
+#|   Count-Min estimate against the true count,
+#|   for each different price in the diamonds data.
+#|   No point is below the solid line, where the estimate equals the true count.
+#|   The dashed line is $2 n / w$ above it,
+#|   and @thm-count-min lets each estimate be above the dashed line
+#|   with probability at most $1/16$.
+#| fig-alt: >-
+#|   Scatter plot of estimated count against true count, from 0 to about 150.
+#|   Every point is on or above a solid diagonal line
+#|   and below a dashed line parallel to it, 54 higher.
+#|   Most points have true counts below 25.
+
+set.seed(201)
+row_estimates <- replicate(n_rows, {
+  alpha <- sample(p - 1, 1)
+  beta <- sample(p, 1) - 1
+  column <- function(x) ((alpha * x + beta) %% p) %% n_cols + 1
+  counters <- tabulate(column(prices), n_cols)
+  counters[column(price_counts$price)]
+})
+price_counts$estimate <- apply(row_estimates, 1, min)
+
+ggplot2::ggplot(
+  price_counts,
+  ggplot2::aes(x = true_count, y = estimate)
+) +
+  ggplot2::geom_point(alpha = 0.2, size = 0.8) +
+  ggplot2::geom_abline(slope = 1, intercept = 0) +
+  ggplot2::geom_abline(
+    slope = 1, intercept = 2 * n_items / n_cols, linetype = "dashed"
+  ) +
+  ggplot2::labs(x = "true count", y = "Count-Min estimate") +
+  ggplot2::theme_minimal()
+```
+
+```{r}
+#| label: count-min-summary
+#| include: false
+
+excess <- price_counts$estimate - price_counts$true_count
+top <- price_counts[which.max(price_counts$true_count), ]
+```
+
+In @fig-count-min, the largest excess is `r max(excess)`,
+and the median excess is `r median(excess)`.
+The most common price, \$`r top$price`, occurs `r top$true_count` times,
+and its estimate is `r top$estimate`.
+Such an error is small compared with the count of a common price.
+It is large compared with the count of a price that occurs once or twice,
+so the [sketch](#def-count-min) is useful for finding common items and not for counting rare ones.
+
+:::

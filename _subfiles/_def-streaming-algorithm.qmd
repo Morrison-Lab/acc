@@ -1,0 +1,27 @@
+:::{#def-streaming-algorithm}
+#### One-pass streaming algorithm
+
+A **one-pass streaming algorithm** with $s$ bits of memory,
+for [streams](#def-stream) of items from a finite set $\mathcal{U}$, has three parts:
+
+- a start state $q_0 \in \set{0, 1}^s$;
+- an *update function* $g$ from $\set{0, 1}^s \times \mathcal{U}$ to $\set{0, 1}^s$;
+- an *output function* $r$, defined on $\set{0, 1}^s$.
+
+If the memory that an algorithm needs grows with the length of the stream,
+fix a largest length, and let $s$ depend on it.
+
+The algorithm reads the items $a_1, \dots, a_n$ in order.
+Its memory $q_t$ after item $t$ depends only on
+its memory before that item and on the item:
+
+$$
+q_t = g(q_{t - 1}, a_t), \quad t = 1, \dots, n.
+$$ {#eq-stream-update}
+
+Its output is $r(q_n)$.
+A *randomized* streaming algorithm chooses $q_0$ at random before it reads the stream,
+and a *deterministic* one has a fixed $q_0$
+[adapted from @alon1999space].
+
+:::

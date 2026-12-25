@@ -1,0 +1,15 @@
+:::{#def-distinct-count}
+#### Number of distinct items
+
+The **number of distinct items** in a [stream](#def-stream) $a_1, \dots, a_n$
+is the [cardinality](@mcs:def-cardinality) of the set of items that occur in it:
+
+$$
+D(a_1, \dots, a_n) \eqdef \card{\set{a_1, \dots, a_n}}.
+$$ {#eq-distinct-count}
+
+An empty stream has $D = 0$
+[@alon1999space call this number $F_0$].
+<!-- no-graph: the input is a sequence of items, so there is no curve to draw -->
+
+:::
