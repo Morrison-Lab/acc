@@ -7,8 +7,10 @@ A [rectangle](#def-rectangle) $A \times B$ is **monochromatic** for $f$
 if $f$ takes the same value on all of its pairs:
 
 $$
-f(x, y) = f(x', y')
-\quad \text{for all } (x, y), (x', y') \in A \times B
+\begin{aligned}
+&f(x, y) = f(x', y') \\
+&\quad \text{for all } (x, y), (x', y') \in A \times B
+\end{aligned}
 $$ {#eq-monochromatic-rectangle}
 
 [@arora2009computational, section 13.2].

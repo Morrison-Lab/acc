@@ -10,8 +10,10 @@ if, on every input pair,
 the [probability](@pds:def-probability) $p(x, y)$ of drawing a string $r$ that gives a wrong output is at most $\varepsilon$:
 
 $$
-p(x, y) = \Prf{\pi_r(x, y) \ne f(x, y)} \le \varepsilon
-\quad \text{for all } x, y \in \set{0, 1}^n
+\begin{aligned}
+&p(x, y) = \Prf{\pi_r(x, y) \ne f(x, y)} \le \varepsilon \\
+&\quad \text{for all } x, y \in \set{0, 1}^n
+\end{aligned}
 $$ {#eq-public-coin-error}
 
 [adapted from @kushilevitz1996communication, chapter 3].

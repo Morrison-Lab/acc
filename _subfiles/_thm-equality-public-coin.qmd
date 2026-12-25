@@ -9,8 +9,10 @@ computes the [equality function](#def-equality-function) $\mathrm{EQ}_n$
 [with error at most](#def-public-coin-error) $2^{-k}$:
 
 $$
-\Prf{\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)} \le 2^{-k}
-\quad \text{for all } x, y \in \set{0, 1}^n
+\begin{aligned}
+&\Prf{\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)} \le 2^{-k} \\
+&\quad \text{for all } x, y \in \set{0, 1}^n
+\end{aligned}
 $$ {#eq-equality-public-coin}
 
 [adapted from @kushilevitz1996communication, chapter 3].
@@ -58,10 +60,10 @@ so the probability of a wrong output is
 
 $$
 \begin{aligned}
-\Prf{q(x, r_i) = q(y, r_i) \text{ for every } i}
-&= \prodto{i}{k} \Prf{q(x, r_i) = q(y, r_i)} \\
-&= \paren{\frac{1}{2}}^k \\
-&= 2^{-k}.
+&\Prf{q(x, r_i) = q(y, r_i) \text{ for every } i} \\
+&\quad = \prodto{i}{k} \Prf{q(x, r_i) = q(y, r_i)} \\
+&\quad = \paren{\frac{1}{2}}^k \\
+&\quad = 2^{-k}.
 \end{aligned}
 $$ {#eq-equality-public-coin-error}
 
