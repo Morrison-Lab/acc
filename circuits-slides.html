@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 12:38:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 12:44:29 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./models-of-computation.html#def-turing-machine">Turing machine</a> handles inputs of every length with one finite program. A <a href="#/def-boolean-circuit">Boolean circuit</a> is a fixed network of AND, OR, and NOT gates that handles inputs of one length only, so a problem needs one circuit for each input length. The <a href="#/def-circuit-size">size</a> of those circuits, the number of their inputs, constants, and gates, <!-- check-term-links: allow: linked two lines up in this paragraph --> gives a second measure of cost, alongside the <a href="./p-and-np.html#def-running-time">running time</a> of a machine. Every problem in <a href="./p-and-np.html#def-class-p">P</a> is decided by a <a href="#/def-circuit-family">circuit family</a> of polynomial size, so proving that no circuit family of polynomial size <a href="#/def-circuit-family-decides">decides</a> some problem in <a href="./p-and-np.html#def-class-np">NP</a> would show that <span class="math inline">\(\mathrm{P}\ne \mathrm{NP}\)</span>.</p>
 </section><section><section id="sec-boolean-circuits" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Circuits for one input length</h1>
@@ -1018,6 +1018,51 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

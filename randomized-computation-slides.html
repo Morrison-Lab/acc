@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 12:38:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 12:44:29 (PST)</p>
 </section><section class="slide level2"><p>Some algorithms toss coins, and accept a small chance of a wrong answer in return for a simpler or faster method. A <a href="#/def-probabilistic-turing-machine">probabilistic Turing machine</a> models such an algorithm, and <a href="#/def-class-bpp">BPP</a> is the class of problems that these machines <a href="#/def-bounded-error">decide with bounded error</a> in <a href="#/def-probabilistic-running-time">polynomial time</a>. The bound on the error is a matter of choice: <a href="#/thm-bpp-error-reduction">running the machine many times and taking a majority vote</a> makes the error as small as we like. As of 2009, <a href="#/rem-bpp-vs-p">no one knew</a> whether coins let polynomial-time algorithms solve more problems, but every problem in BPP has <a href="./circuits.html#def-p-poly">circuits of polynomial size</a>.</p>
 </section><section><section id="sec-probabilistic-machines" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Algorithms that toss coins</h1>
@@ -1145,6 +1145,51 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 12:38:45 (PST)
+Last modified: 2026-12-25 12:44:29 (PST)
 
 Some data sets are too large to store, and others arrive one item at a time and are never stored. A [one-pass streaming algorithm](#def-streaming-algorithm) reads such data once and keeps only a small summary in memory. Some statistics, such as the sample mean, need very little memory in that setting. Others, such as the exact [number of distinct items](#def-distinct-count), need [one bit for every item that could occur](#thm-exact-distinct). An algorithm that uses random numbers and gives an approximate answer can estimate them with far less.
 

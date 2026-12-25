@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 12:38:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 12:44:29 (PST)</p>
 </section>
 <section id="welcome" class="slide level2 unnumbered">
 <h2>Welcome</h2>
@@ -280,6 +280,7 @@
 <li><a href="./circuits.html">Boolean circuits</a>: <!-- check-title-references: allow --> <a href="./circuits.html#def-boolean-circuit">circuits</a> of AND, OR, and NOT gates, <a href="./circuits.html#def-p-poly">the class P/poly</a> of problems with polynomial-size circuits, and why some functions need large circuits</li>
 <li><a href="./space-complexity.html">Space complexity</a>: <!-- check-title-references: allow --> the <a href="./space-complexity.html#def-space-used">memory</a> that a computation uses, how it limits <a href="./p-and-np.html#def-running-time">running time</a> and is limited by it, and the classes <a href="./space-complexity.html#def-class-l">L</a> and <a href="./space-complexity.html#def-class-pspace">PSPACE</a> <!-- check-serial-comma: allow --></li>
 <li><a href="./randomized-computation.html">Randomized computation</a>: <!-- check-title-references: allow --> <a href="./randomized-computation.html#def-probabilistic-turing-machine">algorithms that toss coins</a> and may give a wrong answer, <a href="./randomized-computation.html#def-class-bpp">the class BPP</a> of problems that they solve in <a href="./randomized-computation.html#def-probabilistic-running-time">polynomial time</a>, and why repeating an algorithm makes its error small</li>
+<li><a href="./pseudorandom-generators.html">Pseudorandom generators</a>: <!-- check-title-references: allow --> strings that <a href="./pseudorandom-generators.html#def-pseudorandom-distribution">no small circuit can tell from coin tosses</a>, how they would <a href="./pseudorandom-generators.html#thm-generator-derandomizes">replace the coins of an algorithm</a>, and how hard functions give them</li>
 <li><a href="./streaming.html">Streaming algorithms</a>: <!-- check-title-references: allow --> what a program can compute about <a href="./streaming.html#def-streaming-algorithm">data that it reads once</a>, why an exact <a href="./streaming.html#def-distinct-count">count of distinct items</a> needs a lot of memory, and <a href="./streaming.html#def-kmv">a random algorithm</a> that estimates it with little</li>
 <li><a href="./kolmogorov-complexity.html">Kolmogorov complexity</a>: the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a></li>
 <li><a href="./communication-complexity.html">Communication complexity</a>: <!-- check-title-references: allow --> the number of bits that two parties must send each other to compute a function of both their inputs, why testing two inputs for <a href="./communication-complexity.html#def-equality-function">equality</a> costs so many, and what that says about the memory of an algorithm that reads its data once</li>
@@ -718,6 +719,52 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

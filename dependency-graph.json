@@ -615,6 +615,87 @@
    "external": false
   },
   {
+   "id": "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "cor-strong-generator-bpp-is-p",
+   "kind": "cor",
+   "title": "A generator with exponential stretch makes BPP equal P",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#def-average-case-hardness",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "def-average-case-hardness",
+   "kind": "def",
+   "title": "Average-case hardness",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#def-pseudorandom-distribution",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "def-pseudorandom-distribution",
+   "kind": "def",
+   "title": "Pseudorandom string",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#def-pseudorandom-generator",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "def-pseudorandom-generator",
+   "kind": "def",
+   "title": "Pseudorandom generator",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#prp-short-seed-distinguished",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "prp-short-seed-distinguished",
+   "kind": "prp",
+   "title": "An exponentially large circuit can tell a stretched seed from coins",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "thm-generator-derandomizes",
+   "kind": "thm",
+   "title": "An algorithm's coins can be replaced by trying every seed",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "thm-hardness-derandomizes",
+   "kind": "thm",
+   "title": "Hard problems make coins unnecessary",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#thm-one-hard-bit",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "thm-one-hard-bit",
+   "kind": "thm",
+   "title": "Adding one hard bit to a uniform seed gives a pseudorandom string",
+   "external": false
+  },
+  {
+   "id": "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "site": "acc",
+   "page": "pseudorandom-generators",
+   "div": "thm-pseudorandom-strings-exist",
+   "kind": "thm",
+   "title": "Some function of a short seed is pseudorandom",
+   "external": false
+  },
+  {
    "id": "acc/randomized-computation#cor-bpp-tiny-error",
    "site": "acc",
    "page": "randomized-computation",
@@ -1548,6 +1629,114 @@
   [
    "acc/p-and-np#thm-p-subset-np",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "acc/pseudorandom-generators#def-pseudorandom-generator"
+  ],
+  [
+   "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/pseudorandom-generators#def-average-case-hardness",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#def-average-case-hardness",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#def-pseudorandom-distribution",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#def-pseudorandom-distribution",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#def-pseudorandom-generator",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/pseudorandom-generators#def-pseudorandom-generator",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/pseudorandom-generators#def-pseudorandom-generator",
+   "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/pseudorandom-generators#prp-short-seed-distinguished",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#prp-short-seed-distinguished",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#prp-short-seed-distinguished",
+   "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/computability#def-dtime"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/pseudorandom-generators#def-pseudorandom-generator"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/circuits#def-circuit-computes"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/computability#def-dtime"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-hardness-derandomizes",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-one-hard-bit",
+   "acc/pseudorandom-generators#def-average-case-hardness"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-one-hard-bit",
+   "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "acc/pseudorandom-generators#def-pseudorandom-distribution"
   ],
   [
    "acc/randomized-computation#cor-bpp-tiny-error",
