@@ -14,7 +14,8 @@ If no triple passes, it outputs $0$.
 
 To look up an entry, the machine computes the position of the entry in the input,
 which is a number that is at most the input length $n$,
-and counts down from it while the input head moves right,
+and counts down from it
+while the input head moves right,
 as the counting machine in @exm-palindromes-log-space does.
 
 The largest number that the machine stores is the last square it tries.

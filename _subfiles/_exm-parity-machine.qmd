@@ -24,7 +24,8 @@ with the cells of each tape numbered from $1$.
 : The five configurations of the parity machine on the input $10$, from its start to its halt. {#tbl-parity-configurations}
 
 Steps 2 and 3 have the same state and the same output tape,
-and they are different configurations because the input head has moved.
+and they are different configurations
+because the input head has moved.
 
 <!-- no-figure: the table lists every configuration -->
 

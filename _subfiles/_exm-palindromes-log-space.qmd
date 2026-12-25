@@ -12,13 +12,15 @@ A second machine keeps three numbers in binary instead, each at most $n$:
 
 For each $i$, the machine sets the counter to $i$,
 moves the input head to the leftmost cell,
-and moves it right while it counts down to $0$,
+and moves it right
+while it counts down to $0$,
 so the head stops on symbol $i$ of $x$.
 It remembers that symbol in its state,
 walks to symbol $n + 1 - i$ in the same way,
 and compares the two.
 It outputs $0$ at the first mismatch,
-and $1$ if there is none.
+and $1$
+if there is none.
 
 A positive integer that is at most $n$ has at most $\ceil{\log_2 (n + 1)}$ binary digits,
 so the machine stores at most $3 \ceil{\log_2 (n + 1)}$ digits at a time.

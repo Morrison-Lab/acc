@@ -13,7 +13,8 @@ So SAT is in [PSPACE](#def-class-pspace).
 
 The formula $(a \text{ OR } b) \text{ AND } (\text{NOT } a)$ has 2 variables,
 so the machine tries at most 4 assignments.
-It accepts when it reaches $a$ false and $b$ true.
+It accepts
+when it reaches $a$ false and $b$ true.
 With 100 variables there may be $2^{100}$ assignments to try,
 and the machine still stores one at a time.
 

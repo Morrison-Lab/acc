@@ -54,7 +54,8 @@ Each of the vertices and levels is an integer from $0$ to $m$,
 so this record takes $\asymub{\log_2 (m + 1)}$ cells.
 Only one call at each level is active at a time,
 and the second half reuses the cells of the first.
-There are $\ell + 1$ levels, so the records take
+There are $\ell + 1$ levels,
+so the records take
 
 $$
 (\ell + 1) \cdot \asymub{\log_2 (m + 1)} = \asymub{\paren{\log_2 (m + 1)}^2}

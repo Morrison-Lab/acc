@@ -1,7 +1,8 @@
 ::: {#rem-space-conventions}
 #### The input tape is free, but the input head is confined
 
-A machine can read its input tape but not write on it,
+A machine can read its input tape
+but not write on it,
 so that tape holds no memory of the computation.
 Leaving it out of @eq-space-used lets a machine use less [space](#def-space-used) than the length of its input.
 
