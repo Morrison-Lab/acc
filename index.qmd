@@ -57,6 +57,10 @@ The pages written so far are:
   and may give a wrong answer,
   [the class BPP](randomized-computation.qmd#def-class-bpp) of problems that they solve in [polynomial time](randomized-computation.qmd#def-probabilistic-running-time),
   and why repeating an algorithm makes its error small
+- [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
+  what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
+  why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,
+  and [a random algorithm](streaming.qmd#def-kmv) that estimates it with little
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,

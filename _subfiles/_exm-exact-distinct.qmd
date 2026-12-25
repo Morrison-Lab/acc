@@ -1,0 +1,22 @@
+:::{#exm-exact-distinct}
+#### Counting the different visitors to a website
+
+An IPv4 internet address has 32 binary digits,
+so there are $\card{\universe} = 2^{32}$ possible addresses.
+The addresses that visit a website form a [stream](#def-stream).
+By @thm-exact-distinct,
+a deterministic [one-pass streaming algorithm](#def-streaming-algorithm)
+that counts the different addresses exactly in every such stream
+needs at least $2^{32}$ bits:
+
+$$
+\frac{2^{32} \text{ bits}}{8 \text{ bits per byte}}
+= 2^{29} \text{ bytes}
+\approx 537 \text{ megabytes}.
+$$ {#eq-exact-distinct-addresses}
+
+A table with one bit for each address uses exactly that much.
+
+<!-- no-figure: the example computes one number -->
+
+:::

@@ -1,0 +1,16 @@
+:::{#def-stream}
+#### Stream
+
+Let $\universe$ be a finite set, whose elements are called *items*.
+A **stream** of length $n$ is a finite sequence of $n$ items:
+
+$$
+(a_1, \dots, a_n) \in \universe^n.
+$$ {#eq-stream}
+
+The same item may occur more than once,
+and a stream may be empty, with $n = 0$
+[adapted from @alon1999space].
+<!-- no-graph: a sequence of items, not a function to draw -->
+
+:::

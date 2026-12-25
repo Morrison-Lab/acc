@@ -68,6 +68,11 @@ resources:
           Strassen's algorithm for matrix multiplication,
           solving systems of linear equations by LUP decomposition,
           and least-squares solutions.
+      streaming:
+        locator: section 11.3.3
+        covers: >-
+          universal hashing,
+          the source of [the random line hash function](streaming.qmd#def-random-line-hash).
 
   - key: cover2006elements
     pages:
@@ -97,6 +102,13 @@ resources:
       space-complexity:
         covers: >-
           the source of [Savitch's algorithm](space-complexity.qmd#thm-path-log-squared-space).
+
+  - key: alon1999space
+    pages:
+      streaming:
+        covers: >-
+          estimating the [number of distinct items](streaming.qmd#def-distinct-count)
+          and other statistics of a [stream](streaming.qmd#def-stream), and lower bounds on the memory they need.
 
   - title: "CS154: Introduction to the Theory of Computation"
     url: https://theory.stanford.edu/~liyang/teaching/computability.html

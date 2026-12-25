@@ -66,6 +66,8 @@ website:
         href: space-complexity.qmd
       - text: "Randomness"
         href: randomized-computation.qmd
+      - text: "Streaming"
+        href: streaming.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
     right:
@@ -97,6 +99,8 @@ website:
         href: space-complexity.qmd
       - text: "Randomness"
         href: randomized-computation.qmd
+      - text: "Streaming"
+        href: streaming.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
 
