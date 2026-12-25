@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 10:52:58 (PST)
+Last modified: 2026-12-25 11:00:52 (PST)
 
 ## Welcome
 
@@ -24,10 +24,7 @@ These notes collect the computability and complexity that computer science and d
 - [Streaming algorithms](streaming.llms.md): what a program can compute about [data that it reads once](streaming.llms.md#def-streaming-algorithm), why an exact [count of distinct items](streaming.llms.md#def-distinct-count) needs a lot of memory, and [a random algorithm](streaming.llms.md#def-kmv) that estimates it with little
 - [Kolmogorov complexity](kolmogorov-complexity.llms.md): the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 - [Communication complexity](communication-complexity.llms.md): the number of bits that two parties must send each other to compute a function of both their inputs, why testing two inputs for [equality](communication-complexity.llms.md#def-equality-function) costs so many, and what that says about the memory of an algorithm that reads its data once
-
-The planned topics still to come are:
-
-- information complexity
+- [Information complexity](information-complexity.llms.md): how much two parties must learn about each other’s inputs to compute a function of both, and why this amount adds up exactly over [many input pairs](information-complexity.llms.md#def-k-fold-version)
 
 Information theory has its own library, [*Information Theory for Data Science*](https://morrison-lab.github.io/itds/). Results that connect the two live in the library that holds their main statement, and the other links to them.
 

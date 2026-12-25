@@ -327,6 +327,96 @@
    "external": false
   },
   {
+   "id": "acc/information-complexity#cor-communication-copies",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "cor-communication-copies",
+   "kind": "cor",
+   "title": "The number of bits sent for the k-fold version is at least k times the information complexity",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-external-information-cost",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-external-information-cost",
+   "kind": "def",
+   "title": "External information cost",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-information-complexity",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-information-complexity",
+   "kind": "def",
+   "title": "Information complexity",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-internal-information-cost",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-internal-information-cost",
+   "kind": "def",
+   "title": "Internal information cost",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-k-fold-version",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-k-fold-version",
+   "kind": "def",
+   "title": "The k-fold version of a function",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#def-private-coin-protocol",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "def-private-coin-protocol",
+   "kind": "def",
+   "title": "Private-coin protocol",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#lem-sender-learns-nothing",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "lem-sender-learns-nothing",
+   "kind": "lem",
+   "title": "Given the sender's input and the earlier bits, each bit is independent of the receiver's input",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#thm-external-information-communication",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "thm-external-information-communication",
+   "kind": "thm",
+   "title": "The external information cost is at most the number of bits sent",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#thm-information-copies",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "thm-information-copies",
+   "kind": "thm",
+   "title": "The information complexity of the k-fold version is k times the information complexity",
+   "external": false
+  },
+  {
+   "id": "acc/information-complexity#thm-internal-external-information",
+   "site": "acc",
+   "page": "information-complexity",
+   "div": "thm-internal-external-information",
+   "kind": "thm",
+   "title": "The internal information cost is at most the external information cost",
+   "external": false
+  },
+  {
    "id": "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
    "site": "acc",
    "page": "kolmogorov-complexity",
@@ -1262,6 +1352,78 @@
   [
    "acc/computability#thm-uc-undecidable",
    "acc/computability#def-diagonal-problem"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#def-information-complexity"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#def-k-fold-version"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-external-information-cost",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/information-complexity#def-external-information-cost",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-information-complexity",
+   "acc/information-complexity#def-internal-information-cost"
+  ],
+  [
+   "acc/information-complexity#def-information-complexity",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-internal-information-cost",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/information-complexity#def-internal-information-cost",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-private-coin-protocol",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/information-complexity#lem-sender-learns-nothing",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
+   "acc/information-complexity#def-external-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
+   "acc/information-complexity#def-information-complexity"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
+   "acc/information-complexity#def-k-fold-version"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#def-external-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#def-internal-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#def-private-coin-protocol"
   ],
   [
    "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
