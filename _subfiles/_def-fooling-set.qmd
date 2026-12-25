@@ -11,10 +11,10 @@ gives at least one pair on which $f$ does not take the value $b$:
 
 $$
 \begin{aligned}
-&f(x, y) = b
-  &&\text{for every } (x, y) \in S, \\
-&f(x, y') \ne b \text{ or } f(x', y) \ne b
-  &&\text{for all different } (x, y), (x', y') \in S
+&f(x, y) = b \\
+&\quad \text{for every } (x, y) \in S, \\
+&f(x, y') \ne b \text{ or } f(x', y) \ne b \\
+&\quad \text{for all different } (x, y), (x', y') \in S
 \end{aligned}
 $$ {#eq-fooling-set-definition}
 

@@ -8,7 +8,7 @@ is the smallest [cost](#def-protocol-cost) among the [protocols](#def-communicat
 that [compute](#def-protocol-computes) $f$:
 
 $$
-D(f) = \min \set{\text{cost of } \pi : \pi \text{ is a protocol that computes } f}
+D(f) = \min \set{\text{cost of } \pi : \pi \text{ computes } f}
 $$ {#eq-communication-complexity}
 
 [adapted from @arora2009computational, section 13.1;
