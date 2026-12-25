@@ -24,7 +24,9 @@ Let the input be the matrix followed by $s$ and $t$,
 each written with $\ceil{\log_2 (m + 1)}$ digits.
 The machine first counts the input length $n$,
 then finds $m$ by trying $1, 2, 3, \dots$ until the length of such an input is at least $n$.
-If that length is not exactly $n$, the input has the wrong form and the machine outputs $0$.
+If that length is not exactly $n$,
+the input has the wrong form
+and the machine outputs $0$.
 These steps take counters of $\asymub{\log_2 (n + 1)}$ digits.
 For vertices $u$ and $v$ and an integer $i \ge 0$,
 let $R(u, v, i)$ be the statement
@@ -44,7 +46,8 @@ so it has at most $m - 1$ edges.
 So the answer to PATH is $R(s, t, \ell)$ with $\ell = \ceil{\log_2 m}$.
 
 A recursive procedure computes $R(u, v, i)$.
-It tries each $w$ in turn, and calls itself for the first half and then for the second.
+It tries each $w$ in turn,
+and calls itself for the first half and then for the second.
 While a call at level $i$ waits for a call at level $i - 1$,
 it must remember $u$, $v$, $w$, $i$, and which half it is checking.
 Each of the vertices and levels is an integer from $0$ to $m$,
@@ -59,7 +62,8 @@ $$ {#eq-savitch-records}
 
 cells.
 Finding an entry of the adjacency matrix takes counters with $\asymub{\log_2 (n + 1)}$ digits.
-The input holds the $m \times m$ matrix, so its length $n$ is at least $m$.
+The input holds the $m \times m$ matrix,
+so its length $n$ is at least $m$.
 The total is therefore $\asymub{\paren{\log_2 (n + 1)}^2}$ cells.
 
 :::

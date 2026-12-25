@@ -2,7 +2,9 @@
 
 A machine first counts the input length $n$ in binary,
 and then tries $m = 0, 1, 2, \dots$ until $m^2 \ge n$.
-If $m^2 > n$, the input is not an $m \times m$ matrix, so the machine outputs $0$.
+If $m^2 > n$,
+the input is not an $m \times m$ matrix,
+so the machine outputs $0$.
 It then tries every triple of vertices $u$, $v$, and $w$ with $u < v$ and $v < w$ in turn,
 and keeps the three numbers in binary on work tapes.
 For each triple it looks up three entries of the matrix:

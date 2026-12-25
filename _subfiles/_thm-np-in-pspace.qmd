@@ -14,8 +14,8 @@ $$ {#eq-np-in-pspace}
 ::: {.proof}
 Let $L$ be in NP,
 with verifier $V$ and polynomial $q$ as in [the definition of NP](p-and-np.qmd#def-class-np).
-On an input $x$, a machine first computes $q(|x|)$.
-It then tries every string $u \in \set{0, 1}^{q(|x|)}$ in turn:
+On an input $x$, a machine first computes $q(\strlen{x})$.
+It then tries every string $u \in \set{0, 1}^{q(\strlen{x})}$ in turn:
 
 1. Write $u$ on a work tape, starting with the string of all $0$s.
 2. Copy $x$ and $u$ onto another work tape, which stands in for the input tape of $V$,
@@ -30,11 +30,12 @@ The machine outputs $1$
 exactly when some $u$ satisfies $V(x, u) = 1$,
 which is when $x \in L$.
 
-$V$ [runs in time polynomial](p-and-np.qmd#def-runs-in-time) in $|x|$,
-so it visits a number of cells polynomial in $|x|$ in each run.
+$V$ [runs in time polynomial](p-and-np.qmd#def-runs-in-time) in $\strlen{x}$,
+so it visits a number of cells polynomial in $\strlen{x}$ in each run.
 The runs use the same cells, one run after another,
-so all $2^{q(|x|)}$ runs together need no more cells than the longest one.
-Computing $q(|x|)$, storing $u$, and copying $x$ and $u$ take polynomially many more cells.
-So the machine uses [polynomial space](#def-class-pspace), and $L$ is in [PSPACE](#def-class-pspace).
+so all $2^{q(\strlen{x})}$ runs together need no more cells than the longest one.
+Computing $q(\strlen{x})$, storing $u$, and copying $x$ and $u$ take polynomially many more cells.
+So the machine uses [polynomial space](#def-class-pspace),
+and $L$ is in [PSPACE](#def-class-pspace).
 
 :::

@@ -32,7 +32,8 @@ The new machine takes the same number of steps as $M$.
 
 A head visits at most one new cell in each step,
 so in $T'(n)$ steps it visits at most $T'(n) + 1$ cells.
-$M$ takes at least one step to [halt](models-of-computation.qmd#def-turing-machine), so $T'(n) \ge 1$. <!-- inline-ok -->
+$M$ takes at least one step to [halt](models-of-computation.qmd#def-turing-machine),
+so $T'(n) \ge 1$. <!-- inline-ok -->
 The new machine has $k$ tapes besides the input tape,
 so the space it uses is at most
 
@@ -43,11 +44,13 @@ $$ {#eq-time-bounds-space}
 *The second inclusion.*
 Let a machine $M$ with $k$ tapes and an alphabet of $a$ symbols decide $L$
 and [run in space](#def-runs-in-space) $S'(n) = \asymub{S(n)}$.
-Fix an input $x$ of length $n \ge 1$, and write $s = S'(n)$.
-Every head visits the cell it starts on, so $s$ is at least $1$.
+Fix an input $x$ of length $n \ge 1$,
+and let $s$ denote $S'(n)$.
+Every head visits the cell it starts on,
+so $s$ is at least $1$.
 Count the [configurations](#def-configuration) that $M$ can reach on $x$:
 
-- There are $|Q|$ states.
+- There are $\card{Q}$ states.
 - The input head has $n + 2$ possible positions:
   the start cell, the $n$ input symbols, and the first blank.
 - Each of the other $k - 1$ heads stays within the first $s$ cells of its tape,
@@ -60,9 +63,9 @@ So the number $N$ of configurations that $M$ can reach satisfies
 $$
 \begin{aligned}
 N
-&\le |Q| \, (n + 2) \, s^{k - 1} \, a^{(k - 1) s} \\
-&\le |Q| \, (n + 2) \, 2^{(k - 1) s} \, a^{(k - 1) s} &&\text{since } s \le 2^s \\
-&= |Q| \, (n + 2) \, 2^{(k - 1)(1 + \log_2 a) s} &&\text{since } a = 2^{\log_2 a}.
+&\le \card{Q} \, (n + 2) \, s^{k - 1} \, a^{(k - 1) s} \\
+&\le \card{Q} \, (n + 2) \, 2^{(k - 1) s} \, a^{(k - 1) s} &&\text{since } s \le 2^s \\
+&= \card{Q} \, (n + 2) \, 2^{(k - 1)(1 + \log_2 a) s} &&\text{since } a = 2^{\log_2 a}.
 \end{aligned}
 $$ {#eq-count-configurations}
 
@@ -87,7 +90,7 @@ $$ {#eq-input-positions}
 
 Let $d$ be an integer that is at least $1 + c \, (k - 1)(1 + \log_2 a)$.
 Then for every large enough $n$,
-$N \le 3 \, |Q| \, 2^{d \, S(n)}$, <!-- inline-ok -->
+$N \le 3 \, \card{Q} \, 2^{d \, S(n)}$, <!-- inline-ok -->
 so $M$ [runs in time](p-and-np.qmd#def-runs-in-time) $\asymub{2^{d \, S(n)}}$
 and $L$ is in $\dtimeclassf{2^{d \, S(n)}}$.
 

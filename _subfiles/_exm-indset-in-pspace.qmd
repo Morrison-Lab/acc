@@ -1,0 +1,16 @@
+:::{#exm-indset-in-pspace}
+#### Independent set in polynomial space
+
+[INDSET](p-and-np.qmd#def-indset) is in [NP](p-and-np.qmd#def-class-np),
+with [certificates](p-and-np.qmd#def-class-np) as long as the input
+([an earlier example](p-and-np.qmd#exm-indset-in-np)).
+So by @thm-np-in-pspace it is in [PSPACE](#def-class-pspace).
+
+For a graph with 100 vertices, the adjacency matrix alone has $100^2 = 10{,}000$ entries.
+So the machine in the proof may try more than $2^{10{,}000}$ certificates,
+and it stores one of them at a time,
+in about 10,000 cells.
+
+<!-- no-figure: the example compares two counts, which the text states -->
+
+:::

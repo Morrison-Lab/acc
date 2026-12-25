@@ -1,10 +1,9 @@
 :::{#exm-class-l}
 #### Recognizing palindromes is in L
 
-The counting machine in @exm-palindromes-log-space
-[decides](models-of-computation.qmd#def-tm-computes) whether its input is a palindrome,
-and it [runs in space](#def-runs-in-space) $\asymub{\log_2 (n + 1)}$.
-So the problem of recognizing palindromes is in [L](#def-class-l).
+By @exm-dspace-palindromes,
+the problem of recognizing palindromes is in $\mathrm{DSPACE}\paren{\log_2 (n + 1)}$,
+which is [L](#def-class-l).
 The copying machine does not prove that,
 because the [space](#def-space-used) it uses grows in proportion to $n$.
 

@@ -14,7 +14,9 @@ format:
 
 [Running time](p-and-np.qmd#def-running-time) counts the steps of a computation,
 and [space](#def-space-used) counts the memory cells it uses.
-The two costs differ because a cell can be used again, and a step cannot.
+The two costs differ
+because a cell can be used again,
+and a step cannot.
 So a machine with little memory can still run for a long time,
 and [polynomial space](#def-class-pspace) is enough to [decide](models-of-computation.qmd#def-tm-computes) every problem in [NP](p-and-np.qmd#def-class-np).
 In the other direction, a machine that [halts](models-of-computation.qmd#def-turing-machine)
@@ -47,7 +49,15 @@ so every problem that logarithmic space can decide is in [P](p-and-np.qmd#def-cl
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-dspace-palindromes.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_def-configuration.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-parity-machine.qmd >}}
 
 {{< slidebreak >}}
 
@@ -77,11 +87,23 @@ so every problem that logarithmic space can decide is in [P](p-and-np.qmd#def-cl
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-sat-in-pspace.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_cor-l-p-pspace.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-palindromes-p-pspace.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_thm-np-in-pspace.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-indset-in-pspace.qmd >}}
 
 {{< slidebreak >}}
 

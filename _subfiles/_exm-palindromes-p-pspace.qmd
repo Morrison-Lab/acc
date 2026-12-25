@@ -1,0 +1,11 @@
+:::{#exm-palindromes-p-pspace}
+#### Recognizing palindromes is in P and PSPACE
+
+Recognizing palindromes is in [L](#def-class-l) (@exm-class-l),
+so by @cor-l-p-pspace it is also in [P](p-and-np.qmd#def-class-p) and in [PSPACE](#def-class-pspace).
+No new machine is needed:
+the counting machine that proves the first claim proves the other two.
+
+<!-- no-figure: the example places a problem in complexity classes, which have no quantity to plot -->
+
+:::

@@ -27,6 +27,7 @@ reach <- function(u, v, i) {
   }
   calls <- 1
   active <- 1
+  found <- FALSE
   for (w in seq_len(m)) {
     first <- reach(u, w, i - 1)
     calls <- calls + first$calls
@@ -35,27 +36,27 @@ reach <- function(u, v, i) {
     second <- reach(w, v, i - 1)
     calls <- calls + second$calls
     active <- max(active, 1 + second$active)
-    if (second$found) break
+    found <- second$found
+    if (found) break
   }
-  found <- first$found && second$found
   list(found = found, calls = calls, active = active)
 }
 
 levels <- ceiling(log2(m))
-to_6 <- reach(1, 6, levels)
-to_7 <- reach(1, 7, levels)
+search_six <- reach(1, 6, levels)
+search_seven <- reach(1, 7, levels)
 tibble::tibble(
   target = c(6, 7),
-  found = c(to_6$found, to_7$found),
-  calls = c(to_6$calls, to_7$calls),
-  active = c(to_6$active, to_7$active)
+  found = c(search_six$found, search_seven$found),
+  calls = c(search_six$calls, search_seven$calls),
+  active = c(search_six$active, search_seven$active)
 )
 ```
 
 Breadth-first search handles each of the 7 vertices at most once,
 but it keeps a mark for every vertex it has reached.
-The recursion never has more than `r to_7$active` calls active,
-and it makes `r to_7$calls` calls to find that vertex 7 cannot be reached,
+The recursion never has more than `r search_seven$active` calls active,
+and it makes `r search_seven$calls` calls to find that vertex 7 cannot be reached,
 since it forgets the answer to each call and computes it again.
 
 <!-- no-figure: the example compares four counts, which the printed table shows -->

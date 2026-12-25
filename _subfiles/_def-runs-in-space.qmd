@@ -8,7 +8,7 @@ $M$ **runs in space** $S(n)$
 if the [space](#def-space-used) it uses on each input is at most $S$ of the input's length:
 
 $$
-\mathrm{space}_M(x) \le S(|x|)
+\mathrm{space}_M(x) \le S(\strlen{x})
 \quad \text{for every } x \in \set{0, 1}^*
 $$ {#eq-runs-in-space}
 
