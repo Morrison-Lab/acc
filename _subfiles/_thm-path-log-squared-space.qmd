@@ -23,7 +23,8 @@ and cutting out the part between two visits to the same vertex always leaves a s
 Let the input be the matrix followed by $s$ and $t$,
 each written with $\ceil{\log_2 (m + 1)}$ digits.
 The machine first counts the input length $n$,
-then finds $m$ by trying $1, 2, 3, \dots$ until the length of such an input is at least $n$.
+then finds $m$ by trying $1, 2, 3, \dots$
+until the length of such an input is at least $n$.
 If that length is not exactly $n$,
 the input has the wrong form
 and the machine outputs $0$.

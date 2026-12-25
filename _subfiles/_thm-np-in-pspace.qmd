@@ -20,10 +20,12 @@ It then tries every string $u \in \set{0, 1}^{q(\strlen{x})}$ in turn:
 1. Write $u$ on a work tape, starting with the string of all $0$s.
 2. Copy $x$ and $u$ onto another work tape, which stands in for the input tape of $V$,
    and run $V$ on them, with separate work tapes in place of its work and output tapes.
-   If $V(x, u) = 1$, output $1$ and [halt](models-of-computation.qmd#def-turing-machine).
+   If $V(x, u) = 1$,
+   output $1$ and [halt](models-of-computation.qmd#def-turing-machine).
 3. Erase the copy and everything that $V$ wrote,
    and move the heads on those tapes back to the start.
-   If $u$ is all $1$s, output $0$ and halt.
+   If $u$ is all $1$s,
+   output $0$ and halt.
    Otherwise, add $1$ to $u$, read as a binary number, and go back to step 2.
 
 The machine outputs $1$

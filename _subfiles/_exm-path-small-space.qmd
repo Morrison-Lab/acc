@@ -62,7 +62,8 @@ since it forgets the answer to each call and computes it again.
 On a graph this small the recursion saves no memory:
 one mark for each vertex takes 7 cells,
 and 4 records of several numbers take more.
-The saving comes when $m$ is large,
+The saving comes
+when $m$ is large,
 because the marks take $m$ cells
 and the records take $\asymub{\paren{\log_2 (m + 1)}^2}$ (@eq-savitch-records).
 

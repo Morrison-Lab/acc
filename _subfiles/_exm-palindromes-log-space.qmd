@@ -10,7 +10,8 @@ A second machine keeps three numbers in binary instead, each at most $n$:
 - a position $i$, which goes from $1$ to $n$;
 - a counter that the machine uses to walk to a position.
 
-For each $i$, the machine sets the counter to $i$,
+For each $i$,
+the machine sets the counter to $i$,
 moves the input head to the leftmost cell,
 and moves it right
 while it counts down to $0$,
