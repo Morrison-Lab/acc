@@ -372,6 +372,141 @@
    "external": false
   },
   {
+   "id": "acc/randomized-computation#cor-bpp-tiny-error",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "cor-bpp-tiny-error",
+   "kind": "cor",
+   "title": "BPP machines can have exponentially small error",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-bounded-error",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-bounded-error",
+   "kind": "def",
+   "title": "Deciding a problem with bounded error",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-class-bpp",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-class-bpp",
+   "kind": "def",
+   "title": "The class BPP",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-class-corp",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-class-corp",
+   "kind": "def",
+   "title": "The class coRP",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-class-rp",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-class-rp",
+   "kind": "def",
+   "title": "The class RP",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-coin-string",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-coin-string",
+   "kind": "def",
+   "title": "Coin string",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-majority-machine",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-majority-machine",
+   "kind": "def",
+   "title": "Majority-vote machine",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-probabilistic-running-time",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-probabilistic-running-time",
+   "kind": "def",
+   "title": "Running time of a probabilistic Turing machine",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#def-probabilistic-turing-machine",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "def-probabilistic-turing-machine",
+   "kind": "def",
+   "title": "Probabilistic Turing machine",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "thm-bpp-between-p-and-exp",
+   "kind": "thm",
+   "title": "Coins can be replaced by exponential time",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#thm-bpp-error-reduction",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "thm-bpp-error-reduction",
+   "kind": "thm",
+   "title": "The error of a majority vote is exponentially small in the number of runs",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#thm-bpp-in-p-poly",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "thm-bpp-in-p-poly",
+   "kind": "thm",
+   "title": "Every problem in BPP has polynomial-size circuits",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#thm-coin-string-probability",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "thm-coin-string-probability",
+   "kind": "thm",
+   "title": "The probability of an output is the share of coin strings that give it",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#thm-freivalds",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "thm-freivalds",
+   "kind": "thm",
+   "title": "Freivalds's test: a wrong matrix product is caught at least half the time",
+   "external": false
+  },
+  {
+   "id": "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "site": "acc",
+   "page": "randomized-computation",
+   "div": "thm-rp-in-bpp-and-np",
+   "kind": "thm",
+   "title": "RP lies inside both BPP and NP",
+   "external": false
+  },
+  {
    "id": "acc/reductions#def-clique",
    "site": "acc",
    "page": "reductions",
@@ -802,6 +937,158 @@
   [
    "acc/p-and-np#thm-p-subset-np",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#cor-bpp-tiny-error",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#cor-bpp-tiny-error",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#cor-bpp-tiny-error",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-bounded-error",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-bounded-error",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#def-bounded-error",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-class-bpp",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#def-class-bpp",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/randomized-computation#def-class-bpp",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#def-class-bpp",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-class-corp",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#def-class-corp",
+   "acc/randomized-computation#def-class-rp"
+  ],
+  [
+   "acc/randomized-computation#def-class-rp",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#def-class-rp",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#def-class-rp",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-coin-string",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-coin-string",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#def-coin-string",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-majority-machine",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-probabilistic-running-time",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-probabilistic-running-time",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-probabilistic-turing-machine",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/computability#def-dtime"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-error-reduction",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-error-reduction",
+   "acc/randomized-computation#def-majority-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/circuits#def-p-poly"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#thm-coin-string-probability",
+   "acc/randomized-computation#def-coin-string"
+  ],
+  [
+   "acc/randomized-computation#thm-coin-string-probability",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#thm-coin-string-probability",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#def-class-rp"
   ],
   [
    "acc/reductions#def-clique",
