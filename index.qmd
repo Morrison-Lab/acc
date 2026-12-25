@@ -23,7 +23,7 @@ These notes collect the computability and complexity
 that computer science and data science courses use,
 with examples from data science where they fit.
 They are new.
-The pages are:
+The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.qmd):
   links to the definitions of [big-O](asymptotic-notation.qmd#def-big-o), [big-Omega](asymptotic-notation.qmd#def-big-omega) and [big-Theta](asymptotic-notation.qmd#def-big-theta),
