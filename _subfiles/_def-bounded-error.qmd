@@ -2,7 +2,7 @@
 #### Deciding a problem with bounded error
 
 Let $L$ be a [decision problem](p-and-np.qmd#def-decision-problem),
-and let $\eps \in [0, 1)$.
+and let $\eps \in [0, 1/2)$.
 A [probabilistic Turing machine](#def-probabilistic-turing-machine) $M$
 **decides $L$ with error at most $\eps$**
 if, for every input $x \in \set{0, 1}^*$,

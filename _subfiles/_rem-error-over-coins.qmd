@@ -9,4 +9,8 @@ which is $2/3$ for $\eps = 1/3$
 An algorithm with no coins that is right on most inputs is different:
 it fails every time on the other inputs.
 
+The definition keeps $\eps$ below $1/2$
+because a machine that outputs a single coin toss is wrong with probability $1/2$ on every input,
+whatever the problem is.
+
 :::
