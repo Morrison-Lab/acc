@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 22:32:14 (PST)
+Last modified: 2026-12-24 22:51:54 (PST)
 
 Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the distinct items exactly.
 
@@ -47,7 +47,7 @@ Two parties each hold half of an input, and they must compute a function of the 
 >
 > **Definition 4 (Protocol cost)** Let $n$ be a positive integer. The **protocol cost**, or cost for short, of a [protocol](#def-communication-protocol) $\pi$ is the length of its longest [transcript](#def-transcript):
 >
-> $$\max_{x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n} \mathopen{}\left(\text{length of the transcript of } \pi \text{ on } (x, y)\right)\mathclose{}
+> $$\max_{x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n} \mathopen{}\left(\text{length of } \pi\text{'s transcript on } (x, y)\right)\mathclose{}
 > \tag{2}$$
 >
 > ([Arora and Barak 2009, sec. 13.1](#ref-arora2009computational)).
@@ -56,7 +56,7 @@ Two parties each hold half of an input, and they must compute a function of the 
 >
 > **Definition 5 (Communication complexity)** Let $n$ be a positive integer, and let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$. The **communication complexity** of $f$ is the smallest [cost](#def-protocol-cost) among the [protocols](#def-communication-protocol) that [compute](#def-protocol-computes) $f$:
 >
-> $$D(f) = \min {\mathopen{}\left\{\text{cost of } \pi : \pi \text{ is a protocol that computes } f\right\}\mathclose{}}
+> $$D(f) = \min {\mathopen{}\left\{\text{cost of } \pi : \pi \text{ computes } f\right\}\mathclose{}}
 > \tag{3}$$
 >
 > (adapted from [Arora and Barak 2009, sec. 13.1](#ref-arora2009computational); [Wikipedia contributors 2026a](#ref-wikipedia_communication_complexity)).
@@ -114,7 +114,7 @@ Two parties each hold half of an input, and they must compute a function of the 
 > **Definition 7 (Rectangle)** Let $n$ be a positive integer. A **rectangle** is a set of input pairs that is a [Cartesian product](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product)
 >
 > $$A \times B,
-> \quad \text{where } A \subseteq {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \text{ and } B \subseteq {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+> \quad \text{where } A, B \subseteq {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
 > \tag{6}$$
 >
 > ([Arora and Barak 2009, sec. 13.2](#ref-arora2009computational)).
@@ -123,8 +123,10 @@ Two parties each hold half of an input, and they must compute a function of the 
 >
 > **Definition 8 (Monochromatic rectangle)** Let $n$ be a positive integer, and let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$. A [rectangle](#def-rectangle) $A \times B$ is **monochromatic** for $f$ if $f$ takes the same value on all of its pairs:
 >
-> $$f(x, y) = f(x', y')
-> \quad \text{for all } (x, y), (x', y') \in A \times B
+> $$\begin{aligned}
+> &f(x, y) = f(x', y') \\
+> &\quad \text{for all } (x, y), (x', y') \in A \times B
+> \end{aligned}
 > \tag{7}$$
 >
 > ([Arora and Barak 2009, sec. 13.2](#ref-arora2009computational)).
@@ -275,10 +277,10 @@ Two parties each hold half of an input, and they must compute a function of the 
 > **Definition 9 (Fooling set)** Let $n$ be a positive integer, let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$, and let $b \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$. A **fooling set** for $f$ with value $b$ is a set $S$ of input pairs on which $f$ takes only the value $b$, such that swapping the second inputs of any two different pairs in $S$ gives at least one pair on which $f$ does not take the value $b$:
 >
 > $$\begin{aligned}
-> &f(x, y) = b
->   &&\text{for every } (x, y) \in S, \\
-> &f(x, y') \ne b \text{ or } f(x', y) \ne b
->   &&\text{for all different } (x, y), (x', y') \in S
+> &f(x, y) = b \\
+> &\quad \text{for every } (x, y) \in S, \\
+> &f(x, y') \ne b \text{ or } f(x', y) \ne b \\
+> &\quad \text{for all different } (x, y), (x', y') \in S
 > \end{aligned}
 > \tag{11}$$
 >
@@ -371,8 +373,10 @@ Two parties each hold half of an input, and they must compute a function of the 
 >
 > **Definition 11 (Computing a function with bounded error)** Let $m$ and $n$ be positive integers, let $\varepsilon$ be a number in $[0, 1/2)$, and let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$. A [public-coin protocol](#def-public-coin-protocol) with [protocols](#def-communication-protocol) $\pi_r$ for $r \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^m$ computes $f$ **with error at most** $\varepsilon$ if, on every input pair, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x, y)$ of drawing a string $r$ that gives a wrong output is at most $\varepsilon$:
 >
-> $$p(x, y) = {\Pr\mathopen{}\left(\pi_r(x, y) \ne f(x, y)\right)\mathclose{}} \le \varepsilon
-> \quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+> $$\begin{aligned}
+> &p(x, y) = {\Pr\mathopen{}\left(\pi_r(x, y) \ne f(x, y)\right)\mathclose{}} \le \varepsilon \\
+> &\quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+> \end{aligned}
 > \tag{18}$$
 >
 > (adapted from [Kushilevitz and Nisan 1996, chap. 3](#ref-kushilevitz1996communication)).
@@ -400,8 +404,10 @@ Two parties each hold half of an input, and they must compute a function of the 
 >
 > **Theorem 5 (Shared random bits reduce the cost of equality to a number that does not depend on the length of the inputs)** Let $n$ be a positive integer, and let $k$ be an integer greater than one. Some [public-coin protocol](#def-public-coin-protocol) of cost $k + 1$, with [protocols](#def-communication-protocol) $\pi_r$, computes the [equality function](#def-equality-function) $\mathrm{EQ}_n$ [with error at most](#def-public-coin-error) $2^{-k}$:
 >
-> $${\Pr\mathopen{}\left(\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)\right)\mathclose{}} \le 2^{-k}
-> \quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)\right)\mathclose{}} \le 2^{-k} \\
+> &\quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+> \end{aligned}
 > \tag{19}$$
 >
 > (adapted from [Kushilevitz and Nisan 1996, chap. 3](#ref-kushilevitz1996communication)).
@@ -426,10 +432,10 @@ Two parties each hold half of an input, and they must compute a function of the 
 > The strings $r_1, \dots, r_k$ are independent, so the probability of a wrong output is
 >
 > $$\begin{aligned}
-> {\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i) \text{ for every } i\right)\mathclose{}}
-> &= \prod_{i=1}^{k} {\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i)\right)\mathclose{}} \\
-> &= \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^k \\
-> &= 2^{-k}.
+> &{\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i) \text{ for every } i\right)\mathclose{}} \\
+> &\quad = \prod_{i=1}^{k} {\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i)\right)\mathclose{}} \\
+> &\quad = \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^k \\
+> &\quad = 2^{-k}.
 > \end{aligned}
 > \tag{21}$$
 

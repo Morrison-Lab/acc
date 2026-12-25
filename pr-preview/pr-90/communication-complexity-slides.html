@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 22:32:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 22:51:54 (PST)</p>
 </section><section class="slide level2"><p>Two parties each hold half of an input, and they must compute a function of the whole input. <a href="#/def-communication-complexity">Communication complexity</a> counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section <a href="#/sec-streaming-memory">Memory for data streams</a> uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the distinct items exactly.</p>
 </section><section><section id="sec-protocols" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Protocols</h1>
@@ -366,14 +366,14 @@
 </section><section class="slide level2"><div id="def-protocol-cost" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Protocol cost)</strong></span> Let <span class="math inline">\(n\)</span> be a positive integer. The <strong>protocol cost</strong>, or cost for short, of a <a href="#/def-communication-protocol">protocol</a> <span class="math inline">\(\pi\)</span> is the length of its longest <a href="#/def-transcript">transcript</a>:</p>
 <p><span id="eq-protocol-cost"><span class="math display">\[
-\max_{x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n} \mathopen{}\left(\text{length of the transcript of } \pi \text{ on } (x, y)\right)\mathclose{}
+\max_{x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n} \mathopen{}\left(\text{length of } \pi\text{'s transcript on } (x, y)\right)\mathclose{}
 \tag{2}\]</span></span></p>
 <p><span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 13.1</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-communication-complexity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Communication complexity)</strong></span> Let <span class="math inline">\(n\)</span> be a positive integer, and let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> from <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> to <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>. The <strong>communication complexity</strong> of <span class="math inline">\(f\)</span> is the smallest <a href="#/def-protocol-cost">cost</a> among the <a href="#/def-communication-protocol">protocols</a> that <a href="#/def-protocol-computes">compute</a> <span class="math inline">\(f\)</span>:</p>
 <p><span id="eq-communication-complexity"><span class="math display">\[
-D(f) = \min {\mathopen{}\left\{\text{cost of } \pi : \pi \text{ is a protocol that computes } f\right\}\mathclose{}}
+D(f) = \min {\mathopen{}\left\{\text{cost of } \pi : \pi \text{ computes } f\right\}\mathclose{}}
 \tag{3}\]</span></span></p>
 <p><span class="citation" data-cites="arora2009computational wikipedia_communication_complexity">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 13.1</a>; <a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>. <!-- no-graph: the input is a function, so there is no axis to plot it on --></p>
 </div>
@@ -422,15 +422,17 @@ D(f) \le n + 1
 <p><span class="theorem-title"><strong>Definition 7 (Rectangle)</strong></span> Let <span class="math inline">\(n\)</span> be a positive integer. A <strong>rectangle</strong> is a set of input pairs that is a <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product" class="cross-site-xref">Cartesian product</a></p>
 <p><span id="eq-rectangle"><span class="math display">\[
 A \times B,
-\quad \text{where } A \subseteq {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \text{ and } B \subseteq {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+\quad \text{where } A, B \subseteq {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
 \tag{6}\]</span></span></p>
 <p><span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 13.2</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-monochromatic-rectangle" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Monochromatic rectangle)</strong></span> Let <span class="math inline">\(n\)</span> be a positive integer, and let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> from <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> to <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>. A <a href="#/def-rectangle">rectangle</a> <span class="math inline">\(A \times B\)</span> is <strong>monochromatic</strong> for <span class="math inline">\(f\)</span> if <span class="math inline">\(f\)</span> takes the same value on all of its pairs:</p>
 <p><span id="eq-monochromatic-rectangle"><span class="math display">\[
-f(x, y) = f(x', y')
-\quad \text{for all } (x, y), (x', y') \in A \times B
+\begin{aligned}
+&amp;f(x, y) = f(x', y') \\
+&amp;\quad \text{for all } (x, y), (x', y') \in A \times B
+\end{aligned}
 \tag{7}\]</span></span></p>
 <p><span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 13.2</a>)</span>.</p>
 </div>
@@ -580,10 +582,10 @@ Figure&nbsp;2: The values of the parity function for all pairs of 2-bit inputs. 
 <p><span class="theorem-title"><strong>Definition 9 (Fooling set)</strong></span> Let <span class="math inline">\(n\)</span> be a positive integer, let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> from <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> to <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>, and let <span class="math inline">\(b \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>. A <strong>fooling set</strong> for <span class="math inline">\(f\)</span> with value <span class="math inline">\(b\)</span> is a set <span class="math inline">\(S\)</span> of input pairs on which <span class="math inline">\(f\)</span> takes only the value <span class="math inline">\(b\)</span>, such that swapping the second inputs of any two different pairs in <span class="math inline">\(S\)</span> gives at least one pair on which <span class="math inline">\(f\)</span> does not take the value <span class="math inline">\(b\)</span>:</p>
 <p><span id="eq-fooling-set-definition"><span class="math display">\[
 \begin{aligned}
-&amp;f(x, y) = b
-  &amp;&amp;\text{for every } (x, y) \in S, \\
-&amp;f(x, y') \ne b \text{ or } f(x', y) \ne b
-  &amp;&amp;\text{for all different } (x, y), (x', y') \in S
+&amp;f(x, y) = b \\
+&amp;\quad \text{for every } (x, y) \in S, \\
+&amp;f(x, y') \ne b \text{ or } f(x', y) \ne b \\
+&amp;\quad \text{for all different } (x, y), (x', y') \in S
 \end{aligned}
 \tag{11}\]</span></span></p>
 <p><span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 13.2.1</a>)</span>.</p>
@@ -659,8 +661,10 @@ D(\mathrm{EQ}_n)
 </section><section class="slide level2"><div id="def-public-coin-error" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Computing a function with bounded error)</strong></span> Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be positive integers, let <span class="math inline">\(\varepsilon\)</span> be a number in <span class="math inline">\([0, 1/2)\)</span>, and let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> from <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> to <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>. A <a href="#/def-public-coin-protocol">public-coin protocol</a> with <a href="#/def-communication-protocol">protocols</a> <span class="math inline">\(\pi_r\)</span> for <span class="math inline">\(r \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^m\)</span> computes <span class="math inline">\(f\)</span> <strong>with error at most</strong> <span class="math inline">\(\varepsilon\)</span> if, on every input pair, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(p(x, y)\)</span> of drawing a string <span class="math inline">\(r\)</span> that gives a wrong output is at most <span class="math inline">\(\varepsilon\)</span>:</p>
 <p><span id="eq-public-coin-error"><span class="math display">\[
-p(x, y) = {\Pr\mathopen{}\left(\pi_r(x, y) \ne f(x, y)\right)\mathclose{}} \le \varepsilon
-\quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+\begin{aligned}
+&amp;p(x, y) = {\Pr\mathopen{}\left(\pi_r(x, y) \ne f(x, y)\right)\mathclose{}} \le \varepsilon \\
+&amp;\quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+\end{aligned}
 \tag{18}\]</span></span></p>
 <p><span class="citation" data-cites="kushilevitz1996communication">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Kushilevitz and Nisan 1996, chap. 3</a>)</span>. <!-- no-graph: tbl-public-coin-two-bits lists the outputs for one input pair instead --></p>
 </div>
@@ -717,8 +721,10 @@ Table&nbsp;1: The random check on <span class="math inline">\(x = 01\)</span> an
 </section><section class="slide level2 scrollable"><div id="thm-equality-public-coin" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Shared random bits reduce the cost of equality to a number that does not depend on the length of the inputs)</strong></span> Let <span class="math inline">\(n\)</span> be a positive integer, and let <span class="math inline">\(k\)</span> be an integer greater than one. Some <a href="#/def-public-coin-protocol">public-coin protocol</a> of cost <span class="math inline">\(k + 1\)</span>, with <a href="#/def-communication-protocol">protocols</a> <span class="math inline">\(\pi_r\)</span>, computes the <a href="#/def-equality-function">equality function</a> <span class="math inline">\(\mathrm{EQ}_n\)</span> <a href="#/def-public-coin-error">with error at most</a> <span class="math inline">\(2^{-k}\)</span>:</p>
 <p><span id="eq-equality-public-coin"><span class="math display">\[
-{\Pr\mathopen{}\left(\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)\right)\mathclose{}} \le 2^{-k}
-\quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)\right)\mathclose{}} \le 2^{-k} \\
+&amp;\quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
+\end{aligned}
 \tag{19}\]</span></span></p>
 <p><span class="citation" data-cites="kushilevitz1996communication">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Kushilevitz and Nisan 1996, chap. 3</a>)</span>.</p>
 </div>
@@ -738,10 +744,10 @@ Table&nbsp;1: The random check on <span class="math inline">\(x = 01\)</span> an
 <p>The strings <span class="math inline">\(r_1, \dots, r_k\)</span> are independent, so the probability of a wrong output is</p>
 <p><span id="eq-equality-public-coin-error"><span class="math display">\[
 \begin{aligned}
-{\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i) \text{ for every } i\right)\mathclose{}}
-&amp;= \prod_{i=1}^{k} {\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i)\right)\mathclose{}} \\
-&amp;= \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^k \\
-&amp;= 2^{-k}.
+&amp;{\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i) \text{ for every } i\right)\mathclose{}} \\
+&amp;\quad = \prod_{i=1}^{k} {\Pr\mathopen{}\left(q(x, r_i) = q(y, r_i)\right)\mathclose{}} \\
+&amp;\quad = \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^k \\
+&amp;\quad = 2^{-k}.
 \end{aligned}
 \tag{21}\]</span></span></p>
 </div>
