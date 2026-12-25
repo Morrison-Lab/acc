@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 22:21:09 (PST)
+Last modified: 2026-12-25 06:57:13 (PST)
 
 ## Welcome
 
@@ -19,12 +19,12 @@ These notes collect the computability and complexity that computer science and d
 - [P and NP](p-and-np.llms.md): [decision problems](p-and-np.llms.md#def-decision-problem), polynomial [running time](p-and-np.llms.md#def-running-time), and the classes P and NP
 - [Reductions and NP-completeness](reductions.llms.md): [polynomial-time reductions](reductions.llms.md#def-reduction), [NP-complete](reductions.llms.md#def-np-complete) problems, and why sparse regression is computationally hard
 - [Boolean circuits](circuits.llms.md): [circuits](circuits.llms.md#def-boolean-circuit) of AND, OR, and NOT gates, [the class P/poly](circuits.llms.md#def-p-poly) of problems with polynomial-size circuits, and why some functions need large circuits
+- [Space complexity](space-complexity.llms.md): the [memory](space-complexity.llms.md#def-space-used) that a computation uses, how it limits [running time](p-and-np.llms.md#def-running-time) and is limited by it, and the classes [L](space-complexity.llms.md#def-class-l) and [PSPACE](space-complexity.llms.md#def-class-pspace)
 - [Randomized computation](randomized-computation.llms.md): [algorithms that toss coins](randomized-computation.llms.md#def-probabilistic-turing-machine) and may give a wrong answer, [the class BPP](randomized-computation.llms.md#def-class-bpp) of problems that they solve in [polynomial time](randomized-computation.llms.md#def-probabilistic-running-time), and why repeating an algorithm makes its error small
 - [Kolmogorov complexity](kolmogorov-complexity.llms.md): the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 
 The planned topics still to come are:
 
-- space complexity
 - communication and information complexity
 
 Information theory has its own library, [*Information Theory for Data Science*](https://morrison-lab.github.io/itds/). Results that connect the two live in the library that holds their main statement, and the other links to them.

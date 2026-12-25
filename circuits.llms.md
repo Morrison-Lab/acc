@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 22:21:09 (PST)
+Last modified: 2026-12-25 06:57:13 (PST)
 
 A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inputs of every length with one finite program. A [Boolean circuit](#def-boolean-circuit) is a fixed network of AND, OR, and NOT gates that handles inputs of one length only, so a problem needs one circuit for each input length. The [size](#def-circuit-size) of those circuits, the number of their inputs, constants, and gates, gives a second measure of cost, alongside the [running time](p-and-np.llms.md#def-running-time) of a machine. Every problem in [P](p-and-np.llms.md#def-class-p) is decided by a [circuit family](#def-circuit-family) of polynomial size, so proving that no circuit family of polynomial size [decides](#def-circuit-family-decides) some problem in [NP](p-and-np.llms.md#def-class-np) would show that $\mathrm{P}\ne \mathrm{NP}$.
 
