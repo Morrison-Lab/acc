@@ -11,11 +11,8 @@ n_items <- length(prices)
 p <- 32749 # the largest prime below 2^15
 n_rows <- 4
 n_cols <- 2000
-
-price_counts <- dplyr::count(
-  tibble::tibble(price = prices), price,
-  name = "true_count"
-)
+price_counts <- tibble::tibble(price = prices) |>
+  dplyr::count(price, name = "true_count")
 ```
 
 The [stream](#def-stream) of `r format(n_items, big.mark = ",")` prices
@@ -33,8 +30,7 @@ with probability at most $2^{-4} = 1/16$.
 #|   for each different price in the diamonds data.
 #|   No point is below the solid line, where the estimate equals the true count.
 #|   The dashed line is $2 n / w$ above it,
-#|   and @thm-count-min lets each estimate be above the dashed line
-#|   with probability at most $1/16$.
+#|   and each estimate is above it with probability at most $1/16$.
 #| fig-alt: >-
 #|   Scatter plot of estimated count against true count, from 0 to about 150.
 #|   Every point is on or above a solid diagonal line
@@ -51,10 +47,7 @@ row_estimates <- replicate(n_rows, {
 })
 price_counts$estimate <- apply(row_estimates, 1, min)
 
-ggplot2::ggplot(
-  price_counts,
-  ggplot2::aes(x = true_count, y = estimate)
-) +
+ggplot2::ggplot(price_counts, ggplot2::aes(true_count, estimate)) +
   ggplot2::geom_point(alpha = 0.2, size = 0.8) +
   ggplot2::geom_abline(slope = 1, intercept = 0) +
   ggplot2::geom_abline(
@@ -78,6 +71,7 @@ The most common price, \$`r top$price`, occurs `r top$true_count` times,
 and its estimate is `r top$estimate`.
 Such an error is small compared with the count of a common price.
 It is large compared with the count of a price that occurs once or twice,
-so the [sketch](#def-count-min) is useful for finding common items and not for counting rare ones.
+so the [sketch](#def-count-min) is useful for finding common items
+and not for counting rare ones.
 
 :::

@@ -1,0 +1,10 @@
+:::{#exm-random-line-hash-values}
+#### One random line modulo 11
+
+Let $p = 11$, and suppose that the random choices are $\alpha = 3$ and $\beta = 4$.
+Then the [hash function](#def-random-line-hash) is $h(x) = (3 x + 4) \bmod 11$,
+so $h(7) = 25 \bmod 11 = 3$ and $h(3) = 13 \bmod 11 = 2$.
+
+<!-- no-figure: the example computes two values -->
+
+:::

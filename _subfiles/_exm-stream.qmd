@@ -1,7 +1,7 @@
 :::{#exm-stream}
 #### Two streams of the same five items
 
-Let $\mathcal{U} = \set{1, \dots, 10}$.
+Let $\universe = \set{1, \dots, 10}$.
 The sequence $7, 3, 7, 7, 5$ is a [stream](#def-stream) of length $n = 5$,
 in which the item $7$ occurs three times.
 The sequence $3, 5, 7, 7, 7$ has the same items in a different order,

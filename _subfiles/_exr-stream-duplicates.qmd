@@ -5,6 +5,6 @@ Show that a deterministic [one-pass streaming algorithm](#def-streaming-algorith
 that outputs $1$
 if some item occurs more than once in the [stream](#def-stream),
 and $0$ otherwise,
-has at least $\card{\mathcal{U}}$ bits of memory.
+has at least $\card{\universe}$ bits of memory.
 
 :::

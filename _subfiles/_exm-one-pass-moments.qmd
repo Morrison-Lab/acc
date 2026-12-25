@@ -23,16 +23,13 @@ which use the whole data set.
 #| code-fold: show
 
 prices <- as.numeric(ggplot2::diamonds$price)
-
 memory <- c(n = 0, sum = 0, sum_sq = 0)
 for (a in prices) {
   memory <- memory + c(1, a, a^2)
 }
-
 n <- memory[["n"]]
 one_pass_mean <- memory[["sum"]] / n
 one_pass_var <- (memory[["sum_sq"]] - n * one_pass_mean^2) / (n - 1)
-
 tibble::tibble(
   statistic = c("mean", "variance"),
   one_pass = c(one_pass_mean, one_pass_var),

@@ -16,7 +16,7 @@ the [k-minimum-values sketch](#def-kmv) with $k = 2$ holds the values in @tbl-km
 : The k-minimum-values sketch with $k = 2$ after each item of a stream. {#tbl-kmv-small}
 
 At the end $W = 3$,
-so the estimate is $\hat{D} = 2 \cdot 11 / (3 + 1) = 5.5$.
+so the estimate is $\est{D} = 2 \cdot 11 / (3 + 1) = 5.5$.
 The [number of distinct items](#def-distinct-count) is $3$.
 With $k = 4$, the [sketch](#def-kmv) would hold all three hash values,
 and its output would be exactly $3$.

@@ -4,17 +4,16 @@
 Let the items be integers in $\set{0, \dots, p - 1}$ for a [prime](@mcs:def-prime) $p$,
 and let $k$ be a positive integer.
 The **k-minimum-values sketch** is the randomized [streaming algorithm](#def-streaming-algorithm)
-that chooses the function $h$ of @lem-random-line-hash, called a *hash function*, before the [stream](#def-stream) starts,
+that chooses a [random line hash function](#def-random-line-hash) $h$ modulo $p$ before the [stream](#def-stream) starts,
 and then keeps the $k$ smallest different values among $h(a_1), h(a_2), \dots$,
 or all of them
 while there are fewer than $k$.
 
-A *sketch* is a small random summary of a stream.
 Let $W$ be the largest value it holds at the end.
 Its output is the estimate
 
 $$
-\hat{D} \eqdef
+\est{D} \eqdef
 \begin{cases}
 \dfrac{k p}{W + 1} &\text{if it holds } k \text{ values}, \\[1ex]
 \text{the number of values it holds} &\text{if it holds fewer than } k

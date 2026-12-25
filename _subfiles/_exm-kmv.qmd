@@ -15,7 +15,8 @@ p <- 32749 # the largest prime below 2^15
 The prices are integers from `r min(prices)` to `r format(max(prices), big.mark = ",")`,
 and `r format(true_count, big.mark = ",")` of them are different.
 Take $p = 32{,}749$, the largest [prime](@mcs:def-prime) below $2^{15}$, <!-- check-hardcoded-values: allow: the prose introduces the value -->
-so that every price is less than $p$ and a value takes 15 bits.
+so that every price is less than $p$
+and a value takes 15 bits.
 Counting the distinct prices exactly with one bit for each integer below $p$
 takes `r format(p, big.mark = ",")` bits, as in the proof of @thm-exact-distinct.
 The [k-minimum-values sketch](#def-kmv) with $k = 400$ holds 400 values of 15 bits each,
@@ -24,17 +25,14 @@ and a 9-bit count,
 which is `r format(402 * 15 + 9, big.mark = ",")` bits.
 
 The error bound in @thm-kmv depends on $k$ and not on the number of items.
-Setting its bound to $1/3$ gives $\eps = \sqrt{6 / k}$,
+Setting its bound $2 / (k \smallconst^2)$ to $1/3$ gives $\smallconst^2 = 6 / k$,
 so the relative error is at most $\sqrt{6 / k}$ with probability at least $2/3$.
 For $k = 400$, the limit is about `r round(sqrt(6 / 400), 2)`.
-
-The figure uses four values of $k$, each twice the one before,
-so that the effect of doubling the memory is visible.
 
 ```{r}
 #| label: fig-kmv-error
 #| fig-cap: >-
-#|   Relative error $(\hat{D} - D) / D$ of the k-minimum-values estimate
+#|   Relative error $(\est{D} - D) / D$ of the k-minimum-values estimate
 #|   of the number of distinct diamond prices,
 #|   for 300 random hash functions at each of four values of $k$.
 #|   The two dashed curves are at $\pm \sqrt{6 / k}$.
@@ -42,13 +40,11 @@ so that the effect of doubling the memory is visible.
 #|   with probability at least $2/3$.
 #| fig-alt: >-
 #|   Four columns of points at k = 50, 100, 200 and 400, centered near zero.
-#|   The columns get shorter as k grows, from about plus or minus 0.2
-#|   at k = 50 to about plus or minus 0.08 at k = 400.
+#|   They shorten from about plus or minus 0.2 at k = 50 to 0.08 at k = 400.
 #|   Two dashed curves approach zero from above and below.
-#|   All but a few points are between them,
-#|   and those few are all above, with errors as large as 1.5.
+#|   A few points are above them, with errors as large as 1.5.
 
-kmv_estimate <- function(items, k) {
+kmv_estimate <- function(k, items = distinct_prices) {
   alpha <- sample(p - 1, 1)
   beta <- sample(p, 1) - 1
   hashes <- (alpha * items + beta) %% p
@@ -57,28 +53,13 @@ kmv_estimate <- function(items, k) {
 
 set.seed(201)
 sketch_sizes <- rep(c(50, 100, 200, 400), each = 300)
-estimates <- vapply(
-  sketch_sizes,
-  function(k) kmv_estimate(distinct_prices, k),
-  numeric(1)
-)
-errors <- tibble::tibble(
-  k = sketch_sizes,
-  error = (estimates - true_count) / true_count
-)
-
+error <- vapply(sketch_sizes, kmv_estimate, numeric(1)) / true_count - 1
+errors <- tibble::tibble(k = sketch_sizes, error = error)
+limit <- function(k) sqrt(6 / k)
 ggplot2::ggplot(errors, ggplot2::aes(x = k, y = error)) +
-  ggplot2::geom_function(
-    fun = function(k) sqrt(6 / k),
-    linetype = "dashed"
-  ) +
-  ggplot2::geom_function(
-    fun = function(k) -sqrt(6 / k),
-    linetype = "dashed"
-  ) +
-  ggplot2::geom_jitter(
-    width = 0.04, height = 0, alpha = 0.3, size = 0.8
-  ) +
+  ggplot2::geom_function(fun = limit, linetype = 2) +
+  ggplot2::geom_function(fun = function(k) -limit(k), linetype = 2) +
+  ggplot2::geom_jitter(width = 0.04, height = 0, alpha = 0.2) +
   ggplot2::scale_x_log10(breaks = unique(sketch_sizes)) +
   ggplot2::labs(x = "number of values kept, k", y = "relative error") +
   ggplot2::theme_minimal()
@@ -89,6 +70,7 @@ well above the guaranteed two thirds.
 A few estimates are far too large.
 @lem-random-line-hash controls only pairs of items,
 so for some choices of $\alpha$ many prices have small hash values together.
-@thm-kmv allows for such choices, and says that they are rare.
+@thm-kmv allows for such choices,
+and says that they are rare.
 
 :::

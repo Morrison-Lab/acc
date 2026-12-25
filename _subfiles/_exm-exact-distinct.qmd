@@ -2,7 +2,7 @@
 #### Counting the different visitors to a website
 
 An IPv4 internet address has 32 binary digits,
-so there are $\card{\mathcal{U}} = 2^{32}$ possible addresses.
+so there are $\card{\universe} = 2^{32}$ possible addresses.
 The addresses that visit a website form a [stream](#def-stream).
 By @thm-exact-distinct,
 a deterministic [one-pass streaming algorithm](#def-streaming-algorithm)

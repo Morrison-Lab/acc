@@ -10,8 +10,9 @@ and reads the input again.
 
 The model puts no limit on the time or the scratch memory that computing $g$ and $r$ takes.
 So a lower bound on $s$ for deterministic streaming algorithms
-holds for every deterministic program that reads the data once, however long it computes.
-An algorithm is useful in practice
+holds for every deterministic program that reads the data once,
+however long it computes.
+An algorithm is practical
 only when $g$ and $r$ are also cheap to compute,
 as they are in the algorithms on this page.
 <!-- one-point-remark-ok: both paragraphs say what the model does and does not count -->

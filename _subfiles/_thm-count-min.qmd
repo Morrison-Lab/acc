@@ -2,17 +2,19 @@
 #### Count-Min estimates are never too small and rarely much too large
 
 Let $f(x)$ be the number of times that item $x$ occurs in a [stream](#def-stream) of $n$ items,
-and let $\hat{f}(x)$ be its [Count-Min](#def-count-min) estimate.
+and let $\est{f}(x)$ be its [Count-Min](#def-count-min) estimate.
 For a fixed stream and a fixed item, the estimate is never less than $f(x)$,
-and it exceeds $f(x)$ by more than $2 n / w$ with probability at most $2^{-d}$ over the random choice of the hash functions:
+and it exceeds $f(x)$ by more than $2 n / w$
+with probability at most $2^{-d}$ over the random choice of the [hash functions](#def-random-line-hash):
 
 $$
-\hat{f}(x) \ge f(x)
+\est{f}(x) \ge f(x)
 \quad \text{and} \quad
-\Prf{\hat{f}(x) > f(x) + \frac{2 n}{w}} \le 2^{-d}.
+\Prf{\est{f}(x) > f(x) + \frac{2 n}{w}} \le 2^{-d}.
 $$ {#eq-count-min-error}
 
-The [sketch](#def-count-min) keeps $d w$ counters, each an integer from $0$ to $n$, and $2 d$ integers below $p$
+The [sketch](#def-count-min) keeps $d w$ counters, each an integer from $0$ to $n$,
+and $2 d$ integers below $p$
 [adapted from @cormode2005improved].
 
 :::
@@ -48,7 +50,7 @@ By [linearity of expectation](@pds:thm-linearity-expectation), the mean of the e
 $$
 \begin{aligned}
 \E{Z_i}
-&\le \frac{1}{w} \sum_{y \ne x} f(y) &&\text{since each term has mean at most } f(y) / w \text{} \\
+&\le \frac{1}{w} \sum_{y \ne x} f(y) &&\text{since each term has mean at most } f(y) / w \\
 &\le \frac{n}{w} &&\text{since the counts } f(y) \text{ add up to at most } n.
 \end{aligned}
 $$ {#eq-count-min-mean}
@@ -69,7 +71,7 @@ $$ {#eq-count-min-markov}
 
 The estimate exceeds $f(x)$ by more than $2 n / w$
 only when $Z_i > 2 n / w$ in all $d$ rows.
-The rows use [independent](@pds:def-indpt) hash functions,
+The rows use [independent](@pds:def-indpt) [hash functions](#def-random-line-hash),
 so that has probability at most $(1/2)^d = 2^{-d}$.
 
 :::

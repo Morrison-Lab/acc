@@ -6,7 +6,7 @@ and let $w$ and $d$ be positive integers.
 The **Count-Min sketch** is the randomized [streaming algorithm](#def-streaming-algorithm)
 that keeps a table of counters $C_{i, j}$ with $d$ rows and $w$ columns, all starting at $0$.
 Before the [stream](#def-stream) starts,
-it chooses $d$ [independent](@pds:def-indpt) hash functions $h_1, \dots, h_d$ as in @lem-random-line-hash.
+it chooses $d$ [independent](@pds:def-indpt) [random line hash functions](#def-random-line-hash) $h_1, \dots, h_d$ modulo $p$.
 When an item $a$ arrives,
 it adds $1$ to one counter in each row $i$,
 the one in column $h_i(a) \bmod w$.
@@ -14,7 +14,7 @@ the one in column $h_i(a) \bmod w$.
 Its estimate of the number of times that item $x$ occurred is the smallest of the $d$ counters for $x$:
 
 $$
-\hat{f}(x) \eqdef \min_{i \in \set{1, \dots, d}} C_{i, \, h_i(x) \bmod w}
+\est{f}(x) \eqdef \min_{i \in \set{1, \dots, d}} C_{i, \, h_i(x) \bmod w}
 $$ {#eq-count-min}
 
 [adapted from @cormode2005improved].

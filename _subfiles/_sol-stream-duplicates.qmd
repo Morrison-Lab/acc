@@ -1,8 +1,8 @@
 ::: {#sol-stream-duplicates}
 
-Suppose that the algorithm has $s < \card{\mathcal{U}}$ bits.
-For each set $A \subseteq \mathcal{U}$, let the algorithm read the elements of $A$, once each.
-There are $2^{\card{\mathcal{U}}}$ sets and only $2^s$ memory states,
+Suppose that the algorithm has $s < \card{\universe}$ bits.
+For each set $A \subseteq \universe$, let the algorithm read the elements of $A$, once each.
+There are $2^{\card{\universe}}$ sets and only $2^s$ memory states,
 so by the [pigeonhole principle](@mcs:thm-pigeonhole)
 two different sets $A$ and $B$ lead to the same memory state.
 Some item $z$ is in one of them and not in the other.

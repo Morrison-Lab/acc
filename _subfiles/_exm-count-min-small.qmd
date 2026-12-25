@@ -18,9 +18,9 @@ The estimates are the smaller counter for each item:
 
 $$
 \begin{aligned}
-\hat{f}(7) &= \min \set{3, 4} = 3, \\
-\hat{f}(3) &= \min \set{2, 1} = 1, \\
-\hat{f}(5) &= \min \set{2, 4} = 2.
+\est{f}(7) &= \min \set{3, 4} = 3, \\
+\est{f}(3) &= \min \set{2, 1} = 1, \\
+\est{f}(5) &= \min \set{2, 4} = 2.
 \end{aligned}
 $$ {#eq-count-min-small}
 

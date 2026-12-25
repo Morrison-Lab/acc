@@ -2,10 +2,10 @@
 #### One-pass streaming algorithm
 
 A **one-pass streaming algorithm** with $s$ bits of memory,
-for [streams](#def-stream) of items from a finite set $\mathcal{U}$, has three parts:
+for [streams](#def-stream) of items from a finite set $\universe$, has three parts:
 
 - a start state $q_0 \in \set{0, 1}^s$;
-- an *update function* $g$ from $\set{0, 1}^s \times \mathcal{U}$ to $\set{0, 1}^s$;
+- an *update function* $g$ from $\set{0, 1}^s \times \universe$ to $\set{0, 1}^s$;
 - an *output function* $r$, defined on $\set{0, 1}^s$.
 
 If the memory that an algorithm needs grows with the length of the stream,

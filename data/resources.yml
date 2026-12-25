@@ -72,7 +72,7 @@ resources:
         locator: section 11.3.3
         covers: >-
           universal hashing,
-          the source of [the random line modulo a prime](streaming.qmd#lem-random-line-hash).
+          the source of [the random line hash function](streaming.qmd#def-random-line-hash).
 
   - key: cover2006elements
     pages:
@@ -108,8 +108,7 @@ resources:
       streaming:
         covers: >-
           estimating the [number of distinct items](streaming.qmd#def-distinct-count)
-          and other statistics of a [stream](streaming.qmd#def-stream),
-          and lower bounds on the memory they need.
+          and other statistics of a [stream](streaming.qmd#def-stream), and lower bounds on the memory they need.
 
   - title: "CS154: Introduction to the Theory of Computation"
     url: https://theory.stanford.edu/~liyang/teaching/computability.html

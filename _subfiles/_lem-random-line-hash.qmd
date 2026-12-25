@@ -1,15 +1,7 @@
 :::{#lem-random-line-hash}
 #### A random line modulo a prime is equally likely to give each pair of different values
 
-Let $p$ be a [prime](@mcs:def-prime).
-Choose $\alpha$ uniformly from $\set{1, \dots, p - 1}$
-and $\beta$ uniformly from $\set{0, \dots, p - 1}$, [independent](@pds:def-indpt) of each other,
-and for $x \in \set{0, \dots, p - 1}$ let
-
-$$
-h(x) \eqdef (\alpha x + \beta) \bmod p.
-$$ {#eq-random-line-hash}
-
+Let $h$ be a [random line hash function](#def-random-line-hash) modulo a [prime](@mcs:def-prime) $p$.
 For two different integers $x$ and $y$ in $\set{0, \dots, p - 1}$,
 the pair $(h(x), h(y))$ is uniformly distributed on the $p (p - 1)$ ordered pairs
 of different elements of $\set{0, \dots, p - 1}$:
