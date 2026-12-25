@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 22:52:48 (PST)
+Last modified: 2026-12-24 23:34:25 (PST)
 
 Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the distinct items exactly.
 
