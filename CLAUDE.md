@@ -60,6 +60,9 @@ Authoritative style guides:
   and each topic page's Read box (`_subfiles/_read-<page>.qmd`) from the YAML,
   so edit the YAML and rerun it (`check-generated-files.yml` fails on stale output)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
+- `fit-slide-math.html` --- revealjs include (`include-after-body`), vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit it here),
+  that shrinks a displayed formula wider than its slide,
+  because [a slide cuts off whatever runs past its right edge](https://github.com/Morrison-Lab/qwt/issues/273)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (saved under `mln-theme`, shared with the slides and the other sites on this origin)
