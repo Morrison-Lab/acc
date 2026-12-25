@@ -1,0 +1,20 @@
+:::{#def-pseudorandom-generator}
+#### Pseudorandom generator
+
+Let $S$ be a nondecreasing function from the positive integers to the positive integers.
+An **$S$-pseudorandom generator** is a function $G$ from $\set{0, 1}^*$ to $\set{0, 1}^*$
+with the following properties for every positive integer $\ell$:
+
+- $G$ maps each *seed* $z \in \set{0, 1}^\ell$ to a string of $S(\ell)$ bits;
+- if $U_\ell$ is chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^\ell$,
+  then $G(U_\ell)$ is $(S(\ell)^3, 1/10)$-[pseudorandom](#def-pseudorandom-distribution);
+- some [Turing machine](models-of-computation.qmd#def-turing-machine), the same one for every $\ell$,
+  [computes](models-of-computation.qmd#def-tm-computes) $G(z)$ from each $z \in \set{0, 1}^\ell$
+  in $\asymub{2^\ell}$ steps.
+
+The time bound is the one in the source,
+and the constants $3$ and $1/10$ are a convention
+[adapted from @arora2009computational, section 20.1].
+<!-- def-prose-ok: the properties are conditions on G, and def-pseudorandom-distribution has the formula -->
+
+:::

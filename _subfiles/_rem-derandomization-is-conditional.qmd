@@ -1,0 +1,15 @@
+::: {#rem-derandomization-is-conditional}
+#### The lower bounds are not proved
+
+As of 2009, no one had proved lower bounds strong enough for @thm-hardness-derandomizes.
+Arora and Barak report that the condition is widely believed,
+and that most researchers therefore believe that [BPP](randomized-computation.qmd#def-class-bpp) equals [P](p-and-np.qmd#def-class-p)
+[@arora2009computational, chapter 20].
+Lower bounds cannot be avoided altogether:
+a proof that BPP equals P would itself give a lower bound,
+either for [Boolean circuits](circuits.qmd#def-boolean-circuit)
+or for [arithmetic circuits](https://en.wikipedia.org/wiki/Arithmetic_circuit_complexity),
+which add and multiply numbers
+[@arora2009computational, section 20.4].
+
+:::

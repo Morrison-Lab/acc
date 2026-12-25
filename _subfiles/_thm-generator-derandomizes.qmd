@@ -1,0 +1,120 @@
+:::{#thm-generator-derandomizes}
+#### An algorithm's coins can be replaced by trying every seed
+
+Let $L$ be in [BPP](randomized-computation.qmd#def-class-bpp).
+There are integers $a \ge 2$ and $k \ge 1$,
+which depend only on $L$,
+with the following property for $q(n) = a n^k + a$.
+Suppose that $G$ is an [$S$-pseudorandom generator](#def-pseudorandom-generator),
+and that $\ell(n)$ is a positive integer for each $n$ with
+
+$$
+S(\ell(n)) \ge q(n) \quad \text{for every } n \ge 0.
+$$ {#eq-seed-long-enough}
+
+Suppose also that some [Turing machine](models-of-computation.qmd#def-turing-machine)
+finds $\ell(n)$ from each input of length $n$ in $\asymub{2^{b \ell(n)}}$ steps,
+for some constant $b$.
+Then $L$ is in [$\dtimeclassf{2^{c \ell(n)}}$](computability.qmd#def-dtime) for some constant $c$
+[adapted from @arora2009computational, section 20.1.1].
+
+:::
+
+::: {.proof}
+Some [probabilistic Turing machine](randomized-computation.qmd#def-probabilistic-turing-machine) $M$
+[decides $L$ with error at most](randomized-computation.qmd#def-bounded-error) $1/3$
+and [runs in time](randomized-computation.qmd#def-probabilistic-running-time) $m(n)$,
+where $m(n)$ is a polynomial with positive integer coefficients.
+
+**Choose $q$.**
+Let $L'$ be the set of strings $x r$,
+an input $x$ followed by a [coin string](randomized-computation.qmd#def-coin-string) $r$ of length $m(|x|)$,
+with $M(x; r) = 1$.
+As in [the proof that BPP is in $\classP/\mathrm{poly}$](randomized-computation.qmd#thm-bpp-in-p-poly),
+$L'$ is in [P](p-and-np.qmd#def-class-p),
+and a [circuit family](circuits.qmd#def-circuit-family) $D_0, D_1, \dots$ of polynomial [size](circuits.qmd#def-circuit-size)
+[decides](circuits.qmd#def-circuit-family-decides) it.
+Then $|D_{n + m(n)}|$ is at most a polynomial in $n$.
+Choose integers $a \ge 2$ and $k \ge 1$ so that $q(n) = a n^k + a$ satisfies,
+for every $n \ge 0$,
+
+$$
+q(n) \ge m(n)
+\quad \text{and} \quad
+q(n) \ge |D_{n + m(n)}|.
+$$ {#eq-derandomizing-polynomial}
+
+**The algorithm.**
+Let $x$ be an input of length $n$,
+and write $\ell = \ell(n)$ and $m = m(n)$.
+By @eq-seed-long-enough and @eq-derandomizing-polynomial,
+$G$ maps each seed of length $\ell$ to at least $m$ bits.
+A machine with no coins does the following:
+
+1. Compute $m$ and $\ell$.
+2. For each seed $z \in \set{0, 1}^\ell$,
+   compute $G(z)$,
+   let $r$ be its first $m$ bits,
+   and simulate $M$ on $x$ with coins $r$ to find $M(x; r)$.
+3. Output $1$
+   if $M(x; r) = 1$ for more than half of the seeds,
+   and $0$ otherwise.
+
+**The answer is right.**
+Take the [circuit](circuits.qmd#def-boolean-circuit) $D_{n + m}$,
+replace its first $n$ input vertices by constant vertices that hold the bits of $x$,
+and add $S(\ell) - m$ input vertices that no gate reads.
+Call the result $C$.
+It has $S(\ell)$ inputs,
+and it outputs $1$ exactly when $M(x; r) = 1$,
+where $r$ is the first $m$ bits of its input.
+By @eq-seed-long-enough, $S(\ell) \ge q(n)$,
+which is at least $a$,
+and so at least $2$.
+The size of $C$ is
+
+$$
+\begin{aligned}
+|C|
+&= |D_{n + m}| + S(\ell) - m \\
+&\le q(n) + S(\ell) &&\text{by the choice of } q \\
+&\le 2 S(\ell) &&\text{since } q(n) \le S(\ell) \\
+&\le S(\ell)^3 &&\text{since } S(\ell) \ge 2.
+\end{aligned}
+$$ {#eq-derandomizing-circuit-size}
+
+So $G(U_\ell)$ is [pseudorandom](#def-pseudorandom-distribution) for $C$:
+the share of seeds with $M(x; r) = 1$ is within $1/10$ of $\Prf{C(U_{S(\ell)}) = 1}$.
+The first $m$ bits of $U_{S(\ell)}$ are $m$ fair coins,
+so by [the theorem on coin strings](randomized-computation.qmd#thm-coin-string-probability)
+
+$$
+\Prf{C(U_{S(\ell)}) = 1} = \Prf{M(x) = 1}.
+$$ {#eq-derandomizing-truth}
+
+- If $x \in L$,
+  this probability is at least $2/3$,
+  so the share of seeds is more than $2/3 - 1/10 = 17/30$,
+  which is more than $1/2$.
+- If $x \notin L$,
+  this probability is at most $1/3$,
+  so the share of seeds is less than $1/3 + 1/10 = 13/30$,
+  which is less than $1/2$.
+
+In both cases the machine gives the right answer.
+
+**The time.**
+Computing $G(z)$ takes $\asymub{2^\ell}$ steps,
+which is also a bound on the length $S(\ell)$ of $G(z)$.
+Then $n$ and $m$ are $\asymub{2^\ell}$ too,
+since neither is more than $q(n)$,
+which is at most $S(\ell)$.
+So each seed takes $\asymub{2^\ell}$ steps,
+including the simulation of the at most $m$ steps of $M$ and clearing the work tapes.
+The $2^\ell$ seeds together take $\asymub{2^{2 \ell}}$ steps.
+Computing $m$ takes a number of steps polynomial in $n$,
+and finding $\ell$ takes $\asymub{2^{b \ell}}$ steps.
+Every part takes $\asymub{2^{c \ell}}$ steps
+if the constant $c$ is large enough.
+
+:::

@@ -1,0 +1,15 @@
+::: {#rem-hardness-well-defined}
+#### Every function has an average-case hardness
+
+$H = 1$ always satisfies @eq-average-case-hardness,
+since no probability reaches $3/2$.
+Large values of $H$ fail:
+[some circuit computes $f$](circuits.qmd#thm-every-function-has-circuit) on every input,
+and once $H \ge 2$ is at least the [size](circuits.qmd#def-circuit-size) of that circuit,
+its probability $1$ is not less than $1/2 + 1/H$.
+So a largest $H$ exists.
+Guessing a fixed bit is right on at least half of the inputs for one of the two bits,
+so [average-case hardness](#def-average-case-hardness) measures
+how little a small circuit gains over guessing.
+
+:::

@@ -1,0 +1,16 @@
+:::{#exm-identity-generator}
+#### Copying the seed
+
+Let $G(z) = z$,
+so $S(\ell) = \ell$.
+Then $G(U_\ell)$ is $U_\ell$ itself,
+and the gap of every [Boolean circuit](circuits.qmd#def-boolean-circuit) on it is $0$.
+A machine copies $z$ in $\asymub{2^\ell}$ steps,
+so $G$ is an [$S$-pseudorandom generator](#def-pseudorandom-generator).
+It stretches nothing,
+so it saves no coins.
+The hard part is a generator with $S(\ell) > \ell$.
+
+<!-- no-figure: the gap is 0 for every circuit, so there is nothing to plot -->
+
+:::

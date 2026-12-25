@@ -1,0 +1,54 @@
+:::{#exm-seeds-vs-coins}
+#### Fewer seeds than coin strings
+
+Suppose an algorithm tosses $m$ coins,
+and a [generator](#def-pseudorandom-generator) with $S(\ell) = \floor{2^{\ell / 4}}$ is available.
+For $m = 1024 = 2^{10}$, <!-- inline-ok -->
+a seed of $\ell = 40$ bits gives $2^{40 / 4} = 1024$ bits.
+Trying every seed takes $2^{40}$ runs, about a trillion,
+while trying every [coin string](randomized-computation.qmd#def-coin-string) takes $2^{1024}$.
+@fig-seeds-vs-coins compares the two exponents for other values of $m$.
+For fewer than $16$ coins the seeds are no saving:
+the seed is longer than the coin string it replaces.
+This comparison covers only the number of coins.
+@thm-generator-derandomizes asks for more:
+the output must also be at least as long as the [size](circuits.qmd#def-circuit-size) of a [circuit](circuits.qmd#def-boolean-circuit) for the algorithm.
+
+```{r}
+#| label: fig-seeds-vs-coins
+#| fig-cap: >-
+#|   Base-2 logarithm of the number of runs
+#|   needed to try every coin string of $m$ bits (dashed)
+#|   or every seed of the shortest length $\ell$
+#|   with $\floor{2^{\ell / 4}} \ge m$ (solid).
+#| fig-alt: >-
+#|   Two lines against the number of coins, from 2 to 128.
+#|   The dashed line for coin strings rises straight from 2 to 128.
+#|   The solid line for seeds climbs in steps from 4 to 28,
+#|   above the dashed line for few coins and far below it for many.
+
+coin_counts <- 2:128
+runs <- tibble::tibble(
+  coins = rep(coin_counts, times = 2),
+  method = rep(c("coin strings", "seeds"), each = length(coin_counts)),
+  exponent = c(coin_counts, ceiling(4 * log2(coin_counts)))
+)
+
+ggplot2::ggplot(
+  runs,
+  ggplot2::aes(x = coins, y = exponent, linetype = method)
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_linetype_manual(
+    values = c("coin strings" = "dashed", "seeds" = "solid")
+  ) +
+  ggplot2::labs(
+    x = "number of coins m",
+    y = "log2(number of runs)",
+    linetype = "try every"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

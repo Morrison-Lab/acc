@@ -65,7 +65,9 @@ website:
       - text: "Space"
         href: space-complexity.qmd
       - text: "Randomness"
-        href: randomized-computation.qmd
+        menu:
+          - randomized-computation.qmd
+          - pseudorandom-generators.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"
@@ -101,8 +103,10 @@ website:
         href: circuits.qmd
       - text: "Space"
         href: space-complexity.qmd
-      - text: "Randomness"
-        href: randomized-computation.qmd
+      - section: "Randomness"
+        contents:
+          - randomized-computation.qmd
+          - pseudorandom-generators.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"

@@ -1,0 +1,15 @@
+::: {#rem-generator-may-be-slow}
+#### A generator must be computable, but may be slow
+
+@thm-pseudorandom-strings-exist gives a function that fools small [circuits](circuits.qmd#def-boolean-circuit)
+from seeds of about $\log_2 S$ bits,
+but it does not say how to compute that function.
+A [pseudorandom generator](#def-pseudorandom-generator) must be computable
+in time $\asymub{2^\ell}$.
+That time is exponential in the seed length,
+which does not change the exponential time of trying every seed:
+an algorithm that does so already takes at least $2^\ell$ steps.
+In cryptography, a pseudorandom generator must run in [polynomial time](p-and-np.qmd#def-runs-in-time) instead
+[@arora2009computational, section 20.1].
+
+:::

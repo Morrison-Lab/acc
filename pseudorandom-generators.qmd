@@ -1,0 +1,146 @@
+---
+title: "Pseudorandom generators"
+format:
+  html: default
+  revealjs:
+    output-file: pseudorandom-generators-slides.html
+  pdf:
+    output-file: pseudorandom-generators-handout.pdf
+  docx:
+    output-file: pseudorandom-generators.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+An algorithm in [BPP](randomized-computation.qmd#def-class-bpp) tosses coins.
+A [pseudorandom generator](#def-pseudorandom-generator) stretches a few coin tosses, the seed,
+into a long string that [no small circuit can tell from coins](#def-pseudorandom-distribution).
+An algorithm that runs on such strings can [try every seed](#thm-generator-derandomizes) and needs no coins at all.
+A [generator](#def-pseudorandom-generator) that stretches its seed exponentially would show that [BPP equals P](#cor-strong-generator-bpp-is-p).
+As of 2009, [no such generator was known without an unproved assumption](#rem-derandomization-is-conditional),
+but [a problem that exponential time solves and only exponentially large circuits solve](#thm-hardness-derandomizes) would give one.
+
+# Strings that fool circuits {#sec-fooling-circuits}
+
+<!-- No slidebreak here: the heading shares its slide with the def-pseudorandom-distribution div. -->
+
+{{< include acc/_subfiles/_def-pseudorandom-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-fooling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-parity-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_prp-short-seed-distinguished.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-short-seed-distinguished.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-pseudorandom-strings-exist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-pseudorandom-strings-exist.qmd >}}
+
+# Replacing coins with seeds {#sec-derandomization}
+
+<!-- No slidebreak here: the heading shares its slide with the def-pseudorandom-generator div. -->
+
+{{< include acc/_subfiles/_def-pseudorandom-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-identity-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-generator-may-be-slow.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-generator-derandomizes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-weaker-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-strong-generator-bpp-is-p.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-seeds-vs-coins.qmd >}}
+
+# Generators from hard functions {#sec-hardness-vs-randomness}
+
+<!-- No slidebreak here: the heading shares its slide with the def-average-case-hardness div. -->
+
+{{< include acc/_subfiles/_def-average-case-hardness.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-xor-hardness.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-hardness-well-defined.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-one-hard-bit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-one-hard-bit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-hardness-derandomizes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-hardness-3sat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-hardness-derandomizes-source.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-derandomization-is-conditional.qmd >}}
+
+# Exercises {#sec-pseudorandom-generators-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-doubled-seed div. -->
+
+{{< include acc/_subfiles/_exr-doubled-seed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-doubled-seed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-pseudorandom-prefix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-pseudorandom-prefix.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-pseudorandom-generators.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

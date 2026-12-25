@@ -1,0 +1,60 @@
+:::{#exm-parity-generator}
+#### A repeated pattern gives a string away
+
+Toss two fair coins $z_1$ and $z_2$,
+and let $R = z_1 z_2 z_3$,
+where $z_3$ is the [exclusive or](circuits.qmd#exm-xor-circuit) of $z_1$ and $z_2$.
+Each bit of $R$ alone is a fair coin.
+But $R$ takes only four of the eight strings of three bits,
+as @fig-parity-generator shows.
+
+Let $C$ output $1$
+when the number of $1$s among its three input bits is even.
+$C$ is the negation of the exclusive or of the three bits.
+Each exclusive or of two values takes 4 gates,
+so $C$ has 3 input vertices, 8 gates for the two exclusive ors, and a NOT gate,
+and its [size](circuits.qmd#def-circuit-size) is 12.
+The gap of $C$ on $R$ is
+
+$$
+\abs{\Prf{C(R) = 1} - \Prf{C(U_3) = 1}}
+= \abs{1 - \frac{4}{8}}
+= \frac{1}{2}.
+$$ {#eq-parity-gap}
+
+So $R$ is not $(12, 1/2)$-[pseudorandom](#def-pseudorandom-distribution).
+
+```{r}
+#| label: fig-parity-generator
+#| fig-cap: >-
+#|   Probability of each three-bit string
+#|   when all three bits are fair coins (left)
+#|   and when the third bit is the exclusive or of the first two (right).
+#| fig-alt: >-
+#|   Two bar charts over the eight three-bit strings.
+#|   On the left, all eight bars have height 0.125.
+#|   On the right, the strings 000, 011, 101 and 110 have height 0.25,
+#|   and the other four have height 0.
+#| fig-height: 3
+
+bits <- expand.grid(z3 = 0:1, z2 = 0:1, z1 = 0:1)
+strings <- paste0(bits$z1, bits$z2, bits$z3)
+is_even <- (bits$z1 + bits$z2 + bits$z3) %% 2 == 0
+panels <- c("three fair coins", "third bit computed")
+probabilities <- tibble::tibble(
+  string = rep(strings, times = 2),
+  source = factor(rep(panels, each = 8), levels = panels),
+  probability = c(rep(1 / 8, 8), ifelse(is_even, 1 / 4, 0))
+)
+
+ggplot2::ggplot(
+  probabilities,
+  ggplot2::aes(x = string, y = probability)
+) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap(ggplot2::vars(source)) +
+  ggplot2::labs(x = "three-bit string", y = "probability") +
+  ggplot2::theme_minimal()
+```
+
+:::

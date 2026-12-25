@@ -56,6 +56,12 @@ resources:
           [RP](randomized-computation.qmd#def-class-rp),
           error reduction,
           and [polynomial-size circuits for BPP](randomized-computation.qmd#thm-bpp-in-p-poly).
+      pseudorandom-generators:
+        locator: sections 20.1 and 20.2
+        covers: >-
+          [pseudorandom generators](pseudorandom-generators.qmd#def-pseudorandom-generator),
+          [replacing coins with seeds](pseudorandom-generators.qmd#thm-generator-derandomizes),
+          and [functions that are hard on average](pseudorandom-generators.qmd#def-average-case-hardness).
       communication-complexity:
         locator: chapter 13
         covers: >-

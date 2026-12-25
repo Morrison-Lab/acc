@@ -1,0 +1,42 @@
+:::{#exm-pseudorandom-strings-exist}
+#### Twenty-two coins stretched to 1000 bits
+
+Take $m = S = 1000$ and $\eps = 1/10$.
+@eq-seed-length-condition asks for
+
+$$
+2^\ell \ge \frac{4 \cdot 1000 \cdot \log_2 1000}{(1/10)^2} \approx 3.99 \times 10^6.
+$$ {#eq-existence-example}
+
+Since $2^{21} \approx 2.10 \times 10^6$ and $2^{22} \approx 4.19 \times 10^6$,
+a seed of $\ell = 22$ bits is enough.
+So some function stretches $22$ coins to $1000$ bits
+that no [Boolean circuit](circuits.qmd#def-boolean-circuit) of [size](circuits.qmd#def-circuit-size) at most $1000$ tells apart from $1000$ coins
+with a gap of $1/10$ or more.
+@fig-existence-seed-length shows the seed length for other sizes.
+
+```{r}
+#| label: fig-existence-seed-length
+#| fig-cap: >-
+#|   Shortest seed length $\ell$ that @eq-seed-length-condition allows
+#|   against the circuit size $S$, for $\varepsilon = 1/10$.
+#| fig-alt: >-
+#|   A step line against circuit size on a logarithmic axis
+#|   from 2 to one million.
+#|   The seed length climbs steadily from 10 to 33 bits.
+
+gap <- 1 / 10
+circuit_sizes <- 2^seq(1, log2(1e6), length.out = 400)
+seeds <- tibble::tibble(
+  size = circuit_sizes,
+  length = ceiling(log2(4 * size * log2(size) / gap^2))
+)
+
+ggplot2::ggplot(seeds, ggplot2::aes(x = size, y = length)) +
+  ggplot2::geom_step() +
+  ggplot2::scale_x_log10(labels = scales::label_comma()) +
+  ggplot2::labs(x = "circuit size S", y = "seed length (bits)") +
+  ggplot2::theme_minimal()
+```
+
+:::

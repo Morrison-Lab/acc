@@ -1,0 +1,60 @@
+:::{#cor-strong-generator-bpp-is-p}
+#### A generator with exponential stretch makes BPP equal P
+
+Let $d$ be a positive integer,
+and let $S(\ell) = \floor{2^{\ell / d}}$.
+If an [$S$-pseudorandom generator](#def-pseudorandom-generator) exists,
+then every problem in [BPP](randomized-computation.qmd#def-class-bpp)
+is in [P](p-and-np.qmd#def-class-p):
+
+$$
+\mathrm{BPP} = \classP
+$$ {#eq-bpp-equals-p}
+
+[adapted from @arora2009computational, section 20.1.1].
+
+:::
+
+::: {.proof}
+[Every problem in P is in BPP](randomized-computation.qmd#thm-bpp-between-p-and-exp),
+so it remains to show that every problem in BPP is in P.
+Let $L$ be in [BPP](randomized-computation.qmd#def-class-bpp),
+and let $q(n) = a n^k + a$ be the polynomial that @thm-generator-derandomizes gives for $L$.
+That theorem gives $a \ge 2$,
+so $q(n) \ge 2$. <!-- inline-ok -->
+Let
+
+$$
+\ell(n) = d \ceil{\log_2 q(n)}.
+$$ {#eq-logarithmic-seed}
+
+This seed length is a positive integer,
+and $\ell(n) / d$ is an integer,
+so
+
+$$
+S(\ell(n)) = 2^{\ceil{\log_2 q(n)}} \ge q(n).
+$$ {#eq-logarithmic-seed-suffices}
+
+A machine finds $\ell(n)$ by counting its input and doing arithmetic,
+in a number of steps polynomial in $n$.
+Since $n \le q(n)$ and $q(n) \le 2^{\ell(n)}$,
+that number is $\asymub{2^{b \ell(n)}}$ for some constant $b$.
+By @thm-generator-derandomizes,
+some machine [decides](p-and-np.qmd#def-decision-problem) $L$ in $\asymub{2^{c \ell(n)}}$ steps
+for some positive constant $c$,
+and <!-- hybrid-ok: the display bounds the number of steps that the sentence names -->
+
+$$
+\begin{aligned}
+2^{c \ell(n)}
+&= 2^{c d \ceil{\log_2 q(n)}} \\
+&\le 2^{c d (\log_2 q(n) + 1)} &&\text{since } \ceil{t} \le t + 1 \\
+&= (2 q(n))^{c d}.
+\end{aligned}
+$$ {#eq-logarithmic-seed-time}
+
+This power of $2 q(n)$ is at most a polynomial in $n$,
+so $L$ is in [P](p-and-np.qmd#def-class-p).
+
+:::
