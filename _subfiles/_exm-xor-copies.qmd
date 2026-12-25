@@ -2,7 +2,8 @@
 #### Comparing single bits has no shortcut in bulk
 <!-- no-figure: a lower bound and a matching protocol, both one line -->
 
-Let $f(x, y)$ be $1$ if the single bits $x$ and $y$ differ, and $0$ if not,
+Let $f(x, y)$ be $1$ if the single bits $x$ and $y$ differ,
+and $0$ if not,
 with the four input pairs equally likely.
 Take any [protocol](#def-private-coin-protocol) whose output is always $f(x, y)$.
 The [transcript](communication-complexity.qmd#def-transcript) gives the output,
@@ -21,7 +22,8 @@ So the [information complexity](#def-information-complexity) of $f$ is $2$.
 
 By @cor-communication-copies,
 a protocol for the [$k$-fold version](#def-k-fold-version) sends at least $2k$ bits on some input.
-If Alice and Bob send each other all their bits, they send exactly $2k$.
+If Alice and Bob send each other all their bits,
+they send exactly $2k$.
 So solving many of these problems together does not save even one bit.
 
 :::

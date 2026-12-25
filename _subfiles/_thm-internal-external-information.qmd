@@ -37,7 +37,8 @@ $$
 $$ {#eq-information-by-bits}
 
 The chain rule and the inequalities for mutual information also hold given another variable or an event:
-apply them to the conditional distribution for each value, and average.
+apply them to the conditional distribution for each value,
+and average.
 So it is enough to compare the terms for one $i$ and one value $h$ of $\Pi_{<i}$,
 and then to average over $h$ and add over $i$.
 Let $E$ be the event $\Pi_{<i} = h$.

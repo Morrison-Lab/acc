@@ -5,13 +5,16 @@
 One AND of two bits has [communication complexity](communication-complexity.qmd#def-communication-complexity) $2$,
 since its value can depend on either bit,
 so both parties must send something.
-Now let $f$ be the AND, and let Alice and Bob compute its [10-fold version](#def-k-fold-version).
+Now let $f$ be the AND,
+and let Alice and Bob compute its [10-fold version](#def-k-fold-version).
 
 1. Alice sends the number $w$ of $1$s in her ten bits.
-   There are $11$ possible values, so $4$ bits are enough.
+   There are $11$ possible values,
+    so $4$ bits are enough.
 2. She sends which of the $\binom{10}{w}$ strings with $w$ ones she holds.
 3. Bob sends his bits at the $w$ positions where she holds a $1$.
-   The answers at the other positions are $0$, so they need no bits.
+   The answers at the other positions are $0$,
+    so they need no bits.
 
 @tbl-and-ten-pairs counts the bits of steps 2 and 3.
 

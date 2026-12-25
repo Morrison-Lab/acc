@@ -47,7 +47,8 @@ Bob's draws in step 2 depend on what Alice sends,
 but his random variable can hold one draw in advance for every value that she might send.
 So $\tau$ is a private-coin protocol.
 The output of $\tau$ is always $f(U, V)$.
-Whatever $J$ is, the pair $(X, Y)$ has distribution $\mu^k$.
+Whatever $J$ is,
+the pair $(X, Y)$ has distribution $\mu^k$.
 
 Let $\Pi$ be the [transcript](communication-complexity.qmd#def-transcript) of $\pi$,
 let $X_{<j}$ denote the entries of $X$ before position $j$,
@@ -67,7 +68,8 @@ $$
 \end{aligned}
 $$ {#eq-information-copies-average}
 
-Given $X_j$, the entry $Y_j$ is independent of all entries at the other positions.
+Given $X_j$,
+the entry $Y_j$ is independent of all entries at the other positions.
 Also, adding $X_{>j}$ cannot lower the information,
 by the chain rule and because conditional mutual information
 [is at least zero](@itds:thm-conditional-mutual-information-nonnegative).
