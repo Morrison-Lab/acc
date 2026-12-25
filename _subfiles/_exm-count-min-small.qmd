@@ -1,0 +1,33 @@
+:::{#exm-count-min-small}
+#### A table with two rows and two columns
+
+Let $p = 11$ and $d = w = 2$,
+and suppose that the random choices give
+$h_1(x) = (3 x + 4) \bmod 11$ and $h_2(x) = (2 x + 1) \bmod 11$.
+On the [stream](#def-stream) $7, 3, 7, 7, 5$,
+the [Count-Min sketch](#def-count-min) ends with the counters in @tbl-count-min-small.
+
+| | column 0 | column 1 |
+|:---|:---:|:---:|
+| row 1 | 2 (items 3 and 5) | 3 (item 7) |
+| row 2 | 4 (items 7 and 5) | 1 (item 3) |
+
+: The counters of a Count-Min sketch, with the items that each one counts. {#tbl-count-min-small}
+
+The estimates are the smaller counter for each item:
+
+$$
+\begin{aligned}
+\est{f}(7) &= \min \set{3, 4} = 3, \\
+\est{f}(3) &= \min \set{2, 1} = 1, \\
+\est{f}(5) &= \min \set{2, 4} = 2.
+\end{aligned}
+$$ {#eq-count-min-small}
+
+The first two are correct.
+The third is too large by $1$,
+because item $5$ shares a counter with another item in both rows.
+
+<!-- no-figure: the table shows all four counters -->
+
+:::

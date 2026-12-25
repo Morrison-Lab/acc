@@ -1,0 +1,19 @@
+::: {#rem-two-distinct-count-bounds}
+#### A direct proof gives a larger bound for longer streams
+
+For [streams](streaming.qmd#def-stream) of items from $\set{1, \dots, 2n}$,
+[the theorem on exact counting](streaming.qmd#thm-exact-distinct) gives $s \ge 2n$,
+which is twice the bound in @thm-distinct-count-memory.
+Its proof uses the [pigeonhole principle](@mcs:thm-pigeonhole),
+and it needs an algorithm that is right for streams of every length up to $2n + 1$.
+@thm-distinct-count-memory assumes less:
+the algorithm must be right only for streams of exactly $2n$ items.
+
+The proof on this page also shows a general method.
+Alice runs a one-pass algorithm on her half of the stream,
+and sends its memory to Bob.
+So a lower bound on [communication](#def-communication-complexity)
+gives a lower bound on memory.
+<!-- one-point-remark-ok: both paragraphs compare the two proofs -->
+
+:::

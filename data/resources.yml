@@ -42,6 +42,12 @@ resources:
           [Boolean circuits](circuits.qmd#def-boolean-circuit),
           [the class P/poly](circuits.qmd#def-p-poly),
           and lower bounds on [circuit size](circuits.qmd#def-circuit-size).
+      space-complexity:
+        locator: chapter 4
+        covers: >-
+          [space-bounded computation](space-complexity.qmd#def-space-used),
+          [PSPACE](space-complexity.qmd#def-class-pspace),
+          and Savitch's theorem.
       randomized-computation:
         locator: sections 7.1 to 7.5
         covers: >-
@@ -68,6 +74,11 @@ resources:
           Strassen's algorithm for matrix multiplication,
           solving systems of linear equations by LUP decomposition,
           and least-squares solutions.
+      streaming:
+        locator: section 11.3.3
+        covers: >-
+          universal hashing,
+          the source of [the random line hash function](streaming.qmd#def-random-line-hash).
 
   - key: cover2006elements
     pages:
@@ -98,6 +109,19 @@ resources:
           [Turing machines](models-of-computation.qmd#def-turing-machine)
           and the first proof that a problem is
           [undecidable](computability.qmd#def-decidable).
+
+  - key: savitch1970relationships
+    pages:
+      space-complexity:
+        covers: >-
+          the source of [Savitch's algorithm](space-complexity.qmd#thm-path-log-squared-space).
+
+  - key: alon1999space
+    pages:
+      streaming:
+        covers: >-
+          estimating the [number of distinct items](streaming.qmd#def-distinct-count)
+          and other statistics of a [stream](streaming.qmd#def-stream), and lower bounds on the memory they need.
 
   - title: "CS154: Introduction to the Theory of Computation"
     url: https://theory.stanford.edu/~liyang/teaching/computability.html

@@ -1,0 +1,10 @@
+::: {#rem-path-best-known}
+#### Undirected reachability takes only logarithmic space
+
+@reingold2008undirected proved that [PATH](p-and-np.qmd#def-path) is in [L](#def-class-l)
+when the graph is undirected,
+which improves on @thm-path-log-squared-space.
+For directed graphs, no one had shown as of 2009 that PATH is in L
+[@arora2009computational, chapter 4].
+
+:::

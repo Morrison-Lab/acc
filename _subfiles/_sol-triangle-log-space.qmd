@@ -1,0 +1,43 @@
+::: {#sol-triangle-log-space}
+
+A machine first counts the input length $n$ in binary,
+and then tries $m = 0, 1, 2, \dots$
+until $m^2 \ge n$.
+If $m^2 > n$,
+the input is not an $m \times m$ matrix,
+so the machine outputs $0$.
+If $m^2 = n$,
+it tries every triple of vertices $u$, $v$, and $w$
+with $u < v$ and $v < w$ in turn,
+and keeps the three numbers in binary on work tapes.
+For each triple it looks up three entries of the matrix:
+the ones for $(u, v)$, $(u, w)$, and $(v, w)$.
+If all three are $1$,
+it outputs $1$ and [halts](models-of-computation.qmd#def-turing-machine).
+If no triple passes,
+it outputs $0$.
+
+To look up an entry, the machine computes the position of the entry in the input,
+which is a number that is at most the input length $n$,
+and counts down from it
+while the input head moves right,
+as the counting machine in @exm-palindromes-log-space does.
+
+The largest number that the machine stores is the last square it tries.
+When $m \ge 2$,
+the square before it was too small,
+so
+
+$$
+\begin{aligned}
+m^2
+&\le 4 (m - 1)^2 &&\text{since } m \le 2 (m - 1) \\
+&< 4 n &&\text{since } (m - 1)^2 < n.
+\end{aligned}
+$$ {#eq-triangle-largest-number}
+
+The machine stores a fixed number of them, each with $\asymub{\log_2 (n + 1)}$ digits.
+So it [runs in space](#def-runs-in-space) $\asymub{\log_2 (n + 1)}$,
+and the problem is in [L](#def-class-l).
+
+:::

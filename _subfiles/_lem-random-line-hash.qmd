@@ -1,0 +1,40 @@
+:::{#lem-random-line-hash}
+#### A random line modulo a prime is equally likely to give each pair of different values
+
+Let $h$ be a [random line hash function](#def-random-line-hash) modulo a [prime](@mcs:def-prime) $p$.
+For two different integers $x$ and $y$ in $\set{0, \dots, p - 1}$,
+the pair $(h(x), h(y))$ is uniformly distributed on the $p (p - 1)$ ordered pairs
+of different elements of $\set{0, \dots, p - 1}$:
+
+$$
+\Prf{h(x) = u, h(y) = v} = \frac{1}{p (p - 1)}
+\quad \text{whenever } u \ne v
+$$ {#eq-random-line-pairs}
+
+[adapted from @cormen2009introduction, section 11.3.3].
+
+:::
+
+::: {.proof}
+Fix $x \ne y$ and $u \ne v$ in $\set{0, \dots, p - 1}$.
+The pair $(\alpha, \beta)$ gives $h(x) = u$ and $h(y) = v$
+exactly when
+
+$$
+\alpha x + \beta \equiv u
+\quad \text{and} \quad
+\alpha y + \beta \equiv v
+\pmod p.
+$$ {#eq-random-line-system}
+
+Subtracting the two [congruences](@mcs:def-congruence) gives $\alpha (x - y) \equiv u - v$.
+Since $p$ is prime and $x - y$ is not a multiple of $p$,
+$x - y$ has an [inverse modulo $p$](@mcs:def-modular-inverse).
+So there is exactly one solution for $\alpha$ in $\set{0, \dots, p - 1}$,
+and it is not $0$
+because $u \ne v$.
+Then $\beta \equiv u - \alpha x$ has exactly one solution too.
+So exactly one of the $p (p - 1)$ equally likely pairs $(\alpha, \beta)$
+gives $h(x) = u$ and $h(y) = v$.
+
+:::

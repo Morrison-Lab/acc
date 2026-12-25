@@ -1,0 +1,26 @@
+:::{#def-kmv}
+#### The k-minimum-values sketch
+
+Let the items be integers in $\set{0, \dots, p - 1}$ for a [prime](@mcs:def-prime) $p$,
+and let $k$ be a positive integer.
+The **k-minimum-values sketch** is the randomized [streaming algorithm](#def-streaming-algorithm)
+that chooses a [random line hash function](#def-random-line-hash) $h$ modulo $p$ before the [stream](#def-stream) starts,
+and then keeps the $k$ smallest different values among $h(a_1), h(a_2), \dots$,
+or all of them
+while there are fewer than $k$.
+
+Let $W$ be the largest value it holds at the end.
+Its output is the estimate
+
+$$
+\est{D} \eqdef
+\begin{cases}
+\dfrac{k p}{W + 1} &\text{if it holds } k \text{ values}, \\[1ex]
+\text{the number of values it holds} &\text{if it holds fewer than } k
+\end{cases}
+$$ {#eq-kmv}
+
+[adapted from @baryossef2002counting].
+<!-- no-graph: the output is random and its input is a sequence of items; fig-kmv-error graphs its error -->
+
+:::

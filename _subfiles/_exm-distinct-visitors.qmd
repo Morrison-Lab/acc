@@ -5,11 +5,11 @@
 A web site has $2{,}000{,}000$ registered users,
 and its log lists $2{,}000{,}000$ visits, each by one of those users.
 By @thm-distinct-count-memory with $n = 1{,}000{,}000$,
-a [one-pass algorithm](#def-one-pass-algorithm)
+a deterministic [one-pass streaming algorithm](streaming.qmd#def-streaming-algorithm)
 that always counts the distinct visitors exactly
 needs at least $1{,}000{,}000$ bits of memory.
 Keeping one bit per user, set to $1$ at the user's first visit,
 takes $2{,}000{,}000$ bits,
-so this simple method uses at most twice the memory that any exact one-pass algorithm needs.
+so this simple method uses at most twice the memory that any such algorithm needs.
 
 :::

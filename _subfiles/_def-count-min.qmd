@@ -1,0 +1,23 @@
+:::{#def-count-min}
+#### The Count-Min sketch
+
+Let the items be integers in $\set{0, \dots, p - 1}$ for a [prime](@mcs:def-prime) $p$,
+and let $w$ and $d$ be positive integers.
+The **Count-Min sketch** is the randomized [streaming algorithm](#def-streaming-algorithm)
+that keeps a table of counters $C_{i, j}$ with $d$ rows and $w$ columns, all starting at $0$.
+Before the [stream](#def-stream) starts,
+it chooses $d$ [independent](@pds:def-indpt) [random line hash functions](#def-random-line-hash) $h_1, \dots, h_d$ modulo $p$.
+When an item $a$ arrives,
+it adds $1$ to one counter in each row $i$,
+the one in column $h_i(a) \bmod w$.
+
+Its estimate of the number of times that item $x$ occurred is the smallest of the $d$ counters for $x$:
+
+$$
+\est{f}(x) \eqdef \min_{i \in \set{1, \dots, d}} C_{i, \, h_i(x) \bmod w}
+$$ {#eq-count-min}
+
+[adapted from @cormode2005improved].
+<!-- no-graph: the output is random and depends on the whole stream; fig-count-min graphs it for one stream -->
+
+:::

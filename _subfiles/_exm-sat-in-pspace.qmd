@@ -1,0 +1,23 @@
+:::{#exm-sat-in-pspace}
+#### Satisfiability is in PSPACE
+
+A machine can [decide](models-of-computation.qmd#def-tm-computes) [SAT](reductions.qmd#def-sat)
+by trying every assignment of true and false to the variables of the formula.
+For each assignment, it copies the formula with a truth value in place of each variable,
+and evaluates the copy one operation at a time.
+
+A formula of length $n$ has at most $n$ variables,
+so one assignment and one copy take a number of cells polynomial in $n$.
+The next assignment is written over the last one, in the same cells.
+So SAT is in [PSPACE](#def-class-pspace).
+
+The formula $(a \text{ OR } b) \text{ AND } (\text{NOT } a)$ has 2 variables,
+so the machine tries at most 4 assignments.
+It outputs $1$
+when it reaches $a$ false and $b$ true.
+With 100 variables there may be $2^{100}$ assignments to try,
+and the machine still stores one at a time.
+
+<!-- no-figure: the example places a problem in a complexity class, which has no quantity to plot -->
+
+:::

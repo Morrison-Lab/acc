@@ -1,0 +1,17 @@
+:::{#def-random-line-hash}
+#### Random line hash function
+
+Let $p$ be a [prime](@mcs:def-prime).
+A **random line hash function** modulo $p$ is the random function
+
+$$
+h(x) \eqdef (\alpha x + \beta) \bmod p,
+\quad x \in \set{0, \dots, p - 1},
+$$ {#eq-random-line-hash}
+
+where $\alpha$ is uniform on $\set{1, \dots, p - 1}$,
+$\beta$ is uniform on $\set{0, \dots, p - 1}$,
+and the two are [independent](@pds:def-indpt)
+[adapted from @cormen2009introduction, section 11.3.3].
+
+:::
