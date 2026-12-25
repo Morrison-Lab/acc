@@ -63,7 +63,9 @@ website:
       - text: "Circuits"
         href: circuits.qmd
       - text: "Randomness"
-        href: randomized-computation.qmd
+        menu:
+          - randomized-computation.qmd
+          - pseudorandom-generators.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
     right:
@@ -91,8 +93,10 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
-      - text: "Randomness"
-        href: randomized-computation.qmd
+      - section: "Randomness"
+        contents:
+          - randomized-computation.qmd
+          - pseudorandom-generators.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
 

@@ -1,0 +1,18 @@
+:::{#thm-hardness-derandomizes}
+#### Hard problems make coins unnecessary
+
+Let $L$ be a [decision problem](p-and-np.qmd#def-decision-problem)
+in [$\dtimeclassf{2^{c n}}$](computability.qmd#def-dtime) for some positive constant $c$,
+and let $d$ be a positive integer.
+Suppose that for every positive integer $n$,
+no [Boolean circuit](circuits.qmd#def-boolean-circuit) of [size](circuits.qmd#def-circuit-size) at most $2^{n / d}$
+[computes](circuits.qmd#def-circuit-computes) the function that maps each $x \in \set{0, 1}^n$ to $\indicp{x \in L}$.
+Then [BPP](randomized-computation.qmd#def-class-bpp) equals [P](p-and-np.qmd#def-class-p):
+
+$$
+\mathrm{BPP} = \classP
+$$ {#eq-hardness-derandomizes}
+
+[@arora2009computational, section 20.1.2].
+
+:::

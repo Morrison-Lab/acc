@@ -1,0 +1,86 @@
+:::{#thm-one-hard-bit}
+#### Adding one hard bit to a uniform seed gives a pseudorandom string
+
+Let $\ell$ be a positive integer,
+let $f$ be a function from $\set{0, 1}^\ell$ to $\set{0, 1}$
+with [average-case hardness](#def-average-case-hardness) $H \ge 2$,
+and let $U_\ell$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^\ell$.
+The string of $\ell + 1$ bits
+
+$$
+G(U_\ell) = U_\ell \, f(U_\ell),
+$$ {#eq-one-hard-bit}
+
+which is $U_\ell$ followed by the bit $f(U_\ell)$,
+is $(H - 1, 1/H)$-[pseudorandom](#def-pseudorandom-distribution)
+[adapted from @arora2009computational, section 20.2.1].
+<!-- hybrid-ok: the hypotheses name objects, and the display is the string that the sentence is about -->
+
+:::
+
+::: {.proof}
+Suppose it is not.
+Then some [Boolean circuit](circuits.qmd#def-boolean-circuit) $C$ with $\ell + 1$ inputs
+and [size](circuits.qmd#def-circuit-size) at most $H - 1$
+has a gap of at least $1/H$ on $G(U_\ell)$.
+We turn $C$ into a Boolean circuit of size at most $H$ that computes $f$ too often.
+
+**The gap.**
+Let $U$ denote $U_\ell$,
+and let
+
+$$
+p_1 = \Prf{C(U \, f(U)) = 1}
+\quad \text{and} \quad
+p_0 = \Prf{C(U \, (1 - f(U))) = 1}.
+$$ {#eq-right-and-wrong-bit}
+
+A string of $\ell + 1$ fair coins is $U$ followed by a fair coin $B$ that is [independent](@pds:def-indpt) of $U$.
+That coin equals $f(U)$ with probability $1/2$ and $1 - f(U)$ with probability $1/2$,
+whatever $U$ is,
+so the gap of $C$ is
+
+$$
+\abs{p_1 - \frac{p_1 + p_0}{2}} = \frac{\abs{p_1 - p_0}}{2} \ge \frac{1}{H}.
+$$ {#eq-hard-bit-gap}
+
+**The guess.**
+Suppose first that $p_1 \ge p_0$.
+Guess $f(U)$ as follows:
+toss $B$,
+and guess $B$
+if $C(U \, B) = 1$
+and $1 - B$
+if $C(U \, B) = 0$.
+When $B = f(U)$, the guess is right
+if $C$ outputs $1$.
+When $B = 1 - f(U)$, the guess is right
+if $C$ outputs $0$.
+So the guess is right with probability
+
+$$
+\begin{aligned}
+\frac{1}{2} p_1 + \frac{1}{2} (1 - p_0)
+&= \frac{1}{2} + \frac{p_1 - p_0}{2} \\
+&\ge \frac{1}{2} + \frac{1}{H}.
+\end{aligned}
+$$ {#eq-hard-bit-guess}
+
+If instead $p_1 < p_0$,
+make the opposite guess each time.
+It is right with probability $1/2 + (p_0 - p_1) / 2$,
+which is at least $1/2 + 1/H$ as well.
+
+**The circuit.**
+The probability that the guess is right is the average of the probabilities given each of the two values of $B$.
+So for one fixed value $\beta$ of $B$ the guess is right with probability at least $1/2 + 1/H$.
+With $B = \beta$ fixed,
+the guess is $C(U \, \beta)$ or its negation.
+Replacing the last input vertex of $C$ by a constant vertex that holds $\beta$ keeps its size,
+and a NOT gate adds $1$.
+So a circuit of size at most $(H - 1) + 1 = H$
+equals $f(U)$ with probability at least $1/2 + 1/H$.
+This contradicts @eq-average-case-hardness,
+so $G(U_\ell)$ is $(H - 1, 1/H)$-pseudorandom.
+
+:::

@@ -1,0 +1,10 @@
+::: {#exr-doubled-seed}
+#### Writing the seed twice
+
+Let $\ell$ be a positive integer,
+let $U_\ell$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^\ell$,
+and let $R$ be the string $U_\ell \, U_\ell$ of $2 \ell$ bits.
+
+Show that $R$ is not $(2 \ell + 5, 1/2)$-[pseudorandom](#def-pseudorandom-distribution).
+
+:::

@@ -1,0 +1,14 @@
+::: {#rem-derandomization-is-conditional}
+#### The lower bounds are not proved
+
+@thm-hardness-derandomizes has a condition that no one had proved as of 2009.
+Its lower bound is exponential,
+while [the bounds proved for problems in NP](circuits.qmd#rem-circuit-lower-bounds) were linear.
+Arora and Barak report that the condition is widely believed,
+and that most researchers therefore believe that [BPP](randomized-computation.qmd#def-class-bpp) equals [P](p-and-np.qmd#def-class-p)
+[@arora2009computational, chapter 20].
+Lower bounds cannot be avoided altogether:
+proving that BPP equals P would itself prove some [circuit](circuits.qmd#def-boolean-circuit) lower bounds
+[@arora2009computational, section 20.4].
+
+:::

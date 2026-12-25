@@ -1,0 +1,76 @@
+:::{#thm-pseudorandom-strings-exist}
+#### Some function of a short seed is pseudorandom
+
+Let $m$ be a positive integer,
+let $S$ be an integer that is at least $2$ and at least $m$,
+let $\eps$ be a positive number,
+and let $\ell$ be a positive integer with
+
+$$
+2^\ell \ge \frac{4 S \log_2 S}{\eps^2}.
+$$ {#eq-seed-length-condition}
+
+Some function $G$ from $\set{0, 1}^\ell$ to $\set{0, 1}^m$
+makes $G(U_\ell)$ $(S, \eps)$-[pseudorandom](#def-pseudorandom-distribution),
+where $U_\ell$ is chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^\ell$
+[adapted from @arora2009computational, exercise 20.2].
+
+:::
+
+::: {.proof}
+Let $K = 2^\ell$.
+Choose the $K$ values of $G$ [independently](@pds:def-indpt) and uniformly from $\set{0, 1}^m$.
+We show that this random $G$ has the property with positive probability,
+so some $G$ has it.
+
+**One [circuit](circuits.qmd#def-boolean-circuit).**
+Fix a circuit $C$ with $m$ inputs,
+and let $p = \Prf{C(U_m) = 1}$.
+Once $G$ is chosen,
+$\Prf{C(G(U_\ell)) = 1}$ is the share $\bar{Z}$ of the $K$ values on which $C$ outputs $1$.
+This $\bar{Z}$ is an average of $K$ independent variables with values in $\set{0, 1}$ and mean $p$,
+so by [the two-sided Hoeffding inequality](@pds:cor-hoeffding-two-sided),
+
+$$
+\Prf{\abs{\bar{Z} - p} \ge \eps} \le 2 \e{-2 K \eps^2}.
+$$ {#eq-one-circuit-gap}
+
+**All small circuits.**
+Circuits that compute the same function have the same gap.
+By [the count of circuits](circuits.qmd#eq-shannon-circuit-count),
+those of [size](circuits.qmd#def-circuit-size) at most $S$ compute at most $N = (m + 5)^S S^{2S + 2}$ functions.
+Since $S$ is at least $m$ and at least $1$,
+$m + 5 \le 6S$,
+which is at most $2^3 S$.
+So
+
+$$
+\begin{aligned}
+\log_2 (2N)
+&= 1 + S \log_2 (m + 5) + (2S + 2) \log_2 S \\
+&\le 1 + S (3 + \log_2 S) + (2S + 2) \log_2 S \\
+&= (1 + 3S) + (3S + 2) \log_2 S \\
+&\le (1 + 3S) \log_2 S + (3S + 2) \log_2 S &&\text{since } \log_2 S \ge 1 \\
+&= (6S + 3) \log_2 S \\
+&\le 8 S \log_2 S &&\text{since } 3 \le 2S.
+\end{aligned}
+$$ {#eq-log-circuit-count}
+
+The probability that some circuit of size at most $S$ has a gap of $\eps$ or more
+is at most the sum over the $N$ functions,
+which is at most $2 N \e{-2 K \eps^2}$.
+This bound is less than $1$,
+since
+
+$$
+\begin{aligned}
+\log_{\euler} (2N)
+&< \log_2 (2N) &&\text{since } 2N > 1 \text{ and } \euler > 2 \\
+&\le 8 S \log_2 S \\
+&\le 2 K \eps^2 &&\text{by the condition on } \ell.
+\end{aligned}
+$$ {#eq-union-over-circuits}
+
+So with positive probability no circuit of size at most $S$ has a gap of $\eps$ or more.
+
+:::

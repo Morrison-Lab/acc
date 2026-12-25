@@ -1,0 +1,11 @@
+::: {#exr-pseudorandom-prefix}
+#### Keeping only the first bits
+
+Let $R$ be a random string of $m$ bits that is $(S, \eps)$-[pseudorandom](#def-pseudorandom-distribution),
+let $k$ be a positive integer with $k < m$,
+and suppose that $S > m - k$.
+Let $R'$ be the first $k$ bits of $R$.
+
+Show that $R'$ is $(S - (m - k), \eps)$-pseudorandom.
+
+:::

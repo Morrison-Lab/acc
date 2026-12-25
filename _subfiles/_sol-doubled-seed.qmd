@@ -1,0 +1,26 @@
+::: {#sol-doubled-seed}
+
+Let $C$ be the [Boolean circuit](circuits.qmd#def-boolean-circuit) with $2 \ell$ inputs
+that outputs $1$
+when its inputs $x_1$ and $x_{\ell + 1}$ are equal.
+Two bits are equal
+exactly when their exclusive or is $0$,
+so $C$ is [the circuit for exclusive or](circuits.qmd#exm-xor-circuit), which has 4 gates,
+followed by a NOT gate.
+With its $2 \ell$ input vertices,
+the [size](circuits.qmd#def-circuit-size) of $C$ is $2 \ell + 5$.
+
+In $R$, bits $1$ and $\ell + 1$ are both the first bit of $U_\ell$,
+so $C$ outputs $1$ with probability $1$.
+In a string of $2 \ell$ fair coins, two different bits are equal with probability $1/2$.
+So the gap of $C$ is
+
+$$
+\abs{\Prf{C(R) = 1} - \Prf{C(U_{2 \ell}) = 1}} = \abs{1 - \frac{1}{2}} = \frac{1}{2},
+$$ {#eq-doubled-seed-gap}
+
+which is not less than $1/2$.
+
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::

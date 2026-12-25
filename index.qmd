@@ -53,6 +53,10 @@ The pages written so far are:
   and may give a wrong answer,
   [the class BPP](randomized-computation.qmd#def-class-bpp) of problems that they solve in [polynomial time](randomized-computation.qmd#def-probabilistic-running-time),
   and why repeating an algorithm makes its error small
+- [Pseudorandom generators](pseudorandom-generators.qmd): <!-- check-title-references: allow -->
+  strings that [no small circuit can tell from coin tosses](pseudorandom-generators.qmd#def-pseudorandom-distribution),
+  how they would [replace the coins of an algorithm](pseudorandom-generators.qmd#thm-generator-derandomizes),
+  and how hard functions give them
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,

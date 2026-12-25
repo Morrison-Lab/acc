@@ -1,0 +1,54 @@
+:::{#thm-short-seed-distinguished}
+#### An exponentially large circuit can tell a generator's output from coins
+
+Let $\ell$ be a positive integer,
+let $m$ be a larger integer,
+let $G$ be a function from $\set{0, 1}^\ell$ to $\set{0, 1}^m$,
+and let $U_\ell$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^\ell$.
+Some [Boolean circuit](circuits.qmd#def-boolean-circuit) $C$
+has a gap of at least $1/2$ on $G(U_\ell)$,
+with a [size](circuits.qmd#def-circuit-size) that is exponential in $\ell$:
+
+$$
+|C| \le m 2^{\ell + 1}
+$$ {#eq-short-seed-circuit-size}
+
+The string $G(U_\ell)$ is not $(m 2^{\ell + 1}, 1/2)$-[pseudorandom](#def-pseudorandom-distribution).
+
+:::
+
+::: {.proof}
+Let $C$ output $1$
+exactly when its input is one of the values of $G$.
+$G$ has at most $2^\ell$ values.
+Build $C$ from $m$ input vertices,
+a NOT gate on each one,
+$m - 1$ AND gates for each value of $G$, which test whether the input equals that value,
+and OR gates that join the tests, one fewer than the number of values.
+The [size](circuits.qmd#def-circuit-size) of $C$ is
+
+$$
+\begin{aligned}
+|C|
+&\le 2m + 2^\ell (m - 1) + (2^\ell - 1) \\
+&= 2m + m 2^\ell - 1 \\
+&\le m 2^\ell + m 2^\ell - 1 &&\text{since } 2 \le 2^\ell \\
+&< m 2^{\ell + 1}.
+\end{aligned}
+$$ {#eq-short-seed-size-count}
+
+$C$ outputs $1$ on every value of $G$,
+so $\Prf{C(G(U_\ell)) = 1} = 1$. <!-- inline-ok -->
+It outputs $1$ on at most $2^\ell$ of the $2^m$ strings in $\set{0, 1}^m$,
+so its gap is
+
+$$
+\begin{aligned}
+1 - \Prf{C(U_m) = 1}
+&\ge 1 - \frac{2^\ell}{2^m} \\
+&\ge 1 - \frac{1}{2} &&\text{since } \ell \le m - 1 \\
+&= \frac{1}{2}.
+\end{aligned}
+$$ {#eq-short-seed-gap}
+
+:::

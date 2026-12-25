@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [{sections 20.1 and 20.2}]: [pseudorandom generators](pseudorandom-generators.qmd#def-pseudorandom-generator), [replacing coins with seeds](pseudorandom-generators.qmd#thm-generator-derandomizes), and [functions that are hard on average](pseudorandom-generators.qmd#def-average-case-hardness).
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+:::

@@ -1,0 +1,25 @@
+::: {#sol-pseudorandom-prefix}
+
+Let $C'$ be a [Boolean circuit](circuits.qmd#def-boolean-circuit) with $k$ inputs
+and [size](circuits.qmd#def-circuit-size) at most $S - (m - k)$.
+Add $m - k$ input vertices that no gate reads,
+and call the result $C$.
+It has $m$ inputs and size at most $S$,
+and its output is the output of $C'$ on the first $k$ bits.
+So $\Prf{C(R) = 1} = \Prf{C'(R') = 1}$. <!-- inline-ok -->
+The first $k$ of $m$ fair coins are $k$ fair coins,
+so $\Prf{C(U_m) = 1} = \Prf{C'(U_k) = 1}$. <!-- inline-ok -->
+Therefore
+
+$$
+\abs{\Prf{C'(R') = 1} - \Prf{C'(U_k) = 1}}
+= \abs{\Prf{C(R) = 1} - \Prf{C(U_m) = 1}}
+< \eps,
+$$ {#eq-pseudorandom-prefix}
+
+where the last step holds
+because $R$ is $(S, \eps)$-[pseudorandom](#def-pseudorandom-distribution).
+
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::

@@ -1,0 +1,10 @@
+::: {#rem-fooling}
+#### Random enough for a small circuit
+
+The left side of @eq-pseudorandom-distribution is the *gap* of $C$ on $R$.
+A [circuit](circuits.qmd#def-boolean-circuit) with a large gap tells $R$ apart from fair coin tosses,
+so a [pseudorandom string](#def-pseudorandom-distribution) is one
+that no small circuit tells apart from coins.
+It need not look random to a larger circuit.
+
+:::

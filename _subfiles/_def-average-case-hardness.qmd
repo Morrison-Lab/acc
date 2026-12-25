@@ -1,0 +1,18 @@
+:::{#def-average-case-hardness}
+#### Average-case hardness
+
+Let $n$ be a positive integer,
+let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$,
+and let $U_n$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$.
+The **average-case hardness** $\mathrm{H}_{\mathrm{avg}}(f)$
+is the largest positive integer $H$ such that
+
+$$
+\Prf{C(U_n) = f(U_n)} < \frac{1}{2} + \frac{1}{H}
+$$ {#eq-average-case-hardness}
+
+for every [Boolean circuit](circuits.qmd#def-boolean-circuit) $C$ with $n$ inputs
+and [size](circuits.qmd#def-circuit-size) at most $H$
+[@arora2009computational, section 20.1.2].
+
+:::

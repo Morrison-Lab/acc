@@ -1,0 +1,17 @@
+:::{#def-pseudorandom-distribution}
+#### Pseudorandom string
+
+Let $m$ and $S$ be positive integers,
+and let $\eps > 0$.
+Let $U_m$ be a string chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^m$.
+A random string $R$ in $\set{0, 1}^m$ is **$(S, \eps)$-pseudorandom**
+if every [Boolean circuit](circuits.qmd#def-boolean-circuit) $C$ with $m$ inputs
+and [size](circuits.qmd#def-circuit-size) at most $S$
+outputs $1$ on $R$ about as often as on $U_m$:
+
+<!-- check-ball-neighborhoods: allow: the display bounds the gap of a circuit, and the page calls that difference the gap -->
+$$\abs{\Prf{C(R) = 1} - \Prf{C(U_m) = 1}} < \eps$$ {#eq-pseudorandom-distribution}
+
+[@arora2009computational, section 20.1].
+
+:::
