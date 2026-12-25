@@ -1,0 +1,44 @@
+:::{#thm-rp-in-bpp-and-np}
+#### RP lies inside both BPP and NP
+
+Every [decision problem](p-and-np.qmd#def-decision-problem) in [RP](#def-class-rp)
+is in both [BPP](#def-class-bpp) and [NP](p-and-np.qmd#def-class-np):
+
+$$
+\mathrm{RP} \subseteq \mathrm{BPP}
+\quad \text{and} \quad
+\mathrm{RP} \subseteq \classNP
+$$ {#eq-rp-in-bpp-and-np}
+
+[@arora2009computational, section 7.3].
+
+:::
+
+::: {.proof}
+Let $L$ be in [RP](#def-class-rp),
+and let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine)
+that satisfies @eq-class-rp
+and [runs in time](#def-probabilistic-running-time) $T(n) = a n^k + a$
+for some positive integers $a$ and $k$.
+
+**[BPP](#def-class-bpp).**
+Change $M$ to output $0$ whenever it would output anything other than $1$.
+If $x \in L$,
+it is wrong with probability at most $1 - 2/3 = 1/3$.
+If $x \notin L$,
+it is never wrong.
+So it [decides $L$ with error at most](#def-bounded-error) $1/3$,
+and $L$ is in BPP.
+
+**NP.**
+Use a [coin string](#def-coin-string) as the [certificate](p-and-np.qmd#def-class-np).
+Let the verifier $V(x, u)$ simulate $M$ on $x$ with coins $u \in \set{0, 1}^{T(|x|)}$,
+and output $1$ exactly when $M(x; u) = 1$.
+It [runs in time polynomial](p-and-np.qmd#def-runs-in-time) in $|x|$.
+By @thm-coin-string-probability,
+some $u$ has $V(x, u) = 1$
+exactly when $\Prf{M(x) = 1} > 0$,
+which by @eq-class-rp holds exactly when $x \in L$.
+So $L$ is in [NP](p-and-np.qmd#def-class-np).
+
+:::

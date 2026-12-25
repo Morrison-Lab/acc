@@ -1,0 +1,19 @@
+:::{#def-majority-machine}
+#### Majority-vote machine
+
+Let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine),
+and let $k$ be an odd positive integer.
+The **majority-vote machine** $M_k$ runs $M$ on its input $k$ times,
+with new coins each time,
+and outputs $1$
+if more than half of the runs output $1$,
+and $0$ otherwise:
+
+$$
+M_k(x) = \indicp{\text{more than } \frac{k}{2} \text{ of the } k \text{ runs of } M \text{ on } x \text{ output } 1}
+$$ {#eq-majority-machine}
+
+[adapted from @arora2009computational, section 7.4.1].
+<!-- no-graph: the output is random, and its input is a string, so there is no curve to draw; fig-majority-vote graphs its error -->
+
+:::

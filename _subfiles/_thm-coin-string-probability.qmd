@@ -1,0 +1,30 @@
+:::{#thm-coin-string-probability}
+#### The probability of an output is the share of coin strings that give it
+
+Let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine)
+that [runs in time](#def-probabilistic-running-time) $T(n)$,
+let $x$ be an input,
+and let $m = T(|x|)$.
+The probability $\Prf{M(x) = z}$ that $M$ outputs a string $z$ on input $x$
+is the share of the $2^m$ [coin strings](#def-coin-string) that make it output $z$:
+
+$$
+\Prf{M(x) = z}
+= \frac{\card{\set{r \in \set{0, 1}^m : M(x; r) = z}}}{2^m}
+$$ {#eq-coin-string-probability}
+
+[@arora2009computational, section 7.1].
+
+:::
+
+::: {.proof}
+Toss all $m$ coins before the machine starts,
+and let it read one per step.
+This changes nothing about the output,
+since the coins do not depend on what the machine does.
+The $m$ coins are fair and [independent](@pds:def-indpt),
+so each [coin string](#def-coin-string) $r \in \set{0, 1}^m$ comes up with probability $1 / 2^m$.
+The output is $M(x; r)$ when the coins show $r$.
+Adding $1 / 2^m$ over the coin strings $r$ with $M(x; r) = z$ gives @eq-coin-string-probability.
+
+:::

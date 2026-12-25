@@ -48,6 +48,11 @@ The pages written so far are:
   [circuits](circuits.qmd#def-boolean-circuit) of AND, OR, and NOT gates,
   [the class P/poly](circuits.qmd#def-p-poly) of problems with polynomial-size circuits,
   and why some functions need large circuits
+- [Randomized computation](randomized-computation.qmd): <!-- check-title-references: allow -->
+  [algorithms that toss coins](randomized-computation.qmd#def-probabilistic-turing-machine)
+  and may give a wrong answer,
+  [the class BPP](randomized-computation.qmd#def-class-bpp) of problems that they solve in [polynomial time](randomized-computation.qmd#def-probabilistic-running-time),
+  and why repeating an algorithm makes its error small
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,
@@ -56,7 +61,6 @@ The pages written so far are:
 The planned topics still to come are:
 
 - space complexity
-- randomized computation
 - communication and information complexity
 
 Information theory has its own library,

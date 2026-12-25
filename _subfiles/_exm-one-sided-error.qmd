@@ -1,0 +1,33 @@
+:::{#exm-one-sided-error}
+#### The matrix-product test errs on one side only
+
+Let $L$ be the [decision problem](p-and-np.qmd#def-decision-problem)
+whose yes inputs are the triples of square integer matrices
+$(\matr{A}, \matr{B}, \matr{C})$ with $\matr{A} \matr{B} = \matr{C}$.
+Let $M$ run the test of @exm-freivalds twice with [independent](@pds:def-indpt) vectors,
+and output $1$
+when at least one of the two tests fails.
+An input that does not encode three square matrices of the same dimensions also gets the output $1$.
+
+- If $x \in L$,
+  both tests pass,
+  so $M(x) = 1$ with probability $0$.
+- If $x \notin L$ encodes three matrices,
+  both tests pass with probability at most $1/2 \cdot 1/2 = 1/4$,
+  so $M(x) = 1$ with probability at least $3/4$,
+  which is more than $2/3$.
+
+The test uses $2n$ coins for $n \times n$ matrices
+and a number of additions, multiplications, and comparisons that is polynomial in $n$,
+so $M$ [runs in polynomial time](#def-probabilistic-running-time).
+So the [complement](@mcs:def-complement) of $L$ is in [RP](#def-class-rp),
+and $L$ is in [coRP](#def-class-corp).
+An output of $1$ from $M$ proves that the product is wrong,
+while an output of $0$ is only evidence that it is right.
+This $L$ is also in [P](p-and-np.qmd#def-class-p),
+since multiplying the matrices [decides](p-and-np.qmd#def-decision-problem) it,
+so here the coins save time and do not solve a new problem.
+
+<!-- no-figure: the example places a problem in a complexity class, which has no quantity to plot -->
+
+:::

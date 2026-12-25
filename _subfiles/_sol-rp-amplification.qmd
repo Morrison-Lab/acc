@@ -1,0 +1,25 @@
+::: {#sol-rp-amplification}
+
+If $x \notin L$,
+each run outputs $1$ with probability $0$,
+so $M'(x) = 0$ with probability $1$,
+and $M'$ is never wrong.
+
+If $x \in L$,
+$M'$ is wrong only when all $k$ runs output something other than $1$.
+Each run does so with probability at most $1 - 2/3 = 1/3$.
+The runs use separate coins,
+so they are [independent](@pds:def-indpt),
+and the probabilities multiply:
+
+$$
+\Prf{M'(x) \ne 1} \le \paren{\frac{1}{3}}^k = 3^{-k}.
+$$ {#eq-rp-amplification}
+
+In both cases the error is at most $3^{-k}$.
+A one-sided test needs no majority vote,
+since a single output of $1$ settles the answer.
+
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::

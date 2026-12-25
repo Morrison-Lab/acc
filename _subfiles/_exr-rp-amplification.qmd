@@ -1,0 +1,14 @@
+::: {#exr-rp-amplification}
+#### Repeating a one-sided test
+
+Let $L$ be in [RP](#def-class-rp),
+and let $M$ be a machine that satisfies @eq-class-rp.
+Let $k$ be a positive integer.
+Let $M'$ run $M$ on its input $k$ times with new coins each time,
+and output $1$
+if at least one run outputs $1$,
+and $0$ otherwise.
+
+Show that $M'$ [decides $L$ with error at most](#def-bounded-error) $3^{-k}$.
+
+:::
