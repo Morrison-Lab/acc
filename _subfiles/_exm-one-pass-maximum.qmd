@@ -1,0 +1,14 @@
+:::{#exm-one-pass-maximum}
+#### The largest item needs little memory
+<!-- no-figure: a one-rule algorithm and a count of bits -->
+
+A [one-pass algorithm](#def-one-pass-algorithm) finds the largest item
+of a list of numbers from $\set{1, \dots, 1000}$ with $10$ bits of memory.
+The memory holds the largest number read so far,
+starting at $0$.
+That number has 1001 possible values,
+and 10 bits have 1024,
+so 10 bits are enough,
+however long the list is.
+
+:::

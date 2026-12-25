@@ -66,6 +66,8 @@ website:
         href: randomized-computation.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
+      - text: "Communication"
+        href: communication-complexity.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/acc
@@ -95,6 +97,8 @@ website:
         href: randomized-computation.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
+      - text: "Communication"
+        href: communication-complexity.qmd
 
 callouty-theorem:
   thm:

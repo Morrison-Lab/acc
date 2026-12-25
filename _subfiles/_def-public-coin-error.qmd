@@ -1,0 +1,20 @@
+:::{#def-public-coin-error}
+#### Computing a function with bounded error
+
+Let $m$ and $n$ be positive integers,
+let $\varepsilon$ be a number in $[0, 1/2)$,
+and let $f$ be a [function](@mcs:def-function) from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$.
+A [public-coin protocol](#def-public-coin-protocol) with [protocols](#def-communication-protocol) $\pi_r$ for $r \in \set{0, 1}^m$
+computes $f$ **with error at most** $\varepsilon$
+if, on every input pair,
+the [probability](@pds:def-probability) $p(x, y)$ of drawing a string $r$ that gives a wrong output is at most $\varepsilon$:
+
+$$
+p(x, y) = \Prf{\pi_r(x, y) \ne f(x, y)} \le \varepsilon
+\quad \text{for all } x, y \in \set{0, 1}^n
+$$ {#eq-public-coin-error}
+
+[adapted from @kushilevitz1996communication, chapter 3].
+<!-- no-graph: tbl-public-coin-two-bits lists the outputs for one input pair instead -->
+
+:::

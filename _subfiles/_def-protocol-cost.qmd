@@ -1,0 +1,14 @@
+:::{#def-protocol-cost}
+#### Protocol cost
+
+Let $n$ be a positive integer.
+The **protocol cost**, or cost for short, of a [protocol](#def-communication-protocol) $\pi$
+is the length of its longest [transcript](#def-transcript):
+
+$$
+\max_{x, y \in \set{0, 1}^n} \paren{\text{length of the transcript of } \pi \text{ on } (x, y)}
+$$ {#eq-protocol-cost}
+
+[@arora2009computational, section 13.1].
+
+:::

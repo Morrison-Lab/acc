@@ -1,0 +1,15 @@
+:::{#def-one-pass-algorithm}
+#### One-pass algorithm
+
+Let $s$ be a nonnegative integer.
+A **one-pass algorithm** with $s$ bits of memory
+reads a list of items once, in order.
+Its memory always holds a [string](@mcs:def-string) of $s$ bits,
+which starts at a fixed value.
+Reading an item replaces the memory by a string
+that depends only on the old memory and the item.
+After the last item,
+the algorithm gives an output that depends only on the memory.
+<!-- def-prose-ok: a kind of procedure, with no formula -->
+
+:::

@@ -1,0 +1,11 @@
+:::{#exm-equality-files}
+#### Comparing two files exactly
+<!-- no-figure: one number computed from a theorem -->
+
+Two servers hold copies of a file of $n = 8{,}000{,}000$ bits (one megabyte),
+and want to know whether the copies are the same.
+By @thm-equality-communication,
+every [protocol](#def-communication-protocol) that never errs sends at least $8{,}000{,}001$ bits
+on some pair of files.
+
+:::

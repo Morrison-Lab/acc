@@ -1,0 +1,18 @@
+:::{#exm-equality-three-bits}
+#### Equality of 3-bit inputs costs four bits
+<!-- no-figure: arithmetic on one bound, with nothing to plot -->
+
+The [fooling set](#def-fooling-set) of @exm-equality-fooling-set has $8$ pairs,
+and $\mathrm{EQ}_3$ takes both values,
+so @thm-fooling-set gives
+
+$$
+D(\mathrm{EQ}_3) \ge \log_2 (8 + 1) \approx 3.17.
+$$ {#eq-equality-three-bits}
+
+The [communication complexity](#def-communication-complexity) is an integer,
+so it is at least $4$.
+By @thm-communication-upper-bound, it is at most $3 + 1 = 4$.
+So it is exactly $4$.
+
+:::

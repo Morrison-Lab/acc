@@ -1,0 +1,67 @@
+:::{#thm-equality-public-coin}
+#### Shared random bits reduce the cost of equality to a number that does not depend on the length of the inputs
+
+Let $n$ be a positive integer,
+and let $k$ be an integer greater than one.
+Some [public-coin protocol](#def-public-coin-protocol) of cost $k + 1$,
+with [protocols](#def-communication-protocol) $\pi_r$,
+computes the [equality function](#def-equality-function) $\mathrm{EQ}_n$
+[with error at most](#def-public-coin-error) $2^{-k}$:
+
+$$
+\Prf{\pi_r(x, y) \ne \mathrm{EQ}_n(x, y)} \le 2^{-k}
+\quad \text{for all } x, y \in \set{0, 1}^n
+$$ {#eq-equality-public-coin}
+
+[adapted from @kushilevitz1996communication, chapter 3].
+
+:::
+
+::: {.proof}
+Use random strings $r$ of $m = k n$ bits.
+Split $r$ into $k$ strings $r_1, \dots, r_k$ of $n$ bits each.
+For $x, s \in \set{0, 1}^n$,
+let $q(x, s)$ be $1$
+if the number of positions where $x$ and $s$ both hold $1$ is odd,
+and $0$ otherwise.
+The [protocol](#def-communication-protocol) $\pi_r$ is:
+
+1. Alice sends the $k$ bits $q(x, r_1), \dots, q(x, r_k)$.
+2. Bob sends $1$ if $q(y, r_i) = q(x, r_i)$ for every $i$, and $0$ otherwise.
+3. The output is Bob's bit.
+
+This protocol sends $k + 1$ bits.
+
+If $x = y$,
+Bob always sends $1$,
+which is correct.
+
+Suppose $x \ne y$.
+The output is wrong exactly when $q(x, r_i) = q(y, r_i)$ for every $i$.
+Some position $j$ has $x_j \ne y_j$.
+Pair each string $s \in \set{0, 1}^n$ with the string $s'$
+that differs from it only in position $j$.
+One of $x_j$ and $y_j$ is $1$ and the other is $0$,
+so replacing $s$ by $s'$ changes exactly one of the two bits $q(x, s)$ and $q(y, s)$.
+So the two bits agree for exactly one string of each pair,
+and therefore for exactly half of the strings $s$.
+Each $r_i$ is equally likely to be any string,
+so for each $i$
+
+$$
+\Prf{q(x, r_i) = q(y, r_i)} = \frac{1}{2}.
+$$ {#eq-equality-one-check}
+
+The strings $r_1, \dots, r_k$ are independent,
+so the probability of a wrong output is
+
+$$
+\begin{aligned}
+\Prf{q(x, r_i) = q(y, r_i) \text{ for every } i}
+&= \prodto{i}{k} \Prf{q(x, r_i) = q(y, r_i)} \\
+&= \paren{\frac{1}{2}}^k \\
+&= 2^{-k}.
+\end{aligned}
+$$ {#eq-equality-public-coin-error}
+
+:::

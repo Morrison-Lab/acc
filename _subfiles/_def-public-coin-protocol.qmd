@@ -1,0 +1,22 @@
+:::{#def-public-coin-protocol}
+#### Public-coin protocol
+
+Let $m$ and $n$ be positive integers.
+A **public-coin protocol** is a list of [protocols](#def-communication-protocol),
+
+$$
+\pi_r
+\quad \text{for } r \in \set{0, 1}^m,
+$$ {#eq-public-coin-protocol}
+
+one for each string $r$ of $m$ bits.
+Before Alice and Bob start,
+a string $r$ is drawn at random,
+with all $2^m$ strings equally likely.
+Both parties see $r$,
+and they run $\pi_r$.
+The largest [cost](#def-protocol-cost) of any $\pi_r$ is the cost of the public-coin protocol,
+which does not count the bits of $r$
+[adapted from @kushilevitz1996communication, chapter 3].
+
+:::

@@ -1,0 +1,13 @@
+::: {#exr-disjointness-communication}
+#### The communication complexity of disjointness
+
+Let $n$ be a positive integer.
+A string $x \in \set{0, 1}^n$ stands for the set of positions $i$ with $x_i = 1$.
+Let $\mathrm{DISJ}_n(x, y)$ be $1$
+if the sets of $x$ and $y$ have no position in common,
+and $0$ otherwise.
+
+Find the [communication complexity](#def-communication-complexity) of $\mathrm{DISJ}_n$,
+using a [fooling set](#def-fooling-set) for the lower bound.
+
+:::

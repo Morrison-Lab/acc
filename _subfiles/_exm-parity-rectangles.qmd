@@ -1,0 +1,75 @@
+:::{#exm-parity-rectangles}
+#### The rectangles of the parity protocol
+
+Take the [protocol](#def-communication-protocol) of @exm-parity-protocol with $n = 2$.
+Its four [transcripts](#def-transcript) are $00$, $01$, $10$, and $11$.
+The set of inputs $x$ for which Alice sends $0$ is $\set{00, 11}$,
+and the set for which she sends $1$ is $\set{01, 10}$.
+Bob's two sets are the same.
+So the pairs with transcript $01$, for example,
+form the [rectangle](#def-rectangle) $\set{00, 11} \times \set{01, 10}$,
+where $f$ is $1$.
+@fig-parity-rectangles shows all four rectangles.
+
+```{r}
+#| label: fig-parity-rectangles
+#| fig-cap: >-
+#|   The values of the parity function for all pairs of 2-bit inputs.
+#|   The rows and columns are ordered so that
+#|   the inputs with an even number of 1s come first.
+#|   Each outlined block holds the pairs with one transcript of the protocol,
+#|   and all values in a block are equal.
+#| fig-alt: >-
+#|   A 4 by 4 grid of 0s and 1s, with rows and columns labeled 00, 11, 01, 10.
+#|   Thick lines split the grid into four 2 by 2 blocks.
+#|   The upper left block, transcript 00, and the lower right block,
+#|   transcript 11, hold only 0s.
+#|   The upper right block, transcript 01, and the lower left block,
+#|   transcript 10, hold only 1s.
+#| fig-height: 4
+#| fig-width: 5
+
+# the values are printed in the cells, so the figure needs no legend
+inputs <- c("00", "11", "01", "10")
+is_odd <- c(0, 0, 1, 1)
+cells <- tidyr::expand_grid(row = 1:4, column = 1:4) |>
+  dplyr::mutate(value = as.integer(is_odd[row] != is_odd[column]))
+blocks <- tidyr::expand_grid(alice = 0:1, bob = 0:1)
+
+ggplot2::ggplot(cells) +
+  ggplot2::geom_tile(
+    ggplot2::aes(x = column, y = row, fill = factor(value)),
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(ggplot2::aes(x = column, y = row, label = value)) +
+  ggplot2::geom_rect(
+    data = blocks,
+    mapping = ggplot2::aes(
+      xmin = 2 * bob + 0.5, xmax = 2 * bob + 2.5,
+      ymin = 2 * alice + 0.5, ymax = 2 * alice + 2.5
+    ),
+    fill = NA, color = "black", linewidth = 1.2
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("0" = "white", "1" = "#9ecae1")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = 1:4, # check-unexplained-choices: allow
+    labels = inputs, position = "top"
+  ) +
+  ggplot2::scale_y_reverse(
+    breaks = 1:4, # check-unexplained-choices: allow
+    labels = inputs
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "Bob's input y", y = "Alice's input x") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    panel.grid = ggplot2::element_blank(),
+    axis.title.x.top = ggplot2::element_text(
+      margin = ggplot2::margin(b = 8)
+    )
+  )
+```
+
+:::

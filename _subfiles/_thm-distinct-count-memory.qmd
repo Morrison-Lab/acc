@@ -1,0 +1,65 @@
+:::{#thm-distinct-count-memory}
+#### Counting distinct items exactly in one pass requires at least one bit of memory for every two items
+
+Let $n$ be a positive integer.
+Suppose a [one-pass algorithm](#def-one-pass-algorithm) with $s$ bits of memory
+outputs the number of distinct items
+of every list of $2n$ items from $\set{1, \dots, 2n}$.
+Then the algorithm requires at least one bit of memory for every two items:
+
+$$
+s \ge n.
+$$ {#eq-distinct-count-memory}
+
+[adapted from @alon1999space, section 3.3].
+
+:::
+
+::: {.proof}
+We turn the algorithm into a [protocol](#def-communication-protocol)
+for the [equality function](#def-equality-function) $\mathrm{EQ}_n$.
+For $x \in \set{0, 1}^n$,
+let $L(x)$ be the list of the $n$ numbers
+
+$$
+2i - 1 + x_i
+\quad \text{for } i = 1, \dots, n.
+$$ {#eq-distinct-count-list}
+
+The $i$th number is $2i - 1$ or $2i$,
+so the numbers of $L(x)$ are all different,
+and they are all in $\set{1, \dots, 2n}$.
+<!-- hybrid-ok: a step of a proof, not a result to restate -->
+The lists $L(x)$ and $L(y)$ have the same $i$th number
+exactly when $x_i = y_i$.
+Numbers at different positions are never equal.
+So the list $L(x)$ followed by $L(y)$ has $2n$ items,
+and its number of distinct items is
+
+$$
+n + (\text{number of positions } i \text{ with } x_i \ne y_i).
+$$ {#eq-distinct-count-equality}
+
+This number is $n$ exactly when $x = y$.
+
+The protocol is:
+
+1. Alice runs the algorithm on $L(x)$,
+   and sends the $s$ bits then in its memory.
+2. Bob continues the run from that memory on $L(y)$.
+   He sends $1$ if the output is $n$, and $0$ otherwise.
+3. The output of the protocol is Bob's bit.
+
+By @eq-distinct-count-equality,
+this [protocol computes](#def-protocol-computes) $\mathrm{EQ}_n$.
+Its [cost](#def-protocol-cost) is $s + 1$,
+which is at least the [communication complexity](#def-communication-complexity) of $\mathrm{EQ}_n$.
+By @thm-equality-communication,
+
+$$
+s + 1 \ge D(\mathrm{EQ}_n) = n + 1.
+$$ {#eq-distinct-count-cost}
+
+Subtracting $1$ from both sides gives @eq-distinct-count-memory.
+
+:::
