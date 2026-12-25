@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:34:25 (PST)
+Last modified: 2026-12-25 08:53:33 (PST)
 
-Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the distinct items exactly.
+Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the [distinct items](streaming.llms.md#def-distinct-count) exactly.
 
 # 1 Protocols
 
@@ -59,7 +59,7 @@ Two parties each hold half of an input, and they must compute a function of the 
 > $$D(f) = \min {\mathopen{}\left\{\text{cost of } \pi : \pi \text{ computes } f\right\}\mathclose{}}
 > \tag{3}$$
 >
-> (adapted from [Arora and Barak 2009, sec. 13.1](#ref-arora2009computational); [Wikipedia contributors 2026a](#ref-wikipedia_communication_complexity)).
+> (adapted from [Arora and Barak 2009, sec. 13.1](#ref-arora2009computational); [Wikipedia contributors 2026](#ref-wikipedia_communication_complexity)).
 
 > **NOTE:**
 >
@@ -453,17 +453,7 @@ Two parties each hold half of an input, and they must compute a function of the 
 
 > **NOTE:**
 >
-> **Definition 12 (One-pass algorithm)** Let $s$ be a nonnegative integer. A **one-pass algorithm** with $s$ bits of memory reads a list of items once, in order ([Wikipedia contributors 2026b](#ref-wikipedia_one-pass_algorithm)). Its memory always holds a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $s$ bits, which starts at a fixed value. Reading an item replaces the memory by a string that depends only on the old memory and the item. After the last item, the algorithm gives an output that depends only on the memory.
-
-> **NOTE:**
->
-> **Example 10 (The largest item needs little memory)**  
->
-> A [one-pass algorithm](#def-one-pass-algorithm) finds the largest item of a list of numbers from ${\mathopen{}\left\{1, \dots, 1000\right\}\mathclose{}}$ with $10$ bits of memory. The memory holds the largest number read so far, starting at $0$. That number has 1001 possible values, and 10 bits have 1024, so 10 bits are enough, however long the list is.
-
-> **NOTE:**
->
-> **Theorem 6 (Counting distinct items exactly in one pass requires at least one bit of memory for every two items)** Let $n$ be a positive integer. Suppose a [one-pass algorithm](#def-one-pass-algorithm) with $s$ bits of memory outputs the number of distinct items of every list of $2n$ items from ${\mathopen{}\left\{1, \dots, 2n\right\}\mathclose{}}$. Then the algorithm requires at least one bit of memory for every two items:
+> **Theorem 6 (Counting distinct items exactly in one pass requires at least one bit of memory for every two items)** Let $n$ be a positive integer. Suppose a deterministic [one-pass streaming algorithm](streaming.llms.md#def-streaming-algorithm) with $s$ bits of memory outputs the [number of distinct items](streaming.llms.md#def-distinct-count) of every [stream](streaming.llms.md#def-stream) of $2n$ items from ${\mathopen{}\left\{1, \dots, 2n\right\}\mathclose{}}$. Then the algorithm requires at least one bit of memory for every two items:
 >
 > $$s \ge n.
 > \tag{22}$$
@@ -478,7 +468,7 @@ Two parties each hold half of an input, and they must compute a function of the 
 > \quad \text{for } i = 1, \dots, n.
 > \tag{23}$$
 >
-> The $i$th number is $2i - 1$ or $2i$, so the numbers of $L(x)$ are all different, and they are all in ${\mathopen{}\left\{1, \dots, 2n\right\}\mathclose{}}$. The lists $L(x)$ and $L(y)$ have the same $i$th number exactly when $x_i = y_i$. Numbers at different positions are never equal. So the list $L(x)$ followed by $L(y)$ has $2n$ items, and its number of distinct items is
+> The $i$th number is $2i - 1$ or $2i$, so the numbers of $L(x)$ are all different, and they are all in ${\mathopen{}\left\{1, \dots, 2n\right\}\mathclose{}}$. The lists $L(x)$ and $L(y)$ have the same $i$th number exactly when $x_i = y_i$. Numbers at different positions are never equal. So the list $L(x)$ followed by $L(y)$ has $2n$ items, and its [number of distinct items](streaming.llms.md#def-distinct-count) is
 >
 > $$n + (\text{number of positions } i \text{ with } x_i \ne y_i).
 > \tag{24}$$
@@ -500,13 +490,15 @@ Two parties each hold half of an input, and they must compute a function of the 
 
 > **NOTE:**
 >
-> **Example 11 (Counting distinct visitors)**  
+> **Example 10 (Counting distinct visitors)**  
 >
-> A web site has $2{,}000{,}000$ registered users, and its log lists $2{,}000{,}000$ visits, each by one of those users. By [Theorem 6](#thm-distinct-count-memory) with $n = 1{,}000{,}000$, a [one-pass algorithm](#def-one-pass-algorithm) that always counts the distinct visitors exactly needs at least $1{,}000{,}000$ bits of memory. Keeping one bit per user, set to $1$ at the user’s first visit, takes $2{,}000{,}000$ bits, so this simple method uses at most twice the memory that any exact one-pass algorithm needs.
+> A web site has $2{,}000{,}000$ registered users, and its log lists $2{,}000{,}000$ visits, each by one of those users. By [Theorem 6](#thm-distinct-count-memory) with $n = 1{,}000{,}000$, a deterministic [one-pass streaming algorithm](streaming.llms.md#def-streaming-algorithm) that always counts the distinct visitors exactly needs at least $1{,}000{,}000$ bits of memory. Keeping one bit per user, set to $1$ at the user’s first visit, takes $2{,}000{,}000$ bits, so this simple method uses at most twice the memory that any such algorithm needs.
 
 > **NOTE:**
 >
-> *Remark 2* (Approximate counts with random bits need less memory). [Theorem 6](#thm-distinct-count-memory) is about algorithms that are always exactly right. For lists of numbers from ${\mathopen{}\left\{1, \dots, n\right\}\mathclose{}}$, a [one-pass algorithm](#def-one-pass-algorithm) that uses random bits, and may miss the number of distinct items by a constant factor, needs only ${O\mathopen{}\left(\log_2 n\right)\mathclose{}}$ bits of memory. It is allowed to fail with a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ([Alon et al. 1999](#ref-alon1999space), proposition 2.3). Neither change is enough alone: an algorithm without random bits whose answer is always within 10% of the true number, and an algorithm with random bits that is exactly right with a fixed probability above $1/2$, both need ${\Omega\mathopen{}\left(n\right)\mathclose{}}$ bits ([Alon et al. 1999](#ref-alon1999space), propositions 3.7, 3.8).
+> *Remark 2* (A direct proof gives a larger bound for longer streams). For [streams](streaming.llms.md#def-stream) of items from ${\mathopen{}\left\{1, \dots, 2n\right\}\mathclose{}}$, [the theorem on exact counting](streaming.llms.md#thm-exact-distinct) gives $s \ge 2n$, which is twice the bound in [Theorem 6](#thm-distinct-count-memory). Its proof uses the [pigeonhole principle](https://morrison-lab.github.io/mcs/chapters/counting.html#thm-pigeonhole). The proof needs an algorithm that outputs the correct count for streams of every length up to $2n + 1$. [Theorem 6](#thm-distinct-count-memory) needs a correct count only for streams of exactly $2n$ items.
+>
+> The proof on this page also shows a general method. Alice runs a [one-pass algorithm](streaming.llms.md#def-streaming-algorithm) on her half of the stream, and sends its memory to Bob. So a lower bound on [communication](#def-communication-complexity) gives a lower bound on memory.
 
 # 5 Exercises
 
@@ -562,8 +554,6 @@ Kalyanasundaram, Bala, and Georg Schnitger. 1992. “The Probabilistic Communica
 
 Kushilevitz, Eyal, and Noam Nisan. 1996. *Communication Complexity*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511574948>.
 
-Wikipedia contributors. 2026a. *Communication Complexity — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Communication_complexity>.
-
-Wikipedia contributors. 2026b. *One-Pass Algorithm — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/One-pass_algorithm>.
+Wikipedia contributors. 2026. *Communication Complexity — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Communication_complexity>.
 
 Back to top

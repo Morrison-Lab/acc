@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:34:25 (PST)
+Last modified: 2026-12-25 08:53:33 (PST)
 
 Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source: how many binary digits, on average, its outcomes need. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/itds/entropy.html) and [source coding](https://morrison-lab.github.io/itds/source-coding.html) pages in *Information Theory for Data Science*.
 
