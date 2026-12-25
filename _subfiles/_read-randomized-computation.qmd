@@ -1,6 +1,6 @@
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
 
 ::: {.reading}
-- @arora2009computational [sections 7.1 to 7.5]: [probabilistic Turing machines](randomized-computation.qmd#def-probabilistic-turing-machine), [BPP](randomized-computation.qmd#def-class-bpp), [RP](randomized-computation.qmd#def-class-rp), and error reduction.
+- @arora2009computational [sections 7.1 to 7.5]: [probabilistic Turing machines](randomized-computation.qmd#def-probabilistic-turing-machine), [BPP](randomized-computation.qmd#def-class-bpp), [RP](randomized-computation.qmd#def-class-rp), error reduction, and [polynomial-size circuits for BPP](randomized-computation.qmd#thm-bpp-in-p-poly).
   A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
 :::

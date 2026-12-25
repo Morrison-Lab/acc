@@ -20,7 +20,7 @@ and [BPP](#def-class-bpp) is the class of problems that these machines
 The bound on the error is a matter of choice:
 [running the machine many times and taking a majority vote](#thm-bpp-error-reduction)
 makes the error as small as we like.
-Whether coins let polynomial-time algorithms solve more problems is open,
+As of 2009, [no one knew](#rem-bpp-vs-p) whether coins let polynomial-time algorithms solve more problems,
 but every problem in BPP has [circuits of polynomial size](circuits.qmd#def-p-poly).
 
 # Algorithms that toss coins {#sec-probabilistic-machines}
@@ -40,6 +40,10 @@ but every problem in BPP has [circuits of polynomial size](circuits.qmd#def-p-po
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_thm-coin-string-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-two-coin-machine.qmd >}}
 
 {{< slidebreak >}}
 

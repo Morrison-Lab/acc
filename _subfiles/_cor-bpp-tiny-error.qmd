@@ -32,6 +32,7 @@ $$
 \end{aligned}
 $$ {#eq-bpp-tiny-error-proof}
 
+Computing $k$ takes a number of steps polynomial in $n$.
 The number of runs is $k = \asymub{n^c}$.
 Each run, with the steps that count its output and reset the tapes,
 takes a number of steps polynomial in $n$.

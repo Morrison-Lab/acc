@@ -45,8 +45,11 @@ if $x \notin L$.
 So the machine decides $L$.
 
 Each simulation takes $\asymub{m}$ steps,
+including clearing the work tapes afterward,
+since $M$ uses at most $m + 1$ cells of each tape,
 and so does moving to the next string and updating the count.
-Computing $m$ takes a number of steps polynomial in $n$.
+Computing $m$ takes a number of steps polynomial in $n$,
+which is $\asymub{2^m}$ since $m$ is at least $n$.
 So the [running time](p-and-np.qmd#def-running-time) is
 
 $$

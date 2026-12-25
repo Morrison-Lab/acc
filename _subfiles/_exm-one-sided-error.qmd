@@ -17,16 +17,28 @@ An input that does not encode three square matrices of the same dimensions also 
   so $M(x) = 1$ with probability at least $3/4$,
   which is more than $2/3$.
 
-The test uses $2n$ coins for $n \times n$ matrices
-and a number of additions, multiplications, and comparisons that is polynomial in $n$,
-so $M$ [runs in polynomial time](#def-probabilistic-running-time).
+For $n \times n$ matrices, the two tests need $2n$ random bits
+and a number of additions, multiplications, and comparisons that is polynomial in $n$.
+If each entry has at most $b$ bits,
+every number that the tests compute is a sum of at most $n^2 + n$ terms,
+each a product of at most two entries,
+so it has $\asymub{b + \log_2 (n + 1)}$ bits.
+The input is at least as long as $n$ and as $b$,
+so each operation takes a number of steps polynomial in the input length $|x|$,
+and $M$ [runs in polynomial time](#def-probabilistic-running-time).
 So the [complement](@mcs:def-complement) of $L$ is in [RP](#def-class-rp),
 and $L$ is in [coRP](#def-class-corp).
-An output of $1$ from $M$ proves that the product is wrong,
-while an output of $0$ is only evidence that it is right.
+Swapping the outputs $0$ and $1$ of $M$ gives a machine
+that [decides $L$ with error at most](#def-bounded-error) $1/4$,
+so $L$ is in [BPP](#def-class-bpp) as well.
+
+An output of $1$ from $M$ proves that the input is not in $L$,
+while an output of $0$ is only evidence that it is.
 This $L$ is also in [P](p-and-np.qmd#def-class-p),
-since multiplying the matrices [decides](p-and-np.qmd#def-decision-problem) it,
-so here the coins save time and do not solve a new problem.
+since multiplying the matrices by inner products [decides](p-and-np.qmd#def-decision-problem) it,
+with numbers of the same length.
+Here the coins save time compared with that method,
+but they do not solve a problem outside P.
 
 <!-- no-figure: the example places a problem in a complexity class, which has no quantity to plot -->
 

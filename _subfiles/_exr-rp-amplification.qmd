@@ -2,7 +2,8 @@
 #### Repeating a one-sided test
 
 Let $L$ be in [RP](#def-class-rp),
-and let $M$ be a machine that satisfies @eq-class-rp.
+and let $M$ be a [probabilistic Turing machine](#def-probabilistic-turing-machine)
+that [runs in polynomial time](#def-probabilistic-running-time) and satisfies @eq-class-rp.
 Let $k$ be a positive integer.
 Let $M'$ run $M$ on its input $k$ times with new coins each time,
 and output $1$

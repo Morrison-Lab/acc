@@ -9,6 +9,8 @@ to choose which of the two functions it uses for that step
 [adapted from @arora2009computational, section 7.1].
 The output $M(x)$ on an input $x$ depends on the coins,
 so it is random.
+Where $\delta_0$ and $\delta_1$ agree, the coin has no effect,
+so a machine can take steps that use no randomness.
 <!-- def-prose-ok: a kind of machine, described by its parts and what it does -->
 
 :::
