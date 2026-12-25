@@ -65,7 +65,7 @@ Authoritative style guides:
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (saved under `mln-theme`, shared with the slides and the other sites on this origin)
 - `page-navigation.html` --- HTML include (`format.html.include-after-body`), the same file as in `Morrison-Lab/dsc`,
   that highlights the navbar link or menu holding the open page and adds floating previous/next arrows in the page margins.
-  Without it Quarto highlights the first navbar link that is not a menu, on every page ([acc#86](https://github.com/Morrison-Lab/acc/issues/86))
+  [Without it Quarto highlights the first navbar link that is not a menu, on every page](https://github.com/Morrison-Lab/acc/issues/86)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
 - `.github/workflows/` --- CI workflow definitions
