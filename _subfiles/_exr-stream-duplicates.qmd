@@ -1,0 +1,10 @@
+::: {#exr-stream-duplicates}
+#### Detecting a repeated item
+
+Show that a deterministic [one-pass streaming algorithm](#def-streaming-algorithm)
+that outputs $1$
+if some item occurs more than once in the [stream](#def-stream),
+and $0$ otherwise,
+has at least $\card{\universe}$ bits of memory.
+
+:::

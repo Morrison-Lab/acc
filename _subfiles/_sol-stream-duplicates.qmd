@@ -1,0 +1,20 @@
+::: {#sol-stream-duplicates}
+
+Suppose that the algorithm has $s < \card{\universe}$ bits.
+For each set $A \subseteq \universe$, let the algorithm read the elements of $A$, once each.
+There are $2^{\card{\universe}}$ sets and only $2^s$ memory states,
+so by the [pigeonhole principle](@mcs:thm-pigeonhole)
+two different sets $A$ and $B$ lead to the same memory state.
+Some item $z$ is in one of them and not in the other.
+Name the sets so that $z \in A$ and $z \notin B$.
+
+Let $z$ arrive next.
+The memory was the same after both [streams](#def-stream),
+so the output is now the same too.
+But $z$ occurs twice in the first stream,
+where the correct output is $1$,
+and no item repeats in the second,
+where the correct output is $0$.
+So the algorithm is wrong on one of them, a contradiction.
+
+:::

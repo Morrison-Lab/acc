@@ -62,8 +62,12 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
+      - text: "Space"
+        href: space-complexity.qmd
       - text: "Randomness"
         href: randomized-computation.qmd
+      - text: "Streaming"
+        href: streaming.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
       - text: "Communication"
@@ -95,8 +99,12 @@ website:
           - computability.qmd
       - text: "Circuits"
         href: circuits.qmd
+      - text: "Space"
+        href: space-complexity.qmd
       - text: "Randomness"
         href: randomized-computation.qmd
+      - text: "Streaming"
+        href: streaming.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
       - text: "Communication"
@@ -216,6 +224,10 @@ format:
     include-in-header: theme-picker.html
     include-after-body:
       - anchor-landing.html
+      # Highlights the navbar link or menu that holds the open page.
+      # Quarto's own rule marked Circuits on every page (acc#86).
+      # Also adds previous/next arrows in the page margins.
+      - page-navigation.html
       - text: '<script src="dependency-graph.js" defer></script>'
     css: styles.css
     toc: true
@@ -235,6 +247,11 @@ format:
     number-sections: true
     number-depth: 3
     df-print: paged
+  pdf:
+    # Results are numbered within sections in the PDF.
+    # Without section numbers, each section restarts them at 0.1 (acc#87).
+    number-sections: true
+    number-depth: 3
   docx:
     filters:
       # Word's math converter cannot read the tilde-under that \vecf draws

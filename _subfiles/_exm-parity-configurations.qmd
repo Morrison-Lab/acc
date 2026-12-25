@@ -1,0 +1,27 @@
+:::{#exm-parity-configurations}
+#### Counting the configurations of the parity machine
+
+The machine in @exm-parity-machine visits 2 cells of its output tape,
+so it [runs in space](#def-runs-in-space) $S(n) = 2$, whatever the length of the input.
+It has $k = 2$ tapes, 4 states, and an alphabet of 4 symbols.
+Let $N$ be the number of [configurations](#def-configuration) it can reach on an input of length $n$.
+The first line of @eq-count-configurations holds for every bound on the [space](#def-space-used),
+even one below $\log_2 n$,
+and it gives
+
+$$
+N \le 4 \, (n + 2) \cdot 2 \cdot 4^2 = 128 \, (n + 2).
+$$ {#eq-parity-configurations}
+
+The machine takes $n + 2$ steps:
+one for the first move, one for each input symbol, and one to write the answer.
+So it passes through $n + 3$ configurations, counting the one it starts in.
+For $n = 2$ that is the 5 configurations in @tbl-parity-configurations,
+and the bound is 512.
+The bound is far larger
+because it counts every combination of state, head positions, and tape contents,
+and the machine reaches few of them.
+
+<!-- no-figure: the example compares two linear formulas, which the text states -->
+
+:::

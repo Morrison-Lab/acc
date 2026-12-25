@@ -1,0 +1,63 @@
+::: {#sol-majority-one-pass}
+
+@boyer1991mjrty published this algorithm under the name MJRTY.
+After each item, let
+
+$$
+z =
+\begin{cases}
+m &\text{if } c = v, \\
+-m &\text{if } c \ne v,
+\end{cases}
+$$ {#eq-majority-signed-counter}
+
+with $z = 0$ before the first item.
+Follow $z$ as an item $a$ arrives.
+
+If $a = v$,
+then $z$ goes up by $1$ in every case:
+
+- if $m = 0$,
+  then $c$ becomes $v$
+  and $z$ goes from $0$ to $1$;
+- if $m > 0$ and $c = v$,
+  then $m$ goes up by $1$,
+  and so does $z = m$;
+- if $m > 0$ and $c \ne v$,
+  then $m$ goes down by $1$,
+  so $z = -m$ goes up by $1$.
+
+If $a \ne v$,
+then $z$ goes down by at most $1$ in every case:
+
+- if $m = 0$,
+  then $c$ becomes $a$
+  and $z$ goes from $0$ to $-1$;
+- if $m > 0$ and $c = v$,
+  then $m$ goes down by $1$,
+  and so does $z = m$;
+- if $m > 0$ and $c = a$,
+  then $m$ goes up by $1$,
+  so $z = -m$ goes down by $1$;
+- if $m > 0$, $c \ne v$, and $c \ne a$,
+  then $m$ goes down by $1$,
+  so $z = -m$ goes up by $1$.
+
+Let $f(v)$ be the number of times that $v$ occurs.
+The other $n - f(v)$ items lower $z$ by at most $1$ each,
+so at the end
+
+$$
+z \ge f(v) - (n - f(v)) = 2 f(v) - n > 0.
+$$ {#eq-majority-positive}
+
+A positive $z$ means that $c = v$.
+
+The condition matters.
+On the [stream](#def-stream) $1, 1, 2, 2, 3$, no item is in the majority,
+and the algorithm ends with $c = 3$.
+A second pass that counts the occurrences of $c$ tells the two cases apart.
+
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::

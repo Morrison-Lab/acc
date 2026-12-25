@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cormen2009introduction [section 11.3.3]: universal hashing, the source of [the random line hash function](streaming.qmd#def-random-line-hash).
+- @alon1999space: estimating the [number of distinct items](streaming.qmd#def-distinct-count) and other statistics of a [stream](streaming.qmd#def-stream), and lower bounds on the memory they need.
+:::

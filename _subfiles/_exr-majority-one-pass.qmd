@@ -1,0 +1,18 @@
+::: {#exr-majority-one-pass}
+#### Finding a majority item with one item and one counter
+
+A [one-pass streaming algorithm](#def-streaming-algorithm) keeps one item $c$, the *candidate*, and one counter $m$,
+which starts at $0$.
+When an item $a$ arrives:
+
+- if $m = 0$,
+  set $c$ to $a$ and $m$ to $1$;
+- if $m > 0$ and $a = c$,
+  add $1$ to $m$;
+- if $m > 0$ and $a \ne c$,
+  subtract $1$ from $m$.
+
+Show that if some item $v$ occurs more than $n / 2$ times in a [stream](#def-stream) of $n$ items,
+then $c = v$ at the end.
+
+:::

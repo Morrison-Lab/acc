@@ -1,0 +1,12 @@
+::: {#rem-kmv-idea}
+#### The k-th smallest of many random values is small
+
+A repeated item has the same hash value each time,
+so it does not change what the [sketch](#def-kmv) holds.
+By @lem-random-line-hash, different items have different hash values,
+and each item's hash value is uniformly distributed on $\set{0, \dots, p - 1}$.
+If $D$ such values were spread evenly over that range,
+the $k$-th smallest would be near $k p / D$.
+Solving $W + 1 = k p / D$ for $D$ gives the estimate in @eq-kmv.
+
+:::

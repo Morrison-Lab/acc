@@ -2,9 +2,10 @@
 #### Counting distinct items exactly in one pass requires at least one bit of memory for every two items
 
 Let $n$ be a positive integer.
-Suppose a [one-pass algorithm](#def-one-pass-algorithm) with $s$ bits of memory
-outputs the number of distinct items
-of every list of $2n$ items from $\set{1, \dots, 2n}$.
+Suppose a deterministic [one-pass streaming algorithm](streaming.qmd#def-streaming-algorithm)
+with $s$ bits of memory
+outputs the [number of distinct items](streaming.qmd#def-distinct-count)
+of every [stream](streaming.qmd#def-stream) of $2n$ items from $\set{1, \dots, 2n}$.
 Then the algorithm requires at least one bit of memory for every two items:
 
 $$
@@ -34,7 +35,7 @@ The lists $L(x)$ and $L(y)$ have the same $i$th number
 exactly when $x_i = y_i$.
 Numbers at different positions are never equal.
 So the list $L(x)$ followed by $L(y)$ has $2n$ items,
-and its number of distinct items is
+and its [number of distinct items](streaming.qmd#def-distinct-count) is
 
 $$
 n + (\text{number of positions } i \text{ with } x_i \ne y_i).

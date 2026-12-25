@@ -1,0 +1,144 @@
+:::{#thm-kmv}
+#### The k-minimum-values estimate is probably close to the number of distinct items
+
+Let $D$ be the [number of distinct items](#def-distinct-count) in a [stream](#def-stream),
+let $\est{D}$ be the output of the [k-minimum-values sketch](#def-kmv),
+and let $\smallconst$ be a number between $0$ and $1$.
+Over the random choice of the [hash function](#def-random-line-hash), for a fixed stream,
+the probability that the relative error is more than $\smallconst$ is at most $2 / (k \smallconst^2)$:
+
+$$
+\Prf{\abs{\est{D} - D} > \smallconst D} \le \frac{2}{k \smallconst^2}.
+$$ {#eq-kmv-error}
+
+The [sketch](#def-kmv) uses $\asymub{k \log_2 p}$ bits of memory,
+in [big-O notation](@mcs:def-big-o)
+[adapted from @baryossef2002counting].
+
+:::
+
+::: {.proof}
+*Memory.*
+Each of the $k$ values, and each of $\alpha$ and $\beta$, is an integer below $p$,
+which takes $\ceil{\log_2 p}$ bits.
+The number of values held is at most $k$,
+and takes $\ceil{\log_2 (k + 1)}$ bits.
+Since $\ceil{\log_2 (k + 1)} \le k$,
+the total is $\asymub{k \log_2 p}$.
+
+*Error.*
+Different items have different hash values, by @lem-random-line-hash.
+So with fewer than $k$ [distinct items](#def-distinct-count), the [sketch](#def-kmv) holds one value for each of them,
+and the estimate is exact.
+Now let there be at least $k$ distinct items, $D \ge k$.
+Then $W$ is the $k$-th smallest of their $D$ hash values.
+For an integer $\tau$ from $1$ to $p$,
+let $N_\tau$ count the distinct items $x$ in the [stream](#def-stream) with $h(x) < \tau$.
+Each hash value is uniformly distributed on $\set{0, \dots, p - 1}$,
+so by [linearity of expectation](@pds:thm-linearity-expectation)
+
+$$
+\E{N_\tau} = \frac{D \tau}{p}.
+$$ {#eq-kmv-count-mean}
+
+For two distinct items $x$ and $y$, @lem-random-line-hash gives
+
+$$
+\begin{aligned}
+\Prf{h(x) < \tau, h(y) < \tau}
+&= \frac{\tau (\tau - 1)}{p (p - 1)} \\
+&\le \frac{\tau^2}{p^2} &&\text{since } \tau \le p \\
+&= \Prf{h(x) < \tau} \, \Prf{h(y) < \tau}.
+\end{aligned}
+$$ {#eq-kmv-pair}
+
+So the indicators of $h(x) < \tau$ and $h(y) < \tau$ have a [covariance](@pds:def-cov) of at most $0$.
+The [variance](@pds:def-variance) of $N_\tau$, a sum of $D$ such indicators,
+is then at most the sum of their variances.
+An indicator with mean $\tau / p$ has variance $(\tau / p)(1 - \tau / p) \le \tau / p$,
+so
+
+$$
+\Var{N_\tau} \le \frac{D \tau}{p} = \E{N_\tau}.
+$$ {#eq-kmv-count-variance}
+
+The sketch's largest value $W$ is less than $\tau$
+exactly when at least $k$ hash values are:
+
+$$
+W < \tau \quad \text{if and only if} \quad N_\tau \ge k.
+$$ {#eq-kmv-threshold}
+
+*The estimate is too large.*
+Let $\tau$ be the largest integer below $k p / ((1 + \smallconst) D)$.
+Then $\est{D} > (1 + \smallconst) D$
+means that $W + 1 < k p / ((1 + \smallconst) D)$,
+which means that $W + 1 \le \tau$, or $W < \tau$.
+If $\tau = 0$,
+that is impossible.
+Otherwise $\tau$ is from $1$ to $p$,
+since $D \ge k$,
+and $N_\tau \ge k$ by @eq-kmv-threshold.
+The mean of $N_\tau$ is less than $k / (1 + \smallconst)$, by @eq-kmv-count-mean.
+So $N_\tau$ exceeds its mean by more than
+
+$$
+k - \frac{k}{1 + \smallconst} = \frac{k \smallconst}{1 + \smallconst}.
+$$ {#eq-kmv-large-gap}
+
+By [Chebyshev's inequality](@pds:thm-chebyshev) and @eq-kmv-count-variance,
+
+$$
+\begin{aligned}
+\Prf{\est{D} > (1 + \smallconst) D}
+&\le \Var{N_\tau} \cdot \paren{\frac{1 + \smallconst}{k \smallconst}}^2 \\
+&\le \frac{k}{1 + \smallconst} \cdot \frac{(1 + \smallconst)^2}{k^2 \smallconst^2} \\
+&= \frac{1 + \smallconst}{k \smallconst^2}.
+\end{aligned}
+$$ {#eq-kmv-too-large}
+
+*The estimate is too small.*
+Let $b = k p / ((1 - \smallconst) D)$, and let $\tau = \floor{b}$.
+Then $\est{D} < (1 - \smallconst) D$
+means that $W + 1 > b$.
+Since $W + 1$ is an integer,
+that means $W + 1 > \tau$, or $W \ge \tau$.
+If $\tau \ge p$,
+that is impossible,
+because $W \le p - 1$.
+Otherwise $\tau$ is from $1$ to $p - 1$,
+since $b$ is more than $k p / D$,
+which is at least $k$.
+By @eq-kmv-threshold, $N_\tau$ is an integer less than $k$,
+so it is at most $k - 1$.
+Since $\tau > b - 1$ and $D \le p$,
+
+$$
+\E{N_\tau}
+= \frac{D \tau}{p}
+> \frac{D b}{p} - \frac{D}{p}
+\ge \frac{k}{1 - \smallconst} - 1.
+$$ {#eq-kmv-small-mean}
+
+So $N_\tau$ is below its mean by more than
+
+$$
+\paren{\frac{k}{1 - \smallconst} - 1} - (k - 1) = \frac{k \smallconst}{1 - \smallconst}.
+$$ {#eq-kmv-small-gap}
+
+Since $\tau \le b$,
+the variance of $N_\tau$ is at most $D b / p$,
+which is $k / (1 - \smallconst)$.
+By Chebyshev's inequality,
+
+$$
+\begin{aligned}
+\Prf{\est{D} < (1 - \smallconst) D}
+&\le \frac{k}{1 - \smallconst} \cdot \frac{(1 - \smallconst)^2}{k^2 \smallconst^2} \\
+&= \frac{1 - \smallconst}{k \smallconst^2}.
+\end{aligned}
+$$ {#eq-kmv-too-small}
+
+Adding @eq-kmv-too-large and @eq-kmv-too-small gives $2 / (k \smallconst^2)$.
+
+:::
