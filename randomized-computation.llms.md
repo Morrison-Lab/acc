@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 08:41:02 (PST)
+Last modified: 2026-12-25 10:52:58 (PST)
 
 Some algorithms toss coins, and accept a small chance of a wrong answer in return for a simpler or faster method. A [probabilistic Turing machine](#def-probabilistic-turing-machine) models such an algorithm, and [BPP](#def-class-bpp) is the class of problems that these machines [decide with bounded error](#def-bounded-error) in [polynomial time](#def-probabilistic-running-time). The bound on the error is a matter of choice: [running the machine many times and taking a majority vote](#thm-bpp-error-reduction) makes the error as small as we like. As of 2009, [no one knew](#rem-bpp-vs-p) whether coins let polynomial-time algorithms solve more problems, but every problem in BPP has [circuits of polynomial size](circuits.llms.md#def-p-poly).
 

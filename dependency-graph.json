@@ -102,6 +102,159 @@
    "external": false
   },
   {
+   "id": "acc/communication-complexity#def-communication-complexity",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-communication-complexity",
+   "kind": "def",
+   "title": "Communication complexity",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-communication-protocol",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-communication-protocol",
+   "kind": "def",
+   "title": "Communication protocol",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-equality-function",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-equality-function",
+   "kind": "def",
+   "title": "Equality function",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-fooling-set",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-fooling-set",
+   "kind": "def",
+   "title": "Fooling set",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-monochromatic-rectangle",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-monochromatic-rectangle",
+   "kind": "def",
+   "title": "Monochromatic rectangle",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-protocol-computes",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-protocol-computes",
+   "kind": "def",
+   "title": "Computing a function by a protocol",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-protocol-cost",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-protocol-cost",
+   "kind": "def",
+   "title": "Protocol cost",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-public-coin-error",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-public-coin-error",
+   "kind": "def",
+   "title": "Computing a function with bounded error",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-public-coin-protocol",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-public-coin-protocol",
+   "kind": "def",
+   "title": "Public-coin protocol",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-rectangle",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-rectangle",
+   "kind": "def",
+   "title": "Rectangle",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#def-transcript",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-transcript",
+   "kind": "def",
+   "title": "Transcript",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-communication-upper-bound",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-communication-upper-bound",
+   "kind": "thm",
+   "title": "The communication complexity of a function is at most one plus the length of each input",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-distinct-count-memory",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-distinct-count-memory",
+   "kind": "thm",
+   "title": "Counting distinct items exactly in one pass requires at least one bit of memory for every two items",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-equality-communication",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-equality-communication",
+   "kind": "thm",
+   "title": "The communication complexity of equality is one plus the length of each input",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-equality-public-coin",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-equality-public-coin",
+   "kind": "thm",
+   "title": "Shared random bits reduce the cost of equality to a number that does not depend on the length of the inputs",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-fooling-set",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-fooling-set",
+   "kind": "thm",
+   "title": "The communication complexity is at least the logarithm of one plus the size of a fooling set",
+   "external": false
+  },
+  {
+   "id": "acc/communication-complexity#thm-protocol-rectangles",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-protocol-rectangles",
+   "kind": "thm",
+   "title": "The input pairs with the same transcript are a monochromatic rectangle",
+   "external": false
+  },
+  {
    "id": "acc/computability#def-decidable",
    "site": "acc",
    "page": "computability",
@@ -913,6 +1066,122 @@
   [
    "acc/circuits#thm-shannon-counting",
    "acc/circuits#def-circuit-computes"
+  ],
+  [
+   "acc/communication-complexity#def-communication-complexity",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-communication-complexity",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#def-communication-complexity",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#def-monochromatic-rectangle",
+   "acc/communication-complexity#def-rectangle"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-computes",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-cost",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-cost",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-error",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-error",
+   "acc/communication-complexity#def-public-coin-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-protocol",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-protocol",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#def-transcript",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-communication-upper-bound",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/streaming#def-stream"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-public-coin-error"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-public-coin",
+   "acc/communication-complexity#def-public-coin-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-fooling-set"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-monochromatic-rectangle"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-transcript"
   ],
   [
    "acc/computability#def-decidable",

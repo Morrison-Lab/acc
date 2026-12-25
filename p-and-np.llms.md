@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 08:41:02 (PST)
+Last modified: 2026-12-25 10:52:58 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the [class P](p-and-np.llms.md#def-class-p) of problems with fast algorithms, and the [class NP](p-and-np.llms.md#def-class-np) of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
