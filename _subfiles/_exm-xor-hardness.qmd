@@ -43,7 +43,10 @@ ggplot2::ggplot(agreement, ggplot2::aes(x = size)) +
   ggplot2::geom_line(ggplot2::aes(y = bound)) +
   ggplot2::geom_point(ggplot2::aes(y = best), size = 3) +
   ggplot2::scale_x_continuous(breaks = sizes) +
-  ggplot2::labs(x = "largest circuit size allowed, H", y = "probability of a right answer") +
+  ggplot2::labs(
+    x = "largest circuit size allowed, H",
+    y = "probability of a right answer"
+  ) +
   ggplot2::theme_minimal()
 ```
 
