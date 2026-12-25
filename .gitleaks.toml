@@ -1,0 +1,15 @@
+# Settings for `check-secrets`, which scans the history with gitleaks.
+title = "acc"
+
+[extend]
+useDefault = true
+
+# gitleaks reads a citation key in the reading list, such as
+# `key: braverman2011lecture`, as an API key.
+# Both conditions must hold, so a real key in this file is still reported.
+[[allowlists]]
+description = "Citation keys in the reading list"
+condition = "AND"
+paths = ['''^data/resources\.yml$''']
+regexTarget = "line"
+regexes = ['''^\s*- key: [a-z]+[12][0-9]{3}[a-z]+\s*$''']
