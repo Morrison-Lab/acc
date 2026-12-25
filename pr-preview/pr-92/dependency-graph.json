@@ -732,6 +732,15 @@
    "external": false
   },
   {
+   "id": "acc/streaming#def-random-line-hash",
+   "site": "acc",
+   "page": "streaming",
+   "div": "def-random-line-hash",
+   "kind": "def",
+   "title": "Random line hash function",
+   "external": false
+  },
+  {
    "id": "acc/streaming#def-stream",
    "site": "acc",
    "page": "streaming",
@@ -1447,15 +1456,15 @@
   ],
   [
    "acc/streaming#def-count-min",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#def-count-min",
    "acc/streaming#def-stream"
   ],
   [
    "acc/streaming#def-count-min",
    "acc/streaming#def-streaming-algorithm"
-  ],
-  [
-   "acc/streaming#def-count-min",
-   "acc/streaming#lem-random-line-hash"
   ],
   [
    "acc/streaming#def-distinct-count",
@@ -1463,6 +1472,10 @@
   ],
   [
    "acc/streaming#def-kmv",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#def-kmv",
    "acc/streaming#def-stream"
   ],
   [
@@ -1470,16 +1483,20 @@
    "acc/streaming#def-streaming-algorithm"
   ],
   [
-   "acc/streaming#def-kmv",
-   "acc/streaming#lem-random-line-hash"
-  ],
-  [
    "acc/streaming#def-streaming-algorithm",
    "acc/streaming#def-stream"
   ],
   [
+   "acc/streaming#lem-random-line-hash",
+   "acc/streaming#def-random-line-hash"
+  ],
+  [
    "acc/streaming#thm-count-min",
    "acc/streaming#def-count-min"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#def-random-line-hash"
   ],
   [
    "acc/streaming#thm-count-min",
@@ -1504,6 +1521,10 @@
   [
    "acc/streaming#thm-kmv",
    "acc/streaming#def-kmv"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#def-random-line-hash"
   ],
   [
    "acc/streaming#thm-kmv",
