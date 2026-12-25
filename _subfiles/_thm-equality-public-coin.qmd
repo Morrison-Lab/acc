@@ -27,7 +27,8 @@ and $0$ otherwise.
 The [protocol](#def-communication-protocol) $\pi_r$ is:
 
 1. Alice sends the $k$ bits $q(x, r_1), \dots, q(x, r_k)$.
-2. Bob sends $1$ if $q(y, r_i) = q(x, r_i)$ for every $i$, and $0$ otherwise.
+2. Bob sends $1$ if $q(y, r_i) = q(x, r_i)$ for every $i$,
+   and $0$ otherwise.
 3. The output is Bob's bit.
 
 This protocol sends $k + 1$ bits.

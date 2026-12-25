@@ -47,7 +47,8 @@ The protocol is:
 1. Alice runs the algorithm on $L(x)$,
    and sends the $s$ bits then in its memory.
 2. Bob continues the run from that memory on $L(y)$.
-   He sends $1$ if the output is $n$, and $0$ otherwise.
+   He sends $1$ if the output is $n$,
+   and $0$ otherwise.
 3. The output of the protocol is Bob's bit.
 
 By @eq-distinct-count-equality,

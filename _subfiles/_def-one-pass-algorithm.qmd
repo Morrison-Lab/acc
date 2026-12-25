@@ -3,7 +3,8 @@
 
 Let $s$ be a nonnegative integer.
 A **one-pass algorithm** with $s$ bits of memory
-reads a list of items once, in order.
+reads a list of items once, in order
+[@wikipedia_one-pass_algorithm].
 Its memory always holds a [string](@mcs:def-string) of $s$ bits,
 which starts at a fixed value.
 Reading an item replaces the memory by a string

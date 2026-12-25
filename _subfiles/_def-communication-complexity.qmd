@@ -11,7 +11,8 @@ $$
 D(f) = \min \set{\text{cost of } \pi : \pi \text{ is a protocol that computes } f}
 $$ {#eq-communication-complexity}
 
-[adapted from @arora2009computational, section 13.1].
+[adapted from @arora2009computational, section 13.1;
+@wikipedia_communication_complexity].
 <!-- no-graph: the input is a function, so there is no axis to plot it on -->
 
 :::

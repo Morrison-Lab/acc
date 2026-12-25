@@ -7,10 +7,11 @@ a [one-pass algorithm](#def-one-pass-algorithm)
 that uses random bits,
 and may miss the number of distinct items by a constant factor,
 needs only [$\asymub{\log_2 n}$](@mcs:def-big-o) bits of memory.
-It is allowed to fail with a small [probability](@pds:def-probability).
+It is allowed to fail with a small [probability](@pds:def-probability)
+[@alon1999space, proposition 2.3].
 Neither change is enough alone:
 an algorithm without random bits whose answer is always within 10% of the true number,
 and an algorithm with random bits that is exactly right with a fixed probability above $1/2$,
-both need [$\asymlb{n}$](@mcs:def-big-omega) bits [@alon1999space, propositions 2.3, 3.7, 3.8].
+both need [$\asymlb{n}$](@mcs:def-big-omega) bits [@alon1999space, propositions 3.7, 3.8].
 
 :::
