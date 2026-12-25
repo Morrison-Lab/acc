@@ -26,9 +26,9 @@ By @thm-bpp-error-reduction,
 $$
 \begin{aligned}
 \Prf{M'(x) \ne \indicp{x \in L}}
-&\le e^{-k/18} \\
-&\le e^{-(n^c + 1)} &&\text{since } k \ge 18 (n^c + 1) \\
-&\le 2^{-(n^c + 1)} &&\text{since } e \ge 2.
+&\le \e{-k/18} \\
+&\le \e{-(n^c + 1)} &&\text{since } k \ge 18 (n^c + 1) \\
+&\le 2^{-(n^c + 1)} &&\text{since } \euler \ge 2.
 \end{aligned}
 $$ {#eq-bpp-tiny-error-proof}
 

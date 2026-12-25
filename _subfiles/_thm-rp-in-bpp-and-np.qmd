@@ -35,7 +35,9 @@ and $L$ is in BPP.
 
 **NP.**
 Use a [coin string](#def-coin-string) as the [certificate](p-and-np.qmd#def-class-np).
-Let the verifier $V(x, u)$ take a string $u$ of $q(|x|)$ bits, where $q(n) = T(n) = a n^k + a$ is a polynomial,
+The time bound $T$ is a polynomial,
+so certificates of $T(|x|)$ bits are allowed.
+Let the verifier $V(x, u)$ take a string $u$ of $T(|x|)$ bits,
 simulate $M$ on $x$ with coins $u$,
 and output $1$ exactly when $M(x; u) = 1$.
 It [runs in time polynomial](p-and-np.qmd#def-runs-in-time) in $|x|$.

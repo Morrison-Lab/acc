@@ -13,8 +13,8 @@ r = r_1 r_2 \cdots r_m \in \set{0, 1}^m.
 $$ {#eq-coin-string}
 
 Let $M(x; r)$ denote the output of $M$ on $x$
-when each step $i$ uses the transition function $\delta_{r_i}$
+when each step $i$ uses the transition function $\delta_{r_i}$.
+Bits after the step at which $M$ [halts](models-of-computation.qmd#def-turing-machine) are ignored
 [adapted from @arora2009computational, section 7.1].
-Bits after the step at which $M$ [halts](models-of-computation.qmd#def-turing-machine) are ignored.
 
 :::

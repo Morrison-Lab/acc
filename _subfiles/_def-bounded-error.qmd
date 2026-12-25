@@ -5,8 +5,12 @@ Let $L$ be a [decision problem](p-and-np.qmd#def-decision-problem),
 and let $\eps \in [0, 1/2)$.
 A [probabilistic Turing machine](#def-probabilistic-turing-machine) $M$
 **decides $L$ with error at most $\eps$**
-if, for every input $x \in \set{0, 1}^*$,
-it [halts](models-of-computation.qmd#def-turing-machine) whatever its coins show, and <!-- hybrid-ok: a definition with two conditions, one of them a formula -->
+if, for every input $x \in \set{0, 1}^*$:
+
+- $M$ [halts](models-of-computation.qmd#def-turing-machine) whatever its coins show;
+- $M$ outputs the wrong answer with probability at most $\eps$.
+
+In symbols, the second condition is
 
 $$
 \Prf{M(x) \ne \indicp{x \in L}} \le \eps,

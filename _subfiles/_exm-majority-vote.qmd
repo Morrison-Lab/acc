@@ -43,7 +43,7 @@ and the bound guarantees it from `r runs_bound` runs on.
 #| fig-cap: >-
 #|   Error of the majority vote of $k$ runs, for odd $k$ from 1 to 151,
 #|   when each run is wrong with probability $1/3$ (points),
-#|   and the bound $e^{-k/18}$ (dashed line), on a logarithmic vertical axis.
+#|   and the bound $\e{-k/18}$ (dashed line), on a logarithmic vertical axis.
 #| fig-alt: >-
 #|   On a logarithmic vertical axis, the points start at one third
 #|   for k = 1 and fall along a nearly straight path to below

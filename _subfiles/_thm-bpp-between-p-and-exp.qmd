@@ -49,7 +49,8 @@ including clearing the work tapes afterward,
 since $M$ uses at most $m + 1$ cells of each tape,
 and so does moving to the next string and updating the count.
 Computing $m$ takes a number of steps polynomial in $n$,
-which is $\asymub{2^m}$ since $m$ is at least $n$.
+which is $\asymub{2^m}$,
+since $m = a n^k + a$ is at least $n$ when $a$ and $k$ are positive integers.
 So the [running time](p-and-np.qmd#def-running-time) is
 
 $$
