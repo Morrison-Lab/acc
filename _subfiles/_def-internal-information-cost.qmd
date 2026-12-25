@@ -1,0 +1,20 @@
+:::{#def-internal-information-cost}
+#### Internal information cost
+
+Let $\pi$ be a [private-coin protocol](#def-private-coin-protocol).
+Draw the input pair $(X, Y)$ at random from a distribution $\mu$,
+and let $\Pi$ be the [transcript](communication-complexity.qmd#def-transcript) of $\pi$ on that pair.
+The **internal information cost** of $\pi$ under $\mu$ is a sum of two
+[conditional mutual informations](@itds:def-conditional-mutual-information),
+measured in bits:
+
+$$
+\mathrm{IC}_\mu(\pi) = \cmutinfof{X}{\Pi}{Y} + \cmutinfof{Y}{\Pi}{X}
+$$ {#eq-internal-information-cost}
+
+[@braverman2014information, section 3.2].
+The first term is what Bob, who knows $Y$, learns about Alice's input.
+The second term is what Alice, who knows $X$, learns about Bob's input.
+<!-- no-graph: fig-equality-information on this page plots it for one protocol -->
+
+:::

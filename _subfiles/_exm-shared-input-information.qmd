@@ -1,0 +1,19 @@
+:::{#exm-shared-input-information}
+#### Telling Bob what he already knows
+<!-- no-figure: one message and two numbers -->
+
+Let $X$ be a string of $n$ bits, with all $2^n$ strings equally likely,
+and let $Y = X$.
+Alice sends her whole input,
+which is also the output.
+
+Bob already knows it,
+so he learns nothing.
+Alice receives nothing,
+so she learns nothing.
+The [internal information cost](#def-internal-information-cost) is $0$.
+
+An observer who starts with no knowledge of $X$ learns all $n$ bits of it,
+so the [external information cost](#def-external-information-cost) is $n$.
+
+:::

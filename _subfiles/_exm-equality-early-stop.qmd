@@ -1,0 +1,86 @@
+:::{#exm-equality-early-stop}
+#### Testing equality while revealing less than four bits
+
+Alice and Bob each hold $n$ bits,
+and all $4^n$ input pairs are equally likely.
+They compare one position at a time.
+Alice sends her bit,
+and Bob sends $1$ if his bit is the same and $0$ if not.
+They stop at the first difference with output $0$,
+or after $n$ equal positions with output $1$.
+The [protocol computes](communication-complexity.qmd#def-protocol-computes)
+the [equality function](communication-complexity.qmd#def-equality-function),
+and it sends up to $2n$ bits.
+
+Bob knows $y$,
+so the [transcript](communication-complexity.qmd#def-transcript) tells him only where the first difference is.
+The first difference is at position $j$ with probability $2^{-j}$,
+and there is none with probability $2^{-n}$.
+So he learns
+
+$$
+\begin{aligned}
+\cmutinfof{X}{\Pi}{Y}
+&= \sumn{j} 2^{-j} \log_2 2^j + 2^{-n} \log_2 2^n \\
+&= \sumn{j} j 2^{-j} + n 2^{-n} \\
+&= 2 - (n + 2) 2^{-n} + n 2^{-n} \\
+&= 2 - 2^{1-n}
+\end{aligned}
+$$ {#eq-equality-early-stop-bob}
+
+bits.
+Alice learns the same amount about $y$.
+The [internal information cost](#def-internal-information-cost) is
+
+$$
+\begin{aligned}
+\mathrm{IC}_\mu(\pi)
+&= 2 - 2^{1-n} + 2 - 2^{1-n} \\
+&= 4 - 2^{2-n},
+\end{aligned}
+$$ {#eq-equality-early-stop}
+
+which is less than $4$ for every $n$.
+@fig-equality-information compares it with the largest number of bits sent.
+
+```{r}
+#| label: fig-equality-information
+#| fig-cap: >-
+#|   Two costs of comparing two random n-bit inputs one position at a time.
+#|   The largest number of bits sent grows with n,
+#|   while the internal information cost stays below 4 bits.
+#| fig-alt: >-
+#|   Two series of points against the input length n from 1 to 8.
+#|   The largest number of bits sent rises in a straight line from 2 to 16.
+#|   The internal information cost starts at 2 and levels off just below 4.
+#| fig-height: 4
+#| fig-width: 6
+
+lengths <- 1:8 # check-unexplained-choices: allow
+costs <- tibble::tibble(
+  n = rep(lengths, times = 2),
+  bits = c(2 * lengths, 4 - 2^(2 - lengths)),
+  cost = rep(
+    c("Largest number of bits sent", "Internal information cost"),
+    each = length(lengths)
+  )
+)
+
+ggplot2::ggplot(
+  costs,
+  ggplot2::aes(x = n, y = bits, color = cost, shape = cost)
+) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_x_continuous(
+    breaks = lengths # check-unexplained-choices: allow
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Input length n", y = "Bits", color = NULL, shape = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

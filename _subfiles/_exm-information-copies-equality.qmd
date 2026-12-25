@@ -1,0 +1,13 @@
+:::{#exm-information-copies-equality}
+#### Comparing a thousand pairs of files
+<!-- no-figure: one multiplication -->
+
+Alice and Bob compare $k = 1000$ independent pairs of files of $n$ bits,
+with all pairs of files equally likely.
+One comparison has [information complexity](#def-information-complexity) less than $4$,
+by @exm-information-complexity-equality.
+By @thm-information-copies,
+the thousand comparisons together have information complexity less than $4000$,
+however long the files are.
+
+:::

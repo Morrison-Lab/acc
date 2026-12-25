@@ -1,0 +1,18 @@
+::: {#rem-information-amortized}
+#### Information complexity as an average number of bits
+
+@cor-communication-copies bounds the bits sent per input pair from below by the [information complexity](#def-information-complexity).
+A matching result holds for [protocols](#def-private-coin-protocol) that may err.
+Let $\rho$ be a number in $(0, 1)$,
+and let $\mathrm{IC}_\mu(f, \rho)$ denote the greatest lower bound
+of the [internal information cost](#def-internal-information-cost)
+over the protocols whose output is wrong with probability at most $\rho$,
+for an input pair drawn from $\mu$.
+Allow the same probability of error for each of many independent pairs.
+As the number of pairs grows,
+the smallest number of bits per pair approaches $\mathrm{IC}_\mu(f, \rho)$
+[@braverman2014information, section 6.2].
+This limit is a counterpart for conversations of a result about [compression](kolmogorov-complexity.qmd):
+the best average length per symbol approaches the [entropy](@pds:def-entropy).
+
+:::

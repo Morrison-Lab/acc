@@ -1,0 +1,45 @@
+:::{#lem-sender-learns-nothing}
+#### Given the sender's input and the earlier bits, each bit is independent of the receiver's input
+
+Let $\pi$ be a [private-coin protocol](#def-private-coin-protocol),
+with a random input pair $(X, Y)$,
+and let $h$ be a string of bits after which Alice sends the next bit, $B$.
+Let $E$ be the event that the bits sent so far are $h$,
+and suppose that $E$ has positive [probability](@pds:def-probability).
+Given $E$,
+the [conditional mutual information](@itds:def-conditional-mutual-information) of $B$ and Bob's input is zero:
+
+$$
+\cmutinfof{Y}{B}{X, E} = 0
+$$ {#eq-sender-learns-nothing}
+
+[adapted from @braverman2014information, section 3.2].
+The same holds with the two parties exchanged.
+
+:::
+
+::: {.proof}
+Fix inputs $x$ and $y$ for which the bits sent can begin with $h$.
+Each bit of $h$ that Alice sent depends on $x$, $R_A$, and the bits before it,
+so all her bits match $h$ exactly when $R_A$ is in some set $S_A(x)$.
+In the same way, all Bob's bits match $h$ exactly when $R_B$ is in some set $S_B(y)$.
+Since $R_A$ and $R_B$ are independent of each other and of the inputs,
+
+$$
+\begin{aligned}
+&\condPr{R_A = r}{X = x, Y = y, E} \\
+&\quad = \condPr{R_A = r}{R_A \in S_A(x), R_B \in S_B(y)} \\
+&\quad = \condPr{R_A = r}{R_A \in S_A(x)}.
+\end{aligned}
+$$ {#eq-coins-after-transcript}
+
+The last line does not contain $y$.
+The bit $B$ is $a_h(x, R_A)$,
+so its distribution given $x$, $y$, and $E$ does not depend on $y$ either.
+So, given $E$ and $X$,
+the bit $B$ is independent of $Y$,
+and @eq-sender-learns-nothing follows.
+The proof for a bit that Bob sends is the same,
+with the parties exchanged.
+
+:::

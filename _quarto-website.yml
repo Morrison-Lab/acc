@@ -72,6 +72,8 @@ website:
         href: kolmogorov-complexity.qmd
       - text: "Communication"
         href: communication-complexity.qmd
+      - text: "Information"
+        href: information-complexity.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/acc
@@ -107,6 +109,8 @@ website:
         href: kolmogorov-complexity.qmd
       - text: "Communication"
         href: communication-complexity.qmd
+      - text: "Information"
+        href: information-complexity.qmd
 
 callouty-theorem:
   thm:

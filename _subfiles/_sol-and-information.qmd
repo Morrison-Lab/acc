@@ -1,0 +1,46 @@
+::: {#sol-and-information}
+
+First, what Bob learns about $X$.
+The [transcript](communication-complexity.qmd#def-transcript) includes $X$,
+so he learns the [entropy](@itds:def-conditional-entropy) of $X$ given $Y$.
+
+- If $Y = 1$, which has probability $1/3$,
+  then $X = 0$ for certain,
+  and he learns nothing.
+- If $Y = 0$, which has probability $2/3$,
+  then $X$ is $0$ or $1$ with probability $1/2$ each,
+  and he learns one bit.
+
+So
+
+$$
+\begin{aligned}
+\cmutinfof{X}{\Pi}{Y}
+&= \frac{1}{3} \cd 0 + \frac{2}{3} \cd 1 \\
+&= \frac{2}{3}.
+\end{aligned}
+$$ {#eq-and-exercise-bob}
+
+Next, what Alice learns about $Y$.
+The two bits are never both $1$,
+so Bob's reply is always $0$.
+She learns nothing:
+
+$$
+\cmutinfof{Y}{\Pi}{X} = 0.
+$$ {#eq-and-exercise-alice}
+
+The [internal information cost](#def-internal-information-cost) is the sum:
+
+$$
+\begin{aligned}
+\mathrm{IC}_\mu(\pi)
+&= \frac{2}{3} + 0 \\
+&= \frac{2}{3}.
+\end{aligned}
+$$ {#eq-and-exercise}
+
+It is less than the $3/2$ of @exm-and-information,
+where the two bits were independent.
+
+:::

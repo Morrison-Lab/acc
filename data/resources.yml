@@ -102,6 +102,24 @@ resources:
           a whole book on the subject,
           with protocols that use random bits and many applications.
 
+  - key: braverman2014information
+    free:
+      url: https://arxiv.org/abs/1106.3595
+      text: arXiv, whose section numbers are the ones cited here
+    pages:
+      information-complexity:
+        covers: >-
+          the [internal information cost](information-complexity.qmd#def-internal-information-cost),
+          the [$k$-fold version](information-complexity.qmd#def-k-fold-version) of a function,
+          and why [information complexity](information-complexity.qmd#def-information-complexity) is an average number of bits.
+
+  - key: braverman2011lecture
+    pages:
+      information-complexity:
+        covers: >-
+          a short proof of the lower bound for disjointness,
+          and [protocols](information-complexity.qmd#def-private-coin-protocol) that compress a conversation.
+
   - key: turing1937computable
     pages:
       computability:

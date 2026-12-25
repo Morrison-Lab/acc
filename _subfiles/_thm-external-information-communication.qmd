@@ -1,0 +1,32 @@
+:::{#thm-external-information-communication}
+#### The external information cost is at most the number of bits sent
+
+Let $\pi$ be a [private-coin protocol](#def-private-coin-protocol) that never sends more than $c$ bits.
+For every distribution $\mu$ of the input pair,
+its [external information cost](#def-external-information-cost) satisfies
+
+$$
+\mathrm{IC}^{\mathrm{ext}}_\mu(\pi) \le c.
+$$ {#eq-external-information-communication}
+
+:::
+
+::: {.proof}
+No [transcript](communication-complexity.qmd#def-transcript) is the beginning of a longer one,
+so there are at most $2^c$ transcripts,
+as in the proof of [the count of transcripts](communication-complexity.qmd#thm-protocol-rectangles).
+A random variable with at most $2^c$ values
+[has entropy at most](@itds:thm-entropy-at-most-log-values) $\log_2 2^c$.
+So
+
+$$
+\begin{aligned}
+\mutinfof{X, Y}{\Pi}
+&= \entropyf{\Pi} - \entropyf{\Pi \given X, Y} \\
+&\le \entropyf{\Pi} \\
+&\le \log_2 2^c \\
+&= c.
+\end{aligned}
+$$ {#eq-external-information-proof}
+
+:::
