@@ -1,0 +1,31 @@
+:::{#exm-and-information}
+#### The information cost of a protocol for AND
+<!-- no-figure: four equally likely input pairs, worked by hand -->
+
+Alice and Bob hold one bit each.
+Alice sends $x$, and Bob replies with $x \land y$,
+which is the output.
+Let the four input pairs be equally likely.
+
+- Bob learns $x$ from the first bit,
+  and before that it was a fair coin to him,
+  so $\cmutinfof{X}{\Pi}{Y} = 1$.
+- If $x = 1$, the reply is $y$, and Alice learns one bit.
+  If $x = 0$, the reply is always $0$, and she learns nothing.
+  Each case has probability $1/2$,
+  so $\cmutinfof{Y}{\Pi}{X} = 1/2$.
+
+The [internal information cost](#def-internal-information-cost) is
+
+$$
+\begin{aligned}
+\mathrm{IC}_\mu(\pi)
+&= \cmutinfof{X}{\Pi}{Y} + \cmutinfof{Y}{\Pi}{X} \\
+&= 1 + \frac{1}{2} \\
+&= \frac{3}{2},
+\end{aligned}
+$$ {#eq-and-information}
+
+which is less than the two bits that are sent.
+
+:::

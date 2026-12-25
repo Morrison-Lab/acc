@@ -1,0 +1,21 @@
+:::{#def-external-information-cost}
+#### External information cost
+
+Let $\pi$ be a [private-coin protocol](#def-private-coin-protocol).
+Draw the input pair $(X, Y)$ at random from a distribution $\mu$,
+and let $\Pi$ be the [transcript](communication-complexity.qmd#def-transcript) of $\pi$ on that pair.
+The **external information cost** of $\pi$ under $\mu$
+is the [mutual information](@itds:def-mutual-information), in bits,
+between the pair of inputs and the transcript:
+
+$$
+\mathrm{IC}^{\mathrm{ext}}_\mu(\pi) = \mutinfof{X, Y}{\Pi}
+$$ {#eq-external-information-cost}
+
+[@braverman2014information, section 2].
+It is what an observer learns about the inputs
+by reading every bit sent
+and knowing neither input beforehand.
+<!-- no-graph: the input is a protocol, so there is no axis to plot it on -->
+
+:::

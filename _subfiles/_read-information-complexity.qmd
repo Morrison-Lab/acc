@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @braverman2014information: the [internal information cost](information-complexity.qmd#def-internal-information-cost), the [$k$-fold version](information-complexity.qmd#def-k-fold-version) of a function, and why [information complexity](information-complexity.qmd#def-information-complexity) is an average number of bits.
+  A free draft is on [arXiv, whose section numbers are the ones cited here](https://arxiv.org/abs/1106.3595).
+- @braverman2011lecture: a short proof of the lower bound for disjointness, and [protocols](information-complexity.qmd#def-private-coin-protocol) that compress a conversation.
+:::

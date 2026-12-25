@@ -1,0 +1,25 @@
+:::{#exm-internal-external-and}
+#### An observer of the protocol for AND
+<!-- no-figure: one number compared with the number of an earlier example -->
+
+In @exm-and-information,
+the inputs fix the [transcript](communication-complexity.qmd#def-transcript),
+so what the observer learns is the [entropy](@pds:def-entropy) of the transcript.
+The transcript $00$ has probability $1/2$,
+and $10$ and $11$ have probability $1/4$ each:
+
+$$
+\begin{aligned}
+\mathrm{IC}^{\mathrm{ext}}_\mu(\pi)
+&= \frac{1}{2} \log_2 2 + \frac{1}{4} \log_2 4 + \frac{1}{4} \log_2 4 \\
+&= \frac{1}{2} + \frac{1}{2} + \frac{1}{2} \\
+&= \frac{3}{2}.
+\end{aligned}
+$$ {#eq-and-external-information}
+
+This equals the [internal information cost](#def-internal-information-cost) found there,
+so the two sides of @thm-internal-external-information can be the same.
+In @exm-shared-input-information the two costs are $0$ and $n$,
+so they can also be far apart.
+
+:::

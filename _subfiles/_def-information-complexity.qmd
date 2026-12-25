@@ -1,0 +1,20 @@
+:::{#def-information-complexity}
+#### Information complexity
+
+Let $f$ be a [function](@mcs:def-function) of Alice's input and Bob's input,
+and let $\mu$ be a distribution of the input pair.
+The **information complexity** of $f$ under $\mu$
+is the greatest lower bound of the [internal information cost](#def-internal-information-cost)
+over the [private-coin protocols](#def-private-coin-protocol)
+whose output is always right:
+
+$$
+\mathrm{IC}_\mu(f) = \inf \set{\mathrm{IC}_\mu(\pi) :
+\pi(x, y) = f(x, y) \text{ for all } x \text{ and } y}
+$$ {#eq-information-complexity}
+
+[adapted from @braverman2014information, section 6.2].
+The inputs in the condition include those that have probability $0$ under $\mu$.
+<!-- no-graph: the input is a function, so there is no axis to plot it on -->
+
+:::

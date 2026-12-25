@@ -1,0 +1,12 @@
+:::{#exm-sender-learns-nothing}
+#### The first bit of the protocol for AND
+<!-- no-figure: one bit and one sentence about it -->
+
+In the [protocol](#def-private-coin-protocol) of @exm-and-information,
+Alice sends $x$ first.
+Given $X = x$, that bit is fixed,
+so it says nothing to her about $Y$,
+as @lem-sender-learns-nothing states.
+All that she learns comes from Bob's reply.
+
+:::

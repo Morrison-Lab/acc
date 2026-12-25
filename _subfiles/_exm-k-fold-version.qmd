@@ -1,0 +1,14 @@
+:::{#exm-k-fold-version}
+#### Two copies of AND
+<!-- no-figure: one input pair -->
+
+Let $f$ be the AND of two single bits,
+and let $k = 2$.
+If Alice holds $(1, 0)$ and Bob holds $(1, 1)$,
+the value of the [2-fold version](#def-k-fold-version) is
+
+$$
+f^2\paren{(1, 0), (1, 1)} = (1 \land 1, 0 \land 1) = (1, 0).
+$$ {#eq-two-copies-of-and}
+
+:::

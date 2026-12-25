@@ -62,11 +62,13 @@ The pages written so far are:
   to compute a function of both their inputs,
   why testing two inputs for [equality](communication-complexity.qmd#def-equality-function) costs so many,
   and what that says about the memory of an algorithm that reads its data once
+- [Information complexity](information-complexity.qmd): <!-- check-title-references: allow -->
+  how much two parties must learn about each other's inputs to compute a function of both,
+  and why this amount adds up exactly over [many input pairs](information-complexity.qmd#def-k-fold-version)
 
 The planned topics still to come are:
 
 - space complexity
-- information complexity
 
 Information theory has its own library,
 [*Information Theory for Data Science*](https://morrison-lab.github.io/itds/).

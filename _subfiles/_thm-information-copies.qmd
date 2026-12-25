@@ -1,0 +1,108 @@
+:::{#thm-information-copies}
+#### The information complexity of the k-fold version is k times the information complexity
+
+For every positive integer $k$, function $f$, and distribution $\mu$ of its input pair,
+the [information complexity](#def-information-complexity)
+of the [$k$-fold version](#def-k-fold-version) is
+
+$$
+\mathrm{IC}_{\mu^k}(f^k) = k \, \mathrm{IC}_\mu(f)
+$$ {#eq-information-copies}
+
+[adapted from @braverman2014information, section 3.2].
+
+:::
+
+::: {.proof}
+**At most.**
+Let $\pi$ be a [private-coin protocol](#def-private-coin-protocol) whose output is always $f(x, y)$.
+Run it on each of the $k$ pairs in turn, with new coins each time.
+The $k$ runs are independent,
+so the information that each party learns is the sum over the runs.
+The [internal information cost](#def-internal-information-cost) is $k \, \mathrm{IC}_\mu(\pi)$.
+Taking the greatest lower bound over $\pi$ gives
+
+$$
+\mathrm{IC}_{\mu^k}(f^k) \le k \, \mathrm{IC}_\mu(f).
+$$ {#eq-information-copies-upper}
+
+**At least.**
+Let $\pi$ be a private-coin protocol whose output is always $f^k(x, y)$.
+We build a [protocol](#def-private-coin-protocol) $\tau$ for one copy that uses $\pi$.
+Let $(U, V)$ be its input pair, drawn from $\mu$.
+
+1. Alice draws $J$ from $\set{1, \dots, k}$, with all values equally likely.
+   She draws $X_1, \dots, X_{J-1}$ and $Y_{J+1}, \dots, Y_k$ from their distributions under $\mu$,
+   and sends $J$ and all these values to Bob,
+   each written with a fixed number of bits.
+2. Alice draws each of $X_{J+1}, \dots, X_k$ from its distribution given the $Y$ at the same position,
+   and keeps them to herself.
+   Bob draws each of $Y_1, \dots, Y_{J-1}$ from its distribution given the $X$ at the same position,
+   and keeps them to himself.
+3. They set $X_J = U$ and $Y_J = V$,
+   and run $\pi$ on $X = (X_1, \dots, X_k)$ and $Y = (Y_1, \dots, Y_k)$.
+   The output of $\tau$ is entry $J$ of the output of $\pi$.
+
+Bob's draws in step 2 depend on what Alice sends,
+but his random variable can hold one draw in advance for every value that she might send.
+So $\tau$ is a private-coin protocol.
+The output of $\tau$ is always $f(U, V)$.
+Whatever $J$ is, the pair $(X, Y)$ has distribution $\mu^k$.
+
+Let $\Pi$ be the [transcript](communication-complexity.qmd#def-transcript) of $\pi$,
+let $X_{<j}$ denote the entries of $X$ before position $j$,
+and let $Y_{>j}$ denote the entries of $Y$ after it.
+The values sent in step 1 are independent of $(U, V)$,
+so they tell Alice nothing about $V$.
+By the [chain rule](@itds:thm-mutual-information-chain-rule),
+what Alice learns in $\tau$ is
+
+$$
+\begin{aligned}
+&\cmutinfof{V}{J, X_{<J}, Y_{>J}, \Pi}{U} \\
+&\quad = \cmutinfof{V}{J, X_{<J}, Y_{>J}}{U}
+  + \cmutinfof{V}{\Pi}{U, J, X_{<J}, Y_{>J}} \\
+&\quad = \cmutinfof{V}{\Pi}{U, J, X_{<J}, Y_{>J}} \\
+&\quad = \avgto{j}{k} \cmutinfof{Y_j}{\Pi}{X_j, X_{<j}, Y_{>j}}.
+\end{aligned}
+$$ {#eq-information-copies-average}
+
+Given $X_j$, the entry $Y_j$ is independent of all entries at the other positions.
+Also, adding $X_{>j}$ cannot lower the information,
+by the chain rule and because conditional mutual information
+[is at least zero](@itds:thm-conditional-mutual-information-nonnegative).
+So each term of the sum satisfies
+
+$$
+\begin{aligned}
+&\cmutinfof{Y_j}{\Pi}{X_j, X_{<j}, Y_{>j}} \\
+&\quad \le \cmutinfof{Y_j}{X_{>j}, \Pi}{X_j, X_{<j}, Y_{>j}} \\
+&\quad = \cmutinfof{Y_j}{X_{>j}}{X_j, X_{<j}, Y_{>j}}
+  + \cmutinfof{Y_j}{\Pi}{X, Y_{>j}} \\
+&\quad = \cmutinfof{Y_j}{\Pi}{X, Y_{>j}}.
+\end{aligned}
+$$ {#eq-information-copies-term}
+
+By the chain rule, taking the positions from $k$ down to $1$,
+
+$$
+\sumto{j}{k} \cmutinfof{Y_j}{\Pi}{X, Y_{>j}} = \cmutinfof{Y}{\Pi}{X}.
+$$ {#eq-information-copies-chain}
+
+So Alice learns at most $\cmutinfof{Y}{\Pi}{X} / k$ in $\tau$.
+The same argument, with the parties exchanged and the positions taken from $1$ up to $k$,
+shows that Bob learns at most $\cmutinfof{X}{\Pi}{Y} / k$.
+Adding the two bounds gives
+
+$$
+\begin{aligned}
+\mathrm{IC}_\mu(f)
+&\le \mathrm{IC}_\mu(\tau) \\
+&\le \frac{1}{k} \mathrm{IC}_{\mu^k}(\pi).
+\end{aligned}
+$$ {#eq-information-copies-lower}
+
+Taking the greatest lower bound over $\pi$ gives
+$k \, \mathrm{IC}_\mu(f) \le \mathrm{IC}_{\mu^k}(f^k)$.
+
+:::
