@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [chapter 13]: [protocols](communication-complexity.qmd#def-communication-protocol), four ways to prove lower bounds on their [cost](communication-complexity.qmd#def-protocol-cost), and protocols with more than two parties.
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+- @kushilevitz1996communication: a whole book on the subject, with protocols that use random bits and many applications.
+:::

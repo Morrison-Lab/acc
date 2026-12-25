@@ -1,0 +1,23 @@
+:::{#def-fooling-set}
+#### Fooling set
+
+Let $n$ be a positive integer,
+let $f$ be a [function](@mcs:def-function) from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$,
+and let $b \in \set{0, 1}$.
+A **fooling set** for $f$ with value $b$
+is a set $S$ of input pairs on which $f$ takes only the value $b$,
+such that swapping the second inputs of any two different pairs in $S$
+gives at least one pair on which $f$ does not take the value $b$:
+
+$$
+\begin{aligned}
+&f(x, y) = b \\
+&\quad \text{for every } (x, y) \in S, \\
+&f(x, y') \ne b \text{ or } f(x', y) \ne b \\
+&\quad \text{for all different } (x, y), (x', y') \in S
+\end{aligned}
+$$ {#eq-fooling-set-definition}
+
+[@arora2009computational, section 13.2.1].
+
+:::

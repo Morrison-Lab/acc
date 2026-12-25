@@ -1,0 +1,75 @@
+:::{#thm-protocol-rectangles}
+#### The input pairs with the same transcript are a monochromatic rectangle
+
+Let $n$ be a positive integer,
+let $f$ be a function from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$,
+and let $\pi$ be a [protocol](#def-communication-protocol) of [cost](#def-protocol-cost) $c$
+that [computes](#def-protocol-computes) $f$.
+Group the input pairs by their [transcript](#def-transcript).
+Then every group is a [monochromatic rectangle](#def-monochromatic-rectangle) for $f$.
+The number of groups is bounded:
+
+$$
+\text{number of groups} \le 2^c
+$$ {#eq-protocol-rectangles}
+
+[adapted from @arora2009computational, section 13.2].
+
+:::
+
+::: {.proof}
+For each string $t$ of bits,
+let $R_t$ be the set of pairs $(x, y)$
+on which the bits sent begin with $t$.
+We show by induction on the length of $t$ that $R_t$ is a [rectangle](#def-rectangle).
+
+For the empty string,
+$R_t$ is $\set{0, 1}^n \times \set{0, 1}^n$,
+which is a rectangle.
+
+<!-- hybrid-ok: the induction hypothesis, a step of a proof -->
+Now suppose that $R_t$ is a rectangle $A \times B$,
+and let $b$ be a bit.
+Let $tb$ denote the string $t$ followed by $b$.
+
+- If $R_t$ is empty,
+  or the [protocol](#def-communication-protocol) stops after $t$,
+  then $R_{tb}$ is empty,
+  and the empty set is the rectangle $\varnothing \times \varnothing$.
+- Otherwise, if Alice sends the next bit,
+  that bit is $g(x)$ for some function $g$ of her input,
+  so $R_{tb}$ is the rectangle
+
+  $$
+  R_{tb} = \set{x \in A : g(x) = b} \times B.
+  $$ {#eq-alice-splits-rectangle}
+
+- Otherwise, Bob sends the next bit.
+  That bit is $h(y)$ for some function $h$ of his input,
+  so $R_{tb}$ is the rectangle
+
+  $$
+  R_{tb} = A \times \set{y \in B : h(y) = b}.
+  $$ {#eq-bob-splits-rectangle}
+
+If $t$ is the [transcript](#def-transcript) on some pair,
+the protocol stops after $t$ on every pair in $R_t$,
+since the rules depend only on the bits sent.
+So the group with transcript $t$ is $R_t$,
+which is a rectangle.
+The rules also fix the output from the transcript,
+so the output is the same on the whole group.
+That output is $f(x, y)$,
+so the group is [monochromatic](#def-monochromatic-rectangle).
+
+It remains to count the transcripts.
+The protocol stops after each transcript,
+so no transcript is the beginning of a longer one.
+Add $0$s to the end of each transcript until its length is $c$.
+Two different transcripts stay different:
+if they became equal,
+the shorter one would be the beginning of the other.
+There are $2^c$ strings of $c$ bits,
+so there are at most $2^c$ transcripts.
+
+:::

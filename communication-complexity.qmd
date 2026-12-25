@@ -1,0 +1,166 @@
+---
+title: "Communication complexity"
+format:
+  html: default
+  revealjs:
+    output-file: communication-complexity-slides.html
+  pdf:
+    output-file: communication-complexity-handout.pdf
+  docx:
+    output-file: communication-complexity.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Two parties each hold half of an input,
+and they must compute a function of the whole input.
+[Communication complexity](#def-communication-complexity) counts the bits they must send each other,
+and ignores the time that each one spends computing.
+This count can often be bounded from below by a short proof,
+and such a bound also limits other kinds of computation:
+the section [Memory for data streams](#sec-streaming-memory) uses one to show
+that an algorithm that reads a data stream once
+needs a lot of memory to count the [distinct items](streaming.qmd#def-distinct-count) exactly.
+
+# Protocols {#sec-protocols}
+
+<!-- No slidebreak here: the heading shares its slide with the def-communication-protocol div. -->
+
+{{< include acc/_subfiles/_def-communication-protocol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-transcript.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-protocol-computes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-protocol-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-communication-complexity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-parity-protocol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-communication-upper-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-three-bit-functions.qmd >}}
+
+# Lower bounds from rectangles {#sec-rectangles}
+
+<!-- No slidebreak here: the heading shares its slide with the def-equality-function div. -->
+
+{{< include acc/_subfiles/_def-equality-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-rectangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-monochromatic-rectangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-equality-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-protocol-rectangles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-parity-rectangles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-fooling-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-equality-fooling-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-fooling-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-equality-three-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-equality-communication.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-equality-files.qmd >}}
+
+# Protocols with shared random bits {#sec-randomized-protocols}
+
+<!-- No slidebreak here: the heading shares its slide with the def-public-coin-protocol div. -->
+
+{{< include acc/_subfiles/_def-public-coin-protocol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-public-coin-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-public-coin-two-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-equality-public-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-equality-million-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-disjointness-randomized.qmd >}}
+
+# Memory for data streams {#sec-streaming-memory}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-distinct-count-memory div. -->
+
+{{< include acc/_subfiles/_thm-distinct-count-memory.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-distinct-visitors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-two-distinct-count-bounds.qmd >}}
+
+# Exercises {#sec-communication-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-disjointness-communication div. -->
+
+{{< include acc/_subfiles/_exr-disjointness-communication.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-disjointness-communication.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-communication-complexity.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

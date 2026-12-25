@@ -1,0 +1,74 @@
+:::{#exm-equality-matrix}
+#### Rectangles in the table of equality
+
+@fig-equality-matrix shows the values of the [equality function](#def-equality-function) $\mathrm{EQ}_3$.
+The eight $1$s are on the diagonal.
+Take the two at $(000, 000)$ and $(011, 011)$.
+A [rectangle](#def-rectangle) that holds both
+also holds the pairs $(000, 011)$ and $(011, 000)$,
+where the value is $0$.
+The same holds for any other two of the $1$s.
+So no [monochromatic rectangle](#def-monochromatic-rectangle) holds two of the $1$s
+[adapted from @arora2009computational, section 13.2].
+
+```{r}
+#| label: fig-equality-matrix
+#| fig-cap: >-
+#|   The values of the equality function on all pairs of 3-bit inputs.
+#|   The four outlined cells are the rectangle
+#|   whose rows and columns are both 000 and 011.
+#|   Two of the four have value 1 and two have value 0,
+#|   so this rectangle is not monochromatic.
+#| fig-alt: >-
+#|   An 8 by 8 grid with rows and columns labeled 000 to 111 in order.
+#|   The cells on the diagonal hold 1 and all other cells hold 0.
+#|   Four cells are outlined: the diagonal cells at 000 and at 011,
+#|   which hold 1, and the cells where their rows and columns cross,
+#|   which hold 0.
+#| fig-height: 4.5
+#| fig-width: 5.5
+
+# the values are printed in the cells, so the figure needs no legend
+inputs <- c("000", "001", "010", "011", "100", "101", "110", "111")
+cells <- tidyr::expand_grid(
+  row = seq_along(inputs),
+  column = seq_along(inputs)
+) |>
+  dplyr::mutate(value = as.integer(row == column))
+corners <- match(c("000", "011"), inputs)
+outlined <- cells |>
+  dplyr::filter(row %in% corners, column %in% corners)
+
+ggplot2::ggplot(cells, ggplot2::aes(x = column, y = row)) +
+  ggplot2::geom_tile(
+    ggplot2::aes(fill = factor(value)),
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = value)) +
+  ggplot2::geom_tile(
+    data = outlined, width = 1, height = 1, fill = NA,
+    color = "black", linewidth = 1.2
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("0" = "white", "1" = "#9ecae1")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq_along(inputs), # check-unexplained-choices: allow
+    labels = inputs, position = "top"
+  ) +
+  ggplot2::scale_y_reverse(
+    breaks = seq_along(inputs), # check-unexplained-choices: allow
+    labels = inputs
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "Bob's input y", y = "Alice's input x") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    panel.grid = ggplot2::element_blank(),
+    axis.title.x.top = ggplot2::element_text(
+      margin = ggplot2::margin(b = 8)
+    )
+  )
+```
+
+:::

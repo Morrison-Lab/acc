@@ -1,0 +1,49 @@
+::: {#sol-disjointness-communication}
+
+For $x \in \set{0, 1}^n$,
+let $\bar{x}$ be the string that differs from $x$ in every position.
+Let $S$ be the set of the pairs $(x, \bar{x})$ with $x \in \set{0, 1}^n$,
+which has $2^n$ pairs.
+
+No position holds $1$ in both $x$ and $\bar{x}$,
+so $\mathrm{DISJ}_n$ is $1$ on every pair of $S$.
+Now take two different pairs $(x, \bar{x})$ and $(z, \bar{z})$ of $S$.
+Then $x \ne z$,
+so $x_i \ne z_i$ for some position $i$.
+
+- If $x_i = 1$ and $z_i = 0$,
+  then $x$ and $\bar{z}$ both hold $1$ in position $i$,
+  so $\mathrm{DISJ}_n$ is $0$ on $(x, \bar{z})$.
+- If $x_i = 0$ and $z_i = 1$,
+  then $z$ and $\bar{x}$ both hold $1$ in position $i$,
+  so $\mathrm{DISJ}_n$ is $0$ on $(z, \bar{x})$.
+
+So $S$ is a [fooling set](#def-fooling-set) with value $1$.
+
+When $x$ and $y$ both hold $1$ in every position,
+$\mathrm{DISJ}_n(x, y)$ is $0$,
+so the function takes both values.
+By @thm-fooling-set,
+
+$$
+\begin{aligned}
+D(\mathrm{DISJ}_n)
+&\ge \log_2 \paren{\card{S} + 1} \\
+&> \log_2 \card{S} \\
+&= \log_2 2^n \\
+&= n.
+\end{aligned}
+$$ {#eq-disjointness-lower-bound}
+
+The [communication complexity](#def-communication-complexity) is an integer greater than $n$,
+so it is at least $n + 1$.
+By @thm-communication-upper-bound, it is at most $n + 1$.
+So it is exactly $n + 1$:
+
+$$
+D(\mathrm{DISJ}_n) = n + 1.
+$$ {#eq-disjointness-communication}
+
+The fooling set is from @arora2009computational [section 13.2.1].
+
+:::

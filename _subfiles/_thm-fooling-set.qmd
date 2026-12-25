@@ -1,0 +1,46 @@
+:::{#thm-fooling-set}
+#### The communication complexity is at least the logarithm of one plus the size of a fooling set
+
+Let $f$ be a function from $\set{0, 1}^n \times \set{0, 1}^n$ to $\set{0, 1}$,
+where $n$ is a positive integer.
+If $f$ takes both values $0$ and $1$,
+and has a [fooling set](#def-fooling-set) $S$,
+then its [communication complexity](#def-communication-complexity) satisfies
+
+$$
+D(f) \ge \log_2 \paren{\card{S} + 1}
+$$ {#eq-fooling-set}
+
+[adapted from @arora2009computational, section 13.2.1].
+
+:::
+
+::: {.proof}
+Let $\pi$ be a [protocol](#def-communication-protocol) of [cost](#def-protocol-cost) $D(f)$
+that [computes](#def-protocol-computes) $f$,
+and group the input pairs by their [transcript](#def-transcript).
+By @thm-protocol-rectangles,
+each group is a [monochromatic rectangle](#def-monochromatic-rectangle),
+and there are at most $2^{D(f)}$ groups.
+Let $b$ be the value of the [fooling set](#def-fooling-set) $S$.
+
+<!-- hybrid-ok: steps of a proof by contradiction, not a result to restate -->
+Suppose two different pairs $(x, y)$ and $(x', y')$ of $S$ were in one group $A \times B$.
+Then $x$ and $x'$ are in $A$, and $y$ and $y'$ are in $B$,
+so $(x, y')$ and $(x', y)$ would be in the group too.
+Since $f$ takes only the value $b$ on the group,
+it would take the value $b$ on both of these pairs.
+This contradicts @eq-fooling-set-definition.
+So the pairs of $S$ are in $\card{S}$ different groups.
+
+The function also takes the value $1 - b$ on some pair.
+The group of that pair holds no pair of $S$.
+So there are at least $\card{S} + 1$ groups:
+
+$$
+\card{S} + 1 \le 2^{D(f)}.
+$$ {#eq-fooling-set-groups}
+
+Taking $\log_2$ of both sides gives @eq-fooling-set.
+
+:::

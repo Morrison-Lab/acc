@@ -1,0 +1,15 @@
+:::{#exm-equality-million-bits}
+#### Comparing two files with random checks
+<!-- no-figure: two counts of bits, compared in one sentence -->
+
+Take the two files of @exm-equality-files again.
+By @thm-equality-public-coin with $k = 30$,
+a [public-coin protocol](#def-public-coin-protocol) compares them by sending $31$ bits
+instead of $8{,}000{,}001$.
+It errs with probability at most $2^{-30}$,
+which is less than one in a billion.
+The $31$ bits are enough for files of any length,
+but they do not count the shared random string.
+In the proof of the theorem, that string has $kn = 240{,}000{,}000$ bits.
+
+:::

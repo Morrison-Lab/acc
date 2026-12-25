@@ -56,6 +56,12 @@ resources:
           [RP](randomized-computation.qmd#def-class-rp),
           error reduction,
           and [polynomial-size circuits for BPP](randomized-computation.qmd#thm-bpp-in-p-poly).
+      communication-complexity:
+        locator: chapter 13
+        covers: >-
+          [protocols](communication-complexity.qmd#def-communication-protocol),
+          four ways to prove lower bounds on their [cost](communication-complexity.qmd#def-protocol-cost),
+          and protocols with more than two parties.
 
   - key: cormen2009introduction
     pages:
@@ -88,6 +94,13 @@ resources:
       kolmogorov-complexity:
         locator: chapters 2 and 6
         covers: plain and prefix Kolmogorov complexity.
+
+  - key: kushilevitz1996communication
+    pages:
+      communication-complexity:
+        covers: >-
+          a whole book on the subject,
+          with protocols that use random bits and many applications.
 
   - key: turing1937computable
     pages:

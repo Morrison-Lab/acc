@@ -1,0 +1,14 @@
+:::{#def-rectangle}
+#### Rectangle
+
+Let $n$ be a positive integer.
+A **rectangle** is a set of input pairs that is a [Cartesian product](@mcs:def-cartesian-product)
+
+$$
+A \times B,
+\quad \text{where } A, B \subseteq \set{0, 1}^n
+$$ {#eq-rectangle}
+
+[@arora2009computational, section 13.2].
+
+:::
