@@ -47,7 +47,10 @@ probabilities <- tibble::tibble(
   probability = c(rep(1 / 8, 8), ifelse(is_even, 1 / 4, 0))
 )
 
-ggplot2::ggplot(probabilities, ggplot2::aes(x = string, y = probability)) +
+ggplot2::ggplot(
+  probabilities,
+  ggplot2::aes(x = string, y = probability)
+) +
   ggplot2::geom_col() +
   ggplot2::facet_wrap(ggplot2::vars(source)) +
   ggplot2::labs(x = "three-bit string", y = "probability") +

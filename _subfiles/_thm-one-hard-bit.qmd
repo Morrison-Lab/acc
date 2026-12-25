@@ -71,14 +71,14 @@ make the opposite guess each time.
 It is right with probability $1/2 + (p_0 - p_1) / 2$,
 which is at least $1/2 + 1/H$ as well.
 
-**The circuit.**
+**Fixing the coin.**
 The probability that the guess is right is the average of the probabilities given each of the two values of $B$.
 So for one fixed value $\beta$ of $B$ the guess is right with probability at least $1/2 + 1/H$.
 With $B = \beta$ fixed,
 the guess is $C(U \, \beta)$ or its negation.
 Replacing the last input vertex of $C$ by a constant vertex that holds $\beta$ keeps its size,
 and a NOT gate adds $1$.
-So a circuit of size at most $(H - 1) + 1 = H$
+So a [circuit](circuits.qmd#def-boolean-circuit) of size at most $(H - 1) + 1 = H$
 equals $f(U)$ with probability at least $1/2 + 1/H$.
 This contradicts @eq-average-case-hardness,
 so $G(U_\ell)$ is $(H - 1, 1/H)$-pseudorandom.
