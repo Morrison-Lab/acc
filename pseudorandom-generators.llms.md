@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 12:44:29 (PST)
+Last modified: 2026-12-26 10:00:59 (PST)
 
 An algorithm in [BPP](randomized-computation.llms.md#def-class-bpp) tosses coins. A [pseudorandom generator](#def-pseudorandom-generator) stretches a few coin tosses, the seed, into a long string that [no small circuit can tell from coins](#def-pseudorandom-distribution). An algorithm that runs on such strings can [try every seed](#thm-generator-derandomizes) and needs no coins at all. A [generator](#def-pseudorandom-generator) that stretches its seed exponentially would show that [BPP equals P](#cor-strong-generator-bpp-is-p). As of 2009, [no such generator was known without an unproved assumption](#rem-derandomization-is-conditional), but [a problem that exponential time solves and only exponentially large circuits solve](#thm-hardness-derandomizes) would give one.
 

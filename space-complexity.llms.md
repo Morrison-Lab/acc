@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 12:44:29 (PST)
+Last modified: 2026-12-26 10:00:59 (PST)
 
 [Running time](p-and-np.llms.md#def-running-time) counts the steps of a computation, and [space](#def-space-used) counts the memory cells it uses. The two costs differ because a cell can be used again, and a step cannot. So a machine with little memory can still run for a long time, and [polynomial space](#def-class-pspace) is enough to [decide](models-of-computation.llms.md#def-tm-computes) every problem in [NP](p-and-np.llms.md#def-class-np). In the other direction, a machine that [halts](models-of-computation.llms.md#def-turing-machine) cannot run for longer than the number of different [configurations](#def-configuration) that its memory allows, so every problem that logarithmic space can decide is in [P](p-and-np.llms.md#def-class-p).
 
