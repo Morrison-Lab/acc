@@ -1,0 +1,35 @@
+::: {#thm-greedy-no-constant-ratio}
+#### Greedy degree search has no constant approximation ratio
+
+For every number $\rho$ that is at least 1, there is a graph $G$
+on which the [greedy degree search](#def-greedy-degree-search) returns a set $C$
+more than $\rho$ times as large as the [vertex cover number](#def-vertex-cover-number):
+
+$$
+\card{C} > \rho \cdot \tau(G).
+$$ {#eq-greedy-no-constant-ratio}
+
+No constant $\rho$ makes the search a [$\rho$-approximation algorithm](#def-approximation-algorithm).
+
+:::
+
+::: {.proof}
+
+Take an integer $r \ge 2 \rho + 2$.
+Let $G$ be the graph of @exr-greedy-no-constant-ratio with $q = 2^r$. <!-- check-solution-citations: allow (the exercise defines the graph) -->
+Every edge of $G$ has an end in $L$,
+so $L$ is a [vertex cover](reductions.qmd#def-vertex-cover) with $q$ vertices.
+By the solution to @exr-greedy-no-constant-ratio,
+
+$$
+\begin{aligned}
+\card{C}
+&> q \paren{\frac{r}{2} - 1} && \text{(size of the greedy cover)} \\
+&\ge q \rho && \text{($r \ge 2 \rho + 2$)} \\
+&\ge \rho \cdot \tau(G) && \text{($L$ is a cover of $q$ vertices).}
+\end{aligned}
+$$ {#eq-greedy-ratio-proof}
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

@@ -1,0 +1,55 @@
+::: {#sol-greedy-no-constant-ratio}
+
+*The order of the search.*
+Suppose that the [greedy degree search](#def-greedy-degree-search) has added all of $R_q, \dots, R_{i + 1}$ and nothing else.
+The uncovered edges then go from $L$ to $R_2, \dots, R_i$.
+
+- **In $R_i$:** each vertex is an end of $i$ uncovered edges.
+- **In $R_j$ with $j < i$:** each vertex is an end of $j$ of them, which is fewer.
+- **In $L$:** each vertex is joined to at most one vertex in each of $R_2, \dots, R_i$,
+  so it is an end of at most $i - 1$ of them, which is fewer.
+
+So the search adds a vertex of $R_i$.
+That covers no edge of the other vertices of $R_i$,
+and it never raises a count elsewhere,
+so the search goes on until all of $R_i$ is added.
+Starting from $i = q$ and going down to $i = 2$,
+it adds every vertex outside $L$, and then every edge is covered.
+
+*The number of vertices.*
+Let $C$ be the set that the search returns.
+Then
+
+$$
+\begin{aligned}
+\card{C}
+&= \sum_{i = 2}^q \floor{\frac{q}{i}} && \text{(sizes of $R_2, \dots, R_q$)} \\
+&> \sum_{i = 2}^q \paren{\frac{q}{i} - 1} && \text{($\floor{t} > t - 1$ for every $t$)} \\
+&= q \sum_{i = 2}^q \frac{1}{i} - q + 1 && \text{($q - 1$ terms)} \\
+&> q \paren{\sum_{i = 2}^q \frac{1}{i} - 1} && \text{(drop the 1).}
+\end{aligned}
+$$ {#eq-greedy-layers}
+
+For the last sum, split $2, \dots, 2^r$ into $r$ blocks,
+where block $j$ holds the integers from $2^{j - 1} + 1$ to $2^j$.
+Block $j$ has $2^{j - 1}$ terms, each at least $1 / 2^j$, so
+
+$$
+\begin{aligned}
+\sum_{i = 2}^q \frac{1}{i}
+&\ge \sumto{j}{r} 2^{j - 1} \cdot \frac{1}{2^j} && \text{(number of terms times the smallest term)} \\
+&= \frac{r}{2} && \text{($r$ terms of $\frac{1}{2}$).}
+\end{aligned}
+$$ {#eq-harmonic-blocks}
+
+Together, @eq-greedy-layers and @eq-harmonic-blocks give
+
+$$
+\card{C} > q \paren{\frac{r}{2} - 1}.
+$$ {#eq-greedy-layers-size}
+
+<!-- no-figure: the next example draws one of these graphs -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

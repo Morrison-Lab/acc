@@ -1,0 +1,19 @@
+::: {#thm-relaxation-lower-bound}
+#### The linear relaxation gives a lower bound
+
+The smallest total in the [linear relaxation](#def-vertex-cover-relaxation)
+is a lower bound for the [vertex cover number](#def-vertex-cover-number):
+
+$$
+\tau^*(G) \le \tau(G).
+$$ {#eq-relaxation-lower-bound}
+
+:::
+
+::: {.proof}
+
+By the solution to @exr-relaxation-lower-bound.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

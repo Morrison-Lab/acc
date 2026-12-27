@@ -1,0 +1,16 @@
+::: {#rem-lasso-relaxation}
+#### The lasso relaxes best-subset selection
+
+The same step appears in regression.
+[Best-subset selection](reductions.qmd#rem-best-subset-hard) counts the nonzero coefficients in a vector $\vb$,
+and this count is not a [convex function](@mds:def-convex-function) of $\vb$.
+The lasso replaces the count by the sum of the absolute values of the coefficients,
+which is a convex function of $\vb$.
+Like the [linear relaxation of vertex cover](#def-vertex-cover-relaxation),
+it trades a hard problem for one that fast algorithms solve.
+The lasso's answer is not always the best subset,
+just as the rounded cover in @exm-rounding-cover is not a smallest cover.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

@@ -1,0 +1,21 @@
+::: {#thm-rounding-cover}
+#### Rounding the linear relaxation gives a cover at most twice the smallest
+
+Let $x_1, \dots, x_m$ be a solution of the [linear relaxation](#def-vertex-cover-relaxation) for a graph $G$.
+Rounding it to the set $C$ of the vertices whose value $x_v$ is at least $\frac{1}{2}$
+gives a [vertex cover](reductions.qmd#def-vertex-cover)
+at most twice the [vertex cover number](#def-vertex-cover-number):
+
+$$
+\card{C} \le 2 \tau(G).
+$$ {#eq-rounding-cover}
+
+:::
+
+::: {.proof}
+
+By the solution to @exr-rounding-cover.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

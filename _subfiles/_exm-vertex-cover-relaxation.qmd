@@ -1,0 +1,32 @@
+::: {#exm-vertex-cover-relaxation}
+#### The linear relaxation on a triangle
+
+Let $G$ be a triangle: three vertices, each joined to the other two.
+One vertex leaves the opposite edge uncovered,
+and two vertices cover every edge,
+so the [vertex cover number](#def-vertex-cover-number) is $\tau(G) = 2$.
+
+In the [linear relaxation](#def-vertex-cover-relaxation),
+$x_1 = x_2 = x_3 = \frac{1}{2}$ meets both conditions,
+because the two ends of each edge add up to 1.
+No choice has a smaller total,
+as adding the conditions for the three edges shows:
+
+$$
+\begin{aligned}
+& 2 \paren{x_1 + x_2 + x_3} \\
+&= \paren{x_1 + x_2} + \paren{x_2 + x_3} + \paren{x_1 + x_3} && \text{(each vertex is on two edges)} \\
+&\ge 1 + 1 + 1 && \text{(one condition for each edge)} \\
+&= 3.
+\end{aligned}
+$$ {#eq-triangle-relaxation}
+
+So $\tau^*(G) = \frac{3}{2}$, which is less than $\tau(G) = 2$.
+Taking half of every vertex is not a real cover,
+but it is allowed in the relaxation.
+
+<!-- no-figure: the graph is a triangle with the same value at each corner -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

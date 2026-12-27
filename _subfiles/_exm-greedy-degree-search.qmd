@@ -1,0 +1,54 @@
+::: {#exm-greedy-degree-search}
+#### Greedy degree search in the karate club
+
+@fig-karate-greedy follows the [greedy degree search](#def-greedy-degree-search)
+in the [karate club's network](#exm-vertex-cover-number).
+
+```{r}
+#| label: fig-karate-greedy
+#| fig-cap: >-
+#|   Pairs left uncovered in the karate club's network
+#|   after each step of the greedy degree search.
+#|   The label at each step is the member added.
+#| fig-alt: >-
+#|   A falling curve that starts at 78 pairs before the first step.
+#|   The first two steps add members 34 and 1 and cover more than 30 pairs.
+#|   Later steps cover fewer and fewer pairs,
+#|   and none are left after step 14.
+#| fig-height: 3.2
+
+uncovered <- incidence
+added <- integer(0)
+left <- n_pairs
+while (nrow(uncovered) > 0) {
+  best <- which.max(colSums(uncovered))
+  uncovered <- uncovered[uncovered[, best] == 0, , drop = FALSE]
+  added <- c(added, best)
+  left <- c(left, nrow(uncovered))
+}
+steps <- tibble::tibble(
+  step = seq_along(left) - 1,
+  left = left,
+  member = c("", added)
+)
+
+ggplot2::ggplot(steps, ggplot2::aes(x = step, y = left)) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::geom_text(ggplot2::aes(label = member), nudge_x = 0.3, nudge_y = 4) +
+  ggplot2::labs(x = "step", y = "uncovered pairs") +
+  ggplot2::theme_minimal()
+```
+
+The search stops after `r length(added)` steps, so it returns a set $C$ with
+
+$$
+\card{C} = `r length(added)` = \tau(G).
+$$ {#eq-karate-greedy}
+
+By the bound in @exm-relaxation-lower-bound, no cover is smaller.
+On this graph the greedy degree search does better than both [2-approximation algorithms](#def-approximation-algorithm).
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

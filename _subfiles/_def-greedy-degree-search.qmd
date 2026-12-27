@@ -1,0 +1,16 @@
+::: {#def-greedy-degree-search}
+#### Greedy degree search
+
+The **greedy degree search** for a [vertex cover](reductions.qmd#def-vertex-cover) of a graph $G$ builds a set $C$ in steps:
+
+1. Start with $C$ empty.
+2. If every edge of $G$ has an end in $C$, return $C$.
+3. Otherwise, add to $C$ a vertex that is an end of the most edges with no end in $C$, and go back to step 2.
+
+Any vertex may be chosen among those tied for the most edges.
+
+<!-- def-prose-ok: the term names a procedure, given as numbered steps -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
