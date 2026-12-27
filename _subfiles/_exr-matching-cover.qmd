@@ -1,0 +1,13 @@
+::: {#exr-matching-cover}
+#### Covering a graph with the ends of a matching
+
+Let $M$ be a [maximal matching](#def-maximal-matching) in a graph $G$,
+and let $C$ be the set of all ends of the edges of $M$.
+
+Show that $C$ is a [vertex cover](reductions.qmd#def-vertex-cover) of $G$
+with at most $2 \tau(G)$ vertices,
+where $\tau(G)$ is the [vertex cover number](#def-vertex-cover-number).
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

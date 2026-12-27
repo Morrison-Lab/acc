@@ -1,0 +1,112 @@
+::: {#exm-vertex-cover-number}
+#### The vertex cover number of a karate club's network
+
+Zachary recorded which members of a university karate club met outside the club [@zachary1977information].
+The network has 34 members and 78 pairs who met [@wikipedia_zacharys_karate_club].
+The members are the vertices of a graph $G$,
+and an edge joins each pair who met.
+In a [vertex cover](reductions.qmd#def-vertex-cover) of this graph,
+at least one member of each pair is chosen.
+An organizer who briefs the chosen members
+has then briefed someone from every pair.
+
+The first pairs in the data are:
+
+```{r}
+#| label: karate-club-pairs
+
+club <- igraph::make_graph("Zachary")
+ends <- igraph::as_edgelist(club)
+n_members <- igraph::vcount(club)
+n_pairs <- igraph::ecount(club)
+
+positions <- igraph::layout_with_kk(club)
+members <- tibble::tibble(
+  member = seq_len(n_members),
+  x = positions[, 2],
+  y = positions[, 1]
+)
+pairs <- tibble::tibble(
+  first = ends[, 1],
+  second = ends[, 2],
+  x = members$x[first],
+  y = members$y[first],
+  xend = members$x[second],
+  yend = members$y[second]
+)
+
+head(pairs[c("first", "second")], 3)
+```
+
+An integer programming solver looks for the fewest members
+with at least one from each pair:
+
+```{r}
+#| label: karate-club-solver
+
+# One row per pair, one column per member: 1 if the member is in the pair.
+incidence <- matrix(0, nrow = n_pairs, ncol = n_members)
+incidence[cbind(seq_len(n_pairs), ends[, 1])] <- 1
+incidence[cbind(seq_len(n_pairs), ends[, 2])] <- 1
+
+smallest <- lpSolve::lp(
+  "min", rep(1, n_members), incidence, ">=", rep(1, n_pairs),
+  all.bin = TRUE
+)
+cover_number <- sum(smallest$solution)
+smallest
+```
+
+```{r}
+#| label: fig-karate-smallest-cover
+#| fig-cap: >-
+#|   A smallest vertex cover of the karate club's network.
+#|   Each circle is a member,
+#|   and each line joins two members who met outside the club.
+#|   The filled members form the cover.
+#| fig-alt: >-
+#|   A network of 34 numbered circles.
+#|   Members 1 and 34 have the most lines.
+#|   The 14 filled circles include both of them,
+#|   and every line has a filled circle at one end or at both.
+#| fig-height: 4
+
+line_ends <- ggplot2::aes(xend = xend, yend = yend, linewidth = thick)
+labels <- ggplot2::geom_text(ggplot2::aes(label = member), size = 3)
+network <- ggplot2::ggplot(members, ggplot2::aes(x = x, y = y)) +
+  ggplot2::scale_linewidth_manual(
+    values = c(`TRUE` = 2.5, `FALSE` = 0.4),
+    guide = "none"
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_void() +
+  ggplot2::theme(legend.position = "bottom")
+
+draw_cover <- function(value, thick = FALSE) {
+  lines <- dplyr::mutate(pairs, thick = thick)
+  value <- factor(value)
+  network +
+    ggplot2::geom_segment(line_ends, data = lines, color = "gray60") +
+    ggplot2::geom_point(ggplot2::aes(fill = value), shape = 21, size = 6) +
+    labels
+}
+
+draw_cover(smallest$solution) +
+  ggplot2::scale_fill_manual(
+    values = c(`1` = "skyblue", `0` = "white"),
+    labels = c(`1` = "in the cover", `0` = "not in the cover"),
+    name = NULL
+  )
+```
+
+@fig-karate-smallest-cover shows the cover that the solver found.
+It has `r cover_number` members, and the solver reports that no cover is smaller,
+so by @eq-vertex-cover-number
+
+$$
+\tau(G) = `r cover_number`.
+$$ {#eq-karate-cover-number}
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

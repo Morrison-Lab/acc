@@ -85,6 +85,17 @@ resources:
         covers: >-
           universal hashing,
           the source of [the random line hash function](streaming.qmd#def-random-line-hash).
+      approximation-algorithms:
+        locator: chapter 35
+        covers: >-
+          [approximation algorithms](approximation-algorithms.qmd#def-approximation-algorithm)
+          for [vertex cover](reductions.qmd#def-vertex-cover) and other hard problems.
+
+  - key: williamson2011design
+    pages:
+      approximation-algorithms:
+        covers: >-
+          a whole book on [approximation algorithms](approximation-algorithms.qmd#def-approximation-algorithm).
 
   - key: cover2006elements
     pages:

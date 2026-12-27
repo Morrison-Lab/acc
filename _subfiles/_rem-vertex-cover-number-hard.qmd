@@ -1,0 +1,21 @@
+::: {#rem-vertex-cover-number-hard}
+#### Finding a smallest cover is NP-hard
+
+An algorithm that computes the [vertex cover number](#def-vertex-cover-number) $\tau(G)$
+also [decides](models-of-computation.qmd#def-tm-computes) [VERTEX-COVER](reductions.qmd#def-vertex-cover): <!-- check-forward-crossrefs: allow: the link is to the definition of deciding a problem, which check-term-links asks for here; the sidebar puts that page after this one -->
+the answer for $(G, k)$ is yes exactly when $\tau(G) \le k$.
+[INDSET](p-and-np.qmd#def-indset) [reduces](reductions.qmd#def-reduction) to VERTEX-COVER
+by the [solution on independent sets and covers](reductions.qmd#sol-indset-to-vertex-cover),
+and INDSET is [NP-complete](reductions.qmd#thm-indset-np-complete),
+so VERTEX-COVER is [NP-hard](reductions.qmd#def-np-complete).
+If the algorithm ran in [polynomial time](p-and-np.qmd#def-runs-in-time),
+then [P would equal NP](reductions.qmd#thm-np-complete-in-p).
+
+The solver behind @exm-vertex-cover-number is fast on 34 vertices,
+but no known solver has a polynomial bound on its [running time](p-and-np.qmd#def-running-time) for every graph.
+
+<!-- one-point-remark-ok: both paragraphs say that an exact answer has no known fast algorithm -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

@@ -1,0 +1,25 @@
+::: {#exm-matching-cover}
+#### Briefing both members of every kept pair
+
+Going through the edges once and keeping each one that shares no end with a kept edge
+takes [polynomial time](p-and-np.qmd#def-runs-in-time).
+So by @thm-matching-cover,
+returning the ends of the kept edges is a [2-approximation algorithm](#def-approximation-algorithm) for [vertex cover](reductions.qmd#def-vertex-cover).
+
+In the karate club, the set $C$ is the `r sum(matched)` filled members of @fig-karate-matching.
+The [vertex cover number](#def-vertex-cover-number) is `r cover_number`, so the ratio is
+
+$$
+\frac{\card{C}}{\tau(G)} = \frac{`r sum(matched)`}{`r cover_number`} \approx `r round(sum(matched) / cover_number, 2)`.
+$$ {#eq-karate-matching-ratio}
+
+The factor 2 cannot be improved for this algorithm.
+On the [path](@dsc:def-graph-path) in @fig-path-matchings,
+the vertices $b$ and $c$ cover every edge, and no single vertex does,
+so $\tau(G) = 2$.
+When the algorithm keeps $ab$ and $cd$,
+it returns all four vertices, exactly twice as many.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

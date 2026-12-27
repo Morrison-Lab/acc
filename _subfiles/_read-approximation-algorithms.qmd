@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cormen2009introduction [chapter 35]: [approximation algorithms](approximation-algorithms.qmd#def-approximation-algorithm) for [vertex cover](reductions.qmd#def-vertex-cover) and other hard problems.
+- @williamson2011design: a whole book on [approximation algorithms](approximation-algorithms.qmd#def-approximation-algorithm).
+:::

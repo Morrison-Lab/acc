@@ -30,6 +30,8 @@ jobs:
         any::dplyr
         any::tidyr
         any::ggplot2
+        any::igraph
+        any::lpSolve
       # This repo has a DESCRIPTION for lintr and tooling, but pages do not
       # call its functions, and the old workflow never installed it.
       install-package: false
