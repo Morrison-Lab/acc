@@ -1217,10 +1217,6 @@
   ],
   [
    "acc/approximation-algorithms#thm-matching-lower-bound",
-   "acc/approximation-algorithms#def-maximal-matching"
-  ],
-  [
-   "acc/approximation-algorithms#thm-matching-lower-bound",
    "acc/approximation-algorithms#def-vertex-cover-number"
   ],
   [

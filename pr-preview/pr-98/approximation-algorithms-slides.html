@@ -350,7 +350,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 07:01:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 07:15:46 (PST)</p>
 </section><section class="slide level2"><p>Many of the best answers that data analysis asks for, such as the <a href="./reductions.html#rem-best-subset-hard">sparsest regression that fits</a>, belong to <a href="./reductions.html#def-np-complete">NP-hard</a> problems. No <a href="./p-and-np.html#def-runs-in-time">polynomial-time</a> algorithm is known for any of them. An algorithm can still be useful for such a problem if it is fast and its answer is close to the best. How close can be proved, even though the best answer is unknown. Finding a smallest <a href="./reductions.html#def-vertex-cover">vertex cover</a> of a graph shows how.</p>
 </section><section><section id="sec-approximation-ratio" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Measuring how close an answer is</h1>
@@ -462,7 +462,7 @@ Figure&nbsp;1: A smallest vertex cover of the karate club’s network. Each circ
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section><section class="slide level2"><div id="def-approximation-algorithm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Approximation algorithm)</strong></span> Suppose that a problem asks, for each input <span class="math inline">\(x\)</span>, for a solution of smallest cost, and that this smallest cost, denoted <span class="math inline">\(\text{OPT}(x)\)</span>, is positive. Let <span class="math inline">\(A(x)\)</span> denote the cost of the solution that an algorithm <span class="math inline">\(A\)</span> returns for the input <span class="math inline">\(x\)</span>, and let <span class="math inline">\(\rho \ge 1\)</span>. <span class="math inline">\(A\)</span> is a <strong><span class="math inline">\(\rho\)</span>-approximation algorithm</strong> for the problem if it <a href="./p-and-np.html#def-runs-in-time">runs in polynomial time</a> and its cost is at most <span class="math inline">\(\rho\)</span> times the smallest cost on every input <span class="citation" data-cites="wikipedia_approximation_algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Approximation algorithm)</strong></span> Suppose that a problem asks, for each input <span class="math inline">\(x\)</span>, for a solution of smallest cost, and let <span class="math inline">\(\text{OPT}(x)\)</span> denote that smallest cost. Let <span class="math inline">\(A(x)\)</span> denote the cost of the solution that an algorithm <span class="math inline">\(A\)</span> returns for the input <span class="math inline">\(x\)</span>, and let <span class="math inline">\(\rho \ge 1\)</span>. <span class="math inline">\(A\)</span> is a <strong><span class="math inline">\(\rho\)</span>-approximation algorithm</strong> for the problem if it <a href="./p-and-np.html#def-runs-in-time">runs in polynomial time</a> and its cost is at most <span class="math inline">\(\rho\)</span> times the smallest cost on every input <span class="citation" data-cites="wikipedia_approximation_algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>:</p>
 <p><span id="eq-approximation-algorithm"><span class="math display">\[
 A(x) \le \rho \cdot \text{OPT}(x)
 \quad \text{for every } x.
@@ -532,7 +532,7 @@ Figure&nbsp;2: Two maximal matchings of a path with four vertices. Thick lines a
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section><section class="slide level2"><div id="exr-matching-lower-bound" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Comparing a matching with a cover)</strong></span> Let <span class="math inline">\(M\)</span> be a <a href="#/def-maximal-matching">matching</a> in a graph <span class="math inline">\(G\)</span>, and let <span class="math inline">\(\tau(G)\)</span> be the <a href="#/def-vertex-cover-number">vertex cover number</a> of <span class="math inline">\(G\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Comparing a matching with a cover)</strong></span> Let <span class="math inline">\(M\)</span> be a <a href="https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching" class="cross-site-xref">matching</a> in a graph <span class="math inline">\(G\)</span>, and let <span class="math inline">\(\tau(G)\)</span> be the <a href="#/def-vertex-cover-number">vertex cover number</a> of <span class="math inline">\(G\)</span>.</p>
 <p>Show that <span class="math inline">\({\mathopen{}\left|M\right|\mathclose{}} \le \tau(G)\)</span>.</p>
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
@@ -545,7 +545,7 @@ Figure&nbsp;2: Two maximal matchings of a path with four vertices. Thick lines a
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section><section class="slide level2"><div id="thm-matching-lower-bound" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A matching is no larger than a cover)</strong></span> If <span class="math inline">\(M\)</span> is a <a href="#/def-maximal-matching">matching</a> in a graph <span class="math inline">\(G\)</span>, then <span class="math inline">\(M\)</span> is no larger than any <a href="./reductions.html#def-vertex-cover">vertex cover</a> of <span class="math inline">\(G\)</span>, even one with <span class="math inline">\(\tau(G)\)</span> vertices, the <a href="#/def-vertex-cover-number">vertex cover number</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (A matching is no larger than a cover)</strong></span> If <span class="math inline">\(M\)</span> is a <a href="https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching" class="cross-site-xref">matching</a> in a graph <span class="math inline">\(G\)</span>, then <span class="math inline">\(M\)</span> is no larger than a smallest <a href="./reductions.html#def-vertex-cover">vertex cover</a> of <span class="math inline">\(G\)</span>, whose size is the <a href="#/def-vertex-cover-number">vertex cover number</a> <span class="math inline">\(\tau(G)\)</span>:</p>
 <p><span id="eq-matching-lower-bound"><span class="math display">\[
 {\mathopen{}\left|M\right|\mathclose{}} \le \tau(G).
 \tag{7}\]</span></span></p>
@@ -620,12 +620,13 @@ Figure&nbsp;3: A maximal matching in the karate club’s network. Thick lines jo
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section><section class="slide level2"><div id="exm-matching-cover" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Briefing both members of every kept pair)</strong></span> Going through the edges once and keeping each one that shares no end with a kept edge takes <a href="./p-and-np.html#def-runs-in-time">polynomial time</a>. So by <a href="#/thm-matching-cover" class="quarto-xref">Theorem&nbsp;2</a>, returning the ends of the kept edges is a <a href="#/def-approximation-algorithm">2-approximation algorithm</a> for <a href="./reductions.html#def-vertex-cover">vertex cover</a>.</p>
-<p>In the karate club, the set <span class="math inline">\(C\)</span> is the 22 filled members of <a href="#/fig-karate-matching" class="quarto-xref">Figure&nbsp;3</a>. The <a href="#/def-vertex-cover-number">vertex cover number</a> is 14, so the ratio is</p>
+<p>In the karate club, the set <span class="math inline">\(C\)</span> of ends of the kept edges is the 22 filled members of <a href="#/fig-karate-matching" class="quarto-xref">Figure&nbsp;3</a>. The <a href="#/def-vertex-cover-number">vertex cover number</a> is 14, so the ratio is</p>
 <p><span id="eq-karate-matching-ratio"><span class="math display">\[
 \frac{{\mathopen{}\left|C\right|\mathclose{}}}{\tau(G)} = \frac{22}{14} \approx 1.57.
 \tag{11}\]</span></span></p>
 <p>The factor 2 cannot be improved for this algorithm. On the <a href="https://morrison-lab.github.io/dsc/chapters/walks.html#def-graph-path" class="cross-site-xref">path</a> in <a href="#/fig-path-matchings" class="quarto-xref">Figure&nbsp;2</a>, the vertices <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> cover every edge, and no single vertex does, so <span class="math inline">\(\tau(G) = 2\)</span>. When the algorithm keeps <span class="math inline">\(ab\)</span> and <span class="math inline">\(cd\)</span>, it returns all four vertices, exactly twice as many.</p>
 </div>
+<!-- Uses `cover_number` from _exm-vertex-cover-number.qmd and `matched` from _exm-matching-lower-bound.qmd, so include it after both. -->
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 07:01:21 (PST)
+Last modified: 2026-12-27 07:15:46 (PST)
 
 Many of the best answers that data analysis asks for, such as the [sparsest regression that fits](reductions.llms.md#rem-best-subset-hard), belong to [NP-hard](reductions.llms.md#def-np-complete) problems. No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm is known for any of them. An algorithm can still be useful for such a problem if it is fast and its answer is close to the best. How close can be proved, even though the best answer is unknown. Finding a smallest [vertex cover](reductions.llms.md#def-vertex-cover) of a graph shows how.
 
@@ -126,7 +126,7 @@ Many of the best answers that data analysis asks for, such as the [sparsest regr
 
 > **NOTE:**
 >
-> **Definition 2 (Approximation algorithm)** Suppose that a problem asks, for each input $x$, for a solution of smallest cost, and that this smallest cost, denoted $\text{OPT}(x)$, is positive. Let $A(x)$ denote the cost of the solution that an algorithm $A$ returns for the input $x$, and let $\rho \ge 1$. $A$ is a $\rho$-approximation algorithm for the problem if it [runs in polynomial time](p-and-np.llms.md#def-runs-in-time) and its cost is at most $\rho$ times the smallest cost on every input ([Wikipedia contributors 2026a](#ref-wikipedia_approximation_algorithm)):
+> **Definition 2 (Approximation algorithm)** Suppose that a problem asks, for each input $x$, for a solution of smallest cost, and let $\text{OPT}(x)$ denote that smallest cost. Let $A(x)$ denote the cost of the solution that an algorithm $A$ returns for the input $x$, and let $\rho \ge 1$. $A$ is a $\rho$-approximation algorithm for the problem if it [runs in polynomial time](p-and-np.llms.md#def-runs-in-time) and its cost is at most $\rho$ times the smallest cost on every input ([Wikipedia contributors 2026a](#ref-wikipedia_approximation_algorithm)):
 >
 > $$A(x) \le \rho \cdot \text{OPT}(x)
 > \quad \text{for every } x.
@@ -193,7 +193,7 @@ Many of the best answers that data analysis asks for, such as the [sparsest regr
 
 > **NOTE:**
 >
-> **Exercise 1 (Comparing a matching with a cover)** Let $M$ be a [matching](#def-maximal-matching) in a graph $G$, and let $\tau(G)$ be the [vertex cover number](#def-vertex-cover-number) of $G$.
+> **Exercise 1 (Comparing a matching with a cover)** Let $M$ be a [matching](https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching) in a graph $G$, and let $\tau(G)$ be the [vertex cover number](#def-vertex-cover-number) of $G$.
 >
 > Show that ${\mathopen{}\left|M\right|\mathclose{}} \le \tau(G)$.
 
@@ -206,7 +206,7 @@ Many of the best answers that data analysis asks for, such as the [sparsest regr
 
 > **NOTE:**
 >
-> **Theorem 1 (A matching is no larger than a cover)** If $M$ is a [matching](#def-maximal-matching) in a graph $G$, then $M$ is no larger than any [vertex cover](reductions.llms.md#def-vertex-cover) of $G$, even one with $\tau(G)$ vertices, the [vertex cover number](#def-vertex-cover-number):
+> **Theorem 1 (A matching is no larger than a cover)** If $M$ is a [matching](https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching) in a graph $G$, then $M$ is no larger than a smallest [vertex cover](reductions.llms.md#def-vertex-cover) of $G$, whose size is the [vertex cover number](#def-vertex-cover-number) $\tau(G)$:
 >
 > $${\mathopen{}\left|M\right|\mathclose{}} \le \tau(G).
 > \tag{7}$$
@@ -284,7 +284,7 @@ Many of the best answers that data analysis asks for, such as the [sparsest regr
 >
 > **Example 5 (Briefing both members of every kept pair)** Going through the edges once and keeping each one that shares no end with a kept edge takes [polynomial time](p-and-np.llms.md#def-runs-in-time). So by [Theorem 2](#thm-matching-cover), returning the ends of the kept edges is a [2-approximation algorithm](#def-approximation-algorithm) for [vertex cover](reductions.llms.md#def-vertex-cover).
 >
-> In the karate club, the set $C$ is the 22 filled members of [Figure 3](#fig-karate-matching). The [vertex cover number](#def-vertex-cover-number) is 14, so the ratio is
+> In the karate club, the set $C$ of ends of the kept edges is the 22 filled members of [Figure 3](#fig-karate-matching). The [vertex cover number](#def-vertex-cover-number) is 14, so the ratio is
 >
 > $$\frac{{\mathopen{}\left|C\right|\mathclose{}}}{\tau(G)} = \frac{22}{14} \approx 1.57.
 > \tag{11}$$
