@@ -6,7 +6,7 @@ takes [polynomial time](p-and-np.qmd#def-runs-in-time).
 So by @thm-matching-cover,
 returning the ends of the kept edges is a [2-approximation algorithm](#def-approximation-algorithm) for [vertex cover](reductions.qmd#def-vertex-cover).
 
-In the karate club, the set $C$ is the `r sum(matched)` filled members of @fig-karate-matching.
+In the karate club, the set $C$ of ends of the kept edges is the `r sum(matched)` filled members of @fig-karate-matching.
 The [vertex cover number](#def-vertex-cover-number) is `r cover_number`, so the ratio is
 
 $$
@@ -22,4 +22,5 @@ it returns all four vertices, exactly twice as many.
 
 :::
 
+<!-- Uses `cover_number` from _exm-vertex-cover-number.qmd and `matched` from _exm-matching-lower-bound.qmd, so include it after both. -->
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

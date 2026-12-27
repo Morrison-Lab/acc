@@ -3,7 +3,7 @@
 
 Suppose that a problem asks, for each input $x$,
 for a solution of smallest cost,
-and that this smallest cost, denoted $\text{OPT}(x)$, is positive.
+and let $\text{OPT}(x)$ denote that smallest cost.
 Let $A(x)$ denote the cost of the solution that an algorithm $A$ returns for the input $x$,
 and let $\rho \ge 1$.
 $A$ is a **$\rho$-approximation algorithm** for the problem

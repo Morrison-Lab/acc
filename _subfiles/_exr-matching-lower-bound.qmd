@@ -1,7 +1,7 @@
 ::: {#exr-matching-lower-bound}
 #### Comparing a matching with a cover
 
-Let $M$ be a [matching](#def-maximal-matching) in a graph $G$,
+Let $M$ be a [matching](@dsc:def-matching) in a graph $G$,
 and let $\tau(G)$ be the [vertex cover number](#def-vertex-cover-number) of $G$.
 
 Show that $\card{M} \le \tau(G)$.

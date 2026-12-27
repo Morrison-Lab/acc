@@ -1,9 +1,9 @@
 ::: {#thm-matching-lower-bound}
 #### A matching is no larger than a cover
 
-If $M$ is a [matching](#def-maximal-matching) in a graph $G$,
-then $M$ is no larger than any [vertex cover](reductions.qmd#def-vertex-cover) of $G$,
-even one with $\tau(G)$ vertices, the [vertex cover number](#def-vertex-cover-number):
+If $M$ is a [matching](@dsc:def-matching) in a graph $G$,
+then $M$ is no larger than a smallest [vertex cover](reductions.qmd#def-vertex-cover) of $G$,
+whose size is the [vertex cover number](#def-vertex-cover-number) $\tau(G)$:
 
 $$
 \card{M} \le \tau(G).
