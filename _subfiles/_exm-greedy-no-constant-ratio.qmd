@@ -2,8 +2,8 @@
 #### The greedy degree search on a graph with six vertices in its first layer
 
 @fig-greedy-layers shows the graph of @exr-greedy-no-constant-ratio built from $q = 6$ vertices in $L$.
-The construction works for any $q \ge 2$;
-powers of 2 only made the sum easier to bound.
+The construction works for any $q \ge 2$.
+Powers of 2 only made the sum easier to bound.
 
 ```{r}
 #| label: fig-greedy-layers
