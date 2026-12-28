@@ -38,7 +38,7 @@ format:
         \usepackage{needspace}
         % The PDF fonts have no glyph for some characters that pages use, and
         % LaTeX leaves a blank with only a warning in its log (psw#395). Map
-        % the common ones. The last line stops the build at any other character
+        % the common ones. \tracinglostchars stops the build at any other character
         % that the fonts lack: map it here, or write it as math.
         \usepackage{newunicodechar}
         \usepackage{pifont}
