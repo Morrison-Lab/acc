@@ -1,0 +1,12 @@
+::: {#exr-gradient-descent-steps}
+#### Comparing steps with the Gram matrix
+
+Solving the [normal equations](#eq-normal-equations) starts by forming the [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$.
+Suppose that each of its $D^2$ entries is computed as an inner product, as in @exm-least-squares-cost.
+
+Derive a bound on the number of steps of [gradient descent](@vcods:def-gradient-descent)
+that take fewer operations in total than forming the Gram matrix.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, B, t and f are the letters of the operation counts on this page -->

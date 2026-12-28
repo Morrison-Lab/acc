@@ -1,0 +1,13 @@
+::: {#exr-batch-step-cost}
+#### The cost of one pass in batches
+
+Split the $n$ observations into $n / B$ batches of $B$ observations each, where $B$ divides $n$.
+A batch step replaces $\mX$ and $\vy$ in @eq-gradient-step
+by the $B$ rows of $\mX$ and the $B$ entries of $\vy$ that belong to one batch.
+
+Compare the operations in one batch step, and in the $n / B$ steps that use every batch once,
+with the operations in one step on all $n$ observations.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, B, t and f are the letters of the operation counts on this page -->

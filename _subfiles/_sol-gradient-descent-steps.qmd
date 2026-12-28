@@ -1,0 +1,22 @@
+::: {#sol-gradient-descent-steps}
+
+By @eq-gradient-step-cost, $t$ steps take $t (4nD + D) = tD (4n + 1)$ operations.
+By @exm-least-squares-cost, forming the [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$ takes $D^2 (2n - 1)$ operations.
+If the steps take fewer, then
+
+$$
+\ba
+tD (4n + 1) &< D^2 (2n - 1)
+&& \text{(compare the counts)}
+\\
+t &< D \cdot \frac{2n - 1}{4n + 1}
+&& \text{(divide by } D (4n + 1) > 0 \text{)}
+\\
+&< D \cdot \frac{1}{2}.
+&& \text{(} 2 (2n - 1) < 4n + 1 \text{)}
+\ea
+$$ {#eq-gradient-steps-bound}
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, B, t and f are the letters of the operation counts on this page -->

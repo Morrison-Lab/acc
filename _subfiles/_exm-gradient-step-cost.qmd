@@ -1,0 +1,48 @@
+::: {#exm-gradient-step-cost}
+#### The operations in one step of gradient descent
+
+[Gradient descent](@vcods:def-gradient-descent)
+fits the same coefficients as @eq-normal-equations without solving a linear system.
+It starts from a guess $\iterpoint{\vb}{0} \in \reals^D$ and improves it one step at a time.
+For the function $f(\vb) = \frac{1}{2} \norm{\mX \vb - \vy}^2$ and a fixed step length $\steplen > 0$,
+the step from $\iterpoint{\vb}{t}$ to $\iterpoint{\vb}{t+1}$ is
+
+$$
+\iterpoint{\vb}{t+1} = \iterpoint{\vb}{t} - \steplen \, \ccprod{\mX}{\paren{\mX \iterpoint{\vb}{t} - \vy}}.
+$$ {#eq-gradient-step}
+
+@tbl-gradient-step-cost counts its operations from right to left.
+
+| Computation | Operations |
+|:--|--:|
+| multiply $\mX$ by $\iterpoint{\vb}{t}$ (@exm-matrix-vector-cost) | $n (2D - 1)$ |
+| subtract $\vy$ | $n$ |
+| multiply $\tp{\mX}$ by the result (@exm-matrix-vector-cost) | $D (2n - 1)$ |
+| multiply by $\steplen$ | $D$ |
+| subtract from $\iterpoint{\vb}{t}$ | $D$ |
+
+: Arithmetic operations in one step of gradient descent for least squares,
+with $n$ observations and $D$ coefficients. {#tbl-gradient-step-cost}
+
+The counts add up to
+
+$$
+\ba
+n (2D - 1) + n + D (2n - 1) + D + D
+&= 2nD + 2nD + D
+&& \text{(expand the products)}
+\\
+&= 4nD + D.
+&& \text{(add the first two terms)}
+\ea
+$$ {#eq-gradient-step-cost}
+
+Since $4nD + D \in [4nD, 5nD]$ for every $n \ge 1$,
+one step costs $\asymtb{nD}$,
+the same as computing the fitted values $\mX \vb$ once, up to a constant factor.
+
+<!-- no-figure: a table of operation counts; the next example plots what the steps achieve -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, B, t and f are the letters of the operation counts on this page -->

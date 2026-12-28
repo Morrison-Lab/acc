@@ -1,0 +1,24 @@
+::: {#sol-batch-step-cost}
+
+A batch step is @eq-gradient-step with $B$ observations in place of $n$,
+so by @eq-gradient-step-cost it takes $4BD + D$ operations.
+Since $4BD + D \in [4BD, 5BD]$, it costs $\asymtb{BD}$,
+which does not depend on the number of observations.
+
+The $n / B$ steps of one pass take
+
+$$
+\frac{n}{B} \paren{4BD + D} = 4nD + \frac{nD}{B}
+$$ {#eq-batch-pass-cost}
+
+operations.
+For every batch size $B \ge 1$ this count is between $4nD$ and $5nD$,
+so one pass costs $\asymtb{nD}$,
+the same as one step on all the observations, up to a constant factor.
+The pass takes $n / B$ steps for that cost instead of one.
+
+<!-- no-figure: an operation count with no data to plot -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, B, t and f are the letters of the operation counts on this page -->
