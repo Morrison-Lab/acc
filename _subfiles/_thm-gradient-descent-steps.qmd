@@ -1,0 +1,18 @@
+::: {#thm-gradient-descent-steps}
+#### Gradient descent takes fewer operations than the Gram matrix only before step $D/2$
+
+Let $\mX \in \reals^{n \times D}$ and $\vy \in \reals^n$.
+If $t$ steps of [gradient descent](@vcods:def-gradient-descent) for least squares
+take fewer arithmetic operations than forming the [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$ entry by entry,
+then
+
+$$
+t < \frac{D}{2}.
+$$ {#eq-gradient-steps-half}
+
+In words, gradient descent costs less than forming the Gram matrix
+only when it stops after fewer steps than half the number $D$ of coefficients.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, B, t and f are the letters of the operation counts on this page -->
