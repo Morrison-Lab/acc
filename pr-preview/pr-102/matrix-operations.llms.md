@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 23:12:56 (PST)
+Last modified: 2026-12-27 23:25:35 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -167,7 +167,7 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 
 > **NOTE:**
 >
-> **Example 5 (Five coefficients leave room for two steps)** The `swiss` data that come with R record a fertility measure for 47 French-speaking provinces of Switzerland in about 1888, with five other measures of each province, such as the percentage of men working in agriculture. A linear model that predicts fertility from the other five, with every column centered at 0 and the five scaled to standard deviation 1, has $n = 47$ and $D = 5$. [Theorem 2](#thm-gradient-descent-steps) says that [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) takes fewer operations than forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ only if it stops after fewer than $5/2$ steps, which means at most 2.
+> **Example 5 (Five coefficients leave room for two steps)** [The `swiss` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html), which come with R, record a fertility measure for 47 French-speaking provinces of Switzerland in about 1888, with five other measures of each province, such as the percentage of men working in agriculture. A linear model that predicts fertility from the other five, with every column centered at 0 and the five scaled to standard deviation 1, has $n = 47$ and $D = 5$. [Theorem 2](#thm-gradient-descent-steps) says that [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) takes fewer operations than forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ only if it stops after fewer than $5/2$ steps, which means at most 2.
 >
 > [Figure 2](#fig-gradient-descent-steps) shows how close to the least-squares coefficients $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ each step gets, starting from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(0)}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ with the [step length that has the best guarantee](https://morrison-lab.github.io/vcods/optimization-step-length.html#thm-best-constant-step).
 >
@@ -211,7 +211,7 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 >
 > Figure 2: Relative error $\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\rVert\mathclose{} / \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\rVert\mathclose{}$ of gradient descent on the Swiss fertility data against the operations used so far, with one point for each step. The dashed line marks the operations that form the Gram matrix.
 >
-> One step takes 945 operations and forming the Gram matrix takes 2325, so 2 steps take fewer and 3 take more. After 2 steps the relative error is still 0.64, and it takes 16 steps to get below 0.1. Forming the Gram matrix is most of the work of the [normal equations](#eq-normal-equations) here, because the system left to solve has only 5 equations. So for these data the normal equations reach the exact answer in fewer operations than gradient descent needs for a rough one.
+> One step takes 945 operations, and forming the Gram matrix takes 2325, so 2 steps take fewer and 3 take more. After 2 steps the relative error is still 0.64, and it takes 16 steps to get below 0.1. Forming the Gram matrix is most of the work of the [normal equations](#eq-normal-equations) here, because the system left to solve has only 5 equations. So for these data the normal equations reach the exact answer in fewer operations than gradient descent needs for a rough one.
 >
 > The comparison changes when $D$ is large. With $D = 10{,}000$ coefficients and at least as many observations, almost 5,000 steps fit in the operations that form the Gram matrix.
 
