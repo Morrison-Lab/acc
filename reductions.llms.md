@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:24:09 (PST)
+Last modified: 2026-12-27 18:13:14 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
 
