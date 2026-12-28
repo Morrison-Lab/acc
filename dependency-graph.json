@@ -3,6 +3,51 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "nodes": [
   {
+   "id": "acc/approximation-algorithms#def-approximation-algorithm",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "def-approximation-algorithm",
+   "kind": "def",
+   "title": "Approximation algorithm",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#def-maximal-matching",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "def-maximal-matching",
+   "kind": "def",
+   "title": "Maximal matching",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#def-vertex-cover-number",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "def-vertex-cover-number",
+   "kind": "def",
+   "title": "Vertex cover number",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#thm-matching-cover",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "thm-matching-cover",
+   "kind": "thm",
+   "title": "The ends of a maximal matching form a cover at most twice the smallest",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#thm-matching-lower-bound",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "thm-matching-lower-bound",
+   "kind": "thm",
+   "title": "A matching is no larger than a cover",
+   "external": false
+  },
+  {
    "id": "acc/circuits#def-boolean-circuit",
    "site": "acc",
    "page": "circuits",
@@ -1150,6 +1195,34 @@
   }
  ],
  "edges": [
+  [
+   "acc/approximation-algorithms#def-approximation-algorithm",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/approximation-algorithms#def-vertex-cover-number",
+   "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/approximation-algorithms#thm-matching-cover",
+   "acc/approximation-algorithms#def-maximal-matching"
+  ],
+  [
+   "acc/approximation-algorithms#thm-matching-cover",
+   "acc/approximation-algorithms#def-vertex-cover-number"
+  ],
+  [
+   "acc/approximation-algorithms#thm-matching-cover",
+   "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/approximation-algorithms#thm-matching-lower-bound",
+   "acc/approximation-algorithms#def-vertex-cover-number"
+  ],
+  [
+   "acc/approximation-algorithms#thm-matching-lower-bound",
+   "acc/reductions#def-vertex-cover"
+  ],
   [
    "acc/circuits#def-circuit-computes",
    "acc/circuits#def-boolean-circuit"

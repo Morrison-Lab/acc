@@ -12,6 +12,7 @@
 - [Algorithmic Computability and Complexity](https://morrison-lab.github.io/acc/index.llms.md)
 - [Communication complexity](https://morrison-lab.github.io/acc/communication-complexity.llms.md)
 - [Asymptotic notation](https://morrison-lab.github.io/acc/asymptotic-notation.llms.md)
+- [Approximation algorithms](https://morrison-lab.github.io/acc/approximation-algorithms.llms.md)
 - [Boolean circuits](https://morrison-lab.github.io/acc/circuits.llms.md)
 - [Computability](https://morrison-lab.github.io/acc/computability.llms.md)
 - [Information complexity](https://morrison-lab.github.io/acc/information-complexity.llms.md)
