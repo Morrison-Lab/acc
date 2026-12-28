@@ -62,7 +62,8 @@ ggplot2::ggplot(descent, ggplot2::aes(x = operations, y = error)) +
   ggplot2::theme_minimal()
 ```
 
-One step takes `r step_cost` operations and forming the Gram matrix takes `r gram_cost`,
+One step takes `r step_cost` operations,
+and forming the Gram matrix takes `r gram_cost`,
 so 2 steps take fewer and 3 take more.
 After 2 steps the relative error is still `r round(relative_error[3], 2)`,
 and it takes `r steps_to_tenth` steps to get below 0.1.
