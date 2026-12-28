@@ -50,7 +50,8 @@ Authoritative style guides:
   fix them in qwx and run `quarto update Morrison-Lab/qwx`).
   Only `watch-callouts.lua` runs here, listed by path before custom-callout, to fold and anchor each Read (`.reading`) callout;
   it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)
-- `cross-site-xrefs.lua`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
+- `cross-site-xrefs.lua`, `anchor-index.py` --- shared with the lab's other sites, and refreshed weekly by `.github/workflows/sync-site-scaffolding.yml`.
+  Edit the originals, never the copies here: the first is in [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), the second in [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt).
   The filter turns `@mcs:def-big-o` or `[big-O](@mcs:def-big-o)` into a link to the page of mcs that holds the id now, read from mcs's published `anchor-index.json`,
   so a link to another lab site survives the id moving to another page.
   Write a link to another lab site that way, not as a `page.html#id` URL.
