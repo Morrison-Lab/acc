@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:11:21 (PST)
+Last modified: 2026-12-28 11:30:50 (PST)
 
 [Communication complexity](communication-complexity.llms.md#def-communication-complexity) counts the bits that two parties send each other to compute a function of both their inputs. [Information complexity](#def-information-complexity) measures instead how much the parties must learn about each other’s inputs. It is never larger than the largest number of bits sent, and it can be much smaller. Unlike the number of bits, it adds up exactly over independent problems, so it gives a lower bound on the bits needed to solve many of them at once.
 
