@@ -570,6 +570,15 @@
    "external": false
   },
   {
+   "id": "acc/matrix-operations#thm-gradient-descent-steps",
+   "site": "acc",
+   "page": "matrix-operations",
+   "div": "thm-gradient-descent-steps",
+   "kind": "thm",
+   "title": "Gradient descent takes fewer operations than the Gram matrix only before step $D/2$",
+   "external": false
+  },
+  {
    "id": "acc/matrix-operations#thm-linear-system-cost",
    "site": "acc",
    "page": "matrix-operations",

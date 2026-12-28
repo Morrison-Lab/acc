@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:42:12 (PST)
+Last modified: 2026-12-28 07:20:07 (PST)
 
 ## Welcome
 
@@ -13,7 +13,7 @@ Computability asks which problems any algorithm can solve at all. Computational 
 These notes collect the computability and complexity that computer science and data science courses use, with examples from data science where they fit. They are new. The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.llms.md): links to the definitions of [big-O](asymptotic-notation.llms.md#def-big-o), [big-Omega](asymptotic-notation.llms.md#def-big-omega) and [big-Theta](asymptotic-notation.llms.md#def-big-theta), and what it means for a computation to cost $O(D)$
-- [The cost of matrix operations](matrix-operations.llms.md): operation counts for matrix products, solving a linear system, and least squares by the [normal equations](matrix-operations.llms.md#eq-normal-equations)
+- [The cost of matrix operations](matrix-operations.llms.md): operation counts for matrix products, solving a linear system, and least squares by the [normal equations](matrix-operations.llms.md#eq-normal-equations) or by [gradient descent](matrix-operations.llms.md#sec-gradient-descent-cost)
 - [Models of computation](models-of-computation.llms.md): [Turing machines](models-of-computation.llms.md#def-turing-machine), why the details of the model hardly matter, and the universal machine that runs every other machine
 - [Computability](computability.llms.md): problems that no algorithm [decides](models-of-computation.llms.md#def-tm-computes), such as the [halting problem](computability.llms.md#def-halting-problem), and the theorem that more time decides more problems
 - [P and NP](p-and-np.llms.md): [decision problems](p-and-np.llms.md#def-decision-problem), polynomial [running time](p-and-np.llms.md#def-running-time), and the classes P and NP

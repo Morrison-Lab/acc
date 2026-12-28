@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:42:12 (PST)
+Last modified: 2026-12-28 07:20:07 (PST)
 
 Some data sets are too large to store, and others arrive one item at a time and are never stored. A [one-pass streaming algorithm](#def-streaming-algorithm) reads such data once and keeps only a small summary in memory. Some statistics, such as the sample mean, need very little memory in that setting. Others, such as the exact [number of distinct items](#def-distinct-count), need [one bit for every item that could occur](#thm-exact-distinct). An algorithm that uses random numbers and gives an approximate answer can estimate them with far less.
 
@@ -271,7 +271,7 @@ Some data sets are too large to store, and others arrive one item at a time and 
 > \end{aligned}
 > \tag{15}$$
 >
-> So the indicators of $h(x) < \tau$ and $h(y) < \tau$ have a [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of at most $0$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $N_\tau$, a sum of $D$ such indicators, is then at most the sum of their variances. An indicator with mean $\tau / p$ has variance $(\tau / p)(1 - \tau / p) \le \tau / p$, so
+> So the indicators of $h(x) < \tau$ and $h(y) < \tau$ have a [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of at most $0$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $N_\tau$, a sum of $D$ such indicators, is then at most the sum of their variances. An indicator with mean $\tau / p$ has variance $(\tau / p)(1 - \tau / p) \le \tau / p$, so
 >
 > $${\operatorname{Var}\mathopen{}\left(N_\tau\right)\mathclose{}} \le \frac{D \tau}{p} = {\mathbb{E}\mathopen{}\left[N_\tau\right]\mathclose{}}.
 > \tag{16}$$

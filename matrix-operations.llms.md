@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:42:12 (PST)
+Last modified: 2026-12-28 07:20:07 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -99,15 +99,131 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 >
 > Since $nD \le nD^2$, the second step costs no more than the first, up to a constant factor, and the whole solve costs ${\Theta\mathopen{}\left(nD^2 + D^3\right)\mathclose{}}$. Linearly independent columns need $n \ge D$, so $D^3 = D \cdot D^2 \le n D^2$, and the cost is ${\Theta\mathopen{}\left(nD^2\right)\mathclose{}}$: linear in the number of observations, and quadratic in the number of coefficients.
 
-## 3 Exercises
+## 3 Gradient descent
 
 > **NOTE:**
 >
-> **Exercise 1 (The order of two products)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$. Show that computing $\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ as $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ arithmetic operations, while computing it as $\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ takes ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+> **Example 4 (The operations in one step of gradient descent)** [Gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) fits the same coefficients as [Equation 3](#eq-normal-equations) without solving a linear system. It starts from a guess ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(0)}} \in \mathbb{R}^D$ and improves it one step at a time. For the function $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \frac{1}{2} \mathopen{}\left\lVert\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2$ and a fixed step length $s> 0$, the step from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}}$ to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t+1)}}$ is
+>
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t+1)}} = {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}} - s\, {\mathbf{X}}^{\top} \mathopen{}\left(\mathbf{X}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}.
+> \tag{4}$$
+>
+> [Table 1](#tbl-gradient-step-cost) counts its operations from right to left.
+>
+> | Computation | Operations |
+> |:---|---:|
+> | multiply $\mathbf{X}$ by ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}}$ ([Example 1](#exm-matrix-vector-cost)) | $n (2D - 1)$ |
+> | subtract $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ | $n$ |
+> | multiply ${\mathbf{X}}^{\top}$ by the result ([Example 1](#exm-matrix-vector-cost)) | $D (2n - 1)$ |
+> | multiply by $s$ | $D$ |
+> | subtract from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}}$ | $D$ |
+>
+> Table 1: Arithmetic operations in one step of gradient descent for least squares, with $n$ observations and $D$ coefficients.
+>
+> The counts add up to
+>
+> $$\begin{aligned}
+> n (2D - 1) + n + D (2n - 1) + D + D
+> &= 2nD + 2nD + D
+> && \text{(expand the products)}
+> \\
+> &= 4nD + D.
+> && \text{(add the first two terms)}
+> \end{aligned}
+> \tag{5}$$
+>
+> Since $4nD + D \in [4nD, 5nD]$ for every $n \ge 1$, one step costs ${\Theta\mathopen{}\left(nD\right)\mathclose{}}$, the same as computing the fitted values $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ once, up to a constant factor.
 
 > **NOTE:**
 >
-> *Solution 1*. By [Example 1](#exm-matrix-vector-cost) with $D = n$, each product of $\mathbf{A}$ with a vector takes $n (2n - 1)$ operations. Computing $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes two such products, so $2n (2n - 1) = 4n^2 - 2n$ operations. For every $n \ge 1$,
+> **Exercise 1 (Comparing steps with the Gram matrix)** Solving the [normal equations](#eq-normal-equations) starts by forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$. Suppose that each of its $D^2$ entries is computed as an inner product, as in [Example 3](#exm-least-squares-cost).
+>
+> Derive a bound on the number of steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) that take fewer operations in total than forming the Gram matrix.
+
+> **NOTE:**
+>
+> *Solution 1*. By [Equation 5](#eq-gradient-step-cost), $t$ steps take $t (4nD + D) = tD (4n + 1)$ operations. By [Example 3](#exm-least-squares-cost), forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ takes $D^2 (2n - 1)$ operations. If the steps take fewer, then
+>
+> $$\begin{aligned}
+> tD (4n + 1) &< D^2 (2n - 1)
+> && \text{(compare the counts)}
+> \\
+> t &< D \cdot \frac{2n - 1}{4n + 1}
+> && \text{(divide by } D (4n + 1) > 0 \text{)}
+> \\
+> &< D \cdot \frac{1}{2}.
+> && \text{(} 2 (2n - 1) < 4n + 1 \text{)}
+> \end{aligned}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (Gradient descent takes fewer operations than the Gram matrix only before step** $D/2$) Let $\mathbf{X}\in \mathbb{R}^{n \times D}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$. If $t$ steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) for least squares take fewer arithmetic operations than forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ entry by entry, then
+>
+> $$t < \frac{D}{2}.
+> \tag{7}$$
+>
+> In words, gradient descent costs less than forming the Gram matrix only when it stops after fewer steps than half the number $D$ of coefficients.
+
+> **NOTE:**
+>
+> **Example 5 (Five coefficients leave room for two steps)** [The `swiss` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html), which come with R, record a fertility measure for 47 French-speaking provinces of Switzerland in about 1888, with five other measures of each province, such as the percentage of men working in agriculture. A linear model that predicts fertility from the other five, with every column centered at 0 and the five scaled to standard deviation 1, has $n = 47$ and $D = 5$. [Theorem 2](#thm-gradient-descent-steps) says that [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) takes fewer operations than forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ only if it stops after fewer than $5/2$ steps, which means at most 2.
+>
+> [Figure 2](#fig-gradient-descent-steps) shows how close to the least-squares coefficients $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ each step gets, starting from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(0)}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ with the [step length that has the best guarantee](https://morrison-lab.github.io/vcods/optimization-step-length.html#thm-best-constant-step).
+>
+> Show code
+>
+> ``` downlit
+> x <- scale(as.matrix(swiss[, -1]))
+> y <- swiss$Fertility - mean(swiss$Fertility)
+> n_obs <- nrow(x)
+> n_coef <- ncol(x)
+>
+> gram <- crossprod(x)
+> b_hat <- solve(gram, crossprod(x, y))
+> eigenvalues <- eigen(gram)$values
+> step_length <- 2 / (max(eigenvalues) + min(eigenvalues))
+>
+> n_steps <- 40
+> relative_error <- numeric(n_steps + 1)
+> b <- 0 * b_hat
+> for (step in 0:n_steps) {
+>   relative_error[step + 1] <- sqrt(sum((b - b_hat)^2) / sum(b_hat^2))
+>   b <- b - step_length * crossprod(x, x %*% b - y)
+> }
+>
+> step_cost <- 4 * n_obs * n_coef + n_coef
+> gram_cost <- n_coef^2 * (2 * n_obs - 1)
+> descent <- tibble::tibble(step = 0:n_steps, error = relative_error) |>
+>   dplyr::mutate(operations = step * step_cost)
+> steps_to_tenth <- min(descent$step[descent$error < 0.1])
+>
+> ggplot2::ggplot(descent, ggplot2::aes(x = operations, y = error)) +
+>   ggplot2::geom_vline(xintercept = gram_cost, linetype = "dashed") +
+>   ggplot2::geom_point() +
+>   ggplot2::scale_x_continuous(labels = scales::label_comma()) +
+>   ggplot2::scale_y_log10() +
+>   ggplot2::labs(x = "arithmetic operations", y = "relative error") +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Points fall along a nearly straight line on a logarithmic vertical axis, from a relative error of 1 at no operations to less than 0.01 at about 38,000 operations. Only the starting point and the first two steps are to the left of a dashed vertical line near 2,300 operations.](matrix-operations_files/figure-html/fig-gradient-descent-steps-1.png)](matrix-operations_files/figure-html/fig-gradient-descent-steps-1.png "Figure 2: Relative error \mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\rVert\mathclose{} / \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\rVert\mathclose{} of gradient descent on the Swiss fertility data against the operations used so far, with one point for each step. The dashed line marks the operations that form the Gram matrix.")
+>
+> Figure 2: Relative error $\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{(t)}} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\rVert\mathclose{} / \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\rVert\mathclose{}$ of gradient descent on the Swiss fertility data against the operations used so far, with one point for each step. The dashed line marks the operations that form the Gram matrix.
+>
+> One step takes 945 operations, and forming the Gram matrix takes 2325, so 2 steps take fewer and 3 take more. After 2 steps the relative error is still 0.64, and it takes 16 steps to get below 0.1. Forming the Gram matrix is most of the work of the [normal equations](#eq-normal-equations) here, because the system left to solve has only 5 equations. So for these data the normal equations reach the exact answer in fewer operations than gradient descent needs for a rough one.
+>
+> The comparison changes when $D$ is large. With $D = 10{,}000$ coefficients and at least as many observations, almost 5,000 steps fit in the operations that form the Gram matrix.
+
+## 4 Exercises
+
+> **NOTE:**
+>
+> **Exercise 2 (The order of two products)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$. Show that computing $\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ as $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ arithmetic operations, while computing it as $\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ takes ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 2*. By [Example 1](#exm-matrix-vector-cost) with $D = n$, each product of $\mathbf{A}$ with a vector takes $n (2n - 1)$ operations. Computing $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes two such products, so $2n (2n - 1) = 4n^2 - 2n$ operations. For every $n \ge 1$,
 >
 > $$2n^2 \le 4n^2 - 2n \le 4n^2,$$
 >
@@ -118,6 +234,23 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 > $$n^3 \le \mathopen{}\left(n^2 + n\right)\mathclose{} (2n - 1) \le 4n^3,$$
 >
 > and this order costs ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$. Multiplying the vector first takes fewer operations, by a factor of order $n$.
+
+> **NOTE:**
+>
+> **Exercise 3 (The cost of one pass in batches)** Split the $n$ observations into $n / B$ batches of $B$ observations each, where $B$ divides $n$. A batch step replaces $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in [Equation 4](#eq-gradient-step) by the $B$ rows of $\mathbf{X}$ and the $B$ entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ that belong to one batch.
+>
+> Compare the operations in one batch step, and in the $n / B$ steps that use every batch once, with the operations in one step on all $n$ observations.
+
+> **NOTE:**
+>
+> *Solution 3*. A batch step is [Equation 4](#eq-gradient-step) with $B$ observations in place of $n$, so by [Equation 5](#eq-gradient-step-cost) it takes $4BD + D$ operations. Since $4BD + D \in [4BD, 5BD]$, it costs ${\Theta\mathopen{}\left(BD\right)\mathclose{}}$, which does not depend on the number of observations.
+>
+> The $n / B$ steps of one pass take
+>
+> $$\frac{n}{B} \mathopen{}\left(4BD + D\right)\mathclose{} = 4nD + \frac{nD}{B}
+> \tag{8}$$
+>
+> operations. For every batch size $B \ge 1$ this count is between $4nD$ and $5nD$, so one pass costs ${\Theta\mathopen{}\left(nD\right)\mathclose{}}$, the same as one step on all the observations, up to a constant factor. The pass takes $n / B$ steps for that cost instead of one.
 
 ## Further reading
 
