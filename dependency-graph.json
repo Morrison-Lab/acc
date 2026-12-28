@@ -12,6 +12,15 @@
    "external": false
   },
   {
+   "id": "acc/approximation-algorithms#def-greedy-degree-search",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "def-greedy-degree-search",
+   "kind": "def",
+   "title": "Greedy degree search",
+   "external": false
+  },
+  {
    "id": "acc/approximation-algorithms#def-maximal-matching",
    "site": "acc",
    "page": "approximation-algorithms",
@@ -30,6 +39,24 @@
    "external": false
   },
   {
+   "id": "acc/approximation-algorithms#def-vertex-cover-relaxation",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "def-vertex-cover-relaxation",
+   "kind": "def",
+   "title": "Linear relaxation of vertex cover",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "thm-greedy-no-constant-ratio",
+   "kind": "thm",
+   "title": "Greedy degree search has no constant approximation ratio",
+   "external": false
+  },
+  {
    "id": "acc/approximation-algorithms#thm-matching-cover",
    "site": "acc",
    "page": "approximation-algorithms",
@@ -45,6 +72,24 @@
    "div": "thm-matching-lower-bound",
    "kind": "thm",
    "title": "A matching is no larger than a cover",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#thm-relaxation-lower-bound",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "thm-relaxation-lower-bound",
+   "kind": "thm",
+   "title": "The linear relaxation gives a lower bound",
+   "external": false
+  },
+  {
+   "id": "acc/approximation-algorithms#thm-rounding-cover",
+   "site": "acc",
+   "page": "approximation-algorithms",
+   "div": "thm-rounding-cover",
+   "kind": "thm",
+   "title": "Rounding the linear relaxation gives a cover at most twice the smallest",
    "external": false
   },
   {
@@ -1200,8 +1245,28 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/approximation-algorithms#def-greedy-degree-search",
+   "acc/reductions#def-vertex-cover"
+  ],
+  [
    "acc/approximation-algorithms#def-vertex-cover-number",
    "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/approximation-algorithms#def-vertex-cover-relaxation",
+   "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
+   "acc/approximation-algorithms#def-approximation-algorithm"
+  ],
+  [
+   "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
+   "acc/approximation-algorithms#def-greedy-degree-search"
+  ],
+  [
+   "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
+   "acc/approximation-algorithms#def-vertex-cover-number"
   ],
   [
    "acc/approximation-algorithms#thm-matching-cover",
@@ -1221,6 +1286,26 @@
   ],
   [
    "acc/approximation-algorithms#thm-matching-lower-bound",
+   "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/approximation-algorithms#thm-relaxation-lower-bound",
+   "acc/approximation-algorithms#def-vertex-cover-number"
+  ],
+  [
+   "acc/approximation-algorithms#thm-relaxation-lower-bound",
+   "acc/approximation-algorithms#def-vertex-cover-relaxation"
+  ],
+  [
+   "acc/approximation-algorithms#thm-rounding-cover",
+   "acc/approximation-algorithms#def-vertex-cover-number"
+  ],
+  [
+   "acc/approximation-algorithms#thm-rounding-cover",
+   "acc/approximation-algorithms#def-vertex-cover-relaxation"
+  ],
+  [
+   "acc/approximation-algorithms#thm-rounding-cover",
    "acc/reductions#def-vertex-cover"
   ],
   [

@@ -331,20 +331,26 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:30:45 (PST)</p>
-</section><section class="slide level2"><p>Many of the best answers that data analysis asks for, such as the <a href="./reductions.html#rem-best-subset-hard">sparsest regression that fits</a>, belong to <a href="./reductions.html#def-np-complete">NP-hard</a> problems. No <a href="./p-and-np.html#def-runs-in-time">polynomial-time</a> algorithm is known for any of them. An algorithm can still be useful for such a problem if it is fast and its answer is close to the best. How close can be proved, even though the best answer is unknown. Finding a smallest <a href="./reductions.html#def-vertex-cover">vertex cover</a> of a graph shows how.</p>
+  <p class="date">Last modified: 2026-12-27 17:24:09 (PST)</p>
+</section><section class="slide level2"><p>Many of the best answers that data analysis asks for, such as the <a href="./reductions.html#rem-best-subset-hard">sparsest regression that fits</a>, belong to <a href="./reductions.html#def-np-complete">NP-hard</a> problems. No <a href="./p-and-np.html#def-runs-in-time">polynomial-time</a> algorithm is known for any of them. There are three ways to get a good answer anyway:</p>
+<ul>
+<li>a simple rule whose worst case can be proved,</li>
+<li>a convex relaxation, which is an easier problem whose answer is then rounded,</li>
+<li>a <a href="#/def-greedy-degree-search">greedy search</a>, which takes the best-looking step each time.</li>
+</ul>
+<p>One problem shows all three: finding a smallest <a href="./reductions.html#def-vertex-cover">vertex cover</a> of a graph. Each method comes with a proof of how far from the best its answer can be.</p>
 </section><section><section id="sec-approximation-ratio" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Measuring how close an answer is</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-vertex-cover-number div. --><div id="def-vertex-cover-number" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Vertex cover number)</strong></span> Let <span class="math inline">\(G\)</span> be a graph. The <strong>vertex cover number</strong> of <span class="math inline">\(G\)</span>, denoted <span class="math inline">\(\tau(G)\)</span>, is the number of vertices in a smallest <a href="./reductions.html#def-vertex-cover">vertex cover</a> of <span class="math inline">\(G\)</span> <span class="citation" data-cites="wikipedia_vertex_cover">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Vertex cover number)</strong></span> Let <span class="math inline">\(G\)</span> be a graph. The <strong>vertex cover number</strong> of <span class="math inline">\(G\)</span>, denoted <span class="math inline">\(\tau(G)\)</span>, is the number of vertices in a smallest <a href="./reductions.html#def-vertex-cover">vertex cover</a> of <span class="math inline">\(G\)</span> <span class="citation" data-cites="wikipedia_vertex_cover">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span>:</p>
 <p><span id="eq-vertex-cover-number"><span class="math display">\[
 \tau(G) = \min {{\mathopen{}\left\{{\mathopen{}\left|C\right|\mathclose{}} : C \text{ is a vertex cover of } G\right\}\mathclose{}}}.
 \tag{1}\]</span></span></p>
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section><section class="slide level2"><div id="exm-vertex-cover-number" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The vertex cover number of a karate club’s network)</strong></span> Zachary recorded which members of a university karate club met outside the club <span class="citation" data-cites="zachary1977information">(<a href="#/references" role="doc-biblioref" onclick="">Zachary 1977</a>)</span>. The network has 34 members and 78 pairs who met <span class="citation" data-cites="wikipedia_zacharys_karate_club">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span>. The members are the vertices of a graph <span class="math inline">\(G\)</span>, and an edge joins each pair who met. In a <a href="./reductions.html#def-vertex-cover">vertex cover</a> of this graph, at least one member of each pair is chosen. An organizer who briefs the chosen members has then briefed someone from every pair.</p>
+<p><span class="theorem-title"><strong>Example 1 (The vertex cover number of a karate club’s network)</strong></span> Zachary recorded which members of a university karate club met outside the club <span class="citation" data-cites="zachary1977information">(<a href="#/references" role="doc-biblioref" onclick="">Zachary 1977</a>)</span>. The network has 34 members and 78 pairs who met <span class="citation" data-cites="wikipedia_zacharys_karate_club">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span>. The members are the vertices of a graph <span class="math inline">\(G\)</span>, and an edge joins each pair who met. In a <a href="./reductions.html#def-vertex-cover">vertex cover</a> of this graph, at least one member of each pair is chosen. An organizer who briefs the chosen members has then briefed someone from every pair.</p>
 <p>The first pairs in the data are:</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>club <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">make_graph</span>(<span class="st">"Zachary"</span>)</span>
@@ -467,7 +473,7 @@ A(x) \le \rho \cdot \text{OPT}(x)
 <span class="header-section-number">2</span> Taking both ends of an edge</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-maximal-matching div. --><div id="def-maximal-matching" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Maximal matching)</strong></span> A <a href="https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching" class="cross-site-xref">matching</a> in a graph is a set of edges no two of which share an end. A matching <span class="math inline">\(M\)</span> is a <strong>maximal matching</strong> if no edge of the graph can be added to it, so that every edge of the graph shares an end with some edge of <span class="math inline">\(M\)</span> <span class="citation" data-cites="wikipedia_maximal_matching">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Maximal matching)</strong></span> A <a href="https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching" class="cross-site-xref">matching</a> in a graph is a set of edges no two of which share an end. A matching <span class="math inline">\(M\)</span> is a <strong>maximal matching</strong> if no edge of the graph can be added to it, so that every edge of the graph shares an end with some edge of <span class="math inline">\(M\)</span> <span class="citation" data-cites="wikipedia_maximal_matching">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span>.</p>
 <!-- def-prose-ok: the definition is a condition on a set of edges, with no quantity to put in a formula -->
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
@@ -609,6 +615,365 @@ Figure&nbsp;3: A maximal matching in the karate club’s network. Thick lines jo
 </div>
 <!-- Uses `cover_number` from _exm-vertex-cover-number.qmd and `matched` from _exm-matching-lower-bound.qmd, so include it after both. -->
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section></section><section><section id="sec-convex-relaxation" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Relaxing the problem and rounding</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-vertex-cover-relaxation div. --><div id="def-vertex-cover-relaxation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Linear relaxation of vertex cover)</strong></span> Let <span class="math inline">\(G\)</span> be a graph with vertices <span class="math inline">\(1, \dots, m\)</span>. A set <span class="math inline">\(C\)</span> of vertices can be written as numbers <span class="math inline">\(x_1, \dots, x_m\)</span>, where <span class="math inline">\(x_v = 1\)</span> if <span class="math inline">\(v\)</span> is in <span class="math inline">\(C\)</span> and <span class="math inline">\(x_v = 0\)</span> if not. The <strong>linear relaxation</strong> of <a href="./reductions.html#def-vertex-cover">vertex cover</a> lets each <span class="math inline">\(x_v\)</span> be any number from 0 to 1 <span class="citation" data-cites="williamson2011design wikipedia_linear_programming_relaxation">(<a href="#/references" role="doc-biblioref" onclick="">Williamson and Shmoys 2011</a>; <a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>. Its smallest total is denoted <span class="math inline">\(\tau^*(G)\)</span>:</p>
+<p><span id="eq-vertex-cover-relaxation"><span class="math display">\[
+\tau^*(G) = \min_{x_1, \dots, x_m} \sum_{v=1}^{m} x_v,
+\tag{12}\]</span></span></p>
+<p>where the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimum</a> is over the <span class="math inline">\(x_1, \dots, x_m\)</span> that meet two conditions:</p>
+<ul>
+<li>
+<span class="math inline">\(x_v \in [0, 1]\)</span> for every vertex <span class="math inline">\(v\)</span>,</li>
+<li>
+<span class="math inline">\(x_u + x_v \ge 1\)</span> for every edge <span class="math inline">\(uv\)</span>.</li>
+</ul>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exm-vertex-cover-relaxation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The linear relaxation on a triangle)</strong></span> Let <span class="math inline">\(G\)</span> be a triangle: three vertices, each joined to the other two. One vertex leaves the opposite edge uncovered, and two vertices cover every edge, so the <a href="#/def-vertex-cover-number">vertex cover number</a> is <span class="math inline">\(\tau(G) = 2\)</span>.</p>
+<p>In the <a href="#/def-vertex-cover-relaxation">linear relaxation</a>, giving all three vertices the value <span class="math inline">\(\frac{1}{2}\)</span> meets both conditions, because the two ends of each edge add up to 1. No choice has a smaller total, as adding the conditions for the three edges shows:</p>
+<p><span id="eq-triangle-relaxation"><span class="math display">\[
+\begin{aligned}
+&amp; 2 \mathopen{}\left(x_1 + x_2 + x_3\right)\mathclose{} \\
+&amp;= \mathopen{}\left(x_1 + x_2\right)\mathclose{} + \mathopen{}\left(x_2 + x_3\right)\mathclose{} + \mathopen{}\left(x_1 + x_3\right)\mathclose{} &amp;&amp; \text{(each vertex is on two edges)} \\
+&amp;\ge 1 + 1 + 1 &amp;&amp; \text{(one condition for each edge)} \\
+&amp;= 3.
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>So <span class="math inline">\(\tau^*(G) = \frac{3}{2}\)</span>, which is less than <span class="math inline">\(\tau(G) = 2\)</span>. Taking half of every vertex is not a real cover, but it is allowed in the relaxation.</p>
+<!-- no-figure: the graph is a triangle with the same value at each corner -->
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exr-relaxation-lower-bound" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Comparing the relaxation with a real cover)</strong></span> Let <span class="math inline">\(\tau(G)\)</span> be the <a href="#/def-vertex-cover-number">vertex cover number</a> of a graph <span class="math inline">\(G\)</span>, and let <span class="math inline">\(\tau^*(G)\)</span> be the smallest total in its <a href="#/def-vertex-cover-relaxation">linear relaxation</a>.</p>
+<p>Show that <span class="math inline">\(\tau^*(G) \le \tau(G)\)</span>.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="sol-relaxation-lower-bound" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>Let <span class="math inline">\(C\)</span> be a <a href="./reductions.html#def-vertex-cover">vertex cover</a> with <span class="math inline">\(\tau(G)\)</span> vertices. Set <span class="math inline">\(x_v = 1\)</span> for each <span class="math inline">\(v\)</span> in <span class="math inline">\(C\)</span> and <span class="math inline">\(x_v = 0\)</span> for every other vertex. Each <span class="math inline">\(x_v\)</span> is between 0 and 1. Every edge <span class="math inline">\(uv\)</span> has an end in <span class="math inline">\(C\)</span>, so <span class="math inline">\(x_u + x_v \ge 1\)</span>. These numbers meet both conditions of the <a href="#/def-vertex-cover-relaxation">linear relaxation</a>, so its smallest total is no larger than theirs:</p>
+<p><span id="eq-relaxation-lower-bound-solution"><span class="math display">\[
+\begin{aligned}
+\tau^*(G)
+&amp;\le \sum_{v=1}^{m} x_v &amp;&amp; \text{(smallest total)} \\
+&amp;= {\mathopen{}\left|C\right|\mathclose{}} &amp;&amp; \text{(each vertex of $C$ adds 1)} \\
+&amp;= \tau(G) &amp;&amp; \text{(choice of $C$).}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<!-- no-figure: the argument substitutes a cover into the relaxation -->
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="thm-relaxation-lower-bound" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (The linear relaxation gives a lower bound)</strong></span> The smallest total in the <a href="#/def-vertex-cover-relaxation">linear relaxation</a> is a lower bound for the <a href="#/def-vertex-cover-number">vertex cover number</a>:</p>
+<p><span id="eq-relaxation-lower-bound"><span class="math display">\[
+\tau^*(G) \le \tau(G).
+\tag{15}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#/exr-relaxation-lower-bound" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exm-relaxation-lower-bound" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Proving that 14 members is the fewest)</strong></span> The <a href="#/def-vertex-cover-relaxation">linear relaxation</a> is a linear program: its total and its conditions are linear in <span class="math inline">\(x_1, \dots, x_m\)</span>. Linear programs can be solved in <a href="./p-and-np.html#def-runs-in-time">polynomial time</a> <span class="citation" data-cites="wikipedia_linear_programming_relaxation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>. <a href="#/fig-karate-relaxation" class="quarto-xref">Figure&nbsp;4</a> shows a solution for the <a href="#/exm-vertex-cover-number">karate club</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>relaxed <span class="ot">&lt;-</span> lpSolve<span class="sc">::</span><span class="fu">lp</span>(</span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="st">"min"</span>, <span class="fu">rep</span>(<span class="dv">1</span>, n_members), incidence, <span class="st">"&gt;="</span>, <span class="fu">rep</span>(<span class="dv">1</span>, n_pairs)</span>
+<span id="cb6-3"><a aria-label="3"></a>)</span>
+<span id="cb6-4"><a aria-label="4"></a>x_relaxed <span class="ot">&lt;-</span> <span class="fu">round</span>(relaxed<span class="sc">$</span>solution, <span class="dv">6</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="fu">draw_cover</span>(x_relaxed) <span class="sc">+</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">0</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"white"</span>, <span class="st">`</span><span class="at">0.5</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"khaki"</span>, <span class="st">`</span><span class="at">1</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"skyblue"</span>),</span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="at">name =</span> <span class="st">"value"</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-karate-relaxation" class="quarto-float quarto-figure quarto-figure-center" alt="The network of 34 numbered circles in three colors. A few well-connected members, among them 1 and 34, have the value 1. A group of 13 members has the value one half. The rest have the value 0, and no line joins two of them.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-karate-relaxation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: A solution of the linear relaxation for the karate club’s network. The color of each member <span class="math inline">\(v\)</span> shows the value <span class="math inline">\(x_v\)</span>.
+</figcaption><div aria-describedby="fig-karate-relaxation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="approximation-algorithms_files/figure-html/fig-karate-relaxation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: A solution of the linear relaxation for the karate club’s network. The color of each member v shows the value x_v."><img data-src="approximation-algorithms_files/figure-html/fig-karate-relaxation-1.png" alt="The network of 34 numbered circles in three colors. A few well-connected members, among them 1 and 34, have the value 1. A group of 13 members has the value one half. The rest have the value 0, and no line joins two of them." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The total is <span class="math inline">\(\tau^*(G) = 13.5\)</span>, so by <a href="#/thm-relaxation-lower-bound" class="quarto-xref">Theorem&nbsp;3</a></p>
+<p><span id="eq-karate-relaxation-bound"><span class="math display">\[
+\tau(G) \ge 13.5.
+\tag{16}\]</span></span></p>
+<p>A number of members is an integer, so every cover has at least 14 members. The cover in <a href="#/fig-karate-smallest-cover" class="quarto-xref">Figure&nbsp;1</a> has exactly 14. So it is a smallest cover, and the relaxation has proved it. This bound is closer than the 11 that the <a href="https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching" class="cross-site-xref">matching</a> gave in <a href="#/exm-matching-lower-bound" class="quarto-xref">Example&nbsp;4</a>.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exr-rounding-cover" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Rounding the relaxed solution)</strong></span> Let <span class="math inline">\(x_1, \dots, x_m\)</span> be a solution of the <a href="#/def-vertex-cover-relaxation">linear relaxation</a> for a graph <span class="math inline">\(G\)</span>, with total <span class="math inline">\(\tau^*(G)\)</span>, and let <span class="math inline">\(C\)</span> be the set of the vertices <span class="math inline">\(v\)</span> with <span class="math inline">\(x_v \ge \frac{1}{2}\)</span>.</p>
+<p>Show that <span class="math inline">\(C\)</span> is a <a href="./reductions.html#def-vertex-cover">vertex cover</a> with at most <span class="math inline">\(2 \tau(G)\)</span> vertices, where <span class="math inline">\(\tau(G)\)</span> is the <a href="#/def-vertex-cover-number">vertex cover number</a>.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="sol-rounding-cover" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>For every edge <span class="math inline">\(uv\)</span>, the <a href="#/def-vertex-cover-relaxation">linear relaxation</a> requires <span class="math inline">\(x_u + x_v \ge 1\)</span>. Two numbers below <span class="math inline">\(\frac{1}{2}\)</span> add up to less than 1, so <span class="math inline">\(x_u\)</span> or <span class="math inline">\(x_v\)</span> is at least <span class="math inline">\(\frac{1}{2}\)</span>, and that end is in <span class="math inline">\(C\)</span>. So <span class="math inline">\(C\)</span> is a <a href="./reductions.html#def-vertex-cover">vertex cover</a>.</p>
+<p>For its size, each <span class="math inline">\(v\)</span> in <span class="math inline">\(C\)</span> has <span class="math inline">\(2 x_v \ge 1\)</span>. By <a href="#/thm-relaxation-lower-bound" class="quarto-xref">Theorem&nbsp;3</a>, the relaxed total is at most <span class="math inline">\(\tau(G)\)</span>, so</p>
+<p><span id="eq-rounding-cover-solution"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left|C\right|\mathclose{}}
+&amp;= \sum_{v \in C} 1 &amp;&amp; \text{(one for each vertex)} \\
+&amp;\le \sum_{v \in C} 2 x_v &amp;&amp; \text{($2 x_v \ge 1$ on $C$)} \\
+&amp;\le 2 \sum_{v=1}^{m} x_v &amp;&amp; \text{(every $x_v \ge 0$)} \\
+&amp;= 2 \tau^*(G) &amp;&amp; \text{(the $x_v$ have the smallest total)} \\
+&amp;\le 2 \tau(G) &amp;&amp; \text{(the relaxation is a lower bound).}
+\end{aligned}
+\tag{17}\]</span></span></p>
+<!-- no-figure: the next example rounds the solution drawn for the karate club -->
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="thm-rounding-cover" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Rounding the linear relaxation gives a cover at most twice the smallest)</strong></span> Let <span class="math inline">\(x_1, \dots, x_m\)</span> be a solution of the <a href="#/def-vertex-cover-relaxation">linear relaxation</a> for a graph <span class="math inline">\(G\)</span>. Rounding it to the set <span class="math inline">\(C\)</span> of the vertices whose value <span class="math inline">\(x_v\)</span> is at least <span class="math inline">\(\frac{1}{2}\)</span> gives a <a href="./reductions.html#def-vertex-cover">vertex cover</a> at most twice the <a href="#/def-vertex-cover-number">vertex cover number</a>:</p>
+<p><span id="eq-rounding-cover"><span class="math display">\[
+{\mathopen{}\left|C\right|\mathclose{}} \le 2 \tau(G).
+\tag{18}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#/exr-rounding-cover" class="quarto-xref">Exercise&nbsp;4</a>.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exm-rounding-cover" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Rounding the relaxation for the karate club)</strong></span> In <a href="#/fig-karate-relaxation" class="quarto-xref">Figure&nbsp;4</a>, 7 members have <span class="math inline">\(x_v = 1\)</span> and 13 have <span class="math inline">\(x_v = \frac{1}{2}\)</span>. Rounding keeps all of them, so the cover <span class="math inline">\(C\)</span> has</p>
+<p><span id="eq-karate-rounding"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left|C\right|\mathclose{}} &amp;= 7 + 13 \\
+&amp;= 20
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>members. <a href="#/thm-rounding-cover" class="quarto-xref">Theorem&nbsp;4</a> allows as many as <span class="math inline">\(2 \tau(G) = 28\)</span>. Solving the relaxation and rounding is a second <a href="#/def-approximation-algorithm">2-approximation algorithm</a>.</p>
+<p>The relaxation also says how good the answer is on this one graph. Without knowing <span class="math inline">\(\tau(G)\)</span>, the bound <span class="math inline">\(\tau(G) \ge 14\)</span> from <a href="#/exm-relaxation-lower-bound" class="quarto-xref">Example&nbsp;7</a> shows that this cover is at most <span class="math inline">\(20 / 14 \approx 1.43\)</span> times the smallest.</p>
+<!-- no-figure: the figure of the relaxation for the karate club shows the values that are rounded -->
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="rem-lasso-relaxation" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (The lasso relaxes best-subset selection). </span><a href="#/def-vertex-cover-relaxation">Relaxing a hard problem</a> also helps in regression. <a href="./reductions.html#rem-best-subset-hard">Best-subset selection</a> counts the nonzero coefficients in a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, and this count is not a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The lasso replaces the count by the sum of the absolute values of the coefficients, which is a convex function of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Like the <a href="#/def-vertex-cover-relaxation">linear relaxation of vertex cover</a>, it trades a hard problem for one that fast algorithms solve. The lasso’s answer is not always the best subset, just as the rounded cover in <a href="#/exm-rounding-cover" class="quarto-xref">Example&nbsp;8</a> is not a smallest cover.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section></section><section><section id="sec-greedy-search" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Searching greedily</h1>
+
+</section><section class="slide level2 scrollable"><!-- No slidebreak here: the heading shares its slide with the def-greedy-degree-search div. --><div id="def-greedy-degree-search" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Greedy degree search)</strong></span> The <strong>greedy degree search</strong> for a <a href="./reductions.html#def-vertex-cover">vertex cover</a> of a graph <span class="math inline">\(G\)</span> builds a set <span class="math inline">\(C\)</span> in steps:</p>
+<ol type="1">
+<li>Start with <span class="math inline">\(C\)</span> empty.</li>
+<li>If every edge of <span class="math inline">\(G\)</span> has an end in <span class="math inline">\(C\)</span>, return <span class="math inline">\(C\)</span>.</li>
+<li>Otherwise, add to <span class="math inline">\(C\)</span> a vertex that is an end of the most edges with no end in <span class="math inline">\(C\)</span>, and go back to step 2.</li>
+</ol>
+<p>Any vertex may be chosen among those tied for the most edges.</p>
+<!-- def-prose-ok: the term names a procedure, given as numbered steps -->
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exm-greedy-degree-search" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Greedy degree search in the karate club)</strong></span> <a href="#/fig-karate-greedy" class="quarto-xref">Figure&nbsp;5</a> follows the <a href="#/def-greedy-degree-search">greedy degree search</a> in the <a href="#/exm-vertex-cover-number">karate club’s network</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>uncovered <span class="ot">&lt;-</span> incidence</span>
+<span id="cb7-2"><a aria-label="2"></a>added <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="dv">0</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>left <span class="ot">&lt;-</span> n_pairs</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="cf">while</span> (<span class="fu">nrow</span>(uncovered) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb7-5"><a aria-label="5"></a>  best <span class="ot">&lt;-</span> <span class="fu">which.max</span>(<span class="fu">colSums</span>(uncovered))</span>
+<span id="cb7-6"><a aria-label="6"></a>  uncovered <span class="ot">&lt;-</span> uncovered[uncovered[, best] <span class="sc">==</span> <span class="dv">0</span>, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb7-7"><a aria-label="7"></a>  added <span class="ot">&lt;-</span> <span class="fu">c</span>(added, best)</span>
+<span id="cb7-8"><a aria-label="8"></a>  left <span class="ot">&lt;-</span> <span class="fu">c</span>(left, <span class="fu">nrow</span>(uncovered))</span>
+<span id="cb7-9"><a aria-label="9"></a>}</span>
+<span id="cb7-10"><a aria-label="10"></a>steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="at">step =</span> <span class="fu">seq_along</span>(left) <span class="sc">-</span> <span class="dv">1</span>,</span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="at">left =</span> left,</span>
+<span id="cb7-13"><a aria-label="13"></a>  <span class="at">member =</span> <span class="fu">c</span>(<span class="st">""</span>, added)</span>
+<span id="cb7-14"><a aria-label="14"></a>)</span>
+<span id="cb7-15"><a aria-label="15"></a></span>
+<span id="cb7-16"><a aria-label="16"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(steps, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> step, <span class="at">y =</span> left)) <span class="sc">+</span></span>
+<span id="cb7-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> member), <span class="at">nudge_x =</span> <span class="fl">0.3</span>, <span class="at">nudge_y =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb7-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"step"</span>, <span class="at">y =</span> <span class="st">"uncovered pairs"</span>) <span class="sc">+</span></span>
+<span id="cb7-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-karate-greedy" class="quarto-float quarto-figure quarto-figure-center" alt="A falling curve that starts at 78 pairs before the first step. The first two steps add members 34 and 1 and cover more than 30 pairs. Later steps cover fewer and fewer pairs, and none are left after step 14.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-karate-greedy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Pairs left uncovered in the karate club’s network after each step of the greedy degree search. The label at each step is the member added.
+</figcaption><div aria-describedby="fig-karate-greedy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="approximation-algorithms_files/figure-html/fig-karate-greedy-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Pairs left uncovered in the karate club’s network after each step of the greedy degree search. The label at each step is the member added."><img data-src="approximation-algorithms_files/figure-html/fig-karate-greedy-1.png" alt="A falling curve that starts at 78 pairs before the first step. The first two steps add members 34 and 1 and cover more than 30 pairs. Later steps cover fewer and fewer pairs, and none are left after step 14." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The search stops after 14 steps, so it returns a set <span class="math inline">\(C\)</span> with</p>
+<p><span id="eq-karate-greedy"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left|C\right|\mathclose{}} &amp;= 14 \\
+&amp;= \tau(G).
+\end{aligned}
+\tag{20}\]</span></span></p>
+<p>By the bound in <a href="#/exm-relaxation-lower-bound" class="quarto-xref">Example&nbsp;7</a>, no cover is smaller. On this graph the greedy degree search does better than both <a href="#/def-approximation-algorithm">2-approximation algorithms</a>.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exr-greedy-no-constant-ratio" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (A graph that misleads the greedy degree search)</strong></span> Let <span class="math inline">\(r\)</span> be a positive integer, and let <span class="math inline">\(q = 2^r\)</span>. The graph <span class="math inline">\(G_q\)</span> has these layers:</p>
+<ul>
+<li>a set <span class="math inline">\(L\)</span> of <span class="math inline">\(q\)</span> vertices,</li>
+<li>for each <span class="math inline">\(i = 2, \dots, q\)</span>, a set <span class="math inline">\(R_i\)</span> of <span class="math inline">\(\mathopen{}\left\lfloor q / i\right\rfloor\mathclose{}\)</span> further vertices, each joined to <span class="math inline">\(i\)</span> vertices of <span class="math inline">\(L\)</span>, so that no two vertices of <span class="math inline">\(R_i\)</span> are joined to the same vertex of <span class="math inline">\(L\)</span>.</li>
+</ul>
+<p><em>Hint:</em> the <a href="#/def-greedy-degree-search">greedy degree search</a> adds the whole of <span class="math inline">\(R_q\)</span> first, then <span class="math inline">\(R_{q - 1}\)</span>, and so on down to <span class="math inline">\(R_2\)</span>.</p>
+<p>Show that the greedy degree search on <span class="math inline">\(G_q\)</span> returns more than <span class="math inline">\(q \mathopen{}\left(\frac{r}{2} - 1\right)\mathclose{}\)</span> vertices.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="sol-greedy-no-constant-ratio" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span><em>The order of the search.</em> Suppose that the <a href="#/def-greedy-degree-search">greedy degree search</a> has added all of <span class="math inline">\(R_q, \dots, R_{i + 1}\)</span> and nothing else. The uncovered edges then go from <span class="math inline">\(L\)</span> to <span class="math inline">\(R_2, \dots, R_i\)</span>.</p>
+<ul>
+<li>
+<strong>In <span class="math inline">\(R_i\)</span>:</strong> each vertex is an end of <span class="math inline">\(i\)</span> uncovered edges.</li>
+<li>
+<strong>In <span class="math inline">\(R_j\)</span> with <span class="math inline">\(j &lt; i\)</span>:</strong> each vertex is an end of <span class="math inline">\(j\)</span> of them, which is fewer.</li>
+<li>
+<strong>In <span class="math inline">\(L\)</span>:</strong> each vertex is joined to at most one vertex in each of <span class="math inline">\(R_2, \dots, R_i\)</span>, so it is an end of at most <span class="math inline">\(i - 1\)</span> of them, which is fewer.</li>
+</ul>
+<p>So the search adds a vertex of <span class="math inline">\(R_i\)</span>. That covers no edge of the other vertices of <span class="math inline">\(R_i\)</span>, and it never raises a count elsewhere, so the search goes on until all of <span class="math inline">\(R_i\)</span> is added. Starting from <span class="math inline">\(i = q\)</span> and going down to <span class="math inline">\(i = 2\)</span>, it adds every vertex outside <span class="math inline">\(L\)</span>, and then every edge is covered.</p>
+<p><em>The number of vertices.</em> Let <span class="math inline">\(C\)</span> be the set that the search returns. Then</p>
+<p><span id="eq-greedy-layers"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left|C\right|\mathclose{}}
+&amp;= \sum_{i = 2}^q \mathopen{}\left\lfloor\frac{q}{i}\right\rfloor\mathclose{} &amp;&amp; \text{(sizes of $R_2, \dots, R_q$)} \\
+&amp;&gt; \sum_{i = 2}^q \mathopen{}\left(\frac{q}{i} - 1\right)\mathclose{} &amp;&amp; \text{($\mathopen{}\left\lfloor t\right\rfloor\mathclose{} &gt; t - 1$ for every $t$)} \\
+&amp;= q \sum_{i = 2}^q \frac{1}{i} - q + 1 &amp;&amp; \text{($q - 1$ terms)} \\
+&amp;&gt; q \mathopen{}\left(\sum_{i = 2}^q \frac{1}{i} - 1\right)\mathclose{} &amp;&amp; \text{(drop the 1).}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>For the last sum, split <span class="math inline">\(2, \dots, 2^r\)</span> into <span class="math inline">\(r\)</span> blocks, where block <span class="math inline">\(j\)</span> holds the integers from <span class="math inline">\(2^{j - 1} + 1\)</span> to <span class="math inline">\(2^j\)</span>. Block <span class="math inline">\(j\)</span> has <span class="math inline">\(2^{j - 1}\)</span> terms, each at least <span class="math inline">\(1 / 2^j\)</span>, so</p>
+<p><span id="eq-harmonic-blocks"><span class="math display">\[
+\begin{aligned}
+\sum_{i = 2}^q \frac{1}{i}
+&amp;\ge \sum_{j=1}^{r} 2^{j - 1} \cdot \frac{1}{2^j} &amp;&amp; \text{(number of terms times the smallest term)} \\
+&amp;= \frac{r}{2} &amp;&amp; \text{($r$ terms of $\frac{1}{2}$).}
+\end{aligned}
+\tag{22}\]</span></span></p>
+<p>Together, <a href="#/eq-greedy-layers" class="quarto-xref">Equation&nbsp;21</a> and <a href="#/eq-harmonic-blocks" class="quarto-xref">Equation&nbsp;22</a> give</p>
+<p><span id="eq-greedy-layers-size"><span class="math display">\[
+{\mathopen{}\left|C\right|\mathclose{}} &gt; q \mathopen{}\left(\frac{r}{2} - 1\right)\mathclose{}.
+\tag{23}\]</span></span></p>
+<!-- no-figure: the next example draws one of these graphs -->
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="thm-greedy-no-constant-ratio" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Greedy degree search has no constant approximation ratio)</strong></span> For every number <span class="math inline">\(\rho\)</span> that is at least 1, there is a graph <span class="math inline">\(G\)</span> on which the <a href="#/def-greedy-degree-search">greedy degree search</a> returns a set <span class="math inline">\(C\)</span> more than <span class="math inline">\(\rho\)</span> times as large as the <a href="#/def-vertex-cover-number">vertex cover number</a>:</p>
+<p><span id="eq-greedy-no-constant-ratio"><span class="math display">\[
+{\mathopen{}\left|C\right|\mathclose{}} &gt; \rho \cdot \tau(G).
+\tag{24}\]</span></span></p>
+<p>No constant <span class="math inline">\(\rho\)</span> makes the search a <a href="#/def-approximation-algorithm"><span class="math inline">\(\rho\)</span>-approximation algorithm</a>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Take an integer <span class="math inline">\(r \ge 2 \rho + 2\)</span>. Let <span class="math inline">\(G\)</span> be the graph of <a href="#/exr-greedy-no-constant-ratio" class="quarto-xref">Exercise&nbsp;5</a> with <span class="math inline">\(q = 2^r\)</span>. <!-- check-solution-citations: allow (the exercise defines the graph) --> Every edge of <span class="math inline">\(G\)</span> has an end in <span class="math inline">\(L\)</span>, so <span class="math inline">\(L\)</span> is a <a href="./reductions.html#def-vertex-cover">vertex cover</a> with <span class="math inline">\(q\)</span> vertices. By the solution to <a href="#/exr-greedy-no-constant-ratio" class="quarto-xref">Exercise&nbsp;5</a>,</p>
+<p><span id="eq-greedy-ratio-proof"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left|C\right|\mathclose{}}
+&amp;&gt; q \mathopen{}\left(\frac{r}{2} - 1\right)\mathclose{} &amp;&amp; \text{(size of the greedy cover)} \\
+&amp;\ge q \rho &amp;&amp; \text{($r \ge 2 \rho + 2$)} \\
+&amp;\ge \rho \cdot \tau(G) &amp;&amp; \text{($L$ is a cover of $q$ vertices).}
+\end{aligned}
+\tag{25}\]</span></span></p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="exm-greedy-no-constant-ratio" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The greedy degree search on a graph with six vertices in its first layer)</strong></span> <a href="#/fig-greedy-layers" class="quarto-xref">Figure&nbsp;6</a> shows the graph of <a href="#/exr-greedy-no-constant-ratio" class="quarto-xref">Exercise&nbsp;5</a> built from <span class="math inline">\(q = 6\)</span> vertices in <span class="math inline">\(L\)</span>. The construction works for any <span class="math inline">\(q \ge 2\)</span>. Powers of 2 only made the sum easier to bound.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>q <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb8-2"><a aria-label="2"></a>layers <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> <span class="dv">2</span><span class="sc">:</span>q, <span class="at">size =</span> q <span class="sc">%/%</span> degree) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">uncount</span>(size, <span class="at">.id =</span> <span class="st">"copy"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="fl">0.5</span>, q <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">length.out =</span> dplyr<span class="sc">::</span><span class="fu">n</span>()))</span>
+<span id="cb8-5"><a aria-label="5"></a>layer_edges <span class="ot">&lt;-</span> layers <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">uncount</span>(degree, <span class="at">.remove =</span> <span class="cn">FALSE</span>, <span class="at">.id =</span> <span class="st">"slot"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">bottom =</span> (copy <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> degree <span class="sc">+</span> slot)</span>
+<span id="cb8-8"><a aria-label="8"></a></span>
+<span id="cb8-9"><a aria-label="9"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(layers, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">data =</span> layer_edges,</span>
+<span id="cb8-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> bottom, <span class="at">yend =</span> <span class="dv">0</span>),</span>
+<span id="cb8-13"><a aria-label="13"></a>    <span class="at">color =</span> <span class="st">"gray60"</span></span>
+<span id="cb8-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">shape =</span> <span class="dv">21</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">fill =</span> <span class="st">"skyblue"</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> degree)) <span class="sc">+</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb8-18"><a aria-label="18"></a>    <span class="st">"point"</span>,</span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="fu">seq_len</span>(q), <span class="at">y =</span> <span class="dv">0</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb8-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> ggplot2<span class="sc">::</span><span class="fu">expansion</span>(<span class="at">add =</span> <span class="fl">0.2</span>)) <span class="sc">+</span></span>
+<span id="cb8-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-greedy-layers" class="quarto-float quarto-figure quarto-figure-center" alt="A graph with six white vertices in the bottom row and eight filled vertices in the top row. From left to right the top vertices are labeled 2, 2, 2, 3, 3, 4, 5 and 6, and each is joined to that many neighboring vertices of the bottom row.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-greedy-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The layered graph with six vertices in <span class="math inline">\(L\)</span> (bottom row). The greedy degree search adds the top row from right to left, where the number in each top vertex is its number of edges.
+</figcaption><div aria-describedby="fig-greedy-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="approximation-algorithms_files/figure-html/fig-greedy-layers-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The layered graph with six vertices in L (bottom row). The greedy degree search adds the top row from right to left, where the number in each top vertex is its number of edges."><img data-src="approximation-algorithms_files/figure-html/fig-greedy-layers-1.png" alt="A graph with six white vertices in the bottom row and eight filled vertices in the top row. From left to right the top vertices are labeled 2, 2, 2, 3, 3, 4, 5 and 6, and each is joined to that many neighboring vertices of the bottom row." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The <a href="#/def-greedy-degree-search">greedy degree search</a> returns the whole top row, while the bottom row already covers every edge:</p>
+<p><span id="eq-greedy-layers-six"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left|C\right|\mathclose{}} &amp;= 3 + 2 + 1 + 1 + 1 \\
+&amp;= 8, \\
+\tau(G) &amp;\le {\mathopen{}\left|L\right|\mathclose{}} \\
+&amp;= 6.
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p>The gap grows slowly. With <span class="math inline">\(q = 1000\)</span> vertices in <span class="math inline">\(L\)</span>, the search returns 6,069 vertices, at least 6 times as many as needed.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section></section><section><section id="sec-approximation-choice" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Choosing a method</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the rem-approximation-methods div. --><div id="rem-approximation-methods" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (The method with the best answer had the worst guarantee). </span><a href="#/tbl-approximation-methods" class="quarto-xref">Table&nbsp;1</a> compares the three methods on the <a href="#/exm-vertex-cover-number">karate club’s network</a>, whose <a href="#/def-vertex-cover-number">vertex cover number</a> is 14.</p>
+<div id="tbl-approximation-methods" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-approximation-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The sizes and guarantees of three ways to find a <a href="./reductions.html#def-vertex-cover">vertex cover</a> of a graph <span class="math inline">\(G\)</span>.
+</figcaption><div aria-describedby="tbl-approximation-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Cover for the club</th>
+<th style="text-align: right;">Lower bound for the club</th>
+<th style="text-align: left;">Guarantee on every graph</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/thm-matching-cover">Ends of a maximal matching</a></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">at most <span class="math inline">\(2 \tau(G)\)</span>
+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/thm-rounding-cover">Linear relaxation, rounded</a></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">at most <span class="math inline">\(2 \tau(G)\)</span>
+</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/thm-greedy-no-constant-ratio">Greedy degree search</a></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">none</td>
+<td style="text-align: left;">no constant factor</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A guarantee is about the worst graph, and the graph at hand can be kinder. So run more than one method and keep the smallest cover. Compare it with the largest lower bound: here the greedy cover and the bound from the relaxation are both 14, which proves that the greedy cover is a smallest one.</p>
+</div>
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
+</section><section class="slide level2"><div id="rem-approximation-hardness" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Some approximations are NP-hard too). </span>An <a href="#/def-approximation-algorithm">approximation algorithm</a> avoids the <a href="#/rem-vertex-cover-number-hard">hardness of the exact problem</a>, but only up to a point. <span class="citation" data-cites="dinur2005hardness">Dinur and Safra (<a href="#/references" role="doc-biblioref" onclick="">2005</a>)</span> proved that approximating the <a href="#/def-vertex-cover-number">vertex cover number</a> within a factor of 1.3606 is already <a href="./reductions.html#def-np-complete">NP-hard</a>. So unless P equals NP, no <a href="./p-and-np.html#def-runs-in-time">polynomial-time</a> algorithm has a ratio of 1.36. No polynomial-time algorithm is known whose ratio is a constant below 2. <span class="citation" data-cites="khot2008vertex">Khot and Regev (<a href="#/references" role="doc-biblioref" onclick="">2008</a>)</span> showed that none exists if a well-known open conjecture, the unique games conjecture, is true and P differs from NP.</p>
+</div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 
 </section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
@@ -625,17 +990,26 @@ Figure&nbsp;3: A maximal matching in the karate club’s network. Thick lines jo
 <div id="ref-cormen2009introduction" class="csl-entry" role="listitem">
 Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. <em>Introduction to Algorithms</em>. 3rd ed. MIT Press.
 </div>
+<div id="ref-dinur2005hardness" class="csl-entry" role="listitem">
+Dinur, Irit, and Samuel Safra. 2005. <span>“On the Hardness of Approximating Vertex Cover.”</span> <em>Annals of Mathematics</em> 162 (1): 439–85. <a href="https://doi.org/10.4007/annals.2005.162.439">https://doi.org/10.4007/annals.2005.162.439</a>.
+</div>
+<div id="ref-khot2008vertex" class="csl-entry" role="listitem">
+Khot, Subhash, and Oded Regev. 2008. <span>“Vertex Cover Might Be Hard to Approximate to Within <span class="math inline">\(2 - \varepsilon\)</span>.”</span> <em>Journal of Computer and System Sciences</em> 74 (3): 335–49. <a href="https://doi.org/10.1016/j.jcss.2007.06.019">https://doi.org/10.1016/j.jcss.2007.06.019</a>.
+</div>
 <div id="ref-wikipedia_approximation_algorithm" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Approximation Algorithm — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Approximation_algorithm">https://en.wikipedia.org/wiki/Approximation_algorithm</a>.
 </div>
+<div id="ref-wikipedia_linear_programming_relaxation" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026b. <em>Linear Programming Relaxation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Linear_programming_relaxation">https://en.wikipedia.org/wiki/Linear_programming_relaxation</a>.
+</div>
 <div id="ref-wikipedia_maximal_matching" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026b. <em>Matching (Graph Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Matching_(graph_theory)">https://en.wikipedia.org/wiki/Matching_(graph_theory)</a>.
+Wikipedia contributors. 2026c. <em>Matching (Graph Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Matching_(graph_theory)">https://en.wikipedia.org/wiki/Matching_(graph_theory)</a>.
 </div>
 <div id="ref-wikipedia_vertex_cover" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026c. <em>Vertex Cover — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Vertex_cover">https://en.wikipedia.org/wiki/Vertex_cover</a>.
+Wikipedia contributors. 2026d. <em>Vertex Cover — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Vertex_cover">https://en.wikipedia.org/wiki/Vertex_cover</a>.
 </div>
 <div id="ref-wikipedia_zacharys_karate_club" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em>Zachary’s Karate Club — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Zachary%27s_karate_club">https://en.wikipedia.org/wiki/Zachary%27s_karate_club</a>.
+Wikipedia contributors. 2026e. <em>Zachary’s Karate Club — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Zachary%27s_karate_club">https://en.wikipedia.org/wiki/Zachary%27s_karate_club</a>.
 </div>
 <div id="ref-williamson2011design" class="csl-entry" role="listitem">
 Williamson, David P., and David B. Shmoys. 2011. <em>The Design of Approximation Algorithms</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511921735">https://doi.org/10.1017/CBO9780511921735</a>.
