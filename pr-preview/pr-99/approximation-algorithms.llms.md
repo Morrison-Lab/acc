@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:02:56 (PST)
+Last modified: 2026-12-27 17:15:03 (PST)
 
 Many of the best answers that data analysis asks for, such as the [sparsest regression that fits](reductions.llms.md#rem-best-subset-hard), belong to [NP-hard](reductions.llms.md#def-np-complete) problems. No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm is known for any of them. There are three ways to get a good answer anyway:
 
@@ -562,7 +562,7 @@ One problem shows all three: finding a smallest [vertex cover](reductions.llms.m
 
 > **NOTE:**
 >
-> **Example 10 (The greedy degree search on a graph with six vertices in its first layer)** [Figure 6](#fig-greedy-layers) shows the graph of [Exercise 5](#exr-greedy-no-constant-ratio) built from $q = 6$ vertices in $L$. The construction works for any $q \ge 2$; powers of 2 only made the sum easier to bound.
+> **Example 10 (The greedy degree search on a graph with six vertices in its first layer)** [Figure 6](#fig-greedy-layers) shows the graph of [Exercise 5](#exr-greedy-no-constant-ratio) built from $q = 6$ vertices in $L$. The construction works for any $q \ge 2$. Powers of 2 only made the sum easier to bound.
 >
 > Show code
 >

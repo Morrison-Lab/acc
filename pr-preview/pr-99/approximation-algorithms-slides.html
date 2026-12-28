@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 17:02:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 17:15:03 (PST)</p>
 </section><section class="slide level2"><p>Many of the best answers that data analysis asks for, such as the <a href="./reductions.html#rem-best-subset-hard">sparsest regression that fits</a>, belong to <a href="./reductions.html#def-np-complete">NP-hard</a> problems. No <a href="./p-and-np.html#def-runs-in-time">polynomial-time</a> algorithm is known for any of them. There are three ways to get a good answer anyway:</p>
 <ul>
 <li>a simple rule whose worst case can be proved,</li>
@@ -879,7 +879,7 @@ Figure&nbsp;5: Pairs left uncovered in the karate club’s network after each st
 </div>
 <!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
 </section><section class="slide level2"><div id="exm-greedy-no-constant-ratio" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The greedy degree search on a graph with six vertices in its first layer)</strong></span> <a href="#/fig-greedy-layers" class="quarto-xref">Figure&nbsp;6</a> shows the graph of <a href="#/exr-greedy-no-constant-ratio" class="quarto-xref">Exercise&nbsp;5</a> built from <span class="math inline">\(q = 6\)</span> vertices in <span class="math inline">\(L\)</span>. The construction works for any <span class="math inline">\(q \ge 2\)</span>; powers of 2 only made the sum easier to bound.</p>
+<p><span class="theorem-title"><strong>Example 10 (The greedy degree search on a graph with six vertices in its first layer)</strong></span> <a href="#/fig-greedy-layers" class="quarto-xref">Figure&nbsp;6</a> shows the graph of <a href="#/exr-greedy-no-constant-ratio" class="quarto-xref">Exercise&nbsp;5</a> built from <span class="math inline">\(q = 6\)</span> vertices in <span class="math inline">\(L\)</span>. The construction works for any <span class="math inline">\(q \ge 2\)</span>. Powers of 2 only made the sum easier to bound.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>q <span class="ot">&lt;-</span> <span class="dv">6</span></span>
 <span id="cb8-2"><a aria-label="2"></a>layers <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> <span class="dv">2</span><span class="sc">:</span>q, <span class="at">size =</span> q <span class="sc">%/%</span> degree) <span class="sc">|&gt;</span></span>
