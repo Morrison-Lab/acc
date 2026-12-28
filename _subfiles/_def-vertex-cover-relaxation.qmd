@@ -5,7 +5,8 @@ Let $G$ be a graph with vertices $1, \dots, m$.
 A set $C$ of vertices can be written as numbers $x_1, \dots, x_m$,
 where $x_v = 1$ if $v$ is in $C$ and $x_v = 0$ if not.
 The **linear relaxation** of [vertex cover](reductions.qmd#def-vertex-cover)
-lets each $x_v$ be any number from 0 to 1 [@wikipedia_linear_programming_relaxation].
+lets each $x_v$ be any number from 0 to 1
+[@williamson2011design; @wikipedia_linear_programming_relaxation].
 Its smallest total is denoted $\tau^*(G)$:
 
 $$

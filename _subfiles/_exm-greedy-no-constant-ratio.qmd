@@ -46,9 +46,12 @@ The [greedy degree search](#def-greedy-degree-search) returns the whole top row,
 while the bottom row already covers every edge:
 
 $$
-\card{C} = 3 + 2 + 1 + 1 + 1 = `r sum(q %/% 2:q)`
-\quad \text{and} \quad
-\tau(G) \le \card{L} = `r q`.
+\begin{aligned}
+\card{C} &= 3 + 2 + 1 + 1 + 1 \\
+&= `r sum(q %/% 2:q)`, \\
+\tau(G) &\le \card{L} \\
+&= `r q`.
+\end{aligned}
 $$ {#eq-greedy-layers-six}
 
 The gap grows slowly.

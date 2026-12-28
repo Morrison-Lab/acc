@@ -43,7 +43,10 @@ ggplot2::ggplot(steps, ggplot2::aes(x = step, y = left)) +
 The search stops after `r length(added)` steps, so it returns a set $C$ with
 
 $$
-\card{C} = `r length(added)` = \tau(G).
+\begin{aligned}
+\card{C} &= `r length(added)` \\
+&= \tau(G).
+\end{aligned}
 $$ {#eq-karate-greedy}
 
 By the bound in @exm-relaxation-lower-bound, no cover is smaller.

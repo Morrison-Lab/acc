@@ -7,7 +7,7 @@ and two vertices cover every edge,
 so the [vertex cover number](#def-vertex-cover-number) is $\tau(G) = 2$.
 
 In the [linear relaxation](#def-vertex-cover-relaxation),
-$x_1 = x_2 = x_3 = \frac{1}{2}$ meets both conditions,
+giving all three vertices the value $\frac{1}{2}$ meets both conditions,
 because the two ends of each edge add up to 1.
 No choice has a smaller total,
 as adding the conditions for the three edges shows:
