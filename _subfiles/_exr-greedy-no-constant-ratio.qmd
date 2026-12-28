@@ -1,0 +1,20 @@
+::: {#exr-greedy-no-constant-ratio}
+#### A graph that misleads the greedy degree search
+
+Let $r$ be a positive integer, and let $q = 2^r$.
+The graph $G_q$ has these layers:
+
+- a set $L$ of $q$ vertices,
+- for each $i = 2, \dots, q$, a set $R_i$ of $\floor{q / i}$ further vertices,
+  each joined to $i$ vertices of $L$,
+  so that no two vertices of $R_i$ are joined to the same vertex of $L$.
+
+*Hint:* the [greedy degree search](#def-greedy-degree-search) adds the whole of $R_q$ first,
+then $R_{q - 1}$, and so on down to $R_2$.
+
+Show that the greedy degree search on $G_q$
+returns more than $q \paren{\frac{r}{2} - 1}$ vertices.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

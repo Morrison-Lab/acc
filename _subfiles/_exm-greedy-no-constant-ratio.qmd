@@ -1,0 +1,63 @@
+::: {#exm-greedy-no-constant-ratio}
+#### The greedy degree search on a graph with six vertices in its first layer
+
+@fig-greedy-layers shows the graph of @exr-greedy-no-constant-ratio built from $q = 6$ vertices in $L$.
+The construction works for any $q \ge 2$.
+Powers of 2 only made the sum easier to bound.
+
+```{r}
+#| label: fig-greedy-layers
+#| fig-cap: >-
+#|   The layered graph with six vertices in $L$ (bottom row).
+#|   The greedy degree search adds the top row from right to left,
+#|   where the number in each top vertex is its number of edges.
+#| fig-alt: >-
+#|   A graph with six white vertices in the bottom row
+#|   and eight filled vertices in the top row.
+#|   From left to right the top vertices are labeled 2, 2, 2, 3, 3, 4, 5 and 6,
+#|   and each is joined to that many neighboring vertices of the bottom row.
+#| fig-height: 3
+
+q <- 6
+layers <- tibble::tibble(degree = 2:q, size = q %/% degree) |>
+  tidyr::uncount(size, .id = "copy") |>
+  dplyr::mutate(x = seq(0.5, q + 0.5, length.out = dplyr::n()))
+layer_edges <- layers |>
+  tidyr::uncount(degree, .remove = FALSE, .id = "slot") |>
+  dplyr::mutate(bottom = (copy - 1) * degree + slot)
+
+ggplot2::ggplot(layers, ggplot2::aes(x = x, y = 1)) +
+  ggplot2::geom_segment(
+    data = layer_edges,
+    ggplot2::aes(xend = bottom, yend = 0),
+    color = "gray60"
+  ) +
+  ggplot2::geom_point(shape = 21, size = 9, fill = "skyblue") +
+  ggplot2::geom_text(ggplot2::aes(label = degree)) +
+  ggplot2::annotate(
+    "point",
+    x = seq_len(q), y = 0, shape = 21, size = 9, fill = "white"
+  ) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.2)) +
+  ggplot2::theme_void()
+```
+
+The [greedy degree search](#def-greedy-degree-search) returns the whole top row,
+while the bottom row already covers every edge:
+
+$$
+\begin{aligned}
+\card{C} &= 3 + 2 + 1 + 1 + 1 \\
+&= `r sum(q %/% 2:q)`, \\
+\tau(G) &\le \card{L} \\
+&= `r q`.
+\end{aligned}
+$$ {#eq-greedy-layers-six}
+
+The gap grows slowly.
+With $q = 1000$ vertices in $L$, the search returns `r format(sum(1000 %/% 2:1000), big.mark = ",")` vertices,
+at least `r floor(10 * sum(1000 %/% 2:1000) / 1000) / 10` times as many as needed.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

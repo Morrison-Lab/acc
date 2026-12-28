@@ -16,10 +16,15 @@ Many of the best answers that data analysis asks for,
 such as the [sparsest regression that fits](reductions.qmd#rem-best-subset-hard),
 belong to [NP-hard](reductions.qmd#def-np-complete) problems.
 No [polynomial-time](p-and-np.qmd#def-runs-in-time) algorithm is known for any of them.
-An algorithm can still be useful for such a problem
-if it is fast and its answer is close to the best.
-How close can be proved, even though the best answer is unknown.
-Finding a smallest [vertex cover](reductions.qmd#def-vertex-cover) of a graph shows how.
+There are three ways to get a good answer anyway:
+
+- a simple rule whose worst case can be proved,
+- a convex relaxation, which is an easier problem whose answer is then rounded,
+- a [greedy search](#def-greedy-degree-search), which takes the best-looking step each time.
+
+One problem shows all three:
+finding a smallest [vertex cover](reductions.qmd#def-vertex-cover) of a graph.
+Each method comes with a proof of how far from the best its answer can be.
 
 # Measuring how close an answer is {#sec-approximation-ratio}
 
@@ -84,6 +89,88 @@ Finding a smallest [vertex cover](reductions.qmd#def-vertex-cover) of a graph sh
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_exm-matching-cover.qmd >}}
+
+# Relaxing the problem and rounding {#sec-convex-relaxation}
+
+<!-- No slidebreak here: the heading shares its slide with the def-vertex-cover-relaxation div. -->
+
+{{< include acc/_subfiles/_def-vertex-cover-relaxation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-vertex-cover-relaxation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-relaxation-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-relaxation-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-relaxation-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-relaxation-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-rounding-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-rounding-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-rounding-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-rounding-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-lasso-relaxation.qmd >}}
+
+# Searching greedily {#sec-greedy-search}
+
+<!-- No slidebreak here: the heading shares its slide with the def-greedy-degree-search div. -->
+
+{{< include acc/_subfiles/_def-greedy-degree-search.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-greedy-degree-search.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-greedy-no-constant-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-greedy-no-constant-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-greedy-no-constant-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-greedy-no-constant-ratio.qmd >}}
+
+# Choosing a method {#sec-approximation-choice}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-approximation-methods div. -->
+
+{{< include acc/_subfiles/_rem-approximation-methods.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-approximation-hardness.qmd >}}
 
 # Further reading {.unnumbered}
 

@@ -1,0 +1,26 @@
+::: {#sol-rounding-cover}
+
+For every edge $uv$, the [linear relaxation](#def-vertex-cover-relaxation) requires $x_u + x_v \ge 1$.
+Two numbers below $\frac{1}{2}$ add up to less than 1,
+so $x_u$ or $x_v$ is at least $\frac{1}{2}$, and that end is in $C$.
+So $C$ is a [vertex cover](reductions.qmd#def-vertex-cover).
+
+For its size, each $v$ in $C$ has $2 x_v \ge 1$.
+By @thm-relaxation-lower-bound, the relaxed total is at most $\tau(G)$, so
+
+$$
+\begin{aligned}
+\card{C}
+&= \sum_{v \in C} 1 && \text{(one for each vertex)} \\
+&\le \sum_{v \in C} 2 x_v && \text{($2 x_v \ge 1$ on $C$)} \\
+&\le 2 \sumto{v}{m} x_v && \text{(every $x_v \ge 0$)} \\
+&= 2 \tau^*(G) && \text{(the $x_v$ have the smallest total)} \\
+&\le 2 \tau(G) && \text{(the relaxation is a lower bound).}
+\end{aligned}
+$$ {#eq-rounding-cover-solution}
+
+<!-- no-figure: the next example rounds the solution drawn for the karate club -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

@@ -1,0 +1,14 @@
+::: {#rem-approximation-hardness}
+#### Some approximations are NP-hard too
+
+An [approximation algorithm](#def-approximation-algorithm) avoids the [hardness of the exact problem](#rem-vertex-cover-number-hard),
+but only up to a point.
+@dinur2005hardness proved that approximating the [vertex cover number](#def-vertex-cover-number) within a factor of 1.3606 is already [NP-hard](reductions.qmd#def-np-complete).
+So unless P equals NP,
+no [polynomial-time](p-and-np.qmd#def-runs-in-time) algorithm has a ratio of 1.36.
+No polynomial-time algorithm is known
+whose ratio is a constant below 2.
+@khot2008vertex showed that none exists
+if a well-known open conjecture, the unique games conjecture, is true and P differs from NP.
+
+:::

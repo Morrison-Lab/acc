@@ -1,0 +1,23 @@
+::: {#sol-relaxation-lower-bound}
+
+Let $C$ be a [vertex cover](reductions.qmd#def-vertex-cover) with $\tau(G)$ vertices.
+Set $x_v = 1$ for each $v$ in $C$ and $x_v = 0$ for every other vertex.
+Each $x_v$ is between 0 and 1.
+Every edge $uv$ has an end in $C$, so $x_u + x_v \ge 1$.
+These numbers meet both conditions of the [linear relaxation](#def-vertex-cover-relaxation),
+so its smallest total is no larger than theirs:
+
+$$
+\begin{aligned}
+\tau^*(G)
+&\le \sumto{v}{m} x_v && \text{(smallest total)} \\
+&= \card{C} && \text{(each vertex of $C$ adds 1)} \\
+&= \tau(G) && \text{(choice of $C$).}
+\end{aligned}
+$$ {#eq-relaxation-lower-bound-solution}
+
+<!-- no-figure: the argument substitutes a cover into the relaxation -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

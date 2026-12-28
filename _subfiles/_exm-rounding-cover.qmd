@@ -1,0 +1,28 @@
+::: {#exm-rounding-cover}
+#### Rounding the relaxation for the karate club
+
+In @fig-karate-relaxation, `r sum(x_relaxed == 1)` members have $x_v = 1$
+and `r sum(x_relaxed == 0.5)` have $x_v = \frac{1}{2}$.
+Rounding keeps all of them, so the cover $C$ has
+
+$$
+\begin{aligned}
+\card{C} &= `r sum(x_relaxed == 1)` + `r sum(x_relaxed == 0.5)` \\
+&= `r sum(x_relaxed >= 0.5)`
+\end{aligned}
+$$ {#eq-karate-rounding}
+
+members.
+@thm-rounding-cover allows as many as $2 \tau(G) = `r 2 * cover_number`$.
+Solving the relaxation and rounding is a second [2-approximation algorithm](#def-approximation-algorithm).
+
+The relaxation also says how good the answer is on this one graph.
+Without knowing $\tau(G)$,
+the bound $\tau(G) \ge `r ceiling(sum(x_relaxed))`$ from @exm-relaxation-lower-bound shows
+that this cover is at most $`r sum(x_relaxed >= 0.5)` / `r ceiling(sum(x_relaxed))` \approx `r round(sum(x_relaxed >= 0.5) / ceiling(sum(x_relaxed)), 2)`$ times the smallest.
+
+<!-- no-figure: the figure of the relaxation for the karate club shows the values that are rounded -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

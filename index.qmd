@@ -46,7 +46,9 @@ The pages written so far are:
   and why sparse regression is computationally hard
 - [Approximation algorithms](approximation-algorithms.qmd): <!-- check-title-references: allow -->
   what to do when a problem is hard:
-  fast algorithms whose [answers are proved close to the best](approximation-algorithms.qmd#def-approximation-algorithm)
+  fast algorithms whose [answers are proved close to the best](approximation-algorithms.qmd#def-approximation-algorithm),
+  [relaxations](approximation-algorithms.qmd#def-vertex-cover-relaxation),
+  and [greedy search](approximation-algorithms.qmd#def-greedy-degree-search)
 - [Boolean circuits](circuits.qmd): <!-- check-title-references: allow -->
   [circuits](circuits.qmd#def-boolean-circuit) of AND, OR, and NOT gates,
   [the class P/poly](circuits.qmd#def-p-poly) of problems with polynomial-size circuits,

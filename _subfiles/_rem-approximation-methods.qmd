@@ -1,0 +1,23 @@
+::: {#rem-approximation-methods}
+#### The method with the best answer had the worst guarantee
+
+@tbl-approximation-methods compares the three methods on the [karate club's network](#exm-vertex-cover-number),
+whose [vertex cover number](#def-vertex-cover-number) is `r cover_number`.
+
+| Method | Cover for the club | Lower bound for the club | Guarantee on every graph |
+|:--|--:|--:|:--|
+| [Ends of a maximal matching](#thm-matching-cover) | `r sum(matched)` | `r sum(kept)` | at most $2 \tau(G)$ |
+| [Linear relaxation, rounded](#thm-rounding-cover) | `r sum(x_relaxed >= 0.5)` | `r ceiling(sum(x_relaxed))` | at most $2 \tau(G)$ |
+| [Greedy degree search](#thm-greedy-no-constant-ratio) | `r length(added)` | none | no constant factor |
+
+: The sizes and guarantees of three ways to find a [vertex cover](reductions.qmd#def-vertex-cover) of a graph $G$. {#tbl-approximation-methods}
+
+A guarantee is about the worst graph, and the graph at hand can be kinder.
+So run more than one method and keep the smallest cover.
+Compare it with the largest lower bound:
+here the greedy cover and the bound from the relaxation are both `r cover_number`,
+which proves that the greedy cover is a smallest one.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

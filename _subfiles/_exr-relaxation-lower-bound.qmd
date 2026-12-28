@@ -1,0 +1,11 @@
+::: {#exr-relaxation-lower-bound}
+#### Comparing the relaxation with a real cover
+
+Let $\tau(G)$ be the [vertex cover number](#def-vertex-cover-number) of a graph $G$,
+and let $\tau^*(G)$ be the smallest total in its [linear relaxation](#def-vertex-cover-relaxation).
+
+Show that $\tau^*(G) \le \tau(G)$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

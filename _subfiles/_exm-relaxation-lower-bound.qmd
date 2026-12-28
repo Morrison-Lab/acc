@@ -1,0 +1,48 @@
+::: {#exm-relaxation-lower-bound}
+#### Proving that 14 members is the fewest
+
+The [linear relaxation](#def-vertex-cover-relaxation) is a linear program:
+its total and its conditions are linear in $x_1, \dots, x_m$.
+Linear programs can be solved in [polynomial time](p-and-np.qmd#def-runs-in-time)
+[@wikipedia_linear_programming_relaxation].
+@fig-karate-relaxation shows a solution for the [karate club](#exm-vertex-cover-number).
+
+```{r}
+#| label: fig-karate-relaxation
+#| fig-cap: >-
+#|   A solution of the linear relaxation for the karate club's network.
+#|   The color of each member $v$ shows the value $x_v$.
+#| fig-alt: >-
+#|   The network of 34 numbered circles in three colors.
+#|   A few well-connected members, among them 1 and 34, have the value 1.
+#|   A group of 13 members has the value one half.
+#|   The rest have the value 0, and no line joins two of them.
+#| fig-height: 4
+
+relaxed <- lpSolve::lp(
+  "min", rep(1, n_members), incidence, ">=", rep(1, n_pairs)
+)
+x_relaxed <- round(relaxed$solution, 6)
+
+draw_cover(x_relaxed) +
+  ggplot2::scale_fill_manual(
+    values = c(`0` = "white", `0.5` = "khaki", `1` = "skyblue"),
+    name = "value"
+  )
+```
+
+The total is $\tau^*(G) = `r sum(x_relaxed)`$, so by @thm-relaxation-lower-bound
+
+$$
+\tau(G) \ge `r sum(x_relaxed)`.
+$$ {#eq-karate-relaxation-bound}
+
+A number of members is an integer,
+so every cover has at least `r ceiling(sum(x_relaxed))` members.
+The cover in @fig-karate-smallest-cover has exactly `r cover_number`.
+So it is a smallest cover, and the relaxation has proved it.
+This bound is closer than the `r sum(kept)` that the [matching](@dsc:def-matching) gave in @exm-matching-lower-bound.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

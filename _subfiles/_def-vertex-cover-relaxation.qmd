@@ -1,0 +1,23 @@
+::: {#def-vertex-cover-relaxation}
+#### Linear relaxation of vertex cover
+
+Let $G$ be a graph with vertices $1, \dots, m$.
+A set $C$ of vertices can be written as numbers $x_1, \dots, x_m$,
+where $x_v = 1$ if $v$ is in $C$ and $x_v = 0$ if not.
+The **linear relaxation** of [vertex cover](reductions.qmd#def-vertex-cover)
+lets each $x_v$ be any number from 0 to 1
+[@williamson2011design; @wikipedia_linear_programming_relaxation].
+Its smallest total is denoted $\tau^*(G)$:
+
+$$
+\tau^*(G) = \min_{x_1, \dots, x_m} \sumto{v}{m} x_v,
+$$ {#eq-vertex-cover-relaxation}
+
+where the [minimum](@mds:def-minimum) is over the $x_1, \dots, x_m$ that meet two conditions:
+
+- $x_v \in [0, 1]$ for every vertex $v$,
+- $x_u + x_v \ge 1$ for every edge $uv$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
