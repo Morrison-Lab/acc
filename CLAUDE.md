@@ -50,7 +50,11 @@ Authoritative style guides:
   fix them in qwx and run `quarto update Morrison-Lab/qwx`).
   Only `watch-callouts.lua` runs here, listed by path before custom-callout, to fold and anchor each Read (`.reading`) callout;
   it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)
-- `cross-site-xrefs.lua`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
+- Files shared with the lab's other sites, which `.github/workflows/sync-site-scaffolding.yml` refreshes weekly.
+  Edit the originals, never the copies here:
+  - in [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx): `cross-site-xrefs.lua`
+  - in [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt): `fit-slide-math.html`, and the files on gha's [`notes-site` list](https://github.com/Morrison-Lab/gha/blob/main/vendor-shared-files/bundles/notes-site.csv), such as `anchor-index.py` and `theme-picker.html`
+- `cross-site-xrefs.lua`, `anchor-index.py` --- links between the lab's sites.
   The filter turns `@mcs:def-big-o` or `[big-O](@mcs:def-big-o)` into a link to the page of mcs that holds the id now, read from mcs's published `anchor-index.json`,
   so a link to another lab site survives the id moving to another page.
   Write a link to another lab site that way, not as a `page.html#id` URL.
@@ -65,7 +69,7 @@ Authoritative style guides:
   because [a slide cuts off whatever runs past its right edge](https://github.com/Morrison-Lab/qwt/issues/273)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
-- `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (saved under `mln-theme`, shared with the slides and the other sites on this origin)
+- `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (the choice is shared with the slides and the other sites on this origin)
 - `page-navigation.html` --- HTML include (`format.html.include-after-body`), the same file as in `Morrison-Lab/dsc`,
   that highlights the navbar link or menu holding the open page and adds floating previous/next arrows in the page margins.
   [Without it Quarto highlights the first navbar link that is not a menu, on every page](https://github.com/Morrison-Lab/acc/issues/86)
