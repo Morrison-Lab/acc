@@ -1,7 +1,8 @@
 ::: {#exm-gradient-descent-steps}
 #### Five coefficients leave room for two steps
 
-The `swiss` data that come with R record a fertility measure for 47 French-speaking provinces of Switzerland in about 1888,
+[The `swiss` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html), which come with R,
+record a fertility measure for 47 French-speaking provinces of Switzerland in about 1888,
 with five other measures of each province, such as the percentage of men working in agriculture.
 A linear model that predicts fertility from the other five,
 with every column centered at 0 and the five scaled to standard deviation 1,
