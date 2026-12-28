@@ -1,0 +1,31 @@
+::: {#exm-approximation-algorithm}
+#### Choosing every vertex is not an approximation algorithm
+
+For [vertex cover](reductions.qmd#def-vertex-cover),
+the input is a graph with at least one edge,
+and the cost of a cover is its number of vertices.
+So the smallest cost for a graph $G$ is its [vertex cover number](#def-vertex-cover-number):
+
+$$
+\text{OPT}(G) = \tau(G).
+$$ {#eq-vertex-cover-opt}
+
+Let $A$ be the algorithm that returns every vertex of $G$.
+It is fast, and its answer is a vertex cover.
+Let $G$ be a star: one center joined to each of $\ell$ other vertices.
+The center alone covers every edge,
+so $\tau(G) = 1$, while $A$ returns all $\ell + 1$ vertices:
+
+$$
+\frac{A(G)}{\text{OPT}(G)} = \frac{\ell + 1}{1} = \ell + 1.
+$$ {#eq-star-ratio}
+
+Whatever number $\rho$ is claimed,
+a star with $\ell \ge \rho$ breaks @eq-approximation-algorithm.
+So $A$ is not a [$\rho$-approximation algorithm](#def-approximation-algorithm) for any $\rho$.
+
+<!-- no-figure: a star is described in one sentence, and the point is the ratio in the display -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

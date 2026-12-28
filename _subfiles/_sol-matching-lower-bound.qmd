@@ -1,0 +1,18 @@
+::: {#sol-matching-lower-bound}
+
+Let $C$ be a [vertex cover](reductions.qmd#def-vertex-cover) of $G$ with $\tau(G)$ vertices.
+$C$ contains at least one end of every edge of $M$.
+Pick one such end for each edge.
+No two edges of $M$ share an end,
+so the $\card{M}$ picked vertices are all different.
+They all belong to $C$, so
+
+$$
+\card{M} \le \card{C} = \tau(G).
+$$ {#eq-matching-lower-bound-solution}
+
+<!-- no-figure: the argument is a one-line count; the next example draws a matching -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

@@ -1,0 +1,15 @@
+::: {#def-maximal-matching}
+#### Maximal matching
+
+A [matching](@dsc:def-matching) in a graph is a set of edges
+no two of which share an end.
+A matching $M$ is a **maximal matching**
+if no edge of the graph can be added to it,
+so that every edge of the graph shares an end with some edge of $M$
+[@wikipedia_maximal_matching].
+
+<!-- def-prose-ok: the definition is a condition on a set of edges, with no quantity to put in a formula -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

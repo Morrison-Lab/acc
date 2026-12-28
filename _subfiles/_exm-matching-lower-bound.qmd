@@ -1,0 +1,49 @@
+::: {#exm-matching-lower-bound}
+#### A matching in the karate club
+
+Go through the pairs of the [karate club's network](#exm-vertex-cover-number) in order,
+and keep a pair when neither of its members is in a pair kept before.
+The kept pairs form a [maximal matching](#def-maximal-matching):
+a pair that was skipped shares a member with a kept pair.
+
+```{r}
+#| label: fig-karate-matching
+#| fig-cap: >-
+#|   A maximal matching in the karate club's network.
+#|   Thick lines join the kept pairs, and the filled members belong to them.
+#| fig-alt: >-
+#|   The network of 34 numbered circles,
+#|   with 11 thick lines that share no circle.
+#|   The 22 circles at their ends are filled, and the other 12 are white.
+#|   No line joins two white circles.
+#| fig-height: 4
+
+matched <- rep(0, n_members)
+kept <- rep(FALSE, n_pairs)
+for (pair in seq_len(n_pairs)) {
+  if (all(matched[ends[pair, ]] == 0)) {
+    matched[ends[pair, ]] <- 1
+    kept[pair] <- TRUE
+  }
+}
+
+draw_cover(matched, thick = kept) +
+  ggplot2::scale_fill_manual(
+    values = c(`1` = "skyblue", `0` = "white"),
+    labels = c(`1` = "in a kept pair", `0` = "in no kept pair"),
+    name = NULL
+  )
+```
+
+The [matching](@dsc:def-matching) $M$ in @fig-karate-matching has `r sum(kept)` pairs,
+so by @thm-matching-lower-bound
+
+$$
+\tau(G) \ge \card{M} = `r sum(kept)`.
+$$ {#eq-karate-matching-bound}
+
+The true value, from @exm-vertex-cover-number, is `r cover_number`.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

@@ -1,0 +1,95 @@
+---
+title: "Approximation algorithms"
+format:
+  html: default
+  revealjs:
+    output-file: approximation-algorithms-slides.html
+  pdf:
+    output-file: approximation-algorithms-handout.pdf
+  docx:
+    output-file: approximation-algorithms.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Many of the best answers that data analysis asks for,
+such as the [sparsest regression that fits](reductions.qmd#rem-best-subset-hard),
+belong to [NP-hard](reductions.qmd#def-np-complete) problems.
+No [polynomial-time](p-and-np.qmd#def-runs-in-time) algorithm is known for any of them.
+An algorithm can still be useful for such a problem
+if it is fast and its answer is close to the best.
+How close can be proved, even though the best answer is unknown.
+Finding a smallest [vertex cover](reductions.qmd#def-vertex-cover) of a graph shows how.
+
+# Measuring how close an answer is {#sec-approximation-ratio}
+
+<!-- No slidebreak here: the heading shares its slide with the def-vertex-cover-number div. -->
+
+{{< include acc/_subfiles/_def-vertex-cover-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-vertex-cover-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-vertex-cover-number-hard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-approximation-algorithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-approximation-algorithm.qmd >}}
+
+# Taking both ends of an edge {#sec-matching-cover}
+
+<!-- No slidebreak here: the heading shares its slide with the def-maximal-matching div. -->
+
+{{< include acc/_subfiles/_def-maximal-matching.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-maximal-matching.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-matching-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-matching-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-matching-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-matching-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-matching-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-matching-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-matching-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-matching-cover.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-approximation-algorithms.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

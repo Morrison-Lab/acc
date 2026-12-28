@@ -1,0 +1,22 @@
+::: {#sol-matching-cover}
+
+Every edge of $G$ shares an end with some edge of $M$, because $M$ is [maximal](#def-maximal-matching).
+That shared end is in $C$,
+so $C$ is a [vertex cover](reductions.qmd#def-vertex-cover).
+
+Each edge of $M$ has two ends, and no two edges of $M$ share one.
+By @thm-matching-lower-bound, $M$ has at most $\tau(G)$ edges, so
+
+$$
+\begin{aligned}
+\card{C}
+&= 2 \card{M} && \text{(two ends for each edge)} \\
+&\le 2 \tau(G) && \text{(a matching is no larger than a cover).}
+\end{aligned}
+$$ {#eq-matching-cover-solution}
+
+<!-- no-figure: the earlier figure of the karate club's matching shows this construction -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

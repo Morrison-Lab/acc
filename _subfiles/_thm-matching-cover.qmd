@@ -1,0 +1,20 @@
+::: {#thm-matching-cover}
+#### The ends of a maximal matching form a cover at most twice the smallest
+
+Let $M$ be a [maximal matching](#def-maximal-matching) in a graph $G$.
+The set $C$ of the ends of its edges is a [vertex cover](reductions.qmd#def-vertex-cover),
+at most twice the [vertex cover number](#def-vertex-cover-number):
+
+$$
+\card{C} \le 2 \tau(G).
+$$ {#eq-matching-cover}
+
+:::
+
+::: {.proof}
+
+By the solution to @exr-matching-cover.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->

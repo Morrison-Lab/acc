@@ -30,6 +30,8 @@ jobs:
         any::dplyr
         any::tidyr
         any::ggplot2
+        any::igraph
+        any::lpSolve
       tinytex: true
       # One bare `quarto render` of every declared format, as before.
       formats: ''

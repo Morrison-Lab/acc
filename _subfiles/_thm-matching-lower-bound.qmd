@@ -1,0 +1,20 @@
+::: {#thm-matching-lower-bound}
+#### A matching is no larger than a cover
+
+If $M$ is a [matching](@dsc:def-matching) in a graph $G$,
+then $M$ is no larger than a smallest [vertex cover](reductions.qmd#def-vertex-cover) of $G$,
+whose size is the [vertex cover number](#def-vertex-cover-number) $\tau(G)$:
+
+$$
+\card{M} \le \tau(G).
+$$ {#eq-matching-lower-bound}
+
+:::
+
+::: {.proof}
+
+By the solution to @exr-matching-lower-bound.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name graphs, vertices, and sets of them -->
