@@ -49,7 +49,9 @@ Authoritative style guides:
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
   fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
   each gha list it names also updates the lab extensions that this site has).
-  Only `watch-callouts.lua` runs here, listed by path before custom-callout, to fold and anchor each Read (`.reading`) callout;
+  Two of its filters run here, listed by path.
+  `cross-page-refs.lua` gives each link to another page its published address, in PDF and Word handouts.
+  `watch-callouts.lua` folds and anchors each Read (`.reading`) callout, so it is listed before custom-callout;
   it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)
 - Files shared with the lab's other sites, which `.github/workflows/sync-site-scaffolding.yml` refreshes weekly.
   Edit the originals, never the copies here:
