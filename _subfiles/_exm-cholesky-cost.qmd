@@ -45,13 +45,13 @@ gram_count <- n_coef^2 * (2 * n_obs - 1)
 
 The count agrees with @thm-cholesky-cost: $5 \cdot 6 \cdot 11 / 6 = 55$.
 Forming the Gram matrix took `r format(gram_count, big.mark = ",")` operations by @exm-least-squares-cost,
-so factoring it adds little.
+so factoring it adds about `r round(100 * n_operations / gram_count, 1)`% to that count.
 
 @fig-cholesky-cost compares the two counts for 47 observations and 1 to 47 coefficients.
 With more coefficients than observations, the columns could not be linearly independent.
 The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure.
-So when [least squares](@lads:def-least-squares) is solved through the [normal equations](#eq-normal-equations),
-most of the work is in forming them.
+[Least squares](@lads:def-least-squares) through the [normal equations](#eq-normal-equations) needs both steps,
+and forming the Gram matrix is the larger one.
 
 ```{r}
 #| label: fig-cholesky-cost
