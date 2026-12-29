@@ -6,7 +6,7 @@ For each fixed integer $k \ge 1$,
 let $T(n, D)$ be the number of arithmetic operations
 that a search of every subset takes to find the smallest $\|\mX \vb - \vy\|_2$
 over the vectors $\vb$ with at most $k$ nonzero entries.
-This count is [at most a constant times](@mcs:def-big-o) $n D^k$:
+This count is [big-O](@mcs:def-big-o) of $n D^k$:
 
 $$
 T(n, D) = \asymub{n D^k}.
