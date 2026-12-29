@@ -30,6 +30,7 @@ The pages written so far are:
   and what it means for a computation to cost $O(D)$
 - [The cost of matrix operations](matrix-operations.qmd):
   operation counts for matrix products, solving a linear system,
+  computing a [Cholesky factor](matrix-operations.qmd#sec-cholesky-cost),
   and least squares by the [normal equations](matrix-operations.qmd#eq-normal-equations)
   or by [gradient descent](matrix-operations.qmd#sec-gradient-descent-cost)
 - [Searching for nearest neighbors](nearest-neighbors.qmd): <!-- check-title-references: allow -->
