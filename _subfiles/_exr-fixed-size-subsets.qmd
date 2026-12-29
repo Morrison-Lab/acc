@@ -5,7 +5,7 @@ Let $\mX \in \reals^{n \times D}$ and $\vy \in \reals^n$,
 and fix the integer $k \ge 1$.
 
 Show that $\asymub{n D^k}$ arithmetic operations are enough
-to find the smallest value of $\|\mX \vb - \vy\|_2$
+to find the smallest value of $\norm{\mX \vb - \vy}$
 over the vectors $\vb$ with at most $k$ nonzero entries.
 
 :::

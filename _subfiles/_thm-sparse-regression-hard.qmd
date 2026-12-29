@@ -15,7 +15,8 @@ $$ {#eq-sparse-regression-hard}
 ::: {.proof}
 
 Map the sets $S_1, \dots, S_m$ and $q$
-to the matrix $\mX$ whose entry in row $i$ and column $j$ is 1 if $i \in S_j$ and 0 if not,
+to the matrix $\mX$ whose entry in row $i$ and column $j$ is 1 if $i \in S_j$
+and 0 if not,
 and to the vector $\vy$ of $3q$ ones,
 with $k = q$ and $\epsilon = 0$.
 The matrix has $3qm$ entries,

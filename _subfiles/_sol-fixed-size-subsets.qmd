@@ -11,8 +11,8 @@ The fits that the list can reach stay the same.
 Finding the best of these fits is a [least squares](@lads:def-least-squares) problem with at most $k$ coefficients.
 It takes $\asymub{n k^2}$ operations by the [normal equations](#exm-least-squares-cost),
 and dropping columns takes no more.
-Since $k$ is fixed,
-$k^2$ is a constant, and one list costs $\asymub{n}$.
+Since $k$ is fixed, $k^2$ is a constant,
+and one list costs $\asymub{n}$.
 
 The total cost is
 

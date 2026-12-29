@@ -8,7 +8,7 @@ and a rational tolerance $\epsilon \ge 0$,
 is there a vector $\vb \in \reals^D$ that meets two conditions?
 
 - At most $k$ entries of $\vb$ are nonzero.
-- The distance $\|\mX \vb - \vy\|_2$ is at most $\epsilon$.
+- The distance $\norm{\mX \vb - \vy}$ is at most $\epsilon$, where $\norm{\cdot}$ is the [Euclidean norm](@lads:def-euclidean-norm).
 
 <!-- def-prose-ok: a yes-or-no question, not a formula -->
 

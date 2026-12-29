@@ -13,7 +13,8 @@ $$ {#eq-exact-cover-teams}
 
 These four sets are an input to [EXACT-COVER](#def-exact-cover) with $q = 2$ and $m = 4$.
 @fig-exact-cover draws one column for each team.
-Its axes mark every team and every person, because each one is a column or a row of the grid.
+Its axes mark every team and every person,
+because each one is a column or a row of the grid.
 
 ```{r}
 #| label: fig-exact-cover

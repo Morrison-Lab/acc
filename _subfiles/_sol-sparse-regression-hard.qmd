@@ -2,7 +2,8 @@
 
 **From a cover to a regression.**
 Suppose that $q$ of the sets hold every integer from 1 to $3q$ exactly once.
-Let $b_j = 1$ for these sets and $b_j = 0$ for the others,
+Let $b_j = 1$ for these sets
+and $b_j = 0$ for the others,
 so $\vb$ has $q$ nonzero entries.
 Entry $i$ of $\mX \vb$ counts the chosen sets that hold $i$,
 which is 1.
@@ -14,7 +15,7 @@ Call $S_j$ a chosen set if $b_j \ne 0$.
 Row $i$ of $\mX \vb = \vy$ says
 
 $$
-\sum_{j \,:\, i \in S_j} b_j = 1.
+\sumover{j \,:\, i \in S_j} b_j = 1.
 $$ {#eq-sparse-regression-row}
 
 A sum of zeros is not 1,

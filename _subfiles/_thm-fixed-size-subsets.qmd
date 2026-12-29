@@ -4,7 +4,7 @@
 Let $\mX \in \reals^{n \times D}$ and $\vy \in \reals^n$.
 For each fixed integer $k \ge 1$,
 let $T(n, D)$ be the number of arithmetic operations
-that a search of every subset takes to find the smallest $\|\mX \vb - \vy\|_2$
+that a search of every subset takes to find the smallest $\norm{\mX \vb - \vy}$
 over the vectors $\vb$ with at most $k$ nonzero entries.
 This count is [big-O](@mcs:def-big-o) of $n D^k$:
 

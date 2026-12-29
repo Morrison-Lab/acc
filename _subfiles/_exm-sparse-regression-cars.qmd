@@ -3,9 +3,10 @@
 
 R's built-in `mtcars` data hold the fuel economy of 32 car models,
 in miles per gallon, and ten other measurements of each [@henderson1981building].
-Let $\vy$ hold the fuel economies, and let the ten columns of $\mX$ hold the other measurements.
+Let $\vy$ hold the fuel economies,
+and let the ten columns of $\mX$ hold the other measurements.
 Subtract from $\vy$ and from each column of $\mX$ its own mean.
-Then $\|\mX \vb - \vy\|_2$ says how far the fit is from the data.
+Then $\norm{\mX \vb - \vy}$ says how far the fit is from the data.
 
 One way to answer [SPARSE-REGRESSION](#def-sparse-regression) is to try every set of columns.
 Ten columns have $2^{10} = 1024$ sets,
@@ -74,7 +75,8 @@ stopifnot(smallest_size == 2, setequal(best_columns, c("cyl", "wt")))
 ```
 
 @fig-car-subsets answers the question for the tolerance $\epsilon = `r tolerance`$.
-The axis marks every size from 0 to 10, because a set has a whole number of columns.
+The axis marks every size from 0 to 10,
+because a set has a whole number of columns.
 At this tolerance
 the answer is "no" for $k = 1$ and "yes" for $k = `r smallest_size`$.
 The best set of two columns holds the number of cylinders and the weight.

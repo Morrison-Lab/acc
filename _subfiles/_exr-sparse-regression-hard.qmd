@@ -3,7 +3,8 @@
 
 Let $S_1, \dots, S_m$ and $q$ be an input to [EXACT-COVER](#def-exact-cover).
 Let $\mX$ be the matrix with $3q$ rows and $m$ columns
-whose entry in row $i$ and column $j$ is 1 if $i \in S_j$ and 0 if not,
+whose entry in row $i$ and column $j$ is 1 if $i \in S_j$
+and 0 if not,
 and let $\vy$ be the vector of $3q$ ones.
 
 Show that some $q$ of the sets form an exact cover
