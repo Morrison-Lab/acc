@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:18:18 (PST)
+Last modified: 2026-12-29 15:45:12 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -215,15 +215,157 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 >
 > The comparison changes when $D$ is large. With $D = 10{,}000$ coefficients and at least as many observations, almost 5,000 steps fit in the operations that form the Gram matrix.
 
-## 4 Exercises
+## 4 Cholesky factors
 
 > **NOTE:**
 >
-> **Exercise 2 (The order of two products)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$. Show that computing $\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ as $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ arithmetic operations, while computing it as $\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ takes ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+> **Exercise 2 (Counting the operations in one row of a Cholesky factor)** Let $\mathbf{A} \in \mathbb{R}^{D \times D}$ be a [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) matrix. Let $\mathbf{L}$ be its [Cholesky factor](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky), the only [lower triangular matrix](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lower-triangular-matrix) with positive diagonal entries that satisfies
+>
+> $$\mathbf{L} {\mathbf{L}}^{\top} = \mathbf{A}.
+> \tag{8}$$
+>
+> Comparing entry $(i, j)$ of the two sides, for $j \le i$, gives the entries of $\mathbf{L}$ one row at a time:
+>
+> $$\ell_{ij} = \begin{cases}
+> \dfrac{1}{\ell_{jj}} {\mathopen{}\left({a_{i j}} - \sum_{k=1}^{j-1} \ell_{ik} \, \ell_{jk}\right)\mathclose{}} & \text{if } j < i \\[2ex]
+> \sqrt{{a_{i i}} - \sum_{k=1}^{i-1} \ell_{ik}^2} & \text{if } j = i
+> \end{cases}
+> \tag{9}$$
+>
+> Each division counts as one operation, as does each square root.
+>
+> Derive the number of arithmetic operations that [Equation 9](#eq-cholesky-entries) uses to compute row $i$ of $\mathbf{L}$.
 
 > **NOTE:**
 >
-> *Solution 2*. By [Example 1](#exm-matrix-vector-cost) with $D = n$, each product of $\mathbf{A}$ with a vector takes $n (2n - 1)$ operations. Computing $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes two such products, so $2n (2n - 1) = 4n^2 - 2n$ operations. For every $n \ge 1$,
+> *Solution 2*. An entry with $j < i$ takes $j - 1$ multiplications, $j - 1$ subtractions, and one division, which is $2j - 1$ operations. The diagonal entry takes $i - 1$ multiplications, $i - 1$ subtractions, and one square root, which is $2i - 1$ operations. So entry $j$ of row $i$ takes $2j - 1$ operations, for $j$ from $1$ to $i$. The whole row takes
+>
+> $$\begin{aligned}
+> \sum_{j=1}^{i} (2j - 1)
+> &= 2 \sum_{j=1}^{i} j - i
+> && \text{(split the sum)}
+> \\
+> &= 2 \cdot \frac{i (i + 1)}{2} - i
+> && \text{(sum of 1 to } i \text{)}
+> \\
+> &= i (i + 1) - i
+> && \text{(divide 2 by 2)}
+> \\
+> &= i^2.
+> && \text{(expand and subtract)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (Computing a Cholesky factor takes about** $D^3/3$ operations) Let $\mathbf{A} \in \mathbb{R}^{D \times D}$ be [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) and [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Computing its [Cholesky factor](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) by [Equation 9](#eq-cholesky-entries) takes this number of arithmetic operations, counting a square root as one:
+>
+> $$1^2 + 2^2 + \cdots + D^2 = \frac{D (D + 1) (2D + 1)}{6}
+> \tag{11}$$
+>
+> In words, the cost is ${\Theta\mathopen{}\left(D^3\right)\mathclose{}}$, and for large $D$ the count is close to a third of $D^3$.
+
+> **NOTE:**
+>
+> *Proof*. Row $i$ of the factor takes $i^2$ operations by [Equation 10](#eq-cholesky-row-count), and there are $D$ rows, so the count is the sum of the first $D$ squares. The [formula for that sum](https://morrison-lab.github.io/mcs/chapters/induction.html#exr-squares-sum-faded) is the right-hand side of [Equation 11](#eq-cholesky-count).
+>
+> For every $D \ge 1$, $D + 1 \in [D, 2D]$ and $2D + 1 \in [2D, 3D]$. The two smaller ends give the lower bound on the count. The two larger ends give the upper bound:
+>
+> $$\frac{D (D + 1) (2D + 1)}{6} \in \mathopen{}\left[\frac{D \cdot D \cdot 2D}{6}, \; \frac{D \cdot 2D \cdot 3D}{6}\right]\mathclose{}
+> \tag{12}$$
+>
+> The lower bound is $D^3 / 3$ and the upper bound is $D^3$, so the cost is ${\Theta\mathopen{}\left(D^3\right)\mathclose{}}$. Divided by $D^3$, the count is $\mathopen{}\left(1 + 1/D\right)\mathclose{} \mathopen{}\left(2 + 1/D\right)\mathclose{} / 6$, which approaches $1/3$ as $D$ grows.
+
+> **NOTE:**
+>
+> **Example 6 (Factoring a Gram matrix takes fewer operations than forming it)** A linear model for the `swiss` data of [Example 5](#exm-gradient-descent-steps) has $n = 47$ observations and $D = 5$ coefficients. Its [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix). The columns of $\mathbf{X}$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), so it is also [positive definite](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-gram). The code computes the [Cholesky factor](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) of that matrix by [Equation 9](#eq-cholesky-entries), and adds up the operations as it goes:
+>
+> Show code
+>
+> ``` downlit
+> x <- scale(as.matrix(swiss[, -1]))
+> gram <- crossprod(x)
+> n_obs <- nrow(x)
+> n_coef <- ncol(x)
+>
+> chol_factor <- 0 * gram
+> n_operations <- 0
+> for (i in seq_len(n_coef)) {
+>   for (j in seq_len(i)) {
+>     k <- seq_len(j - 1)
+>     rest <- gram[i, j] - sum(chol_factor[i, k] * chol_factor[j, k])
+>     chol_factor[i, j] <- if (j < i) {
+>       rest / chol_factor[j, j]
+>     } else {
+>       sqrt(rest)
+>     }
+>     n_operations <- n_operations + 2 * length(k) + 1
+>   }
+> }
+> n_operations
+> #> [1] 55
+> ```
+>
+> The count agrees with [Theorem 3](#thm-cholesky-cost): $5 \cdot 6 \cdot 11 / 6 = 55$. Forming the Gram matrix took 2,325 operations by [Example 3](#exm-least-squares-cost), so factoring it adds about 2.4% to that count.
+>
+> [Figure 3](#fig-cholesky-cost) compares the two counts for 47 observations and 1 to 47 coefficients. With more coefficients than observations, the columns could not be linearly independent. The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure. [Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) through the [normal equations](#eq-normal-equations) needs both steps, and forming the Gram matrix is the larger one.
+>
+> Show code
+>
+> ``` downlit
+> counts <- tidyr::expand_grid(
+>   coefficients = seq_len(n_obs),
+>   step = c("form the Gram matrix", "compute its Cholesky factor")
+> ) |>
+>   dplyr::mutate(
+>     step = factor(step, levels = unique(step)),
+>     operations = dplyr::if_else(
+>       step == "form the Gram matrix",
+>       coefficients^2 * (2 * n_obs - 1),
+>       coefficients * (coefficients + 1) * (2 * coefficients + 1) / 6
+>     )
+>   )
+>
+> ggplot2::ggplot(
+>   counts,
+>   ggplot2::aes(
+>     x = coefficients,
+>     y = operations,
+>     color = step,
+>     linetype = step
+>   )
+> ) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::geom_point(
+>     data = dplyr::filter(counts, coefficients == n_coef),
+>     size = 3,
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::scale_y_log10(labels = scales::label_comma()) +
+>   ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+>   ggplot2::labs(
+>     x = "number of coefficients D",
+>     y = "arithmetic operations",
+>     color = NULL,
+>     linetype = NULL
+>   ) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> [![Two rising curves on a logarithmic vertical axis, for 1 to 47 coefficients. The curve for the Gram matrix is above the curve for the Cholesky factor everywhere. At 5 coefficients the counts are 2,325 and 55, and at 47 coefficients they are about 205,000 and 36,000.](matrix-operations_files/figure-html/fig-cholesky-cost-1.png)](matrix-operations_files/figure-html/fig-cholesky-cost-1.png "Figure 3: Operations that form the Gram matrix of 47 observations, and operations that compute its Cholesky factor, against the number of coefficients. The points are the counts for the swiss data.")
+>
+> Figure 3: Operations that form the Gram matrix of 47 observations, and operations that compute its Cholesky factor, against the number of coefficients. The points are the counts for the `swiss` data.
+
+## 5 Exercises
+
+> **NOTE:**
+>
+> **Exercise 3 (The order of two products)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$. Show that computing $\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ as $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ arithmetic operations, while computing it as $\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ takes ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 3*. By [Example 1](#exm-matrix-vector-cost) with $D = n$, each product of $\mathbf{A}$ with a vector takes $n (2n - 1)$ operations. Computing $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes two such products, so $2n (2n - 1) = 4n^2 - 2n$ operations. For every $n \ge 1$,
 >
 > $$2n^2 \le 4n^2 - 2n \le 4n^2,$$
 >
@@ -237,18 +379,18 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 
 > **NOTE:**
 >
-> **Exercise 3 (The cost of one pass in batches)** Split the $n$ observations into $n / B$ batches of $B$ observations each, where $B$ divides $n$. A batch step replaces $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in [Equation 4](#eq-gradient-step) by the $B$ rows of $\mathbf{X}$ and the $B$ entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ that belong to one batch.
+> **Exercise 4 (The cost of one pass in batches)** Split the $n$ observations into $n / B$ batches of $B$ observations each, where $B$ divides $n$. A batch step replaces $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in [Equation 4](#eq-gradient-step) by the $B$ rows of $\mathbf{X}$ and the $B$ entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ that belong to one batch.
 >
 > Compare the operations in one batch step, and in the $n / B$ steps that use every batch once, with the operations in one step on all $n$ observations.
 
 > **NOTE:**
 >
-> *Solution 3*. A batch step is [Equation 4](#eq-gradient-step) with $B$ observations in place of $n$, so by [Equation 5](#eq-gradient-step-cost) it takes $4BD + D$ operations. Since $4BD + D \in [4BD, 5BD]$, it costs ${\Theta\mathopen{}\left(BD\right)\mathclose{}}$, which does not depend on the number of observations.
+> *Solution 4*. A batch step is [Equation 4](#eq-gradient-step) with $B$ observations in place of $n$, so by [Equation 5](#eq-gradient-step-cost) it takes $4BD + D$ operations. Since $4BD + D \in [4BD, 5BD]$, it costs ${\Theta\mathopen{}\left(BD\right)\mathclose{}}$, which does not depend on the number of observations.
 >
 > The $n / B$ steps of one pass take
 >
 > $$\frac{n}{B} \mathopen{}\left(4BD + D\right)\mathclose{} = 4nD + \frac{nD}{B}
-> \tag{8}$$
+> \tag{13}$$
 >
 > operations. For every batch size $B \ge 1$ this count is between $4nD$ and $5nD$, so one pass costs ${\Theta\mathopen{}\left(nD\right)\mathclose{}}$, the same as one step on all the observations, up to a constant factor. The pass takes $n / B$ steps for that cost instead of one.
 

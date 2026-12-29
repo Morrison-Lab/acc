@@ -615,6 +615,15 @@
    "external": false
   },
   {
+   "id": "acc/matrix-operations#thm-cholesky-cost",
+   "site": "acc",
+   "page": "matrix-operations",
+   "div": "thm-cholesky-cost",
+   "kind": "thm",
+   "title": "Computing a Cholesky factor takes about $D^3/3$ operations",
+   "external": false
+  },
+  {
    "id": "acc/matrix-operations#thm-gradient-descent-steps",
    "site": "acc",
    "page": "matrix-operations",

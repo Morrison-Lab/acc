@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:18:18 (PST)
+Last modified: 2026-12-29 15:45:12 (PST)
 
 ## Welcome
 
@@ -13,7 +13,7 @@ Computability asks which problems any algorithm can solve at all. Computational 
 These notes collect the computability and complexity that computer science and data science courses use, with examples from data science where they fit. They are new. The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.llms.md): links to the definitions of [big-O](asymptotic-notation.llms.md#def-big-o), [big-Omega](asymptotic-notation.llms.md#def-big-omega) and [big-Theta](asymptotic-notation.llms.md#def-big-theta), and what it means for a computation to cost $O(D)$
-- [The cost of matrix operations](matrix-operations.llms.md): operation counts for matrix products, solving a linear system, and least squares by the [normal equations](matrix-operations.llms.md#eq-normal-equations) or by [gradient descent](matrix-operations.llms.md#sec-gradient-descent-cost)
+- [The cost of matrix operations](matrix-operations.llms.md): operation counts for matrix products, solving a linear system, computing a [Cholesky factor](matrix-operations.llms.md#sec-cholesky-cost), and least squares by the [normal equations](matrix-operations.llms.md#eq-normal-equations) or by [gradient descent](matrix-operations.llms.md#sec-gradient-descent-cost)
 - [Searching for nearest neighbors](nearest-neighbors.llms.md): how many operations it takes to find the [data point closest to a query](nearest-neighbors.llms.md#def-nearest-neighbor), why no search can skip a data point, and how few are left after [sorting the data first](nearest-neighbors.llms.md#thm-sorted-neighbor-search)
 - [Models of computation](models-of-computation.llms.md): [Turing machines](models-of-computation.llms.md#def-turing-machine), why the details of the model hardly matter, and the universal machine that runs every other machine
 - [Computability](computability.llms.md): problems that no algorithm [decides](models-of-computation.llms.md#def-tm-computes), such as the [halting problem](computability.llms.md#def-halting-problem), and the theorem that more time decides more problems
