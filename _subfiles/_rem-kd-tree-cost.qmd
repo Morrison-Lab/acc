@@ -1,0 +1,13 @@
+::: {#rem-kd-tree-cost}
+#### Trees help most when there are few coordinates
+
+For a fixed $D$,
+the average time to find a [nearest neighbor](#def-nearest-neighbor) in a $k$-d tree is proportional to $\log n$
+[@friedman1977algorithm].
+The constant depends on $D$.
+The bound in that paper on the number of data points examined is exponential in $D$,
+so with many coordinates the tree may take almost as many operations as exhaustive search.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

@@ -32,6 +32,10 @@ The pages written so far are:
   operation counts for matrix products, solving a linear system,
   and least squares by the [normal equations](matrix-operations.qmd#eq-normal-equations)
   or by [gradient descent](matrix-operations.qmd#sec-gradient-descent-cost)
+- [Searching for nearest neighbors](nearest-neighbors.qmd): <!-- check-title-references: allow -->
+  how many operations it takes to find the [data point closest to a query](nearest-neighbors.qmd#def-nearest-neighbor),
+  why no search can skip a data point,
+  and how few are left after [sorting the data first](nearest-neighbors.qmd#thm-sorted-neighbor-search)
 - [Models of computation](models-of-computation.qmd):
   [Turing machines](models-of-computation.qmd#def-turing-machine),
   why the details of the model hardly matter,

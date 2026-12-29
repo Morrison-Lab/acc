@@ -1,0 +1,26 @@
+::: {#sol-sorted-neighbor-search}
+
+Before the first comparison,
+$m$ can be any of the $n + 1$ integers in $\set{0, \dots, n}$.
+
+Suppose that $c \ge 2$ consecutive values are still possible.
+Comparing $q$ with one data point $x_k$ tells whether $m \ge k$.
+Pick $k$
+so that the comparison splits the $c$ values as evenly as it can.
+At most $\ceil{c/2}$ of them are then left.
+
+Let $t$ be a positive integer.
+If $c \le 2^t$,
+then $\ceil{c/2} \le 2^{t-1}$.
+So $t$ comparisons are enough to go from at most $2^t$ values to one.
+The smallest $t$ with $n + 1 \le 2^t$ is
+
+$$
+t = \ceil{\log_2 (n + 1)}.
+$$ {#eq-sorted-search-solution}
+
+<!-- no-figure: the next example plots this count -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

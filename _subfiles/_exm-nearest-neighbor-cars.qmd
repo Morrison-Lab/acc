@@ -1,0 +1,76 @@
+::: {#exm-nearest-neighbor-cars}
+#### The car model most like a new one
+
+R's built-in `mtcars` data hold the weight and the horsepower of 32 car models [@henderson1981building].
+Suppose that a new car weighs 3000 pounds and has 150 horsepower.
+Which model is most like it?
+
+The two measurements have different units.
+Divide each one by its standard deviation over the 32 models,
+so that neither unit dominates the answer.
+Each model is then a data point in $\reals^2$,
+and the new car is the query.
+
+```{r}
+#| label: nearest-car
+
+query <- c(wt = 3, hp = 150)
+spread <- c(wt = sd(mtcars$wt), hp = sd(mtcars$hp))
+models <- tibble::tibble(
+  model = rownames(mtcars),
+  weight = mtcars$wt / spread[["wt"]],
+  power = mtcars$hp / spread[["hp"]]
+)
+new_car <- query / spread
+weight_gap <- models$weight - new_car[["wt"]]
+power_gap <- models$power - new_car[["hp"]]
+models$distance <- sqrt(weight_gap^2 + power_gap^2)
+nearest <- dplyr::slice_min(models, distance)
+nearest
+```
+
+```{r}
+#| label: fig-nearest-car
+#| fig-cap: >-
+#|   The 32 car models and the new car, the cross.
+#|   The segment joins the new car to its nearest neighbor.
+#|   Both axes have the same scale, so distances can be compared by eye.
+#| fig-alt: >-
+#|   Dots for 32 car models,
+#|   with weight across and horsepower up, each in standard deviations.
+#|   The dots rise from the lower left to the upper right.
+#|   A red cross marks the new car near the middle,
+#|   and a short red segment joins it to the closest dot.
+#| fig-height: 4
+
+ggplot2::ggplot(models, ggplot2::aes(x = weight, y = power)) +
+  ggplot2::geom_point() +
+  ggplot2::annotate(
+    "segment",
+    x = new_car[["wt"]], y = new_car[["hp"]],
+    xend = nearest$weight, yend = nearest$power,
+    color = "firebrick"
+  ) +
+  ggplot2::annotate(
+    "point",
+    x = new_car[["wt"]], y = new_car[["hp"]],
+    shape = 4, size = 3, stroke = 1.5, color = "firebrick"
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = "Weight (standard deviations)",
+    y = "Horsepower (standard deviations)"
+  )
+```
+
+```{r}
+#| include: false
+stopifnot(nrow(nearest) == 1, nrow(models) == 32)
+```
+
+@fig-nearest-car shows the answer:
+the [nearest neighbor](#def-nearest-neighbor) of the new car is the `r nearest$model`.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

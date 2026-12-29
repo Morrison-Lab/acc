@@ -1,0 +1,26 @@
+::: {#thm-exhaustive-neighbor-search}
+#### Exhaustive search takes one operation per coordinate, up to a constant factor
+
+Let $T(n, D)$ be the number of arithmetic operations and comparisons
+that exhaustive search takes
+to find a [nearest neighbor](#def-nearest-neighbor) among $n$ data points in $\reals^D$.
+Then
+
+$$
+T(n, D) = 3nD - 1.
+$$ {#eq-exhaustive-search-count}
+
+In words, the count is [big-Theta](@mcs:def-big-theta) of the number $nD$ of coordinates in the data.
+
+:::
+
+::: {.proof}
+
+The count is the solution to @exr-exhaustive-neighbor-search.
+Since $nD \ge 1$,
+it is in $[2nD, 3nD]$,
+so it is $\asymtb{nD}$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

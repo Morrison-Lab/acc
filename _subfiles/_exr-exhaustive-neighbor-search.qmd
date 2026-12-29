@@ -1,0 +1,12 @@
+::: {#exr-exhaustive-neighbor-search}
+#### Comparing the query with every data point
+
+*Exhaustive search* computes the squared [distance](@lads:def-euclidean-distance) $\normsq{\vx_i - \vecf{q}}$ for each data point in turn,
+and keeps the index of the smallest one so far.
+
+Count the arithmetic operations and comparisons
+that exhaustive search takes for $n$ data points in $\reals^D$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

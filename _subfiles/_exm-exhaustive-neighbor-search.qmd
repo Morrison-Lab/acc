@@ -1,0 +1,33 @@
+::: {#exm-exhaustive-neighbor-search}
+#### Classifying images by their nearest neighbors
+
+MNIST is a set of data with $n = 60{,}000$ training images of handwritten digits
+and $10{,}000$ test images,
+each a $28 \times 28$ grid of pixels [@lecun1998gradient].
+Each pixel is one coordinate,
+so $D = 784$.
+
+```{r}
+#| include: false
+image_operations <- 3 * 60000 * 784 - 1
+test_operations <- 10000 * image_operations
+```
+
+[Exhaustive search takes $3nD - 1$ operations](#thm-exhaustive-neighbor-search).
+For one test image that is $3 \cdot 60{,}000 \cdot 784 - 1$,
+about $`r round(image_operations / 10^6)`$ million.
+For all the test images it takes about $`r round(test_operations / 10^12, 1)`$ trillion.
+
+A [nearest-neighbor](#def-nearest-neighbor) method does no work
+when it is fitted.
+It does a whole search for every prediction.
+A linear model is the other way around:
+once it is fitted,
+one prediction is an inner product,
+which takes only [$2D - 1$ operations](asymptotic-notation.qmd#exm-inner-product-cost).
+
+<!-- no-figure: two operation counts, given in the text -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
