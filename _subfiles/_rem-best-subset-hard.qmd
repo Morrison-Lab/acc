@@ -3,7 +3,7 @@
 
 Best-subset selection looks for the regression
 with the fewest nonzero coefficients that fits the data to a given tolerance.
-An algorithm that finds a sparsest $\vb$ would [decide](#def-tm-computes) [SPARSE-REGRESSION](#def-sparse-regression),
+An algorithm that finds a sparsest $\vb$ would [decide](#def-tm-computes) [SPARSE-REGRESSION](#def-sparse-regression), <!-- check-forward-crossrefs: allow: the link is to the definition of deciding a problem, which check-term-links asks for here; the sidebar puts that page after this one -->
 by checking whether that $\vb$ has at most $k$ nonzero entries.
 If such an algorithm ran in [polynomial time](p-and-np.qmd#def-runs-in-time),
 a [theorem about NP-hard problems](#thm-np-complete-in-p) would put every problem in NP into P,
