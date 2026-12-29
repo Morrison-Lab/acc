@@ -417,6 +417,51 @@
    "external": false
   },
   {
+   "id": "acc/hard-fitting-problems#def-exact-cover",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "def-exact-cover",
+   "kind": "def",
+   "title": "Exact cover by 3-sets, EXACT-COVER",
+   "external": false
+  },
+  {
+   "id": "acc/hard-fitting-problems#def-sparse-regression",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "def-sparse-regression",
+   "kind": "def",
+   "title": "The sparse regression problem SPARSE-REGRESSION",
+   "external": false
+  },
+  {
+   "id": "acc/hard-fitting-problems#thm-exact-cover-np-complete",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "thm-exact-cover-np-complete",
+   "kind": "thm",
+   "title": "Exact cover by 3-sets is NP-complete",
+   "external": false
+  },
+  {
+   "id": "acc/hard-fitting-problems#thm-fixed-size-subsets",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "thm-fixed-size-subsets",
+   "kind": "thm",
+   "title": "Searching every subset of a fixed size takes polynomially many operations",
+   "external": false
+  },
+  {
+   "id": "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "thm-sparse-regression-hard",
+   "kind": "thm",
+   "title": "Sparse regression is NP-hard",
+   "external": false
+  },
+  {
    "id": "acc/information-complexity#cor-communication-copies",
    "site": "acc",
    "page": "information-complexity",
@@ -1600,6 +1645,46 @@
   [
    "acc/computability#thm-uc-undecidable",
    "acc/computability#def-diagonal-problem"
+  ],
+  [
+   "acc/hard-fitting-problems#def-exact-cover",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/hard-fitting-problems#def-sparse-regression",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-exact-cover-np-complete",
+   "acc/hard-fitting-problems#def-exact-cover"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-exact-cover-np-complete",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-exact-cover-np-complete",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-exact-cover-np-complete",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/hard-fitting-problems#def-exact-cover"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/hard-fitting-problems#def-sparse-regression"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/reductions#def-reduction"
   ],
   [
    "acc/information-complexity#cor-communication-copies",

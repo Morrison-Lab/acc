@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 08:09:43 (PST)
+Last modified: 2026-12-29 09:38:49 (PST)
 
 ## Welcome
 
@@ -17,7 +17,8 @@ These notes collect the computability and complexity that computer science and d
 - [Models of computation](models-of-computation.llms.md): [Turing machines](models-of-computation.llms.md#def-turing-machine), why the details of the model hardly matter, and the universal machine that runs every other machine
 - [Computability](computability.llms.md): problems that no algorithm [decides](models-of-computation.llms.md#def-tm-computes), such as the [halting problem](computability.llms.md#def-halting-problem), and the theorem that more time decides more problems
 - [P and NP](p-and-np.llms.md): [decision problems](p-and-np.llms.md#def-decision-problem), polynomial [running time](p-and-np.llms.md#def-running-time), and the classes P and NP
-- [Reductions and NP-completeness](reductions.llms.md): [polynomial-time reductions](reductions.llms.md#def-reduction), [NP-complete](reductions.llms.md#def-np-complete) problems, and why sparse regression is computationally hard
+- [Reductions and NP-completeness](reductions.llms.md): [polynomial-time reductions](reductions.llms.md#def-reduction) and [NP-complete](reductions.llms.md#def-np-complete) problems
+- [Hard fitting problems](hard-fitting-problems.llms.md): why [sparse regression](hard-fitting-problems.llms.md#def-sparse-regression) and k-means clustering are computationally hard
 - [Approximation algorithms](approximation-algorithms.llms.md): what to do when a problem is hard: fast algorithms whose [answers are proved close to the best](approximation-algorithms.llms.md#def-approximation-algorithm), [relaxations](approximation-algorithms.llms.md#def-vertex-cover-relaxation), and [greedy search](approximation-algorithms.llms.md#def-greedy-degree-search)
 - [Boolean circuits](circuits.llms.md): [circuits](circuits.llms.md#def-boolean-circuit) of AND, OR, and NOT gates, [the class P/poly](circuits.llms.md#def-p-poly) of problems with polynomial-size circuits, and why some functions need large circuits
 - [Space complexity](space-complexity.llms.md): the [memory](space-complexity.llms.md#def-space-used) that a computation uses, how it limits [running time](p-and-np.llms.md#def-running-time) and is limited by it, and the classes [L](space-complexity.llms.md#def-class-l) and [PSPACE](space-complexity.llms.md#def-class-pspace)

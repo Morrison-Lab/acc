@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-29 08:09:43 (PST)
+Last modified: 2026-12-29 09:38:49 (PST)
 
-A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
+A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them. The [next page](hard-fitting-problems.llms.md#thm-sparse-regression-hard) uses one to show that a problem in data analysis is hard.
 
 ## 1 Polynomial-time reductions
 
@@ -200,16 +200,6 @@ A reduction turns every question about one problem into a question about another
 >
 > 2.  Map $(G, k)$ to $(G, m - k)$ when $k \le m$, and to a fixed no-instance, such as a single edge with $k = 0$, when $k > m$. If $G$ has an independent set $S$ of $k$ vertices, then by part 1, $\bar S$ is a vertex cover of $m - k$ vertices. If $G$ has a vertex cover $C$ of at most $m - k$ vertices, then by part 1, $\bar C$ is independent with at least $k$ vertices, and any $k$ of them still form an independent set. So $(G, k) \in \text{INDSET}$ if and only if $(G, m - k) \in \text{VERTEX-COVER}$. The map copies $G$ and computes $m - k$, which takes [polynomial time](p-and-np.llms.md#def-runs-in-time).
 
-## 4 Hardness in data science
-
-> **NOTE:**
->
-> *Remark 2* (Sparse regression is NP-hard). Best-subset selection looks for the regression with the fewest nonzero coefficients that fits the data to a given tolerance. Its decision version asks: given a matrix $\mathbf{X}$, a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, a tolerance $\epsilon$ and an integer $k$, is there a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with at most $k$ nonzero entries and $\|\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\|_2 \le \epsilon$? Natarajan ([1995](#ref-natarajan1995sparse)) showed, by a reduction from an [NP-complete](reductions.llms.md#def-np-complete) problem, that this [decision problem](p-and-np.llms.md#def-decision-problem) is [NP-hard](reductions.llms.md#def-np-complete). An algorithm that finds a sparsest $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ would decide it, by checking whether that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ has at most $k$ nonzero entries. If such an algorithm ran in [polynomial time](p-and-np.llms.md#def-runs-in-time), [Theorem 3](#thm-np-complete-in-p) would put every problem in NP into P, and since [P is contained in NP](p-and-np.llms.md#thm-p-subset-np), P would equal NP. This hardness is one reason practical methods use greedy forward selection or replace the count of nonzero coefficients with a convex penalty, as the lasso does.
-
-> **NOTE:**
->
-> *Remark 3* (k-means clustering is NP-hard). A k-means clustering splits data points into a given number of groups, called clusters, so that the points in each cluster lie close to the mean of that cluster. The decision version of the k-means clustering problem asks: given points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n$, a number of clusters and a bound, can the points be split into that many clusters so that the sum of the squared distances from each point to the mean of its cluster is at most the bound? Aloise et al. ([2009](#ref-aloise2009np)) showed that this [decision problem](p-and-np.llms.md#def-decision-problem) is [NP-hard](reductions.llms.md#def-np-complete) even for two clusters, when the dimension of the points is part of the input. Mahajan et al. ([2009](#ref-mahajan2009planar)) showed that it stays NP-hard for points in the plane, when the number of clusters is part of the input. As with sparse regression in [Remark 2](#rem-best-subset-hard), an algorithm that finds the best clusters in [polynomial time](p-and-np.llms.md#def-runs-in-time) would [decide](models-of-computation.llms.md#def-tm-computes) this problem by checking whether the cost of those clusters is at most the bound, so [Theorem 3](#thm-np-complete-in-p) would put every problem in NP into P, and the [theorem](p-and-np.llms.md#thm-p-subset-np) that P is contained in NP would then make P equal NP. This hardness is one reason the methods used in practice are local searches, which can stop at clusters that are not the best.
-
 ## Further reading
 
 > **NOTE:**
@@ -218,12 +208,6 @@ A reduction turns every question about one problem into a question about another
 
 ## References
 
-Aloise, Daniel, Amit Deshpande, Pierre Hansen, and Preyas Popat. 2009. “NP-Hardness of Euclidean Sum-of-Squares Clustering.” *Machine Learning* 75 (2): 245–48. <https://doi.org/10.1007/s10994-009-5103-0>.
-
 Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
-
-Mahajan, Meena, Prajakta Nimbhorkar, and Kasturi Varadarajan. 2009. “The Planar $k$-Means Problem Is NP-Hard.” *WALCOM: Algorithms and Computation*, Lecture notes in computer science, vol. 5431: 274–85. <https://doi.org/10.1007/978-3-642-00202-1_24>.
-
-Natarajan, B. K. 1995. “Sparse Approximate Solutions to Linear Systems.” *SIAM Journal on Computing* 24 (2): 227–34. <https://doi.org/10.1137/S0097539792240406>.
 
 Back to top

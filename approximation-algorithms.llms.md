@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-29 08:09:43 (PST)
+Last modified: 2026-12-29 09:38:49 (PST)
 
-Many of the best answers that data analysis asks for, such as the [sparsest regression that fits](reductions.llms.md#rem-best-subset-hard), belong to [NP-hard](reductions.llms.md#def-np-complete) problems. No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm is known for any of them. There are three ways to get a good answer anyway:
+Many of the best answers that data analysis asks for, such as the [sparsest regression that fits](#rem-best-subset-hard), belong to [NP-hard](reductions.llms.md#def-np-complete) problems. No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm is known for any of them. There are three ways to get a good answer anyway:
 
 - a simple rule whose worst case can be proved,
 - a convex relaxation, which is an easier problem whose answer is then rounded,
@@ -435,7 +435,7 @@ One problem shows all three: finding a smallest [vertex cover](reductions.llms.m
 
 > **NOTE:**
 >
-> *Remark 2* (The lasso relaxes best-subset selection). [Relaxing a hard problem](#def-vertex-cover-relaxation) also helps in regression. [Best-subset selection](reductions.llms.md#rem-best-subset-hard) counts the nonzero coefficients in a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and this count is not a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The lasso replaces the count by the sum of the absolute values of the coefficients, which is a convex function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Like the [linear relaxation of vertex cover](#def-vertex-cover-relaxation), it trades a hard problem for one that fast algorithms solve. The lasso’s answer is not always the best subset, just as the rounded cover in [Example 8](#exm-rounding-cover) is not a smallest cover.
+> *Remark 2* (The lasso relaxes best-subset selection). [Relaxing a hard problem](#def-vertex-cover-relaxation) also helps in regression. [Best-subset selection](#rem-best-subset-hard) counts the nonzero coefficients in a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and this count is not a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The lasso replaces the count by the sum of the absolute values of the coefficients, which is a convex function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Like the [linear relaxation of vertex cover](#def-vertex-cover-relaxation), it trades a hard problem for one that fast algorithms solve. The lasso’s answer is not always the best subset, just as the rounded cover in [Example 8](#exm-rounding-cover) is not a smallest cover.
 
 # 4 Searching greedily
 
