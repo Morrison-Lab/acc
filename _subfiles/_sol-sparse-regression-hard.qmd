@@ -10,7 +10,7 @@ So $\mX \vb = \vy$.
 
 **From a regression to a cover.**
 Suppose that $\mX \vb = \vy$ for some $\vb$ with at most $q$ nonzero entries.
-Choose the sets $S_j$ with $b_j \ne 0$.
+Call $S_j$ a chosen set if $b_j \ne 0$.
 Row $i$ of $\mX \vb = \vy$ says
 
 $$
