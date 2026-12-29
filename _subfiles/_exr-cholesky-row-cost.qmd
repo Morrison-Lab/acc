@@ -1,0 +1,28 @@
+::: {#exr-cholesky-row-cost}
+#### Counting the operations in one row of a Cholesky factor
+
+Let $\matr{A} \in \reals^{D \times D}$ be a [symmetric](@lads:def-symmetric-matrix) [positive definite](@lads:def-positive-definite) matrix.
+Let $\matr{L}$ be its [Cholesky factor](@lads:thm-cholesky),
+the only [lower triangular matrix](@lads:def-lower-triangular-matrix) with positive diagonal entries that satisfies
+
+$$
+\soprod{\matr{L}} = \matr{A}.
+$$ {#eq-cholesky-factor}
+
+Comparing entry $(i, j)$ of the two sides, for $j \le i$,
+gives the entries of $\matr{L}$ one row at a time:
+
+$$
+\ell_{ij} = \begin{cases}
+\dfrac{1}{\ell_{jj}} \devof{\genent{i}{j}}{\sumto{k}{j-1} \ell_{ik} \, \ell_{jk}} & \text{if } j < i \\[2ex]
+\sqrt{\genent{i}{i} - \sumto{k}{i-1} \ell_{ik}^2} & \text{if } j = i
+\end{cases}
+$$ {#eq-cholesky-entries}
+
+Each division counts as one operation, as does each square root.
+
+Derive the number of arithmetic operations that @eq-cholesky-entries uses to compute row $i$ of $\matr{L}$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j and k are the letters of the operation counts on this page -->

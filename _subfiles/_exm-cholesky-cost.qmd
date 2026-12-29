@@ -1,0 +1,114 @@
+::: {#exm-cholesky-cost}
+#### Factoring a Gram matrix takes fewer operations than forming it
+
+A linear model for the `swiss` data of @exm-gradient-descent-steps has $n = 47$ observations and $D = 5$ coefficients.
+Its [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$ is [symmetric](@lads:def-symmetric-matrix).
+The columns of $\mX$ are [linearly independent](@lads:def-linearly-independent),
+so it is also [positive definite](@lads:thm-pd-gram).
+The code computes the [Cholesky factor](@lads:thm-cholesky) of that matrix by @eq-cholesky-entries,
+and adds up the operations as it goes:
+
+```{r}
+#| label: cholesky-count-swiss
+x <- scale(as.matrix(swiss[, -1]))
+gram <- crossprod(x)
+n_obs <- nrow(x)
+n_coef <- ncol(x)
+
+chol_factor <- 0 * gram
+n_operations <- 0
+for (i in seq_len(n_coef)) {
+  for (j in seq_len(i)) {
+    k <- seq_len(j - 1)
+    rest <- gram[i, j] - sum(chol_factor[i, k] * chol_factor[j, k])
+    chol_factor[i, j] <- if (j < i) {
+      rest / chol_factor[j, j]
+    } else {
+      sqrt(rest)
+    }
+    n_operations <- n_operations + 2 * length(k) + 1
+  }
+}
+n_operations
+```
+
+```{r}
+#| include: false
+# The loop finds the factor that R's own function finds, and the count is
+# the theorem's.
+stopifnot(
+  all.equal(chol_factor, t(chol(gram)), check.attributes = FALSE),
+  n_operations == n_coef * (n_coef + 1) * (2 * n_coef + 1) / 6
+)
+gram_count <- n_coef^2 * (2 * n_obs - 1)
+```
+
+The count agrees with @thm-cholesky-cost: $5 \cdot 6 \cdot 11 / 6 = 55$.
+Forming the Gram matrix took `r format(gram_count, big.mark = ",")` operations by @exm-least-squares-cost,
+so factoring it adds about `r round(100 * n_operations / gram_count, 1)`% to that count.
+
+@fig-cholesky-cost compares the two counts for 47 observations and 1 to 47 coefficients.
+With more coefficients than observations, the columns could not be linearly independent.
+The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure.
+[Least squares](@lads:def-least-squares) through the [normal equations](#eq-normal-equations) needs both steps,
+and forming the Gram matrix is the larger one.
+
+```{r}
+#| label: fig-cholesky-cost
+#| fig-cap: >-
+#|   Operations that form the Gram matrix of 47 observations,
+#|   and operations that compute its Cholesky factor,
+#|   against the number of coefficients.
+#|   The points are the counts for the `swiss` data.
+#| fig-alt: >-
+#|   Two rising curves on a logarithmic vertical axis,
+#|   for 1 to 47 coefficients.
+#|   The curve for the Gram matrix is above the curve
+#|   for the Cholesky factor everywhere.
+#|   At 5 coefficients the counts are 2,325 and 55,
+#|   and at 47 coefficients they are about 205,000 and 36,000.
+#| fig-height: 4
+
+counts <- tidyr::expand_grid(
+  coefficients = seq_len(n_obs),
+  step = c("form the Gram matrix", "compute its Cholesky factor")
+) |>
+  dplyr::mutate(
+    step = factor(step, levels = unique(step)),
+    operations = dplyr::if_else(
+      step == "form the Gram matrix",
+      coefficients^2 * (2 * n_obs - 1),
+      coefficients * (coefficients + 1) * (2 * coefficients + 1) / 6
+    )
+  )
+
+ggplot2::ggplot(
+  counts,
+  ggplot2::aes(
+    x = coefficients,
+    y = operations,
+    color = step,
+    linetype = step
+  )
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(
+    data = dplyr::filter(counts, coefficients == n_coef),
+    size = 3,
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+  ggplot2::labs(
+    x = "number of coefficients D",
+    y = "arithmetic operations",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j and k are the letters of the operation counts on this page -->
