@@ -17,7 +17,7 @@ Fitting such a method takes no work,
 since it only stores the data.
 Each prediction is a search through the stored data.
 This page counts the operations that the search takes,
-and shows what sorting the data first can save.
+and shows how many of them sorting the data first removes.
 
 # Comparing with every data point {#sec-exhaustive-neighbor-search}
 
@@ -75,7 +75,7 @@ and shows what sorting the data first can save.
 
 {{< slidebreak >}}
 
-{{< include acc/_subfiles/_rem-sorting-pays-off.qmd >}}
+{{< include acc/_subfiles/_rem-sorting-many-queries.qmd >}}
 
 {{< slidebreak >}}
 

@@ -2,7 +2,7 @@
 #### Skipping one car model
 
 Return to the [32 car models](#exm-nearest-neighbor-cars).
-Suppose that a search skips the `r nearest$model`,
+Suppose that a search skips the model that the example found,
 and returns the nearest of the other 31 models.
 Its answer is wrong for the new car in that example.
 

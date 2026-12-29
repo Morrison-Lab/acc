@@ -5,7 +5,8 @@ $m$ can be any of the $n + 1$ integers in $\set{0, \dots, n}$.
 
 Suppose that $c \ge 2$ consecutive values are still possible.
 Comparing $q$ with one data point $x_k$ tells whether $m \ge k$.
-Pick $k$ so that the comparison splits the $c$ values as evenly as it can.
+Pick $k$
+so that the comparison splits the $c$ values as evenly as it can.
 At most $\ceil{c/2}$ of them are then left.
 
 Let $t$ be a positive integer.

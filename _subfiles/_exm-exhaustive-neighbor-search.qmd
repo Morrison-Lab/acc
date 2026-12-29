@@ -18,7 +18,8 @@ For one test image that is $3 \cdot 60{,}000 \cdot 784 - 1$,
 about $`r round(image_operations / 10^6)`$ million.
 For all the test images it takes about $`r round(test_operations / 10^12, 1)`$ trillion.
 
-A [nearest-neighbor](#def-nearest-neighbor) method does no work when it is fitted.
+A [nearest-neighbor](#def-nearest-neighbor) method does no work
+when it is fitted.
 It does a whole search for every prediction.
 A linear model is the other way around:
 once it is fitted,

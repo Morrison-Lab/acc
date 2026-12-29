@@ -1,5 +1,5 @@
-::: {#rem-sorting-pays-off}
-#### Sorting is worth its cost when there are many queries
+::: {#rem-sorting-many-queries}
+#### Sorting reduces the total operations if there are many queries
 
 Merge sort puts $n$ numbers in order with $\asymtb{n \log n}$ comparisons
 [@cormen2009introduction, Section 2.3].
@@ -7,8 +7,8 @@ One exhaustive search takes only $\asymtb{n}$ operations,
 so sorting does not help with a single query.
 The sorted list serves every later query, though.
 With $Q$ queries,
-exhaustive search costs $\asymtb{nQ}$,
-and sorting followed by $Q$ binary searches costs $\asymub{(n + Q) \log n}$.
+exhaustive search takes $\asymtb{nQ}$ operations,
+and sorting followed by $Q$ binary searches takes $\asymub{(n + Q) \log n}$.
 
 :::
 

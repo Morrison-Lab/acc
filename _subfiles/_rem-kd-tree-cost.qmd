@@ -6,7 +6,7 @@ the average time to find a [nearest neighbor](#def-nearest-neighbor) in a $k$-d 
 [@friedman1977algorithm].
 The constant depends on $D$.
 The bound in that paper on the number of data points examined is exponential in $D$,
-so with many coordinates the tree may save little over exhaustive search.
+so with many coordinates the tree may take almost as many operations as exhaustive search.
 
 :::
 
