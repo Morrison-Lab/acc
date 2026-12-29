@@ -47,7 +47,8 @@ Authoritative style guides:
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx and run `quarto update Morrison-Lab/qwx`).
+  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
+  each gha list it names also updates the lab extensions that this site has).
   Only `watch-callouts.lua` runs here, listed by path before custom-callout, to fold and anchor each Read (`.reading`) callout;
   it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)
 - Files shared with the lab's other sites, which `.github/workflows/sync-site-scaffolding.yml` refreshes weekly.
@@ -96,6 +97,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
 - **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`). Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
+- **PDF characters**: the PDF build stops at a character that its fonts lack, instead of leaving a blank.
+  Quarto then names a `.log` file next to the page, whose "Missing character" line gives the character.
+  Use math for a Greek letter or other symbol, or map the character in the `newunicodechar` block in `_quarto.yml`.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`); don't bump those by hand unless a PR needs it.
