@@ -1,20 +1,10 @@
 :::{#exm-indset-to-clique}
 #### From independent sets to cliques
 
-A set $S$ of vertices is independent in $G$
-exactly when no two vertices of $S$ are joined in $G$,
-which is exactly when every two vertices of $S$ are joined
-in the [complement](#def-complement-graph) $\bar G$,
-that is, when $S$ is a [clique](#def-clique) in $\bar G$.
-So the function $f(G, k) = (\bar G, k)$ satisfies
-
-$$
-(G, k) \in \text{INDSET}
-\quad \text{if and only if} \quad
-(\bar G, k) \in \text{CLIQUE}.
-$$
-
-@fig-indset-to-clique shows the reduction on one graph.
+@fig-indset-to-clique shows the reduction of @thm-clique-np-complete on the cycle $G$ of 6 vertices.
+The vertices 1, 3, and 5 are pairwise not joined in $G$, so they form an independent set of size 3.
+In the [complement](#def-complement-graph) $\bar G$ each two of them are joined, so they form a [clique](#def-clique) of size 3.
+So $(G, 3) \in \text{INDSET}$ and $(\bar G, 3) \in \text{CLIQUE}$, as @eq-indset-iff-clique says.
 
 ```{r}
 #| label: fig-indset-to-clique
@@ -79,14 +69,5 @@ ggplot2::ggplot() +
   ggplot2::coord_equal() +
   ggplot2::theme_void()
 ```
-
-With $m$ vertices, computing $\bar G$
-flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix,
-which takes $\asymub{m^2}$ steps.
-So [INDSET](p-and-np.qmd#def-indset) $\le_p$ CLIQUE (@def-reduction).
-CLIQUE is in NP, since a clique is its own certificate, as in
-[the INDSET example](p-and-np.qmd#exm-indset-in-np).
-INDSET is [NP-complete](reductions.qmd#def-np-complete) (@thm-indset-np-complete),
-so CLIQUE is NP-complete too, by @thm-np-complete-by-reduction.
 
 :::

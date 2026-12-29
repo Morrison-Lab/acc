@@ -1,0 +1,8 @@
+:::{#def-nonuniform}
+#### Nonuniform model of computation
+
+A model of computation is **nonuniform** when it may decide the inputs of each length $n$ with a different device,
+such as the circuit $C_n$ of a [circuit family](#def-circuit-family),
+and does not require that some algorithm produce the device for length $n$ from $n$.
+
+:::
