@@ -35,7 +35,7 @@ The pages written so far are:
 - [Searching for nearest neighbors](nearest-neighbors.qmd): <!-- check-title-references: allow -->
   how many operations it takes to find the [data point closest to a query](nearest-neighbors.qmd#def-nearest-neighbor),
   why no search can skip a data point,
-  and how [sorting the data first](nearest-neighbors.qmd#thm-sorted-neighbor-search) reduces the operations
+  and how few are left after [sorting the data first](nearest-neighbors.qmd#thm-sorted-neighbor-search)
 - [Models of computation](models-of-computation.qmd):
   [Turing machines](models-of-computation.qmd#def-turing-machine),
   why the details of the model hardly matter,
