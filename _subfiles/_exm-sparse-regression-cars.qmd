@@ -3,8 +3,8 @@
 
 R's built-in `mtcars` data hold the fuel economy of 32 car models,
 in miles per gallon, and ten other measurements of each [@henderson1981building].
-Let $\vy$ hold the fuel economies, and let the ten columns of $\mX$ hold the other measurements,
-with the mean of each column subtracted from it.
+Let $\vy$ hold the fuel economies, and let the ten columns of $\mX$ hold the other measurements.
+Subtract from $\vy$ and from each column of $\mX$ its own mean.
 Then $\|\mX \vb - \vy\|_2$ says how far the fit is from the data.
 
 One way to answer [SPARSE-REGRESSION](#def-sparse-regression) is to try every set of columns.

@@ -50,7 +50,12 @@ ggplot2::ggplot(cells, ggplot2::aes(x = team, y = person)) +
   ggplot2::coord_equal() +
   ggplot2::labs(x = "Team, j", y = "Person, i") +
   ggplot2::theme_minimal() +
-  ggplot2::theme(panel.grid = ggplot2::element_blank())
+  ggplot2::theme(
+    panel.grid = ggplot2::element_blank(),
+    axis.title.x.top = ggplot2::element_text(
+      margin = ggplot2::margin(b = 8)
+    )
+  )
 ```
 
 The answer is "yes": $S_1$ and $S_3$ hold each person exactly once.
