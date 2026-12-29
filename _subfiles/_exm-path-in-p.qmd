@@ -12,26 +12,13 @@ The input has length at least $m^2$,
 so this [running time](p-and-np.qmd#def-running-time) is $\asymub{n}$ in the input length $n$,
 and PATH is in P (@def-class-p).
 
-The code below runs this search on a graph of 7 vertices
-from $s = 1$ to $t = 6$,
-and @fig-path-bfs shows the round in which it reaches each vertex.
+Run this search on a graph of 7 vertices,
+from $s = 1$ to $t = 6$:
 
 ```{r}
-#| label: fig-path-bfs
-#| code-fold: false
-#| fig-cap: >-
-#|   Breadth-first search from $s = 1$ on a graph of 7 vertices.
-#|   Each vertex shows the round in which the search reaches it.
-#|   The search reaches $t = 6$ in round 3, so it answers yes.
-#|   It never reaches vertex 7.
-#| fig-alt: >-
-#|   A graph of 7 numbered vertices.
-#|   Vertex 1 is joined to 2 and 3, vertex 4 to 2 and 3, vertex 5 to 3 and 4,
-#|   and vertex 6 to 5; vertex 7 has no edges.
-#|   The vertices are shaded by the round in which the search reaches them:
-#|   1 in round 0, 2 and 3 in round 1, 4 and 5 in round 2, 6 in round 3,
-#|   and vertex 7 is not reached.
-#| fig-height: 3.5
+#| label: path-bfs-search
+#| code-fold: show
+#| code-summary: "Code: breadth-first search"
 
 m <- 7
 edge_list <- rbind(
@@ -57,6 +44,29 @@ bfs_rounds <- function(adjacency, s) {
 
 rounds <- bfs_rounds(adjacency, s = 1)
 rounds
+```
+
+The output gives the round in which the search reaches each vertex,
+and @fig-path-bfs draws those rounds on the graph.
+
+```{r}
+#| label: fig-path-bfs
+#| echo: !expr knitr::is_html_output()
+#| code-fold: true
+#| code-summary: "Code: draw the graph"
+#| fig-cap: >-
+#|   Breadth-first search from $s = 1$ on a graph of 7 vertices.
+#|   Each vertex shows the round in which the search reaches it.
+#|   The search reaches $t = 6$ in round 3, so it answers yes.
+#|   It never reaches vertex 7.
+#| fig-alt: >-
+#|   A graph of 7 numbered vertices.
+#|   Vertex 1 is joined to 2 and 3, vertex 4 to 2 and 3, vertex 5 to 3 and 4,
+#|   and vertex 6 to 5; vertex 7 has no edges.
+#|   The vertices are shaded by the round in which the search reaches them:
+#|   1 in round 0, 2 and 3 in round 1, 4 and 5 in round 2, 6 in round 3,
+#|   and vertex 7 is not reached.
+#| fig-height: 3.5
 
 vertices <- tibble::tibble(
   vertex = seq_len(m),
@@ -96,5 +106,7 @@ ggplot2::ggplot() +
   ggplot2::coord_equal() +
   ggplot2::theme_void()
 ```
+
+<!-- check-literal-math-letters: ignore-file: s and t are the names that the definition of PATH gives its two vertices, and m its number of vertices -->
 
 :::
