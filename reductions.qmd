@@ -17,7 +17,7 @@ into a question about another,
 so that a fast algorithm for the second gives one for the first.
 Reductions compare the difficulty of the problems in
 [NP](p-and-np.qmd#def-class-np), and single out the hardest of them.
-The [next page](#thm-sparse-regression-hard) uses one <!-- check-forward-crossrefs: allow: a pointer to the next page -->
+The [next page](hard-fitting-problems.qmd#thm-sparse-regression-hard) uses one <!-- check-forward-crossrefs: allow: a pointer to the next page -->
 to show that a problem in data analysis is hard.
 
 ## Polynomial-time reductions {#sec-reductions}

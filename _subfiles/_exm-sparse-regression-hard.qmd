@@ -1,7 +1,7 @@
 ::: {#exm-sparse-regression-hard}
 #### Finding the two teams by regression
 
-The [reduction](#def-reduction) in @thm-sparse-regression-hard turns the [four teams](#exm-exact-cover)
+The [reduction](reductions.qmd#def-reduction) in @thm-sparse-regression-hard turns the [four teams](#exm-exact-cover)
 into a regression with the matrix in @fig-exact-cover, six ones to fit, $k = 2$, and $\epsilon = 0$.
 The best fit for each pair of columns is:
 
