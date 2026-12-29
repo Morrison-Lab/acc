@@ -1,0 +1,55 @@
+::: {#exm-sparse-regression-hard}
+#### Finding the two teams by regression
+
+The reduction in @thm-sparse-regression-hard turns the [four teams](#exm-exact-cover)
+into a regression with the matrix in @fig-exact-cover, six ones to fit, $k = 2$, and $\epsilon = 0$.
+The best fit for each pair of columns is:
+
+```{r}
+#| label: team-regression
+
+team_pairs <- utils::combn(4, 2)
+pair_distance <- apply(team_pairs, 2, function(pair) {
+  fit <- stats::lm.fit(teams_matrix[, pair], rep(1, 6))
+  sqrt(sum(fit$residuals^2))
+})
+team_fits <- tibble::tibble(
+  pair = paste(team_pairs[1, ], "and", team_pairs[2, ]),
+  distance = round(pair_distance, 3)
+)
+team_fits
+```
+
+```{r}
+#| label: fig-team-regression
+#| fig-cap: >-
+#|   The distance between the best fit and the six ones, for each pair of teams.
+#|   Only teams 1 and 3 reach a distance of 0.
+#| fig-alt: >-
+#|   Six horizontal bars, one for each pair of teams.
+#|   The bar for teams 1 and 3 has length 0, and the others are longer than 0.5.
+#| fig-height: 3
+
+ggplot2::ggplot(team_fits, ggplot2::aes(x = distance, y = pair)) +
+  ggplot2::geom_col(fill = "gray80", width = 0.6) +
+  ggplot2::geom_text(ggplot2::aes(label = distance), hjust = -0.2) +
+  ggplot2::scale_x_continuous(
+    expand = ggplot2::expansion(mult = c(0.02, 0.15))
+  ) +
+  ggplot2::labs(x = "Distance from the six ones", y = "Pair of teams")
+```
+
+```{r}
+#| include: false
+stopifnot(
+  team_fits$pair[team_fits$distance == 0] == "1 and 3",
+  min(team_fits$distance[team_fits$distance > 0]) > 0.5
+)
+```
+
+@fig-team-regression has a distance of 0 for one pair, teams 1 and 3.
+That pair is the exact cover.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

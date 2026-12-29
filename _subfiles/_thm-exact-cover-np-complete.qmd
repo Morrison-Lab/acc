@@ -1,0 +1,9 @@
+::: {#thm-exact-cover-np-complete}
+#### Exact cover by 3-sets is NP-complete
+
+[EXACT-COVER](#def-exact-cover) is [NP-complete](reductions.qmd#def-np-complete)
+[@garey1979computers; @wikipedia_exact_cover].
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

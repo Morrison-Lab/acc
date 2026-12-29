@@ -1,0 +1,21 @@
+::: {#thm-fixed-size-subsets}
+#### Searching every subset of a fixed size takes polynomially many operations
+
+Let $\mX \in \reals^{n \times D}$ and $\vy \in \reals^n$.
+For each fixed integer $k \ge 1$,
+the number of arithmetic operations $T(n, D)$ that finds the smallest $\|\mX \vb - \vy\|_2$
+over the vectors $\vb$ with at most $k$ nonzero entries satisfies
+
+$$
+T(n, D) = \asymub{n D^k}.
+$$ {#eq-fixed-size-subsets}
+
+:::
+
+::: {.proof}
+
+By the solution to @exr-fixed-size-subsets.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

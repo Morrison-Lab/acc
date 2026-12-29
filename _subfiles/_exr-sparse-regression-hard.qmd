@@ -1,0 +1,14 @@
+::: {#exr-sparse-regression-hard}
+#### Writing an exact cover as a regression
+
+Let $S_1, \dots, S_m$ and $q$ be an input to [EXACT-COVER](#def-exact-cover).
+Let $\mX$ be the matrix with $3q$ rows and $m$ columns
+whose entry in row $i$ and column $j$ is 1 if $i \in S_j$ and 0 if not,
+and let $\vy$ be the vector of $3q$ ones.
+
+Show that some $q$ of the sets form an exact cover
+if and only if some $\vb \in \reals^m$ with at most $q$ nonzero entries has $\mX \vb = \vy$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

@@ -43,8 +43,9 @@ The pages written so far are:
 - [P and NP](p-and-np.qmd):
   [decision problems](p-and-np.qmd#def-decision-problem), polynomial [running time](p-and-np.qmd#def-running-time), and the classes P and NP
 - [Reductions and NP-completeness](reductions.qmd):
-  [polynomial-time reductions](reductions.qmd#def-reduction), [NP-complete](reductions.qmd#def-np-complete) problems,
-  and why sparse regression is computationally hard
+  [polynomial-time reductions](reductions.qmd#def-reduction) and [NP-complete](reductions.qmd#def-np-complete) problems
+- [Hard fitting problems](hard-fitting-problems.qmd): <!-- check-title-references: allow -->
+  why [sparse regression](hard-fitting-problems.qmd#def-sparse-regression) and k-means clustering are computationally hard
 - [Approximation algorithms](approximation-algorithms.qmd): <!-- check-title-references: allow -->
   what to do when a problem is hard:
   fast algorithms whose [answers are proved close to the best](approximation-algorithms.qmd#def-approximation-algorithm),

@@ -1,0 +1,62 @@
+::: {#exm-exact-cover}
+#### Splitting six people into two teams
+
+Six people, numbered 1 to 6, are to form two teams of three.
+Only four teams are willing to work together:
+
+$$
+S_1 = \set{1, 2, 3}, \quad
+S_2 = \set{3, 4, 5}, \quad
+S_3 = \set{4, 5, 6}, \quad
+S_4 = \set{2, 5, 6}.
+$$ {#eq-exact-cover-teams}
+
+This is an input to [EXACT-COVER](#def-exact-cover) with $q = 2$ and $m = 4$.
+@fig-exact-cover draws one column for each team.
+
+```{r}
+#| label: fig-exact-cover
+#| fig-cap: >-
+#|   The four teams of three people.
+#|   Column $j$ has a 1 in the rows of the members of $S_j$.
+#|   The two blue columns are the exact cover.
+#| fig-alt: >-
+#|   A grid of six rows and four columns.
+#|   Column 1 has a 1 in rows 1, 2, and 3, and column 3 in rows 4, 5, and 6.
+#|   Both are blue, and together they have one 1 in every row.
+#|   Columns 2 and 4 are gray, with a 1 in rows 3, 4, 5 and in rows 2, 5, 6.
+#| fig-height: 3.5
+
+teams <- list(c(1, 2, 3), c(3, 4, 5), c(4, 5, 6), c(2, 5, 6))
+teams_matrix <- sapply(teams, function(team) as.numeric(1:6 %in% team))
+
+cells <- expand.grid(person = 1:6, team = 1:4) |>
+  dplyr::mutate(
+    entry = as.vector(teams_matrix),
+    fill = dplyr::case_when(
+      entry == 0 ~ "white",
+      team %in% c(1, 3) ~ "skyblue",
+      TRUE ~ "gray85"
+    )
+  )
+
+ggplot2::ggplot(cells, ggplot2::aes(x = team, y = person)) +
+  ggplot2::geom_tile(ggplot2::aes(fill = fill), color = "gray50") +
+  ggplot2::geom_text(ggplot2::aes(label = entry)) +
+  ggplot2::scale_fill_identity() +
+  ggplot2::scale_x_continuous(breaks = 1:4, position = "top") +
+  ggplot2::scale_y_reverse(breaks = 1:6) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "Team, j", y = "Person, i") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(panel.grid = ggplot2::element_blank())
+```
+
+The answer is "yes": $S_1$ and $S_3$ hold each person exactly once.
+No other two teams do,
+since person 1 is only in $S_1$,
+and $S_2$ and $S_4$ each share a member with $S_1$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

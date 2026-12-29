@@ -1,0 +1,17 @@
+::: {#exm-fixed-size-subsets}
+#### Counting the small subsets of the car measurements
+
+The [car data](#exm-sparse-regression-cars) have $D = 10$ columns.
+There are $\binom{10}{2} = `r choose(10, 2)`$ sets of two columns,
+fewer than the $D^2 = 100$ lists that @thm-fixed-size-subsets counts.
+With $D = 100$ columns there would be $`r choose(100, 2)`$ sets of two,
+which is still quick.
+But there would be about $`r round(choose(100, 10) / 10^13, 1)` \times 10^{13}$ sets of ten.
+The bound $\asymub{n D^k}$ is a polynomial only while $k$ stays fixed,
+and in [SPARSE-REGRESSION](#def-sparse-regression) the integer $k$ is part of the input.
+
+<!-- no-figure: three counts, given in the text -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

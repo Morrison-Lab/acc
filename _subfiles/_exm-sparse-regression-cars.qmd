@@ -1,0 +1,84 @@
+::: {#exm-sparse-regression-cars}
+#### Predicting fuel economy from few measurements
+
+R's built-in `mtcars` data hold the fuel economy of 32 car models,
+in miles per gallon, and ten other measurements of each [@henderson1981building].
+Let $\vy$ hold the fuel economies, and let the ten columns of $\mX$ hold the other measurements,
+with the mean of each column subtracted from it.
+Then $\|\mX \vb - \vy\|_2$ says how far the fit is from the data.
+
+One way to answer [SPARSE-REGRESSION](#def-sparse-regression) is to try every set of columns.
+Ten columns have $2^{10} = 1024$ sets,
+so R can fit them all:
+
+```{r}
+#| label: car-subsets
+
+centered <- scale(mtcars, scale = FALSE)
+economy <- centered[, "mpg"]
+measurements <- centered[, colnames(centered) != "mpg"]
+
+fit_distance <- function(columns) {
+  fit <- stats::lm.fit(measurements[, columns, drop = FALSE], economy)
+  sqrt(sum(fit$residuals^2))
+}
+
+# One row per set of columns: TRUE if the column is in the set.
+membership <- as.matrix(expand.grid(rep(list(c(FALSE, TRUE)), 10)))
+subsets <- tibble::tibble(
+  size = rowSums(membership),
+  distance = apply(membership, 1, fit_distance)
+)
+nrow(subsets)
+```
+
+```{r}
+#| label: fig-car-subsets
+#| fig-cap: >-
+#|   The distance from the data for all 1024 sets of columns of the car data.
+#|   Each dot is one set.
+#|   The line joins the best set of each size,
+#|   and the dashed line is the tolerance $\epsilon = 14$.
+#| fig-alt: >-
+#|   Dots in eleven vertical strips, one for each number of columns from 0 to 10.
+#|   The lowest dot falls from about 34 at size 0 to about 17 at size 1
+#|   and 14 at size 2, then slowly to about 12 at size 10.
+#|   A dashed line at 14 passes just above the lowest dot of size 2.
+#| fig-height: 4
+
+tolerance <- 14
+best <- dplyr::summarise(subsets, distance = min(distance), .by = size)
+ggplot2::ggplot(subsets, ggplot2::aes(x = size, y = distance)) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::geom_line(data = best, color = "steelblue") +
+  ggplot2::geom_point(data = best, color = "steelblue", size = 2.5) +
+  ggplot2::geom_hline(yintercept = tolerance, linetype = "dashed") +
+  ggplot2::scale_x_continuous(breaks = 0:10) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Number of columns used, k",
+    y = "Distance from the data (miles per gallon)"
+  )
+```
+
+```{r}
+#| include: false
+smallest_size <- min(best$size[best$distance <= tolerance])
+best_columns <- colnames(measurements)[
+  unlist(membership[subsets$size == smallest_size, ][
+    which.min(subsets$distance[subsets$size == smallest_size]),
+  ])
+]
+stopifnot(smallest_size == 2, setequal(best_columns, c("cyl", "wt")))
+```
+
+@fig-car-subsets answers the question for the tolerance $\epsilon = 14$:
+the answer is "no" for $k = 1$ and "yes" for $k = `r smallest_size`$.
+The best set of two columns holds the number of cylinders and the weight.
+
+Each further column doubles the number of sets.
+With 30 columns there are $2^{30}$ of them, more than a billion.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->
