@@ -9,7 +9,7 @@ which is 1.
 So $\mX \vb = \vy$.
 
 **From a regression to a cover.**
-Suppose that $\mX \vb = \vy$ and that $\vb$ has at most $q$ nonzero entries.
+Suppose that $\mX \vb = \vy$ for some $\vb$ with at most $q$ nonzero entries.
 Choose the sets $S_j$ with $b_j \ne 0$.
 Row $i$ of $\mX \vb = \vy$ says
 
@@ -23,7 +23,8 @@ So the chosen sets together hold all $3q$ integers.
 There are at most $q$ of them, with three integers each,
 so they have at most $3q$ places for $3q$ integers.
 That leaves no place for a repeat:
-there are exactly $q$ chosen sets, and each integer is in exactly one.
+there are exactly $q$ chosen sets,
+and each integer is in exactly one of them.
 
 <!-- no-figure: the next example draws the regression for the four teams -->
 

@@ -96,7 +96,7 @@ resources:
       hard-fitting-problems:
         covers: >-
           a catalog of [NP-complete](reductions.qmd#def-np-complete) problems,
-          which includes [exact cover by 3-sets](hard-fitting-problems.qmd#def-exact-cover).
+          which includes [exact cover by 3-sets](#def-exact-cover).
 
   - key: williamson2011design
     pages:

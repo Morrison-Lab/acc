@@ -1,11 +1,14 @@
 ::: {#def-exact-cover}
 #### Exact cover by 3-sets, EXACT-COVER
 
-The [decision problem](p-and-np.qmd#def-decision-problem) **EXACT-COVER** asks:
+The [decision problem](#def-decision-problem) **EXACT-COVER** asks:
 given an integer $q \ge 1$
 and sets $S_1, \dots, S_m$ of three integers each, all from $1, \dots, 3q$,
-is every integer from 1 to $3q$ in exactly one of some $q$ of the sets
+can we choose $q$ of the sets so that every integer from 1 to $3q$ is in exactly one of them
 [@garey1979computers; @wikipedia_exact_cover]?
+
+<!-- def-prose-ok: a yes-or-no question, not a formula -->
+<!-- hybrid-ok -->
 
 :::
 

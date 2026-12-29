@@ -13,15 +13,15 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 [Least squares](@lads:def-least-squares) has a fast exact algorithm,
-whose cost is counted on the page about [matrix operations](matrix-operations.qmd#exm-least-squares-cost).
+whose cost is counted on the page about [matrix operations](#exm-least-squares-cost).
 A small change to a fitting problem can take that away.
 This page looks at two such problems:
 
 - fitting a regression that uses only a few of its columns,
 - splitting points into clusters.
 
-The first gets a full proof that it is [NP-hard](reductions.qmd#def-np-complete),
-by a [reduction](reductions.qmd#def-reduction) from a problem about covering a set.
+The first gets a full proof that it is [NP-hard](#def-np-complete),
+by a [reduction](#def-reduction) from a problem about covering a set.
 
 # Fitting with few coefficients {#sec-sparse-regression}
 

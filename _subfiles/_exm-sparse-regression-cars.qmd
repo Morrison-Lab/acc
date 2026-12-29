@@ -72,7 +72,9 @@ best_columns <- colnames(measurements)[
 stopifnot(smallest_size == 2, setequal(best_columns, c("cyl", "wt")))
 ```
 
-@fig-car-subsets answers the question for the tolerance $\epsilon = 14$:
+@fig-car-subsets answers the question for the tolerance $\epsilon = `r tolerance`$.
+The axis marks every size from 0 to 10, because a set has a whole number of columns.
+At this tolerance
 the answer is "no" for $k = 1$ and "yes" for $k = `r smallest_size`$.
 The best set of two columns holds the number of cylinders and the weight.
 

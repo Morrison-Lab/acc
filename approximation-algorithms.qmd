@@ -13,7 +13,7 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 Many of the best answers that data analysis asks for,
-such as the [sparsest regression that fits](hard-fitting-problems.qmd#rem-best-subset-hard),
+such as the [sparsest regression that fits](#rem-best-subset-hard),
 belong to [NP-hard](reductions.qmd#def-np-complete) problems.
 No [polynomial-time](p-and-np.qmd#def-runs-in-time) algorithm is known for any of them.
 There are three ways to get a good answer anyway:

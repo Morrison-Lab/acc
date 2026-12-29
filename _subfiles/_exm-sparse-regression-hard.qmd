@@ -47,7 +47,7 @@ stopifnot(
 )
 ```
 
-@fig-team-regression has a distance of 0 for one pair, teams 1 and 3.
+In @fig-team-regression only the pair of teams 1 and 3 has a distance of 0.
 That pair is the exact cover.
 
 :::
