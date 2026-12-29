@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 11:30:50 (PST)
+Last modified: 2026-12-28 18:19:14 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the [class P](p-and-np.llms.md#def-class-p) of problems with fast algorithms, and the [class NP](p-and-np.llms.md#def-class-np) of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -46,7 +46,9 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 >
 > **Example 1 (Reachability is in P)** Breadth-first search [decides](models-of-computation.llms.md#def-tm-computes) [PATH](#def-path). It starts at $s$, and, for each vertex it reaches, scans that vertex’s row of the matrix for neighbors not yet reached. It handles each vertex at most once and scans each row in ${O\mathopen{}\left(m\right)\mathclose{}}$ steps, so it takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps in all, and it answers yes exactly when it reaches $t$. The input has length at least $m^2$, so this [running time](p-and-np.llms.md#def-running-time) is ${O\mathopen{}\left(n\right)\mathclose{}}$ in the input length $n$, and PATH is in P ([Definition 3](#def-class-p)).
 >
-> The code below runs this search on a graph of 7 vertices from $s = 1$ to $t = 6$, and [Figure 1](#fig-path-bfs) shows the round in which it reaches each vertex.
+> Run this search on a graph of 7 vertices, from $s = 1$ to $t = 6$:
+>
+> Code: breadth-first search
 >
 > ``` downlit
 > m <- 7
@@ -74,7 +76,13 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 > rounds <- bfs_rounds(adjacency, s = 1)
 > rounds
 > #> [1]  0  1  1  2  2  3 NA
+> ```
 >
+> The output gives the round in which the search reaches each vertex, and [Figure 1](#fig-path-bfs) draws those rounds on the graph.
+>
+> Code: draw the graph
+>
+> ``` downlit
 > vertices <- tibble::tibble(
 >   vertex = seq_len(m),
 >   x = c(0, 1, 1, 2, 2, 3, 3),
