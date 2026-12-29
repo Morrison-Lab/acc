@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-29 10:41:47 (PST)
+Last modified: 2026-12-29 10:52:27 (PST)
 
-Some methods predict the outcome of a new observation from the observations most like it. Fitting such a method takes no work, since it only stores the data. Each prediction is a search through the stored data. This page counts the operations that the search takes, and shows what sorting the data first can save.
+Some methods predict the outcome of a new observation from the observations most like it. Fitting such a method takes no work, since it only stores the data. Each prediction is a search through the stored data. This page counts the operations that the search takes, and shows how many of them sorting the data first removes.
 
 # 1 Comparing with every data point
 
@@ -153,7 +153,7 @@ Some methods predict the outcome of a new observation from the observations most
 
 > **NOTE:**
 >
-> **Example 3 (Skipping one car model)** Return to the [32 car models](#exm-nearest-neighbor-cars). Suppose that a search skips the Ferrari Dino, and returns the nearest of the other 31 models. Its answer is wrong for the new car in that example.
+> **Example 3 (Skipping one car model)** Return to the [32 car models](#exm-nearest-neighbor-cars). Suppose that a search skips the model that the example found, and returns the nearest of the other 31 models. Its answer is wrong for the new car in that example.
 >
 > Suppose instead that the search skips the heaviest model. It gets that query right, but it has no way to know that: until it reads the skipped model, that model may be the closest of all. [Theorem 2](#thm-neighbor-search-lower-bound) says that every skipped data point carries this risk.
 
@@ -244,7 +244,7 @@ Some methods predict the outcome of a new observation from the observations most
 
 > **NOTE:**
 >
-> *Remark 1* (Sorting is worth its cost when there are many queries). Merge sort puts $n$ numbers in order with ${\Theta\mathopen{}\left(n \log n\right)\mathclose{}}$ comparisons ([Cormen et al. 2009, sec. 2.3](#ref-cormen2009introduction)). One exhaustive search takes only ${\Theta\mathopen{}\left(n\right)\mathclose{}}$ operations, so sorting does not help with a single query. The sorted list serves every later query, though. With $Q$ queries, exhaustive search costs ${\Theta\mathopen{}\left(nQ\right)\mathclose{}}$, and sorting followed by $Q$ binary searches costs ${O\mathopen{}\left((n + Q) \log n\right)\mathclose{}}$.
+> *Remark 1* (Sorting reduces the total operations if there are many queries). Merge sort puts $n$ numbers in order with ${\Theta\mathopen{}\left(n \log n\right)\mathclose{}}$ comparisons ([Cormen et al. 2009, sec. 2.3](#ref-cormen2009introduction)). One exhaustive search takes only ${\Theta\mathopen{}\left(n\right)\mathclose{}}$ operations, so sorting does not help with a single query. The sorted list serves every later query, though. With $Q$ queries, exhaustive search takes ${\Theta\mathopen{}\left(nQ\right)\mathclose{}}$ operations, and sorting followed by $Q$ binary searches takes ${O\mathopen{}\left((n + Q) \log n\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -252,7 +252,7 @@ Some methods predict the outcome of a new observation from the observations most
 
 > **NOTE:**
 >
-> *Remark 3* (Trees help most when there are few coordinates). For a fixed $D$, the average time to find a [nearest neighbor](#def-nearest-neighbor) in a $k$-d tree is proportional to $\log n$ ([Friedman et al. 1977](#ref-friedman1977algorithm)). The constant depends on $D$. The bound in that paper on the number of data points examined is exponential in $D$, so with many coordinates the tree may save little over exhaustive search.
+> *Remark 3* (Trees help most when there are few coordinates). For a fixed $D$, the average time to find a [nearest neighbor](#def-nearest-neighbor) in a $k$-d tree is proportional to $\log n$ ([Friedman et al. 1977](#ref-friedman1977algorithm)). The constant depends on $D$. The bound in that paper on the number of data points examined is exponential in $D$, so with many coordinates the tree may take almost as many operations as exhaustive search.
 
 # 4 Exercises
 

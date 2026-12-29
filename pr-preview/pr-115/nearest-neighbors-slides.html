@@ -352,8 +352,8 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 10:41:47 (PST)</p>
-</section><section class="slide level2"><p>Some methods predict the outcome of a new observation from the observations most like it. Fitting such a method takes no work, since it only stores the data. Each prediction is a search through the stored data. This page counts the operations that the search takes, and shows what sorting the data first can save.</p>
+  <p class="date">Last modified: 2026-12-29 10:52:27 (PST)</p>
+</section><section class="slide level2"><p>Some methods predict the outcome of a new observation from the observations most like it. Fitting such a method takes no work, since it only stores the data. Each prediction is a search through the stored data. This page counts the operations that the search takes, and shows how many of them sorting the data first removes.</p>
 </section><section><section id="sec-exhaustive-neighbor-search" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Comparing with every data point</h1>
 
@@ -494,7 +494,7 @@ R \ge n.
 </div>
 <!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
 </section><section class="slide level2"><div id="exm-neighbor-search-lower-bound" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Skipping one car model)</strong></span> Return to the <a href="#/exm-nearest-neighbor-cars">32 car models</a>. Suppose that a search skips the Ferrari Dino, and returns the nearest of the other 31 models. Its answer is wrong for the new car in that example.</p>
+<p><span class="theorem-title"><strong>Example 3 (Skipping one car model)</strong></span> Return to the <a href="#/exm-nearest-neighbor-cars">32 car models</a>. Suppose that a search skips the model that the example found, and returns the nearest of the other 31 models. Its answer is wrong for the new car in that example.</p>
 <p>Suppose instead that the search skips the heaviest model. It gets that query right, but it has no way to know that: until it reads the skipped model, that model may be the closest of all. <a href="#/thm-neighbor-search-lower-bound" class="quarto-xref">Theorem&nbsp;2</a> says that every skipped data point carries this risk.</p>
 <!-- no-figure: the figure of the car models shows both of the skipped models -->
 </div>
@@ -580,8 +580,8 @@ Figure&nbsp;2: Operations to find a nearest neighbor among <span class="math inl
 <p>The small count does not contradict <a href="#/thm-neighbor-search-lower-bound" class="quarto-xref">Theorem&nbsp;2</a>, which is about data points in any order. Sorting the data points first reads them all.</p>
 </div>
 <!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
-</section><section class="slide level2"><div id="rem-sorting-pays-off" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Sorting is worth its cost when there are many queries). </span>Merge sort puts <span class="math inline">\(n\)</span> numbers in order with <span class="math inline">\({\Theta\mathopen{}\left(n \log n\right)\mathclose{}}\)</span> comparisons <span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 2.3</a>)</span>. One exhaustive search takes only <span class="math inline">\({\Theta\mathopen{}\left(n\right)\mathclose{}}\)</span> operations, so sorting does not help with a single query. The sorted list serves every later query, though. With <span class="math inline">\(Q\)</span> queries, exhaustive search costs <span class="math inline">\({\Theta\mathopen{}\left(nQ\right)\mathclose{}}\)</span>, and sorting followed by <span class="math inline">\(Q\)</span> binary searches costs <span class="math inline">\({O\mathopen{}\left((n + Q) \log n\right)\mathclose{}}\)</span>.</p>
+</section><section class="slide level2"><div id="rem-sorting-many-queries" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Sorting reduces the total operations if there are many queries). </span>Merge sort puts <span class="math inline">\(n\)</span> numbers in order with <span class="math inline">\({\Theta\mathopen{}\left(n \log n\right)\mathclose{}}\)</span> comparisons <span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 2.3</a>)</span>. One exhaustive search takes only <span class="math inline">\({\Theta\mathopen{}\left(n\right)\mathclose{}}\)</span> operations, so sorting does not help with a single query. The sorted list serves every later query, though. With <span class="math inline">\(Q\)</span> queries, exhaustive search takes <span class="math inline">\({\Theta\mathopen{}\left(nQ\right)\mathclose{}}\)</span> operations, and sorting followed by <span class="math inline">\(Q\)</span> binary searches takes <span class="math inline">\({O\mathopen{}\left((n + Q) \log n\right)\mathclose{}}\)</span>.</p>
 </div>
 <!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
 </section><section class="slide level2"><div id="rem-kd-trees" class="proof remark">
@@ -589,7 +589,7 @@ Figure&nbsp;2: Operations to find a nearest neighbor among <span class="math inl
 </div>
 <!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
 </section><section class="slide level2"><div id="rem-kd-tree-cost" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Trees help most when there are few coordinates). </span>For a fixed <span class="math inline">\(D\)</span>, the average time to find a <a href="#/def-nearest-neighbor">nearest neighbor</a> in a <span class="math inline">\(k\)</span>-d tree is proportional to <span class="math inline">\(\log n\)</span> <span class="citation" data-cites="friedman1977algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Friedman et al. 1977</a>)</span>. The constant depends on <span class="math inline">\(D\)</span>. The bound in that paper on the number of data points examined is exponential in <span class="math inline">\(D\)</span>, so with many coordinates the tree may save little over exhaustive search.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Trees help most when there are few coordinates). </span>For a fixed <span class="math inline">\(D\)</span>, the average time to find a <a href="#/def-nearest-neighbor">nearest neighbor</a> in a <span class="math inline">\(k\)</span>-d tree is proportional to <span class="math inline">\(\log n\)</span> <span class="citation" data-cites="friedman1977algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Friedman et al. 1977</a>)</span>. The constant depends on <span class="math inline">\(D\)</span>. The bound in that paper on the number of data points examined is exponential in <span class="math inline">\(D\)</span>, so with many coordinates the tree may take almost as many operations as exhaustive search.</p>
 </div>
 <!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
 </section></section><section><section id="sec-nearest-neighbors-exercises" class="title-slide slide level1 center" data-number="4"><h1>
