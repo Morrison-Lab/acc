@@ -40,7 +40,8 @@ nrow(subsets)
 #|   The line joins the best set of each size,
 #|   and the dashed line is the tolerance $\epsilon = 14$.
 #| fig-alt: >-
-#|   Dots in eleven vertical strips, one for each number of columns from 0 to 10.
+#|   Dots in eleven vertical strips,
+#|   one for each number of columns from 0 to 10.
 #|   The lowest dot falls from about 34 at size 0 to about 17 at size 1
 #|   and 14 at size 2, then slowly to about 12 at size 10.
 #|   A dashed line at 14 passes just above the lowest dot of size 2.

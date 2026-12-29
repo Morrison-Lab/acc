@@ -11,7 +11,7 @@ S_3 = \set{4, 5, 6}, \quad
 S_4 = \set{2, 5, 6}.
 $$ {#eq-exact-cover-teams}
 
-This is an input to [EXACT-COVER](#def-exact-cover) with $q = 2$ and $m = 4$.
+These four sets are an input to [EXACT-COVER](#def-exact-cover) with $q = 2$ and $m = 4$.
 @fig-exact-cover draws one column for each team.
 Its axes mark every team and every person, because each one is a column or a row of the grid.
 
