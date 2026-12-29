@@ -47,7 +47,8 @@ Authoritative style guides:
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx and run `quarto update Morrison-Lab/qwx`).
+  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
+  each gha list it names also updates the lab extensions that this site has).
   Only `watch-callouts.lua` runs here, listed by path before custom-callout, to fold and anchor each Read (`.reading`) callout;
   it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)
 - Files shared with the lab's other sites, which `.github/workflows/sync-site-scaffolding.yml` refreshes weekly.
