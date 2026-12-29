@@ -260,6 +260,9 @@ format:
     number-depth: 3
   docx:
     filters:
+      # A handout is read away from the site: this gives each link to another
+      # page its published address. From the qwx extension (qwx#54).
+      - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
       # Word's math converter cannot read the tilde-under that \vecf draws
       # with \smash, so it prints the raw TeX and warns "Could not convert TeX
       # math". This rewrites each vector to \tilde{...} in Word only; HTML,
