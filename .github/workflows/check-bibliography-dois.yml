@@ -22,6 +22,7 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-bibliography-dois.yml@v3
     with:
-      # cormen2009introduction: the book has no DOI.
+      # cormen2009introduction and garey1979computers: the books have no DOI.
       exclude-keys: >-
         cormen2009introduction
+        garey1979computers

@@ -2,7 +2,7 @@
 #### The lasso relaxes best-subset selection
 
 [Relaxing a hard problem](#def-vertex-cover-relaxation) also helps in regression.
-[Best-subset selection](reductions.qmd#rem-best-subset-hard) counts the nonzero coefficients in a vector $\vb$,
+[Best-subset selection](#rem-best-subset-hard) counts the nonzero coefficients in a vector $\vb$,
 and this count is not a [convex function](@mds:def-convex-function) of $\vb$.
 The lasso replaces the count by the sum of the absolute values of the coefficients,
 which is a convex function of $\vb$.

@@ -56,6 +56,7 @@ website:
         menu:
           - p-and-np.qmd
           - reductions.qmd
+          - hard-fitting-problems.qmd
           - approximation-algorithms.qmd
       - text: "Computability"
         menu:
@@ -96,6 +97,7 @@ website:
         contents:
           - p-and-np.qmd
           - reductions.qmd
+          - hard-fitting-problems.qmd
           - approximation-algorithms.qmd
       - section: "Computability"
         contents:

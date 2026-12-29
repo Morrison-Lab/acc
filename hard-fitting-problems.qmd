@@ -1,0 +1,101 @@
+---
+title: "Hard fitting problems"
+format:
+  html: default
+  revealjs:
+    output-file: hard-fitting-problems-slides.html
+  pdf:
+    output-file: hard-fitting-problems-handout.pdf
+  docx:
+    output-file: hard-fitting-problems.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[Least squares](@lads:def-least-squares) has a fast exact algorithm,
+whose cost is counted on the page about [matrix operations](matrix-operations.qmd#exm-least-squares-cost).
+A small change to a fitting problem can take that away.
+This page looks at two such problems:
+
+- fitting a regression that uses only a few of its columns,
+- splitting points into clusters.
+
+The first gets a full proof that it is [NP-hard](reductions.qmd#def-np-complete),
+by a [reduction](reductions.qmd#def-reduction) from a problem about covering a set.
+
+# Fitting with few coefficients {#sec-sparse-regression}
+
+<!-- No slidebreak here: the heading shares its slide with the def-sparse-regression div. -->
+
+{{< include acc/_subfiles/_def-sparse-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-sparse-regression-cars.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-fixed-size-subsets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-fixed-size-subsets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-fixed-size-subsets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-fixed-size-subsets.qmd >}}
+
+# Covering a set exactly {#sec-exact-cover}
+
+<!-- No slidebreak here: the heading shares its slide with the def-exact-cover div. -->
+
+{{< include acc/_subfiles/_def-exact-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-exact-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-exact-cover-np-complete.qmd >}}
+
+# Turning a cover into a regression {#sec-sparse-regression-hard}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-sparse-regression-hard div. -->
+
+{{< include acc/_subfiles/_exr-sparse-regression-hard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-sparse-regression-hard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-sparse-regression-hard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-sparse-regression-hard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-best-subset-hard.qmd >}}
+
+# Clustering {#sec-hardness-data-science}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-kmeans-hard div. -->
+
+{{< include acc/_subfiles/_rem-kmeans-hard.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-hard-fitting-problems.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

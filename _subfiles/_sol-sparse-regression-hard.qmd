@@ -1,0 +1,34 @@
+::: {#sol-sparse-regression-hard}
+
+**From a cover to a regression.**
+Suppose that $q$ of the sets hold every integer from 1 to $3q$ exactly once.
+Let $b_j = 1$ for these sets
+and $b_j = 0$ for the others,
+so $\vb$ has $q$ nonzero entries.
+Entry $i$ of $\mX \vb$ counts the chosen sets that hold $i$,
+which is 1.
+So $\mX \vb = \vy$.
+
+**From a regression to a cover.**
+Suppose that $\mX \vb = \vy$ for some $\vb$ with at most $q$ nonzero entries.
+Call $S_j$ a chosen set if $b_j \ne 0$.
+Row $i$ of $\mX \vb = \vy$ says
+
+$$
+\sumover{j \,:\, i \in S_j} b_j = 1.
+$$ {#eq-sparse-regression-row}
+
+A sum of zeros is not 1,
+so $b_j \ne 0$ for some $S_j$ that holds $i$.
+So the chosen sets together hold all $3q$ integers.
+There are at most $q$ of them, with three integers each,
+so they have at most $3q$ places for $3q$ integers.
+That leaves no place for a repeat:
+there are exactly $q$ chosen sets,
+and each integer is in exactly one of them.
+
+<!-- no-figure: the next example draws the regression for the four teams -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

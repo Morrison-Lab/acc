@@ -1,0 +1,5 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @garey1979computers: a catalog of [NP-complete](reductions.qmd#def-np-complete) problems, which includes [exact cover by 3-sets](#def-exact-cover).
+:::

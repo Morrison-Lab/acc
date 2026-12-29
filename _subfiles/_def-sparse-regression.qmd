@@ -1,0 +1,18 @@
+::: {#def-sparse-regression}
+#### The sparse regression problem SPARSE-REGRESSION
+
+The [decision problem](p-and-np.qmd#def-decision-problem) **SPARSE-REGRESSION** asks:
+given a matrix $\mX \in \reals^{n \times D}$ and a vector $\vy \in \reals^n$ with rational entries,
+an integer $k \ge 0$,
+and a rational tolerance $\epsilon \ge 0$,
+is there a vector $\vb \in \reals^D$ that meets two conditions?
+
+- At most $k$ entries of $\vb$ are nonzero.
+- The distance $\norm{\mX \vb - \vy}$ is at most $\epsilon$,
+  where $\norm{\cdot}$ is the [Euclidean norm](@lads:def-euclidean-norm).
+
+<!-- def-prose-ok: a yes-or-no question, not a formula -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

@@ -91,6 +91,13 @@ resources:
           [approximation algorithms](approximation-algorithms.qmd#def-approximation-algorithm)
           for [vertex cover](reductions.qmd#def-vertex-cover) and other hard problems.
 
+  - key: garey1979computers
+    pages:
+      hard-fitting-problems:
+        covers: >-
+          a catalog of [NP-complete](reductions.qmd#def-np-complete) problems,
+          which includes [exact cover by 3-sets](#def-exact-cover).
+
   - key: williamson2011design
     pages:
       approximation-algorithms:

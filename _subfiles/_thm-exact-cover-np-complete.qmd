@@ -1,0 +1,17 @@
+::: {#thm-exact-cover-np-complete}
+#### Exact cover by 3-sets is NP-complete
+
+[EXACT-COVER](#def-exact-cover) is [NP-complete](reductions.qmd#def-np-complete)
+[@garey1979computers; @wikipedia_exact_cover].
+It is in [NP](p-and-np.qmd#def-class-np),
+and every problem $L$ in NP [reduces](reductions.qmd#def-reduction) to it:
+
+$$
+L \le_p \text{EXACT-COVER}.
+$$ {#eq-exact-cover-np-complete}
+
+<!-- check-example-placement: allow: the next section uses this result on the four teams -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->

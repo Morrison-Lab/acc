@@ -4,7 +4,7 @@
 Let $\mX \in \reals^{n \times D}$ have [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) columns,
 so that no column is a linear combination of the others,
 and let $\vy \in \reals^n$.
-The coefficient vector $\vb$ that minimizes $\|\mX \vb - \vy\|_2$
+The coefficient vector $\vb$ that minimizes $\norm{\mX \vb - \vy}$
 solves the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)
 
 $$\tp{\mX} \mX \vb = \tp{\mX} \vy$$ {#eq-normal-equations}

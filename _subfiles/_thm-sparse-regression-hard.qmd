@@ -1,0 +1,35 @@
+::: {#thm-sparse-regression-hard}
+#### Sparse regression is NP-hard
+
+[SPARSE-REGRESSION](#def-sparse-regression) is [NP-hard](reductions.qmd#def-np-complete)
+[@natarajan1995sparse].
+In particular, [EXACT-COVER](#def-exact-cover) [reduces in polynomial time](reductions.qmd#def-reduction)
+to SPARSE-REGRESSION:
+
+$$
+\text{EXACT-COVER} \le_p \text{SPARSE-REGRESSION}.
+$$ {#eq-sparse-regression-hard}
+
+:::
+
+::: {.proof}
+
+Map the sets $S_1, \dots, S_m$ and $q$
+to the matrix $\mX$ whose entry in row $i$ and column $j$ is 1 if $i \in S_j$
+and 0 if not,
+and to the vector $\vy$ of $3q$ ones,
+with $k = q$ and $\epsilon = 0$.
+The matrix has $3qm$ entries,
+so the map takes [polynomial time](p-and-np.qmd#def-runs-in-time).
+With $\epsilon = 0$, the distance condition says that $\mX \vb = \vy$.
+The solution to @exr-sparse-regression-hard shows that the two answers agree,
+so the map is a [reduction](reductions.qmd#def-reduction).
+
+[EXACT-COVER](#def-exact-cover) is [NP-complete](#thm-exact-cover-np-complete),
+so every problem in [NP](p-and-np.qmd#def-class-np) [reduces](reductions.qmd#def-reduction) to it.
+Since [reductions can be chained](reductions.qmd#thm-reduction-transitive),
+every problem in NP also reduces to [SPARSE-REGRESSION](#def-sparse-regression).
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: letters name sets, their elements, and counts of them -->
