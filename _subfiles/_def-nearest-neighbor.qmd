@@ -1,0 +1,21 @@
+::: {#def-nearest-neighbor}
+#### Nearest neighbor
+
+Let $n \ge 1$ and $D \ge 1$ be integers.
+Let $\vx_1, \dots, \vx_n \in \reals^D$ be data points,
+and let $\vecf{q} \in \reals^D$ be a point called the *query*.
+A **nearest neighbor** of $\vecf{q}$ is a data point $\vx_i$
+whose index $i$ is in the set
+
+$$
+N(\vecf{q}) \eqdef \argmin_{j \in \set{1, \dots, n}} \norm{\vx_j - \vecf{q}}
+$$ {#eq-nearest-neighbor}
+
+[adapted from @friedman1977algorithm].
+In words, no data point is at a smaller [distance](@lads:def-euclidean-distance) from the query.
+
+<!-- no-graph: the example that follows draws a query and its nearest neighbor -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

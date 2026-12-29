@@ -1,0 +1,16 @@
+::: {#exr-sorted-neighbor-search}
+#### Halving a sorted list
+
+Suppose that each data point is a single number,
+and that the data points are sorted from smallest to largest.
+Denote them by $x_1, \dots, x_n$, in that order.
+Let $m$ be the number of data points that are at most $q$.
+
+*Binary search* finds $m$ by comparing $q$ with a data point in the middle of the possible range,
+which rules out about half of the possible values of $m$ each time.
+
+Derive a bound on the number of comparisons that binary search needs to find $m$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

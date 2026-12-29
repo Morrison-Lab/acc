@@ -1,0 +1,47 @@
+::: {#thm-neighbor-search-lower-bound}
+#### A search of unprepared data takes at least one read per data point
+
+Let $n$ be the number of data points in $\reals^D$,
+and suppose that there are at least two of them.
+Consider a deterministic algorithm that reads coordinates of the data points one at a time,
+and that returns the index of a [nearest neighbor](#def-nearest-neighbor)
+for every choice of the data points and the query $\vecf{q}$.
+Let $R$ be the number of coordinates it reads
+on an input where no data point equals $\vecf{q}$.
+Then
+
+$$
+R \ge n.
+$$ {#eq-neighbor-search-lower-bound}
+
+In words, such a search takes at least one read per data point:
+the algorithm reads a coordinate of each one.
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+Suppose instead that on such an input the algorithm reads no coordinate of some data point $\vx_j$.
+Let $i$ be the index that it returns.
+Changing $\vx_j$ changes nothing that the algorithm reads,
+so it still returns $i$.
+
+- **Case $i \ne j$.**
+  Change $\vx_j$ to $\vecf{q}$.
+  Now $\vx_j$ is at [distance](@lads:def-euclidean-distance) $0$ from the query,
+  and $\vx_i$ is not,
+  since no data point equals the query.
+  So the answer $i$ is wrong.
+- **Case $i = j$.**
+  There is at least one other data point.
+  Change $\vx_j$ to a point farther from $\vecf{q}$ than that one.
+  So the answer $j$ is wrong.
+
+Either case contradicts the assumption that the algorithm is right on every input.
+So it reads a coordinate of each of the $n$ data points.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

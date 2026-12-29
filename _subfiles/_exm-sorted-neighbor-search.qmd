@@ -1,0 +1,73 @@
+::: {#exm-sorted-neighbor-search}
+#### Searching a million sorted numbers
+
+@fig-sorted-search compares two counts for data points with one coordinate:
+the $3n - 1$ operations of @thm-exhaustive-neighbor-search,
+and the bound of @thm-sorted-neighbor-search.
+
+```{r}
+#| label: fig-sorted-search
+#| fig-cap: >-
+#|   Operations to find a nearest neighbor among $n$ numbers.
+#|   Both axes are logarithmic.
+#| fig-alt: >-
+#|   Two curves against the number of data points,
+#|   from 1 to about a million, with both axes logarithmic.
+#|   The solid red curve, exhaustive search, is close to a straight line
+#|   and ends at about three million operations.
+#|   The dashed blue curve, binary search, starts at 4 operations
+#|   and rises only to 24.
+#| fig-height: 4
+
+doublings <- 0:20
+counts <- tibble::tibble(
+  n = 2^doublings,
+  exhaustive = 3 * n - 1,
+  binary = ceiling(log2(n + 1)) + 3
+)
+curves <- tidyr::pivot_longer(
+  counts,
+  c(exhaustive, binary),
+  names_to = "search",
+  values_to = "operations"
+)
+line_types <- c(exhaustive = "solid", binary = "dashed")
+line_colors <- c(exhaustive = "firebrick", binary = "navy")
+ggplot2::ggplot(
+  curves,
+  ggplot2::aes(
+    x = n, y = operations,
+    linetype = search, color = search
+  )
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_x_log10(labels = scales::label_comma()) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::scale_linetype_manual(values = line_types) +
+  ggplot2::scale_color_manual(values = line_colors) +
+  ggplot2::labs(
+    x = "Number of data points, n",
+    y = "Operations",
+    linetype = "Search",
+    color = "Search"
+  )
+```
+
+```{r}
+#| include: false
+million_exhaustive <- 3 * 10^6 - 1
+million_sorted <- ceiling(log2(10^6 + 1)) + 3
+stopifnot(million_sorted == 23, max(counts$binary) == 24)
+```
+
+For a million data points,
+exhaustive search takes `r scales::comma(million_exhaustive)` operations,
+and binary search takes at most `r million_sorted`.
+
+The small count does not contradict @thm-neighbor-search-lower-bound,
+which is about data points in any order.
+Sorting the data points first reads them all.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

@@ -1,0 +1,12 @@
+::: {#exr-nearest-k}
+#### Finding several neighbors
+
+A *$K$-nearest-neighbor* prediction uses the $K$ data points closest to the query, not only one.
+Suppose that exhaustive search keeps a list of the $K$ smallest squared [distances](@lads:def-euclidean-distance) so far,
+in any order.
+
+Derive a bound, in [big-O notation](@mcs:def-big-o), on the operations it takes to find all $K$ neighbors.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

@@ -52,6 +52,7 @@ website:
         menu:
           - asymptotic-notation.qmd
           - matrix-operations.qmd
+          - nearest-neighbors.qmd
       - text: "Hardness"
         menu:
           - p-and-np.qmd
@@ -93,6 +94,7 @@ website:
         contents:
           - asymptotic-notation.qmd
           - matrix-operations.qmd
+          - nearest-neighbors.qmd
       - section: "Hardness"
         contents:
           - p-and-np.qmd

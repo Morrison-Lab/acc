@@ -1,0 +1,34 @@
+::: {#sol-nearest-k}
+
+Computing the $n$ squared [distances](@lads:def-euclidean-distance) takes $n (3D - 1)$ operations,
+as in the solution to @exr-exhaustive-neighbor-search.
+For each data point,
+the search finds the largest of the $K$ distances on the list, with $K - 1$ comparisons.
+It then compares the new distance with that one,
+and puts the new one in its place if it is smaller.
+So each data point takes at most $K$ comparisons.
+Let $T_K(n, D)$ be the total.
+Then
+
+$$
+\ba
+T_K(n, D)
+&\le n (3D - 1) + nK
+&& \text{(add the counts)}
+\\
+&\le 3n (D + K),
+&& \text{(compare terms)}
+\ea
+$$ {#eq-nearest-k-solution}
+
+which is $\asymub{n (D + K)}$.
+If $K \le D$,
+the bound is $\asymub{nD}$,
+the same as for one neighbor, up to a constant factor.
+
+<!-- no-figure: a sum of two operation counts -->
+<!-- restated-ok: a closing exercise, which no later result uses -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

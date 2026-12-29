@@ -1,0 +1,20 @@
+::: {#exm-neighbor-search-lower-bound}
+#### Skipping one car model
+
+Return to the [32 car models](#exm-nearest-neighbor-cars).
+Suppose that a search skips the `r nearest$model`,
+and returns the nearest of the other 31 models.
+Its answer is wrong for the new car in that example.
+
+Suppose instead that the search skips the heaviest model.
+It gets that query right,
+but it has no way to know that:
+until it reads the skipped model,
+that model may be the closest of all.
+@thm-neighbor-search-lower-bound says that every skipped data point carries this risk.
+
+<!-- no-figure: the figure of the car models shows both of the skipped models -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

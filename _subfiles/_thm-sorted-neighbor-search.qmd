@@ -1,0 +1,40 @@
+::: {#thm-sorted-neighbor-search}
+#### Binary search of sorted data takes logarithmically many operations
+
+Let $n$ be the number of data points,
+all of them in $\reals$ and sorted from smallest to largest.
+Let $S(n)$ be the largest number of comparisons and subtractions
+that binary search takes to find a [nearest neighbor](#def-nearest-neighbor) of a query $q \in \reals$.
+Then
+
+$$
+S(n) \le \ceil{\log_2 (n + 1)} + 3.
+$$ {#eq-sorted-search-count}
+
+In words, binary search of sorted data takes at most about $\log_2 n$ operations:
+doubling the number of data points adds one comparison to the bound.
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+Let $x_1, \dots, x_n$ be the sorted data points.
+Let $m$ be the number of data points that are at most $q$.
+Binary search finds $m$ with at most $\ceil{\log_2 (n + 1)}$ comparisons,
+as the solution to @exr-sorted-neighbor-search shows.
+
+Of the data points that are at most $q$, the nearest to $q$ is the last one, $x_m$.
+Of the data points greater than $q$, the nearest is the first one, $x_{m+1}$.
+So a [nearest neighbor](#def-nearest-neighbor) is $x_m$ or $x_{m+1}$.
+If $m$ is $0$ or $n$,
+only one of them exists,
+and it is the answer.
+Otherwise two subtractions give $q - x_m$ and $x_{m+1} - q$,
+and one comparison tells which is smaller.
+So at most $3$ operations follow the search for $m$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

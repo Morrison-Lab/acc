@@ -1,0 +1,31 @@
+::: {#sol-exhaustive-neighbor-search}
+
+One squared [distance](@lads:def-euclidean-distance) takes $3D - 1$ operations:
+
+- $D$ subtractions, one for each coordinate,
+- $D$ multiplications, to square the differences,
+- $D - 1$ additions, to sum the squares.
+
+The search computes $n$ squared distances.
+It also makes $n - 1$ comparisons, one for each data point after the first.
+The total is
+
+$$
+\ba
+n (3D - 1) + (n - 1)
+&= 3nD - n + n - 1
+&& \text{(expand)}
+\\
+&= 3nD - 1.
+&& \text{(combine)}
+\ea
+$$ {#eq-exhaustive-search-solution}
+
+There is no need for square roots:
+a smaller squared distance means a smaller distance.
+
+<!-- no-figure: a sum of operation counts, shown in the list -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->

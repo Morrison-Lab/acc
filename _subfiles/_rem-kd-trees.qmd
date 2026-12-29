@@ -1,0 +1,12 @@
+::: {#rem-kd-trees}
+#### Trees for data points with several coordinates
+
+Points in $\reals^D$ have no single order to sort by.
+A *$k$-d tree* sorts them by one coordinate at a time:
+it splits the points at the [median](@sds:def-sample-median) of one coordinate,
+then splits each half by a coordinate again,
+until few points are left in each part [@bentley1975multidimensional].
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, i, j, m and q are the letters of the search problem on this page -->
