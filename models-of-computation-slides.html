@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 18:19:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 18:27:05 (PST)</p>
 </section><section class="slide level2"><p>To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the <a href="#/def-turing-machine">Turing machine</a>, the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time">running time</a>. It ends with the universal machine, one Turing machine that can run every other. The <span class="math inline">\({O\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> notation used here is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref">big-O notation</a>.</p>
 </section><section id="sec-turing-machines" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Turing machines</h2>

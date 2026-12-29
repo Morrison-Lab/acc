@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 18:19:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 18:27:05 (PST)</p>
 </section><section class="slide level2"><p><a href="./p-and-np.html#def-running-time">Running time</a> counts the steps of a computation, and <a href="#/def-space-used">space</a> counts the memory cells it uses. The two costs differ because a cell can be used again, and a step cannot. So a machine with little memory can still run for a long time, and <a href="#/def-class-pspace">polynomial space</a> is enough to <a href="./models-of-computation.html#def-tm-computes">decide</a> every problem in <a href="./p-and-np.html#def-class-np">NP</a>. In the other direction, a machine that <a href="./models-of-computation.html#def-turing-machine">halts</a> cannot run for longer than the number of different <a href="#/def-configuration">configurations</a> that its memory allows, so every problem that logarithmic space can decide is in <a href="./p-and-np.html#def-class-p">P</a>.</p>
 </section><section><section id="sec-space" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Counting memory cells</h1>

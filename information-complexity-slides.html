@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 18:19:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 18:27:05 (PST)</p>
 </section><section class="slide level2"><p><a href="./communication-complexity.html#def-communication-complexity">Communication complexity</a> counts the bits that two parties send each other to compute a function of both their inputs. <a href="#/def-information-complexity">Information complexity</a> measures instead how much the parties must learn about each other’s inputs. It is never larger than the largest number of bits sent, and it can be much smaller. Unlike the number of bits, it adds up exactly over independent problems, so it gives a lower bound on the bits needed to solve many of them at once.</p>
 </section><section><section id="sec-private-coins" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Protocols with private coins</h1>
