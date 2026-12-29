@@ -696,6 +696,42 @@
    "external": false
   },
   {
+   "id": "acc/nearest-neighbors#def-nearest-neighbor",
+   "site": "acc",
+   "page": "nearest-neighbors",
+   "div": "def-nearest-neighbor",
+   "kind": "def",
+   "title": "Nearest neighbor",
+   "external": false
+  },
+  {
+   "id": "acc/nearest-neighbors#thm-exhaustive-neighbor-search",
+   "site": "acc",
+   "page": "nearest-neighbors",
+   "div": "thm-exhaustive-neighbor-search",
+   "kind": "thm",
+   "title": "Exhaustive search takes one operation per coordinate, up to a constant factor",
+   "external": false
+  },
+  {
+   "id": "acc/nearest-neighbors#thm-neighbor-search-lower-bound",
+   "site": "acc",
+   "page": "nearest-neighbors",
+   "div": "thm-neighbor-search-lower-bound",
+   "kind": "thm",
+   "title": "A search of unprepared data takes at least one read per data point",
+   "external": false
+  },
+  {
+   "id": "acc/nearest-neighbors#thm-sorted-neighbor-search",
+   "site": "acc",
+   "page": "nearest-neighbors",
+   "div": "thm-sorted-neighbor-search",
+   "kind": "thm",
+   "title": "Binary search of sorted data takes logarithmically many operations",
+   "external": false
+  },
+  {
    "id": "acc/p-and-np#def-class-np",
    "site": "acc",
    "page": "p-and-np",
@@ -1833,6 +1869,18 @@
   [
    "acc/models-of-computation#thm-universal-tm",
    "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/nearest-neighbors#thm-exhaustive-neighbor-search",
+   "acc/nearest-neighbors#def-nearest-neighbor"
+  ],
+  [
+   "acc/nearest-neighbors#thm-neighbor-search-lower-bound",
+   "acc/nearest-neighbors#def-nearest-neighbor"
+  ],
+  [
+   "acc/nearest-neighbors#thm-sorted-neighbor-search",
+   "acc/nearest-neighbors#def-nearest-neighbor"
   ],
   [
    "acc/p-and-np#def-class-np",
