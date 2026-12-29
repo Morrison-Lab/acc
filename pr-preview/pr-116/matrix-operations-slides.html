@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 12:45:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 12:57:58 (PST)</p>
 </section><section class="slide level2"><p>Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the <a href="./asymptotic-notation.html">asymptotic notation</a> of the previous page, so that a claim such as “fitting costs <span class="math inline">\({O\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>” has a derivation to point to.</p>
 </section><section id="sec-matrix-products" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Products</h2>
@@ -638,8 +638,8 @@ Figure&nbsp;2: Relative error <span class="math inline">\(\mathopen{}\left\lVert
 <span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [1] 55</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The count agrees with <a href="#/thm-cholesky-cost" class="quarto-xref">Theorem&nbsp;3</a>: <span class="math inline">\(5 \cdot 6 \cdot 11 / 6 = 55\)</span>. Forming the Gram matrix took 2,325 operations by <a href="#/exm-least-squares-cost" class="quarto-xref">Example&nbsp;3</a>, so factoring it adds little.</p>
-<p><a href="#/fig-cholesky-cost" class="quarto-xref">Figure&nbsp;3</a> compares the two counts for 47 observations and 1 to 47 coefficients. With more coefficients than observations, the columns could not be linearly independent. The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure. So when <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares" class="cross-site-xref">least squares</a> is solved through the <a href="#/eq-normal-equations">normal equations</a>, most of the work is in forming them.</p>
+<p>The count agrees with <a href="#/thm-cholesky-cost" class="quarto-xref">Theorem&nbsp;3</a>: <span class="math inline">\(5 \cdot 6 \cdot 11 / 6 = 55\)</span>. Forming the Gram matrix took 2,325 operations by <a href="#/exm-least-squares-cost" class="quarto-xref">Example&nbsp;3</a>, so factoring it adds about 2.4% to that count.</p>
+<p><a href="#/fig-cholesky-cost" class="quarto-xref">Figure&nbsp;3</a> compares the two counts for 47 observations and 1 to 47 coefficients. With more coefficients than observations, the columns could not be linearly independent. The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure. <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares" class="cross-site-xref">Least squares</a> through the <a href="#/eq-normal-equations">normal equations</a> needs both steps, and forming the Gram matrix is the larger one.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>counts <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
 <span id="cb4-2"><a aria-label="2"></a>  <span class="at">coefficients =</span> <span class="fu">seq_len</span>(n_obs),</span>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:45:10 (PST)
+Last modified: 2026-12-29 12:57:58 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -306,9 +306,9 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 > #> [1] 55
 > ```
 >
-> The count agrees with [Theorem 3](#thm-cholesky-cost): $5 \cdot 6 \cdot 11 / 6 = 55$. Forming the Gram matrix took 2,325 operations by [Example 3](#exm-least-squares-cost), so factoring it adds little.
+> The count agrees with [Theorem 3](#thm-cholesky-cost): $5 \cdot 6 \cdot 11 / 6 = 55$. Forming the Gram matrix took 2,325 operations by [Example 3](#exm-least-squares-cost), so factoring it adds about 2.4% to that count.
 >
-> [Figure 3](#fig-cholesky-cost) compares the two counts for 47 observations and 1 to 47 coefficients. With more coefficients than observations, the columns could not be linearly independent. The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure. So when [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) is solved through the [normal equations](#eq-normal-equations), most of the work is in forming them.
+> [Figure 3](#fig-cholesky-cost) compares the two counts for 47 observations and 1 to 47 coefficients. With more coefficients than observations, the columns could not be linearly independent. The factor takes fewer operations than the Gram matrix for every number of coefficients in the figure. [Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) through the [normal equations](#eq-normal-equations) needs both steps, and forming the Gram matrix is the larger one.
 >
 > Show code
 >
