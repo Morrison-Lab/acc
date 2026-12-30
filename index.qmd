@@ -50,7 +50,7 @@ The pages written so far are:
 - [Reductions and NP-completeness](reductions.qmd):
   [polynomial-time reductions](reductions.qmd#def-reduction) and [NP-complete](reductions.qmd#def-np-complete) problems
 - [Hard fitting problems](hard-fitting-problems.qmd): <!-- check-title-references: allow -->
-  why [sparse regression](hard-fitting-problems.qmd#def-sparse-regression) and k-means clustering are computationally hard
+  why [sparse regression](hard-fitting-problems.qmd#def-sparse-regression), k-means clustering, and [training a three-node network](hard-fitting-problems.qmd#rem-three-node-hard) are computationally hard
 - [Approximation algorithms](approximation-algorithms.qmd): <!-- check-title-references: allow -->
   what to do when a problem is hard:
   fast algorithms whose [answers are proved close to the best](approximation-algorithms.qmd#def-approximation-algorithm),

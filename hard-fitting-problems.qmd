@@ -15,10 +15,11 @@ format:
 [Least squares](@lads:def-least-squares) has a fast exact algorithm,
 whose cost is counted on the page about [matrix operations](matrix-operations.qmd#exm-least-squares-cost).
 A small change to a fitting problem can take that away.
-This page looks at two such problems:
+This page looks at three such problems:
 
 - fitting a regression that uses only a few of its columns,
-- splitting points into clusters.
+- splitting points into clusters,
+- fitting a neural network with three nodes.
 
 The first gets a full proof that it is [NP-hard](reductions.qmd#def-np-complete),
 by a [reduction](reductions.qmd#def-reduction) from a problem about covering a set.
@@ -90,6 +91,40 @@ by a [reduction](reductions.qmd#def-reduction) from a problem about covering a s
 <!-- No slidebreak here: the heading shares its slide with the rem-kmeans-hard div. -->
 
 {{< include acc/_subfiles/_rem-kmeans-hard.qmd >}}
+
+# Training a small neural network {#sec-three-node-network}
+
+<!-- No slidebreak here: the heading shares its slide with the def-linear-threshold-function div. -->
+
+{{< include acc/_subfiles/_def-linear-threshold-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-or-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-xor-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-xor-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-xor-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-three-node-network.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-three-node-xor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-three-node-hard.qmd >}}
 
 # Further reading {.unnumbered}
 

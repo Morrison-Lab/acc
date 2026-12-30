@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: letters name bits, nodes, a threshold, and counts of them -->
+::: {#def-three-node-network}
+#### Three-node network
+
+Let $h_1, h_2 : \reals^D \to \cb{0, 1}$ and $h_3 : \reals^2 \to \cb{0, 1}$ be [linear threshold functions](#def-linear-threshold-function).
+The **three-node network** with nodes $h_1$, $h_2$, and $h_3$ is the [function](@mcs:def-function)
+
+$$
+f(\vx) = h_3\paren{h_1(\vx), h_2(\vx)}
+$$ {#eq-three-node-network}
+
+[@blum1992training].
+
+<!-- no-graph: the next example draws one with two inputs -->
+
+:::

@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: letters name bits, nodes, a threshold, and counts of them -->
+::: {#sol-xor-threshold}
+
+Suppose that weights $\regcoef_1$ and $\regcoef_2$ and a threshold $\tau$ give the exclusive or.
+By @eq-linear-threshold-function, each input needs an inequality:
+
+- the input $(0, 0)$ has output $0$,
+  which needs $0 < \tau$;
+- the input $(1, 0)$ has output $1$,
+  which needs $\regcoef_1 \ge \tau$;
+- the input $(0, 1)$ has output $1$,
+  which needs $\regcoef_2 \ge \tau$;
+- the input $(1, 1)$ has output $0$,
+  which needs $\regcoef_1 + \regcoef_2 < \tau$.
+
+Add the second and the third:
+
+$$
+\begin{aligned}
+\regcoef_1 + \regcoef_2
+&\ge 2 \tau
+&& \text{(add)} \\
+&> \tau
+&& \text{(since } \tau > 0 \text{)}
+\end{aligned}
+$$ {#eq-xor-threshold-contradiction}
+
+This contradicts the fourth.
+So no weights and threshold give the exclusive or.
+
+<!-- no-figure: the example after the next definition draws the four inputs -->
+
+:::
