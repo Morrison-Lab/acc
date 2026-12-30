@@ -26,7 +26,7 @@ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix,
 which takes $\asymub{m^2}$ steps.
 So [INDSET](#def-indset) $\le_p$ CLIQUE (@def-reduction).
 CLIQUE is in NP,
-since a clique is its own certificate, as in
+since a clique is its own [certificate](#def-class-np), as in
 [the INDSET example](p-and-np.qmd#exm-indset-in-np).
 INDSET is NP-complete (@thm-indset-np-complete),
 so CLIQUE is NP-complete too, by @thm-np-complete-by-reduction.
