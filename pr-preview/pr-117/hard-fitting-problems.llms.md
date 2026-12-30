@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 17:33:17 (PST)
+Last modified: 2026-12-29 17:43:30 (PST)
 
 [Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) has a fast exact algorithm, whose cost is counted on the page about [matrix operations](matrix-operations.llms.md#exm-least-squares-cost). A small change to a fitting problem can take that away. This page looks at three such problems:
 
@@ -371,7 +371,7 @@ The first gets a full proof that it is [NP-hard](reductions.llms.md#def-np-compl
 
 > **NOTE:**
 >
-> **Example 6 (A three-node network for the exclusive or)** Let $x_1$ and $x_2$ be two bits. [No linear threshold function gives their exclusive or](#thm-xor-threshold). A [three-node network](#def-three-node-network) does. Let its three nodes be such that
+> **Example 6 (A three-node network for the exclusive or)** Let $f$ be the exclusive or of two bits $x_1$ and $x_2$: $f = 1$ if $x_1 \ne x_2$, and $f = 0$ if $x_1 = x_2$. [No linear threshold function gives it](#thm-xor-threshold). A [three-node network](#def-three-node-network) does. Let its three nodes be such that
 >
 > - $h_1(x_1, x_2) = 1$ if $x_1 + x_2 \ge \frac{1}{2}$,
 > - $h_2(x_1, x_2) = 1$ if $-x_1 - x_2 \ge -\frac{3}{2}$,
