@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 20:10:47 (PST)
+Last modified: 2026-12-29 20:20:11 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
