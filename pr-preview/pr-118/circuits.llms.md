@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:50:53 (PST)
+Last modified: 2026-12-29 20:10:47 (PST)
 
 A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inputs of every length with one finite program. A [Boolean circuit](#def-boolean-circuit) is a fixed network of AND, OR, and NOT gates that handles inputs of one length only, so a problem needs one circuit for each input length. The [size](#def-circuit-size) of those circuits, the number of their inputs, constants, and gates, gives a second measure of cost, alongside the [running time](p-and-np.llms.md#def-running-time) of a machine. Every problem in [P](p-and-np.llms.md#def-class-p) is decided by a [circuit family](#def-circuit-family) of polynomial size, so proving that no circuit family of polynomial size [decides](#def-circuit-family-decides) some problem in [NP](p-and-np.llms.md#def-class-np) would show that $\mathrm{P}\ne \mathrm{NP}$.
 
@@ -266,7 +266,7 @@ A [Turing machine](models-of-computation.llms.md#def-turing-machine) handles inp
 >
 > **Definition 8 (Nonuniform model of computation)**  
 >
-> A model of computation is **nonuniform** when it may [decide](#def-circuit-family-decides) the inputs of each length $n$ with a different device, such as the [circuit](#def-boolean-circuit) $C_n$ of a [circuit family](#def-circuit-family), and does not require that some algorithm produce the device for length $n$ from $n$.
+> A model of computation is **nonuniform** when it may [decide](#def-circuit-family-decides) the inputs of each length $n$ with a different computing object, such as the [circuit](#def-boolean-circuit) $C_n$ of a [circuit family](#def-circuit-family), and does not require that some algorithm produce the object for length $n$ from $n$.
 
 > **NOTE:**
 >

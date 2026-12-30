@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:50:53 (PST)
+Last modified: 2026-12-29 20:10:47 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them. The [next page](hard-fitting-problems.llms.md#thm-sparse-regression-hard) uses one to show that a problem in data analysis is hard.
 
@@ -114,7 +114,7 @@ A reduction turns every question about one problem into a question about another
 
 > **NOTE:**
 >
-> **Example 1 (From independent sets to cliques)** [Figure 1](#fig-indset-to-clique) shows the [reduction](#def-reduction) on one graph, the cycle $G$ of 6 vertices. The vertices 1, 3, and 5 are pairwise not joined in $G$, so they form an [independent set](#def-indset) of size 3. In the [complement](#def-complement-graph) $\bar G$ each two of them are joined, so they form a [clique](#def-clique) of size 3. So $(G, 3) \in \text{INDSET}$ and $(\bar G, 3) \in \text{CLIQUE}$.
+> **Example 1 (From independent sets to cliques)** [Figure 1](#fig-indset-to-clique) shows the [reduction](#def-reduction) of [Theorem 7](#thm-clique-np-complete) on one graph, the cycle $G$ of 6 vertices. The vertices 1, 3, and 5 are pairwise not joined in $G$, so they form an [independent set](#def-indset) of size 3. In the [complement](#def-complement-graph) $\bar G$ each two of them are joined, so they form a [clique](#def-clique) of size 3. So $(G, 3) \in \text{INDSET}$ and $(\bar G, 3) \in \text{CLIQUE}$.
 >
 > Show code
 >
@@ -187,7 +187,7 @@ A reduction turns every question about one problem into a question about another
 > (\bar G, k) \in \text{CLIQUE}.
 > \tag{1}$$
 >
-> With $m$ vertices, computing $\bar G$ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix, which takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps. So [INDSET](p-and-np.llms.md#def-indset) $\le_p$ CLIQUE ([Definition 1](#def-reduction)). CLIQUE is in NP, since a clique is its own certificate, as in [the INDSET example](p-and-np.llms.md#exm-indset-in-np). INDSET is NP-complete ([Theorem 6](#thm-indset-np-complete)), so CLIQUE is NP-complete too, by [Theorem 4](#thm-np-complete-by-reduction).
+> With $m$ vertices, computing $\bar G$ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix, which takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps. So [INDSET](#def-indset) $\le_p$ CLIQUE ([Definition 1](#def-reduction)). CLIQUE is in NP, since a clique is its own [certificate](#def-class-np), as in [the INDSET example](p-and-np.llms.md#exm-indset-in-np). INDSET is NP-complete ([Theorem 6](#thm-indset-np-complete)), so CLIQUE is NP-complete too, by [Theorem 4](#thm-np-complete-by-reduction).
 
 > **NOTE:**
 >
