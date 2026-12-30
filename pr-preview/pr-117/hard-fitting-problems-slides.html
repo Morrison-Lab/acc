@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 17:14:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 17:33:17 (PST)</p>
 </section><section class="slide level2"><p><a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares" class="cross-site-xref">Least squares</a> has a fast exact algorithm, whose cost is counted on the page about <a href="./matrix-operations.html#exm-least-squares-cost">matrix operations</a>. A small change to a fitting problem can take that away. This page looks at three such problems:</p>
 <ul>
 <li>fitting a regression that uses only a few of its columns,</li>
@@ -687,14 +687,14 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <!-- no-graph: the next example draws one with two inputs -->
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: letters name bits, nodes, a threshold, and counts of them --><div id="exm-three-node-xor" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A three-node network for the exclusive or)</strong></span> Two bits <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> have exclusive or <span class="math inline">\(1\)</span> when exactly one of them is <span class="math inline">\(1\)</span>. <a href="#/thm-xor-threshold">No linear threshold function gives it</a>. A <a href="#/def-three-node-network">three-node network</a> does. Let its three nodes be such that</p>
+<p><span class="theorem-title"><strong>Example 6 (A three-node network for the exclusive or)</strong></span> Let <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> be two bits. <a href="#/thm-xor-threshold">No linear threshold function gives their exclusive or</a>. A <a href="#/def-three-node-network">three-node network</a> does. Let its three nodes be such that</p>
 <ul>
 <li>
-<span class="math inline">\(h_1(x_1, x_2) = 1\)</span> when <span class="math inline">\(x_1 + x_2 \ge \frac{1}{2}\)</span>,</li>
+<span class="math inline">\(h_1(x_1, x_2) = 1\)</span> if <span class="math inline">\(x_1 + x_2 \ge \frac{1}{2}\)</span>,</li>
 <li>
-<span class="math inline">\(h_2(x_1, x_2) = 1\)</span> when <span class="math inline">\(-x_1 - x_2 \ge -\frac{3}{2}\)</span>,</li>
+<span class="math inline">\(h_2(x_1, x_2) = 1\)</span> if <span class="math inline">\(-x_1 - x_2 \ge -\frac{3}{2}\)</span>,</li>
 <li>
-<span class="math inline">\(h_3(u_1, u_2) = 1\)</span> when <span class="math inline">\(u_1 + u_2 \ge 2\)</span>.</li>
+<span class="math inline">\(h_3(u_1, u_2) = 1\)</span> if <span class="math inline">\(u_1 + u_2 \ge 2\)</span>.</li>
 </ul>
 <p>The node <span class="math inline">\(h_1\)</span> says that at least one bit is <span class="math inline">\(1\)</span>, and <span class="math inline">\(h_2\)</span> says that at most one bit is <span class="math inline">\(1\)</span>. The node <span class="math inline">\(h_3\)</span> says that both statements hold. <a href="#/tbl-three-node-xor" class="quarto-xref">Table&nbsp;1</a> lists the values.</p>
 <div id="tbl-three-node-xor" class="quarto-float quarto-figure quarto-figure-center">

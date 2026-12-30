@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 17:14:02 (PST)
+Last modified: 2026-12-29 17:33:17 (PST)
 
 [Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) has a fast exact algorithm, whose cost is counted on the page about [matrix operations](matrix-operations.llms.md#exm-least-squares-cost). A small change to a fitting problem can take that away. This page looks at three such problems:
 
@@ -371,11 +371,11 @@ The first gets a full proof that it is [NP-hard](reductions.llms.md#def-np-compl
 
 > **NOTE:**
 >
-> **Example 6 (A three-node network for the exclusive or)** Two bits $x_1$ and $x_2$ have exclusive or $1$ when exactly one of them is $1$. [No linear threshold function gives it](#thm-xor-threshold). A [three-node network](#def-three-node-network) does. Let its three nodes be such that
+> **Example 6 (A three-node network for the exclusive or)** Let $x_1$ and $x_2$ be two bits. [No linear threshold function gives their exclusive or](#thm-xor-threshold). A [three-node network](#def-three-node-network) does. Let its three nodes be such that
 >
-> - $h_1(x_1, x_2) = 1$ when $x_1 + x_2 \ge \frac{1}{2}$,
-> - $h_2(x_1, x_2) = 1$ when $-x_1 - x_2 \ge -\frac{3}{2}$,
-> - $h_3(u_1, u_2) = 1$ when $u_1 + u_2 \ge 2$.
+> - $h_1(x_1, x_2) = 1$ if $x_1 + x_2 \ge \frac{1}{2}$,
+> - $h_2(x_1, x_2) = 1$ if $-x_1 - x_2 \ge -\frac{3}{2}$,
+> - $h_3(u_1, u_2) = 1$ if $u_1 + u_2 \ge 2$.
 >
 > The node $h_1$ says that at least one bit is $1$, and $h_2$ says that at most one bit is $1$. The node $h_3$ says that both statements hold. [Table 1](#tbl-three-node-xor) lists the values.
 >
