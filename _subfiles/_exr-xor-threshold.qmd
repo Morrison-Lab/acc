@@ -2,7 +2,8 @@
 ::: {#exr-xor-threshold}
 #### The exclusive or and linear threshold functions
 
-Two bits $x_1$ and $x_2$ have exclusive or $1$ when exactly one of them is $1$,
+Two bits $x_1$ and $x_2$ have exclusive or $1$
+when exactly one of them is $1$,
 and exclusive or $0$ otherwise.
 
 Show that no [linear threshold function](#def-linear-threshold-function) equals their exclusive or at all four inputs.

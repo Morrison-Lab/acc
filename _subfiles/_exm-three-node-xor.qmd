@@ -2,14 +2,14 @@
 ::: {#exm-three-node-xor}
 #### A three-node network for the exclusive or
 
-Two bits $x_1$ and $x_2$ have exclusive or $1$ when exactly one of them is $1$.
-[No linear threshold function gives it](#thm-xor-threshold).
+Let $x_1$ and $x_2$ be two bits.
+[No linear threshold function gives their exclusive or](#thm-xor-threshold).
 A [three-node network](#def-three-node-network) does.
 Let its three nodes be such that
 
-- $h_1(x_1, x_2) = 1$ when $x_1 + x_2 \ge \frac{1}{2}$,
-- $h_2(x_1, x_2) = 1$ when $-x_1 - x_2 \ge -\frac{3}{2}$,
-- $h_3(u_1, u_2) = 1$ when $u_1 + u_2 \ge 2$.
+- $h_1(x_1, x_2) = 1$ if $x_1 + x_2 \ge \frac{1}{2}$,
+- $h_2(x_1, x_2) = 1$ if $-x_1 - x_2 \ge -\frac{3}{2}$,
+- $h_3(u_1, u_2) = 1$ if $u_1 + u_2 \ge 2$.
 
 The node $h_1$ says that at least one bit is $1$,
 and $h_2$ says that at most one bit is $1$.

@@ -3,7 +3,8 @@
 #### The OR of two bits
 
 Let $x_1$ and $x_2$ be two bits.
-Their OR is $1$ when at least one of them is $1$.
+Their OR is $1$
+when at least one of them is $1$.
 Take the weights $1$ and $1$ and the threshold $\frac{1}{2}$ in the definition of a [linear threshold function](#def-linear-threshold-function):
 
 $$
