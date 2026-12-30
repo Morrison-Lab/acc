@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: letters name bits, nodes, a threshold, and counts of them -->
+<!-- check-example-placement: allow: the example after the next definition uses this theorem -->
+::: {#thm-xor-threshold}
+#### No linear threshold function equals the exclusive or
+
+Let $g(x_1, x_2)$ be the exclusive or of the bits $x_1$ and $x_2$.
+Every [linear threshold function](#def-linear-threshold-function) $h : \reals^2 \to \cb{0, 1}$ differs from $g$ at one or more of the four inputs:
+
+$$
+h(x_1, x_2) \ne g(x_1, x_2)
+\quad \text{for some } x_1, x_2 \in \cb{0, 1}.
+$$ {#eq-xor-threshold}
+
+:::
+
+::: {.proof}
+
+By the solution to @exr-xor-threshold.
+
+:::

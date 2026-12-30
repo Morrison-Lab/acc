@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: letters name bits, nodes, a threshold, and counts of them -->
+::: {#def-linear-threshold-function}
+#### Linear threshold function
+
+A [function](@mcs:def-function) $h : \reals^D \to \cb{0, 1}$ is a **linear threshold function**
+if there are a [vector](@lads:def-column-vector) of weights $\vb \in \reals^D$ and a threshold $\tau \in \reals$ with
+
+$$
+h(\vx) = \begin{cases}
+1 & \text{if } \dprod{\vx}{\vb} \ge \tau, \\
+0 & \text{otherwise}
+\end{cases}
+$$ {#eq-linear-threshold-function}
+
+[@blum1992training].
+
+<!-- no-graph: the next example draws one with two inputs -->
+
+:::

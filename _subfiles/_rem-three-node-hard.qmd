@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: letters name bits, nodes, a threshold, and counts of them -->
+::: {#rem-three-node-hard}
+#### Training a three-node network is NP-complete
+
+Training a network means finding weights and thresholds that fit given examples.
+Its decision version for a [three-node network](#def-three-node-network) asks:
+given inputs in $\cb{0, 1}^D$ and a wanted output of $0$ or $1$ for each,
+is there a three-node network that gives every wanted output?
+@blum1992training showed that this [decision problem](p-and-np.qmd#def-decision-problem) is [NP-complete](reductions.qmd#def-np-complete).
+For one [linear threshold function](#def-linear-threshold-function) in place of the network,
+linear programming answers the same question in [polynomial time](p-and-np.qmd#def-runs-in-time) [@blum1992training].
+
+The result is about fitting every example exactly, with nodes that jump from $0$ to $1$.
+It does not say that every set of examples is hard to fit.
+
+<!-- one-point-remark-ok: the last paragraph says what the hardness result covers -->
+
+:::
