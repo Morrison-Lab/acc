@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:29 (PST)
+Last modified: 2026-12-30 14:11:32 (PST)
 
-Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
+Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. Finding a principal component takes products of the same kind. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
 ## 1 Products
 
@@ -357,15 +357,181 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 >
 > Figure 3: Operations that form the Gram matrix of 47 observations, and operations that compute its Cholesky factor, against the number of coefficients. The points are the counts for the `swiss` data.
 
-## 5 Exercises
+## 5 Principal components
 
 > **NOTE:**
 >
-> **Exercise 3 (The order of two products)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$. Show that computing $\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ as $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ arithmetic operations, while computing it as $\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ takes ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+> **Definition 1 (Power iteration)**  
+>
+> Let $\mathbf{X}\in \mathbb{R}^{n \times D}$, and let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(0)}} \in \mathbb{R}^D$ be a [unit vector](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector). **Power iteration** is an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) that repeats one step: multiply the current [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) by the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$, then divide the result by its length ([Wikipedia contributors 2026](#ref-wikipedia_power_iteration)).
+>
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t+1)}} = \frac{{\mathbf{X}}^{\top} \mathopen{}\left(\mathbf{X}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}\right)\mathclose{}}{\mathopen{}\left\lVert{\mathbf{X}}^{\top} \mathopen{}\left(\mathbf{X}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}\right)\mathclose{}\right\rVert\mathclose{}}
+> \tag{13}$$
+>
+> The product is computed from right to left, as in Blum et al. ([2018, sec. 3.7.1](#ref-blum2018foundations)). The step is defined as long as its numerator is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >
-> *Solution 3*. By [Example 1](#exm-matrix-vector-cost) with $D = n$, each product of $\mathbf{A}$ with a vector takes $n (2n - 1)$ operations. Computing $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes two such products, so $2n (2n - 1) = 4n^2 - 2n$ operations. For every $n \ge 1$,
+> **Exercise 3 (Counting the operations in one step of power iteration)** One step of [power iteration](#def-power-iteration) computes $\mathbf{X}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}$ first, and then multiplies the result by ${\mathbf{X}}^{\top}$. The length in the denominator of [Equation 13](#eq-power-step) is the square root of an inner product. Each division counts as one operation, as does the square root.
+>
+> Derive the number of arithmetic operations in one step.
+
+> **NOTE:**
+>
+> *Solution 3*. [Table 2](#tbl-power-step-cost) counts the operations in the order they run.
+>
+> | Computation | Operations |
+> |:---|---:|
+> | multiply $\mathbf{X}$ by ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}$ ([Example 1](#exm-matrix-vector-cost)) | $n (2D - 1)$ |
+> | multiply ${\mathbf{X}}^{\top}$ by the result ([Example 1](#exm-matrix-vector-cost)) | $D (2n - 1)$ |
+> | take the inner product of the new [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with itself | $2D - 1$ |
+> | take the square root | $1$ |
+> | divide each entry by the length | $D$ |
+>
+> Table 2: Arithmetic operations in one step of [power iteration](#def-power-iteration) for a matrix with $n$ rows and $D$ columns.
+>
+> The counts add up to
+>
+> $$\begin{aligned}
+> &n (2D - 1) + D (2n - 1) + (2D - 1) + 1 + D
+> \\
+> &\quad= 2nD - n + 2nD - D + 2D + D
+> && \text{(expand)}
+> \\
+> &\quad= 4nD - n + 2D.
+> && \text{(add)}
+> \end{aligned}
+> \tag{14}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (Each step of power iteration takes about** $4nD$ operations)  
+>
+> Let $\mathbf{X}\in \mathbb{R}^{n \times D}$. If each step computes $\mathbf{X}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}$ before it multiplies by ${\mathbf{X}}^{\top}$, then $t$ steps of [power iteration](#def-power-iteration) take this number of arithmetic operations, counting a square root as one:
+>
+> $$t \mathopen{}\left(4nD - n + 2D\right)\mathclose{}
+> \tag{15}$$
+>
+> In words, one step costs ${\Theta\mathopen{}\left(nD\right)\mathclose{}}$. Forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ first costs ${\Theta\mathopen{}\left(nD^2\right)\mathclose{}}$, by [Example 3](#exm-least-squares-cost), before the first step can start.
+
+> **NOTE:**
+>
+> *Proof*. The solution to [Exercise 3](#exr-power-step-cost) counts the operations in one step, and the $t$ steps repeat the same work.
+>
+> The matrix has at least one row and one column: $n \ge 1$ and $D \ge 1$. For the lower bound, $n \le nD$ and $2D \ge 0$, so one step takes at least $4nD - nD = 3nD$ operations. For the upper bound, $-n \le 0$ and $D \le nD$, so one step takes at most $4nD + 2nD = 6nD$ operations.
+
+> **NOTE:**
+>
+> **Theorem 5 (If the largest eigenvalue is unique, the error of power iteration shrinks by a constant factor at every step)** Let $\mathbf{X}\in \mathbb{R}^{n \times D}$ have at least two columns, $D \ge 2$. Let $\lambda_1, \ldots, \lambda_D$ be the [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) ${\mathbf{X}}^{\top} \mathbf{X}$ in decreasing order. Assume that the largest eigenvalue is unique: $\lambda_1 > \lambda_2$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_D$ be [orthonormal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors) [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) for these eigenvalues, in the same order. Start [power iteration](#def-power-iteration) from a [unit vector](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(0)}}$ that is not orthogonal to the first eigenvector: ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1}^{\top} {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(0)}} \ne 0$. Measure the error $r_t$ at step $t$ by the length of the part of ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}$ orthogonal to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$, divided by the length of the part along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$:
+>
+> $$r_t = \frac{\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}} - \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1}^{\top} {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\right\rVert\mathclose{}}{\mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1}^{\top} {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}\right|\mathclose{}}
+> \tag{16}$$
+>
+> Then every step is defined, and the error after any number of steps $t$ satisfies
+>
+> $$r_t \le {\mathopen{}\left(\frac{\lambda_2}{\lambda_1}\right)\mathclose{}}^{t} \, r_0.
+> \tag{17}$$
+>
+> In words, each step brings the direction closer to the first eigenvector. The smaller the second eigenvalue is, as a fraction of the first, the fewer steps are needed.
+
+> **NOTE:**
+>
+> *Proof*. The matrix ${\mathbf{X}}^{\top} \mathbf{X}$ is [symmetric and positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-gram-properties), so [orthonormal eigenvectors exist](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#thm-spectral), and every [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) is at least 0. The largest eigenvalue $\lambda_1$ is strictly larger than $\lambda_2$. It is therefore positive.
+>
+> Let $c_j = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j}^{\top} {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}$ denote the coefficient of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j$ in ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}}$. The eigenvectors are an orthonormal basis, so
+>
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(t)}} = \sum_{j=1}^{D} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j
+> \tag{18}$$
+>
+> The part along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$ has length $\mathopen{}\left|c_1\right|\mathclose{}$. The other eigenvectors are orthonormal, so [Equation 16](#eq-power-error) becomes
+>
+> $$r_t^2 = \frac{c_2^2 + \cdots + c_D^2}{c_1^2}.
+> \tag{19}$$
+>
+> Multiplying by ${\mathbf{X}}^{\top} \mathbf{X}$ multiplies each $c_j$ by $\lambda_j$. If $c_1 \ne 0$, then $\lambda_1 c_1 \ne 0$, so the result is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and the step is defined. Dividing by the length divides every coefficient by the same positive number, which leaves their ratios unchanged. Therefore
+>
+> $$\begin{aligned}
+> &r_{t+1}^2
+> \\
+> &\quad= \frac{\lambda_2^2 c_2^2 + \cdots + \lambda_D^2 c_D^2}{\lambda_1^2 c_1^2} \\
+> &\qquad \text{(multiply)}
+> \\
+> &\quad\le \frac{\lambda_2^2 \mathopen{}\left(c_2^2 + \cdots + c_D^2\right)\mathclose{}}{\lambda_1^2 c_1^2} \\
+> &\qquad \text{(} \lambda_j \le \lambda_2 \text{)}
+> \\
+> &\quad= {\mathopen{}\left(\frac{\lambda_2}{\lambda_1}\right)\mathclose{}}^{2} r_t^2. \\
+> &\qquad \text{(substitute)}
+> \end{aligned}
+> \tag{20}$$
+>
+> So each step multiplies the error by at most $\lambda_2 / \lambda_1$, and the new first coefficient is again not 0. Starting from ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1}^{\top} {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{(0)}} \ne 0$, repeating the argument $t$ times gives [Equation 17](#eq-power-rate).
+
+> **NOTE:**
+>
+> **Example 7 (The first principal component of a volcano’s elevations)** [The `volcano` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/volcano.html) come with R. They are the elevations of Maunga Whau, a volcano in Auckland, on a grid of points 10 meters apart. The matrix has $n = 87$ rows and $D = 61$ columns. With every column centered at 0, the [eigenvector](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) of ${\mathbf{X}}^{\top} \mathbf{X}$ for the largest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) is the direction of the [first principal component](https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca).
+>
+> [Figure 4](#fig-power-iteration) follows [power iteration](#def-power-iteration) from a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with equal entries.
+>
+> Show code
+>
+> ``` downlit
+> x <- scale(volcano, scale = FALSE)
+> n_obs <- nrow(x)
+> n_coef <- ncol(x)
+>
+> eigen_gram <- eigen(crossprod(x))
+> first <- eigen_gram$vectors[, 1]
+> shrink <- eigen_gram$values[2] / eigen_gram$values[1]
+>
+> n_steps <- 5
+> error <- numeric(n_steps + 1)
+> u <- rep(1, n_coef) / sqrt(n_coef)
+> for (step in 0:n_steps) {
+>   along <- sum(first * u)
+>   error[step + 1] <- sqrt(sum((u - along * first)^2)) / abs(along)
+>   product <- crossprod(x, x %*% u)
+>   u <- product / sqrt(sum(product^2))
+> }
+>
+> step_cost <- 4 * n_obs * n_coef - n_obs + 2 * n_coef
+> gram_cost <- n_coef^2 * (2 * n_obs - 1)
+> power <- tibble::tibble(step = 0:n_steps, error = error) |>
+>   dplyr::mutate(bound = shrink^step * error[1]) |>
+>   tidyr::pivot_longer(c(error, bound), names_to = "quantity")
+>
+> ggplot2::ggplot(
+>   power,
+>   ggplot2::aes(x = step * step_cost, y = value, shape = quantity)
+> ) +
+>   ggplot2::geom_vline(xintercept = gram_cost, linetype = "dashed") +
+>   ggplot2::geom_point(size = 2) +
+>   ggplot2::scale_shape_manual(values = c(bound = 1, error = 16)) +
+>   ggplot2::scale_x_continuous(labels = scales::label_comma()) +
+>   ggplot2::scale_y_log10() +
+>   ggplot2::labs(
+>     x = "arithmetic operations", y = "error (ratio of lengths)", shape = NULL
+>   ) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> [![Two sets of points fall along nearly straight lines on a logarithmic vertical axis. The error falls from about 0.4 at no operations to about 0.0000002 after 5 steps, near 106,000 operations, and the bound stays above it at every later step. A dashed vertical line is far to the right of all the points, near 644,000 operations.](matrix-operations_files/figure-html/fig-power-iteration-1.png)](matrix-operations_files/figure-html/fig-power-iteration-1.png "Figure 4: Error of power iteration on the volcano elevations, and the bound of Theorem 5, against the operations used so far, with one point for each step. The dashed line marks the operations that form the Gram matrix.")
+>
+> Figure 4: Error of power iteration on the volcano elevations, and the bound of [Theorem 5](#thm-power-iteration-rate), against the operations used so far, with one point for each step. The dashed line marks the operations that form the Gram matrix.
+>
+> The second eigenvalue is 0.067 times the first, so [Theorem 5](#thm-power-iteration-rate) promises that each step makes the error at least 14 times smaller. One step takes 21,263 operations by [Theorem 4](#thm-power-step-cost), and forming the [Gram matrix](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix) takes 643,733. So 30 steps fit in the operations that form the Gram matrix, and 2 steps are enough for an error below 0.001.
+>
+> Power iteration finds one direction. When the first two eigenvalues are nearly equal, the ratio in [Equation 17](#eq-power-rate) is near 1, and many steps can be needed.
+
+## 6 Exercises
+
+> **NOTE:**
+>
+> **Exercise 4 (The order of two products)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$. Show that computing $\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ as $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ arithmetic operations, while computing it as $\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ takes ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 4*. By [Example 1](#exm-matrix-vector-cost) with $D = n$, each product of $\mathbf{A}$ with a vector takes $n (2n - 1)$ operations. Computing $\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ takes two such products, so $2n (2n - 1) = 4n^2 - 2n$ operations. For every $n \ge 1$,
 >
 > $$2n^2 \le 4n^2 - 2n \le 4n^2,$$
 >
@@ -379,18 +545,18 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 
 > **NOTE:**
 >
-> **Exercise 4 (The cost of one pass in batches)** Split the $n$ observations into $n / B$ batches of $B$ observations each, where $B$ divides $n$. A batch step replaces $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in [Equation 4](#eq-gradient-step) by the $B$ rows of $\mathbf{X}$ and the $B$ entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ that belong to one batch.
+> **Exercise 5 (The cost of one pass in batches)** Split the $n$ observations into $n / B$ batches of $B$ observations each, where $B$ divides $n$. A batch step replaces $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in [Equation 4](#eq-gradient-step) by the $B$ rows of $\mathbf{X}$ and the $B$ entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ that belong to one batch.
 >
 > Compare the operations in one batch step, and in the $n / B$ steps that use every batch once, with the operations in one step on all $n$ observations.
 
 > **NOTE:**
 >
-> *Solution 4*. A batch step is [Equation 4](#eq-gradient-step) with $B$ observations in place of $n$, so by [Equation 5](#eq-gradient-step-cost) it takes $4BD + D$ operations. Since $4BD + D \in [4BD, 5BD]$, it costs ${\Theta\mathopen{}\left(BD\right)\mathclose{}}$, which does not depend on the number of observations.
+> *Solution 5*. A batch step is [Equation 4](#eq-gradient-step) with $B$ observations in place of $n$, so by [Equation 5](#eq-gradient-step-cost) it takes $4BD + D$ operations. Since $4BD + D \in [4BD, 5BD]$, it costs ${\Theta\mathopen{}\left(BD\right)\mathclose{}}$, which does not depend on the number of observations.
 >
 > The $n / B$ steps of one pass take
 >
 > $$\frac{n}{B} \mathopen{}\left(4BD + D\right)\mathclose{} = 4nD + \frac{nD}{B}
-> \tag{13}$$
+> \tag{21}$$
 >
 > operations. For every batch size $B \ge 1$ this count is between $4nD$ and $5nD$, so one pass costs ${\Theta\mathopen{}\left(nD\right)\mathclose{}}$, the same as one step on all the observations, up to a constant factor. The pass takes $n / B$ steps for that cost instead of one.
 
@@ -402,6 +568,10 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 
 ## References
 
+Blum, Avrim, John Hopcroft, and Ravindran Kannan. 2018. *Foundations of Data Science*. <https://www.cs.cornell.edu/jeh/book.pdf>.
+
 Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. *Introduction to Algorithms*. 3rd ed. MIT Press.
+
+Wikipedia contributors. 2026. *Power Iteration — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Power_iteration>.
 
 Back to top

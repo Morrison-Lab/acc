@@ -642,6 +642,15 @@
    "external": false
   },
   {
+   "id": "acc/matrix-operations#def-power-iteration",
+   "site": "acc",
+   "page": "matrix-operations",
+   "div": "def-power-iteration",
+   "kind": "def",
+   "title": "Power iteration",
+   "external": false
+  },
+  {
    "id": "acc/matrix-operations#thm-cholesky-cost",
    "site": "acc",
    "page": "matrix-operations",
@@ -666,6 +675,24 @@
    "div": "thm-linear-system-cost",
    "kind": "thm",
    "title": "Solving a linear system takes cubic time",
+   "external": false
+  },
+  {
+   "id": "acc/matrix-operations#thm-power-iteration-rate",
+   "site": "acc",
+   "page": "matrix-operations",
+   "div": "thm-power-iteration-rate",
+   "kind": "thm",
+   "title": "If the largest eigenvalue is unique, the error of power iteration shrinks by a constant factor at every step",
+   "external": false
+  },
+  {
+   "id": "acc/matrix-operations#thm-power-step-cost",
+   "site": "acc",
+   "page": "matrix-operations",
+   "div": "thm-power-step-cost",
+   "kind": "thm",
+   "title": "Each step of power iteration takes about $4nD$ operations",
    "external": false
   },
   {
@@ -1869,6 +1896,14 @@
   [
    "acc/matrix-operations#thm-linear-system-cost",
    "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "acc/matrix-operations#def-power-iteration"
+  ],
+  [
+   "acc/matrix-operations#thm-power-step-cost",
+   "acc/matrix-operations#def-power-iteration"
   ],
   [
    "acc/models-of-computation#def-time-constructible",
