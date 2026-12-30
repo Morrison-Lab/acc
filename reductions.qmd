@@ -76,11 +76,11 @@ to show that a problem in data analysis is hard.
 
 {{< slidebreak >}}
 
-{{< include acc/_subfiles/_exm-indset-to-clique.qmd >}}
+{{< include acc/_subfiles/_thm-clique-np-complete.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include acc/_subfiles/_thm-clique-np-complete.qmd >}}
+{{< include acc/_subfiles/_exm-indset-to-clique.qmd >}}
 
 {{< slidebreak >}}
 
