@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 20:20:11 (PST)
+Last modified: 2026-12-29 20:39:33 (PST)
 
 [Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) has a fast exact algorithm, whose cost is counted on the page about [matrix operations](matrix-operations.llms.md#exm-least-squares-cost). A small change to a fitting problem can take that away. This page looks at three such problems:
 
