@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 20:54:22 (PST)
+Last modified: 2026-12-29 21:05:36 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them. The [next page](hard-fitting-problems.llms.md#thm-sparse-regression-hard) uses one to show that a problem in data analysis is hard.
 
@@ -114,7 +114,7 @@ A reduction turns every question about one problem into a question about another
 >
 > **Definition 5 (Complement of a graph)**  
 >
-> The **complement** $\bar G$ of a [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges) $G = (V, E)$ has the same vertices as $G$, and joins two distinct vertices exactly when $G$ does not:
+> The **complement** $\bar G$ of a [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges) $G = (V, E)$ is the graph that has the same vertices as $G$ and joins two distinct vertices exactly when $G$ does not:
 >
 > $$\bar G = \mathopen{}\left(V, {\mathopen{}\left\{{\mathopen{}\left\{u, v\right\}\mathclose{}} : u, v \in V,\ u \ne v,\ {\mathopen{}\left\{u, v\right\}\mathclose{}} \notin E\right\}\mathclose{}}\right)\mathclose{}.
 > \tag{1}$$
