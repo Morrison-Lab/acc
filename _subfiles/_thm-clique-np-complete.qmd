@@ -7,7 +7,7 @@ The [clique problem CLIQUE](#def-clique) is [NP-complete](reductions.qmd#def-np-
 :::
 
 ::: {.proof}
-A set $S$ of vertices of a graph $G$ is [independent](#def-indset) in $G$
+A set $S$ of vertices of a [graph](@dsc:def-graph-vertices-edges) $G$ is [independent](#def-indset) in $G$
 exactly when no two vertices of $S$ are joined in $G$.
 By the definition of the [complement](#def-complement-graph) $\bar G$,
 that holds
