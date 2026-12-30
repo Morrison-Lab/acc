@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 20:39:33 (PST)
+Last modified: 2026-12-29 20:54:22 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them. The [next page](hard-fitting-problems.llms.md#thm-sparse-regression-hard) uses one to show that a problem in data analysis is hard.
 
@@ -108,13 +108,16 @@ A reduction turns every question about one problem into a question about another
 >
 > **Definition 4 (The clique problem CLIQUE)**  
 >
-> A *clique* in a graph is a set of vertices every two of which are joined by an edge. The [decision problem](p-and-np.llms.md#def-decision-problem) **CLIQUE** asks: given a graph $G$ and an integer $k \ge 0$, does $G$ have a clique of $k$ vertices?
+> A *clique* in a [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges) is a set of vertices every two of which are joined by an edge. The [decision problem](p-and-np.llms.md#def-decision-problem) **CLIQUE** asks: given a graph $G$ and an integer $k \ge 0$, does $G$ have a clique of $k$ vertices?
 
 > **NOTE:**
 >
 > **Definition 5 (Complement of a graph)**  
 >
-> The **complement** $\bar G$ of a graph $G$ has the same vertices as $G$, and joins two distinct vertices exactly when $G$ does not.
+> The **complement** $\bar G$ of a [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges) $G = (V, E)$ has the same vertices as $G$, and joins two distinct vertices exactly when $G$ does not:
+>
+> $$\bar G = \mathopen{}\left(V, {\mathopen{}\left\{{\mathopen{}\left\{u, v\right\}\mathclose{}} : u, v \in V,\ u \ne v,\ {\mathopen{}\left\{u, v\right\}\mathclose{}} \notin E\right\}\mathclose{}}\right)\mathclose{}.
+> \tag{1}$$
 
 > **NOTE:**
 >
@@ -124,18 +127,18 @@ A reduction turns every question about one problem into a question about another
 
 > **NOTE:**
 >
-> *Proof*. A set $S$ of vertices of a graph $G$ is [independent](#def-indset) in $G$ exactly when no two vertices of $S$ are joined in $G$. By the definition of the [complement](#def-complement-graph) $\bar G$, that holds exactly when every two vertices of $S$ are joined in $\bar G$, that is, when $S$ is a clique in $\bar G$. So the function $f(G, k) = (\bar G, k)$ satisfies
+> *Proof*. A set $S$ of vertices of a [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges) $G$ is [independent](#def-indset) in $G$ exactly when no two vertices of $S$ are joined in $G$. By the definition of the [complement](#def-complement-graph) $\bar G$, that holds exactly when every two vertices of $S$ are joined in $\bar G$, that is, when $S$ is a clique in $\bar G$. So the function $f(G, k) = (\bar G, k)$ satisfies
 >
 > $$(G, k) \in \text{INDSET}
 > \quad \text{if and only if} \quad
 > (\bar G, k) \in \text{CLIQUE}.
-> \tag{1}$$
+> \tag{2}$$
 >
 > With $m$ vertices, computing $\bar G$ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix, which takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps. So [INDSET](#def-indset) $\le_p$ CLIQUE ([Definition 1](#def-reduction)). CLIQUE is in NP, since a clique is its own [certificate](#def-class-np), as in [the INDSET example](p-and-np.llms.md#exm-indset-in-np). INDSET is NP-complete ([Theorem 6](#thm-indset-np-complete)), so CLIQUE is NP-complete too, by [Theorem 4](#thm-np-complete-by-reduction).
 
 > **NOTE:**
 >
-> **Example 1 (From independent sets to cliques)** [Figure 1](#fig-indset-to-clique) shows the [reduction](#def-reduction) of [Theorem 7](#thm-clique-np-complete) on one graph, the cycle $G$ of 6 vertices. The vertices 1, 3, and 5 are pairwise not joined in $G$, so they form an [independent set](#def-indset) of size 3. In the [complement](#def-complement-graph) $\bar G$ each two of them are joined, so they form a [clique](#def-clique) of size 3. So $(G, 3) \in \text{INDSET}$ and $(\bar G, 3) \in \text{CLIQUE}$.
+> **Example 1 (From independent sets to cliques)** [Figure 1](#fig-indset-to-clique) shows the [reduction](#def-reduction) of [Theorem 7](#thm-clique-np-complete) on one [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges), the cycle $G$ of 6 vertices. The vertices 1, 3, and 5 are pairwise not joined in $G$, so they form an [independent set](#def-indset) of size 3. In the [complement](#def-complement-graph) $\bar G$ each two of them are joined, so they form a [clique](#def-clique) of size 3. So $(G, 3) \in \text{INDSET}$ and $(\bar G, 3) \in \text{CLIQUE}$.
 >
 > Show code
 >
