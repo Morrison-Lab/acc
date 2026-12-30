@@ -14,12 +14,13 @@ Code
 
 Published
 
-Last modified: 2026-12-29 15:45:12 (PST)
+Last modified: 2026-12-29 19:39:56 (PST)
 
-[Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) has a fast exact algorithm, whose cost is counted on the page about [matrix operations](matrix-operations.llms.md#exm-least-squares-cost). A small change to a fitting problem can take that away. This page looks at two such problems:
+[Least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) has a fast exact algorithm, whose cost is counted on the page about [matrix operations](matrix-operations.llms.md#exm-least-squares-cost). A small change to a fitting problem can take that away. This page looks at three such problems:
 
 - fitting a regression that uses only a few of its columns,
-- splitting points into clusters.
+- splitting points into clusters,
+- fitting a neural network with three nodes.
 
 The first gets a full proof that it is [NP-hard](reductions.llms.md#def-np-complete), by a [reduction](reductions.llms.md#def-reduction) from a problem about covering a set.
 
@@ -261,6 +262,183 @@ The first gets a full proof that it is [NP-hard](reductions.llms.md#def-np-compl
 >
 > *Remark 2* (k-means clustering is NP-hard). A k-means clustering splits data points into a given number of groups, called clusters, so that the points in each cluster lie close to the mean of that cluster. The decision version of the k-means clustering problem asks: given points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n$, a number of clusters and a bound, can the points be split into that many clusters so that the sum of the squared distances from each point to the mean of its cluster is at most the bound? Aloise et al. ([2009](#ref-aloise2009np)) showed that this [decision problem](p-and-np.llms.md#def-decision-problem) is [NP-hard](reductions.llms.md#def-np-complete) even for two clusters, when the dimension of the points is part of the input. Mahajan et al. ([2009](#ref-mahajan2009planar)) showed that it stays NP-hard for points in the plane, when the number of clusters is part of the input. As with sparse regression in [Remark 1](#rem-best-subset-hard), an algorithm that finds the best clusters in [polynomial time](p-and-np.llms.md#def-runs-in-time) would [decide](models-of-computation.llms.md#def-tm-computes) this problem by checking whether the cost of those clusters is at most the bound, so a [theorem about NP-hard problems](reductions.llms.md#thm-np-complete-in-p) would put every problem in NP into P, and the [theorem](p-and-np.llms.md#thm-p-subset-np) that P is contained in NP would then make P equal NP. This hardness is one reason the methods used in practice are local searches, which can stop at clusters that are not the best.
 
+# 5 Training a small neural network
+
+> **NOTE:**
+>
+> **Definition 3 (Linear threshold function)** A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $h : \mathbb{R}^D \to \mathopen{}\left\{0, 1\right\}\mathclose{}$ is a **linear threshold function** if there are a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of weights $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^D$ and a threshold $\tau \in \mathbb{R}$ with
+>
+> $$h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{cases}
+> 1 & \text{if } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \ge \tau, \\
+> 0 & \text{otherwise}
+> \end{cases}
+> \tag{7}$$
+>
+> ([Blum and Rivest 1992](#ref-blum1992training)).
+
+> **NOTE:**
+>
+> **Example 5 (The OR of two bits)** Let $x_1$ and $x_2$ be two bits. Their OR is $1$ when at least one of them is $1$. Take the weights $1$ and $1$ and the threshold $\frac{1}{2}$ in the definition of a [linear threshold function](#def-linear-threshold-function):
+>
+> $$h(x_1, x_2) = \begin{cases}
+> 1 & \text{if } x_1 + x_2 \ge \frac{1}{2}, \\
+> 0 & \text{otherwise.}
+> \end{cases}
+> \tag{8}$$
+>
+> The sum $x_1 + x_2$ is $0$ at the input $(0, 0)$, and it is $1$ or $2$ at the other three inputs. So $h$ is the OR of the two bits. [Figure 4](#fig-or-threshold) shows that a line separates $(0, 0)$ from the other inputs.
+>
+> Show code
+>
+> ``` downlit
+> bit <- 0:1
+> or_inputs <- tidyr::expand_grid(x_1 = bit, x_2 = bit) |>
+>   dplyr::mutate(output = factor(pmax(x_1, x_2)))
+>
+> ggplot2::ggplot(or_inputs, ggplot2::aes(x = x_1, y = x_2)) +
+>   ggplot2::geom_abline(intercept = 1 / 2, slope = -1) +
+>   ggplot2::geom_point(
+>     ggplot2::aes(shape = output, color = output),
+>     size = 4,
+>     stroke = 1.2
+>   ) +
+>   ggplot2::scale_shape_manual(values = c("0" = 1, "1" = 16)) +
+>   ggplot2::scale_color_manual(
+>     values = c("0" = "#D55E00", "1" = "#0072B2")
+>   ) +
+>   ggplot2::scale_x_continuous(breaks = bit) + # check-unexplained-choices: allow
+>   ggplot2::scale_y_continuous(breaks = bit) + # check-unexplained-choices: allow
+>   ggplot2::coord_equal(xlim = c(-0.3, 1.3), ylim = c(-0.3, 1.3)) +
+>   ggplot2::labs(
+>     x = quote("first bit," ~ x[1]),
+>     y = quote("second bit," ~ x[2])
+>   ) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Four points at the corners of a square. The corner (0, 0) is an open circle, for the value 0. The other three corners are filled circles, for the value 1. A falling line cuts the corner (0, 0) off from the other three.](hard-fitting-problems_files/figure-html/fig-or-threshold-1.png)](hard-fitting-problems_files/figure-html/fig-or-threshold-1.png "Figure 4: The OR of two bits at each of the four inputs. The line is x_1 + x_2 = \frac{1}{2}.")
+>
+> Figure 4: The OR of two bits at each of the four inputs. The line is $x_1 + x_2 = \frac{1}{2}$.
+
+> **NOTE:**
+>
+> **Exercise 3 (The exclusive or and linear threshold functions)** Two bits $x_1$ and $x_2$ have exclusive or $1$ when exactly one of them is $1$, and exclusive or $0$ otherwise.
+>
+> Show that no [linear threshold function](#def-linear-threshold-function) equals their exclusive or at all four inputs.
+
+> **NOTE:**
+>
+> *Solution 3*. Suppose that weights $\beta_1$ and $\beta_2$ and a threshold $\tau$ give the exclusive or. By [Equation 7](#eq-linear-threshold-function), each input needs an inequality:
+>
+> - the input $(0, 0)$ has output $0$, which needs $0 < \tau$;
+> - the input $(1, 0)$ has output $1$, which needs $\beta_1 \ge \tau$;
+> - the input $(0, 1)$ has output $1$, which needs $\beta_2 \ge \tau$;
+> - the input $(1, 1)$ has output $0$, which needs $\beta_1 + \beta_2 < \tau$.
+>
+> Add the second and the third:
+>
+> $$\begin{aligned}
+> \beta_1 + \beta_2
+> &\ge 2 \tau
+> && \text{(add)} \\
+> &> \tau
+> && \text{(since } \tau > 0 \text{)}
+> \end{aligned}
+> \tag{9}$$
+>
+> This contradicts the fourth. So no weights and threshold give the exclusive or.
+
+> **NOTE:**
+>
+> **Theorem 4 (No linear threshold function equals the exclusive or)** Let $g(x_1, x_2)$ be the exclusive or of the bits $x_1$ and $x_2$. Every [linear threshold function](#def-linear-threshold-function) $h : \mathbb{R}^2 \to \mathopen{}\left\{0, 1\right\}\mathclose{}$ differs from $g$ at one or more of the four inputs:
+>
+> $$h(x_1, x_2) \ne g(x_1, x_2)
+> \quad \text{for some } x_1, x_2 \in \mathopen{}\left\{0, 1\right\}\mathclose{}.
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Proof*. By the solution to [Exercise 3](#exr-xor-threshold).
+
+> **NOTE:**
+>
+> **Definition 4 (Three-node network)** Let $h_1, h_2 : \mathbb{R}^D \to \mathopen{}\left\{0, 1\right\}\mathclose{}$ and $h_3 : \mathbb{R}^2 \to \mathopen{}\left\{0, 1\right\}\mathclose{}$ be [linear threshold functions](#def-linear-threshold-function). The **three-node network** with nodes $h_1$, $h_2$, and $h_3$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
+>
+> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = h_3\mathopen{}\left(h_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}), h_2(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}
+> \tag{11}$$
+>
+> ([Blum and Rivest 1992](#ref-blum1992training)).
+
+> **NOTE:**
+>
+> **Example 6 (A three-node network for the exclusive or)** Let $f$ be the exclusive or of two bits $x_1$ and $x_2$: $f = 1$ if $x_1 \ne x_2$, and $f = 0$ if $x_1 = x_2$. [No linear threshold function gives it](#thm-xor-threshold). A [three-node network](#def-three-node-network) does. Let its three nodes be such that
+>
+> - $h_1(x_1, x_2) = 1$ if $x_1 + x_2 \ge \frac{1}{2}$,
+> - $h_2(x_1, x_2) = 1$ if $-x_1 - x_2 \ge -\frac{3}{2}$,
+> - $h_3(u_1, u_2) = 1$ if $u_1 + u_2 \ge 2$.
+>
+> The node $h_1$ says that at least one bit is $1$, and $h_2$ says that at most one bit is $1$. The node $h_3$ says that both statements hold. [Table 1](#tbl-three-node-xor) lists the values.
+>
+> | $x_1$ | $x_2$ | $h_1$ | $h_2$ | $f$ |
+> |:-----:|:-----:|:-----:|:-----:|:---:|
+> |   0   |   0   |   0   |   1   |  0  |
+> |   0   |   1   |   1   |   1   |  1  |
+> |   1   |   0   |   1   |   1   |  1  |
+> |   1   |   1   |   1   |   0   |  0  |
+>
+> Table 1: The values of the [three-node network](#def-three-node-network) at the four inputs
+>
+> In [Figure 5](#fig-three-node-xor), the output is $1$ on the band between two lines, one for each of $h_1$ and $h_2$.
+>
+> Show code
+>
+> ``` downlit
+> bit <- 0:1
+> xor_inputs <- tidyr::expand_grid(x_1 = bit, x_2 = bit) |>
+>   dplyr::mutate(output = factor((x_1 + x_2) %% 2))
+> band <- tibble::tibble(
+>   x_1 = c(-1, 2),
+>   lower = 1 / 2 - x_1,
+>   upper = 3 / 2 - x_1
+> )
+>
+> ggplot2::ggplot(xor_inputs, ggplot2::aes(x = x_1)) +
+>   ggplot2::geom_ribbon(
+>     data = band,
+>     ggplot2::aes(ymin = lower, ymax = upper),
+>     fill = "#0072B2",
+>     alpha = 0.15
+>   ) +
+>   ggplot2::geom_abline(intercept = c(1 / 2, 3 / 2), slope = -1) +
+>   ggplot2::geom_point(
+>     ggplot2::aes(y = x_2, shape = output, color = output),
+>     size = 4,
+>     stroke = 1.2
+>   ) +
+>   ggplot2::scale_shape_manual(values = c("0" = 1, "1" = 16)) +
+>   ggplot2::scale_color_manual(
+>     values = c("0" = "#D55E00", "1" = "#0072B2")
+>   ) +
+>   ggplot2::scale_x_continuous(breaks = bit) + # check-unexplained-choices: allow
+>   ggplot2::scale_y_continuous(breaks = bit) + # check-unexplained-choices: allow
+>   ggplot2::coord_equal(xlim = c(-0.3, 1.3), ylim = c(-0.3, 1.3)) +
+>   ggplot2::labs(
+>     x = quote("first bit," ~ x[1]),
+>     y = quote("second bit," ~ x[2])
+>   ) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Four points at the corners of a square. The corners (0, 0) and (1, 1) are open circles, for the value 0. The corners (0, 1) and (1, 0) are filled circles, for the value 1. Two parallel falling lines bound a shaded band. The two filled circles are inside the band, and the two open circles are outside it.](hard-fitting-problems_files/figure-html/fig-three-node-xor-1.png)](hard-fitting-problems_files/figure-html/fig-three-node-xor-1.png "Figure 5: The exclusive or of two bits at each of the four inputs. The lines are x_1 + x_2 = \frac{1}{2} and x_1 + x_2 = \frac{3}{2}. The network gives 1 on the shaded band.")
+>
+> Figure 5: The exclusive or of two bits at each of the four inputs. The lines are $x_1 + x_2 = \frac{1}{2}$ and $x_1 + x_2 = \frac{3}{2}$. The network gives $1$ on the shaded band.
+
+> **NOTE:**
+>
+> *Remark 3* (Training a three-node network is NP-complete). Training a network means finding weights and thresholds that fit given examples. Its decision version for a [three-node network](#def-three-node-network) asks: given inputs in $\mathopen{}\left\{0, 1\right\}\mathclose{}^D$ and a wanted output of $0$ or $1$ for each, is there a three-node network that gives every wanted output? Blum and Rivest ([1992](#ref-blum1992training)) showed that this [decision problem](p-and-np.llms.md#def-decision-problem) is [NP-complete](reductions.llms.md#def-np-complete). For one [linear threshold function](#def-linear-threshold-function) in place of the network, linear programming answers the same question in [polynomial time](p-and-np.llms.md#def-runs-in-time) ([Blum and Rivest 1992](#ref-blum1992training)).
+>
+> The result is about fitting every example exactly, with nodes that jump from $0$ to $1$. It does not say that every set of examples is hard to fit.
+
 # Further reading
 
 > **NOTE:**
@@ -270,6 +448,8 @@ The first gets a full proof that it is [NP-hard](reductions.llms.md#def-np-compl
 # References
 
 Aloise, Daniel, Amit Deshpande, Pierre Hansen, and Preyas Popat. 2009. “NP-Hardness of Euclidean Sum-of-Squares Clustering.” *Machine Learning* 75 (2): 245–48. <https://doi.org/10.1007/s10994-009-5103-0>.
+
+Blum, Avrim L., and Ronald L. Rivest. 1992. “Training a 3-Node Neural Network Is NP-Complete.” *Neural Networks* 5 (1): 117–27. <https://doi.org/10.1016/S0893-6080(05)80010-3>.
 
 Garey, Michael R., and David S. Johnson. 1979. *Computers and Intractability: A Guide to the Theory of NP-Completeness*. W. H. Freeman.
 

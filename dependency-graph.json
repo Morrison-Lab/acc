@@ -426,12 +426,30 @@
    "external": false
   },
   {
+   "id": "acc/hard-fitting-problems#def-linear-threshold-function",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "def-linear-threshold-function",
+   "kind": "def",
+   "title": "Linear threshold function",
+   "external": false
+  },
+  {
    "id": "acc/hard-fitting-problems#def-sparse-regression",
    "site": "acc",
    "page": "hard-fitting-problems",
    "div": "def-sparse-regression",
    "kind": "def",
    "title": "The sparse regression problem SPARSE-REGRESSION",
+   "external": false
+  },
+  {
+   "id": "acc/hard-fitting-problems#def-three-node-network",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "def-three-node-network",
+   "kind": "def",
+   "title": "Three-node network",
    "external": false
   },
   {
@@ -459,6 +477,15 @@
    "div": "thm-sparse-regression-hard",
    "kind": "thm",
    "title": "Sparse regression is NP-hard",
+   "external": false
+  },
+  {
+   "id": "acc/hard-fitting-problems#thm-xor-threshold",
+   "site": "acc",
+   "page": "hard-fitting-problems",
+   "div": "thm-xor-threshold",
+   "kind": "thm",
+   "title": "No linear threshold function equals the exclusive or",
    "external": false
   },
   {
@@ -1700,6 +1727,10 @@
    "acc/p-and-np#def-decision-problem"
   ],
   [
+   "acc/hard-fitting-problems#def-three-node-network",
+   "acc/hard-fitting-problems#def-linear-threshold-function"
+  ],
+  [
    "acc/hard-fitting-problems#thm-exact-cover-np-complete",
    "acc/hard-fitting-problems#def-exact-cover"
   ],
@@ -1730,6 +1761,10 @@
   [
    "acc/hard-fitting-problems#thm-sparse-regression-hard",
    "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-xor-threshold",
+   "acc/hard-fitting-problems#def-linear-threshold-function"
   ],
   [
    "acc/information-complexity#cor-communication-copies",
