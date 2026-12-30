@@ -1,9 +1,11 @@
 :::{#exm-indset-to-clique}
 #### From independent sets to cliques
 
-@fig-indset-to-clique shows the [reduction](#def-reduction) on one graph, the cycle $G$ of 6 vertices.
-The vertices 1, 3, and 5 are pairwise not joined in $G$, so they form an [independent set](#def-indset) of size 3.
-In the [complement](#def-complement-graph) $\bar G$ each two of them are joined, so they form a [clique](#def-clique) of size 3.
+@fig-indset-to-clique shows the [reduction](#def-reduction) of @thm-clique-np-complete on one graph, the cycle $G$ of 6 vertices.
+The vertices 1, 3, and 5 are pairwise not joined in $G$,
+so they form an [independent set](p-and-np.qmd#def-indset) of size 3.
+In the [complement](#def-complement-graph) $\bar G$ each two of them are joined,
+so they form a [clique](#def-clique) of size 3.
 So $(G, 3) \in \text{INDSET}$ and $(\bar G, 3) \in \text{CLIQUE}$.
 
 ```{r}
