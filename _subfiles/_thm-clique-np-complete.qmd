@@ -2,12 +2,12 @@
 #### Clique is NP-complete
 
 <!-- check-result-titles: allow-statement: NP-completeness is a property of a problem with no formula of its own; the proof displays the reduction it rests on -->
-The [clique](#def-clique) problem CLIQUE is [NP-complete](reductions.qmd#def-np-complete).
+The [clique problem CLIQUE](#def-clique) is [NP-complete](reductions.qmd#def-np-complete).
 
 :::
 
 ::: {.proof}
-A set $S$ of vertices of a graph $G$ is independent in $G$
+A set $S$ of vertices of a graph $G$ is [independent](#def-indset) in $G$
 exactly when no two vertices of $S$ are joined in $G$.
 By the definition of the [complement](#def-complement-graph) $\bar G$,
 that holds exactly when every two vertices of $S$ are joined in $\bar G$,

@@ -3,8 +3,8 @@
 
 <!-- def-prose-ok: a property of a model of computation, with no formula of its own -->
 <!-- check-example-placement: allow: the remark right after applies the definition to circuit families, and the page's earlier circuit-family examples are its instances -->
-A model of computation is **nonuniform** when it may decide the inputs of each length $n$ with a different device,
-such as the circuit $C_n$ of a [circuit family](#def-circuit-family),
+A model of computation is **nonuniform** when it may [decide](#def-circuit-family-decides) the inputs of each length $n$ with a different device,
+such as the [circuit](#def-boolean-circuit) $C_n$ of a [circuit family](#def-circuit-family),
 and does not require that some algorithm produce the device for length $n$ from $n$.
 
 :::
