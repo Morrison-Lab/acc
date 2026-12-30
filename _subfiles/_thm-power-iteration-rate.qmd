@@ -35,8 +35,9 @@ and every [eigenvalue](@lads:def-eigenvalue) is at least 0.
 The largest eigenvalue $\eigval_1$ is strictly larger than $\eigval_2$.
 It is therefore positive.
 
-Write $\iterpoint{\vu}{t}$ in the basis of eigenvectors,
-with coefficients $c_j = \ccprod{\eigvec_j}{\iterpoint{\vu}{t}}$:
+Let $c_j = \ccprod{\eigvec_j}{\iterpoint{\vu}{t}}$ denote the coefficient of $\eigvec_j$ in $\iterpoint{\vu}{t}$.
+The eigenvectors are an orthonormal basis,
+so
 
 $$
 \iterpoint{\vu}{t} = \sumto{j}{D} c_j \eigvec_j

@@ -23,9 +23,10 @@ before the first step can start.
 The solution to @exr-power-step-cost counts the operations in one step,
 and the $t$ steps repeat the same work.
 
+The matrix has at least one row and one column: $n \ge 1$ and $D \ge 1$.
 For the lower bound, $n \le nD$ and $2D \ge 0$,
 so one step takes at least $4nD - nD = 3nD$ operations.
-For the upper bound, $n \ge 0$ and $D \le nD$,
+For the upper bound, $-n \le 0$ and $D \le nD$,
 so one step takes at most $4nD + 2nD = 6nD$ operations.
 
 :::
