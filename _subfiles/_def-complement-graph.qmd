@@ -3,7 +3,7 @@
 <!-- local-definition-ok: this is the complement of a graph's edge set among vertex pairs, not mcs's complement of a set in a universe -->
 <!-- check-example-placement: allow: the 6-cycle example after the clique theorem, two blocks on, shows a clique and a complement -->
 
-The **complement** $\bar G$ of a [graph](@dsc:def-graph-vertices-edges) $G = (V, E)$ has the same vertices as $G$,
+The **complement** $\bar G$ of a [graph](@dsc:def-graph-vertices-edges) $G = (V, E)$ is the graph that has the same vertices as $G$
 and joins two distinct vertices exactly when $G$ does not:
 
 $$
