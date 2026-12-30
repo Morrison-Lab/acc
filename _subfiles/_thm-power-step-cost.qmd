@@ -1,0 +1,34 @@
+::: {#thm-power-step-cost}
+#### Each step of power iteration takes about $4nD$ operations
+
+<!-- check-example-placement: allow: the volcano example at the end of the section uses this count together with the rate theorem that comes next -->
+
+Let $\mX \in \reals^{n \times D}$.
+If each step computes $\mX \iterpoint{\vu}{t}$ before it multiplies by $\tp{\mX}$,
+then $t$ steps of [power iteration](#def-power-iteration) take this number of arithmetic operations,
+counting a square root as one:
+
+$$
+t \paren{4nD - n + 2D}
+$$ {#eq-power-steps-count}
+
+In words, one step costs $\asymtb{nD}$.
+Forming the [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$ first costs $\asymtb{nD^2}$, by @exm-least-squares-cost,
+before the first step can start.
+
+:::
+
+::: proof
+
+The solution to @exr-power-step-cost counts the operations in one step,
+and the $t$ steps repeat the same work.
+
+The matrix has at least one row and one column: $n \ge 1$ and $D \ge 1$.
+For the lower bound, $n \le nD$ and $2D \ge 0$,
+so one step takes at least $4nD - nD = 3nD$ operations.
+For the upper bound, $-n \le 0$ and $D \le nD$,
+so one step takes at most $4nD + 2nD = 6nD$ operations.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D and t are the letters of the operation counts on this page -->

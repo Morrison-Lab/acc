@@ -1,0 +1,84 @@
+::: {#thm-power-iteration-rate}
+#### If the largest eigenvalue is unique, the error of power iteration shrinks by a constant factor at every step
+
+Let $\mX \in \reals^{n \times D}$ have at least two columns, $D \ge 2$.
+Let $\eigval_1, \ldots, \eigval_D$ be the [eigenvalues](@lads:def-eigenvalue)
+of the [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$ in decreasing order.
+Assume that the largest eigenvalue is unique: $\eigval_1 > \eigval_2$.
+Let $\eigvec_1, \ldots, \eigvec_D$ be [orthonormal](@lads:def-orthonormal-vectors) [eigenvectors](@lads:def-eigenvector) for these eigenvalues, in the same order.
+Start [power iteration](#def-power-iteration) from a [unit vector](@lads:def-unit-vector) $\iterpoint{\vu}{0}$
+that is not orthogonal to the first eigenvector: $\ccprod{\eigvec_1}{\iterpoint{\vu}{0}} \ne 0$.
+Measure the error $r_t$ at step $t$ by the length of the part of $\iterpoint{\vu}{t}$ orthogonal to $\eigvec_1$,
+divided by the length of the part along $\eigvec_1$:
+
+$$
+r_t = \frac{\norm{\iterpoint{\vu}{t} - \paren{\ccprod{\eigvec_1}{\iterpoint{\vu}{t}}} \eigvec_1}}{\abs{\ccprod{\eigvec_1}{\iterpoint{\vu}{t}}}}
+$$ {#eq-power-error}
+
+Then every step is defined,
+and the error after any number of steps $t$ satisfies
+
+$$
+r_t \le \powf{\frac{\eigval_2}{\eigval_1}}{t} \, r_0.
+$$ {#eq-power-rate}
+
+In words, each step brings the direction closer to the first eigenvector.
+The smaller the second eigenvalue is, as a fraction of the first, the fewer steps are needed.
+
+:::
+
+::: proof
+
+The matrix $\stprod{\mX}$ is [symmetric and positive semidefinite](@lads:thm-gram-properties),
+so [orthonormal eigenvectors exist](@lads:thm-spectral),
+and every [eigenvalue](@lads:def-eigenvalue) is at least 0.
+The largest eigenvalue $\eigval_1$ is strictly larger than $\eigval_2$.
+It is therefore positive.
+
+Let $c_j = \ccprod{\eigvec_j}{\iterpoint{\vu}{t}}$ denote the coefficient of $\eigvec_j$ in $\iterpoint{\vu}{t}$.
+The eigenvectors are an orthonormal basis,
+so
+
+$$
+\iterpoint{\vu}{t} = \sumto{j}{D} c_j \eigvec_j
+$$ {#eq-power-expand}
+
+The part along $\eigvec_1$ has length $\abs{c_1}$.
+The other eigenvectors are orthonormal,
+so @eq-power-error becomes
+
+$$
+r_t^2 = \frac{c_2^2 + \cdots + c_D^2}{c_1^2}.
+$$ {#eq-power-error-coefficients}
+
+Multiplying by $\stprod{\mX}$ multiplies each $c_j$ by $\eigval_j$.
+If $c_1 \ne 0$,
+then $\eigval_1 c_1 \ne 0$,
+so the result is not $\vzero$ and the step is defined.
+Dividing by the length divides every coefficient by the same positive number,
+which leaves their ratios unchanged.
+Therefore
+
+$$
+\ba
+&r_{t+1}^2
+\\
+&\quad= \frac{\eigval_2^2 c_2^2 + \cdots + \eigval_D^2 c_D^2}{\eigval_1^2 c_1^2} \\
+&\qquad \text{(multiply)}
+\\
+&\quad\le \frac{\eigval_2^2 \paren{c_2^2 + \cdots + c_D^2}}{\eigval_1^2 c_1^2} \\
+&\qquad \text{(} \eigval_j \le \eigval_2 \text{)}
+\\
+&\quad= \powf{\frac{\eigval_2}{\eigval_1}}{2} r_t^2. \\
+&\qquad \text{(substitute)}
+\ea
+$$ {#eq-power-one-step}
+
+So each step multiplies the error by at most $\eigval_2 / \eigval_1$,
+and the new first coefficient is again not 0.
+Starting from $\ccprod{\eigvec_1}{\iterpoint{\vu}{0}} \ne 0$,
+repeating the argument $t$ times gives @eq-power-rate.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D, t and j are the letters of the operation counts on this page, r is the error the theorem defines, and c are the coefficients the proof defines -->

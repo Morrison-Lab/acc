@@ -1,0 +1,25 @@
+::: {#def-power-iteration}
+#### Power iteration
+
+<!-- check-example-placement: allow: the volcano example at the end of the section runs the definition, after the two theorems it illustrates -->
+
+Let $\mX \in \reals^{n \times D}$,
+and let $\iterpoint{\vu}{0} \in \reals^D$ be a [unit vector](@lads:def-unit-vector).
+**Power iteration** is an [algorithm](@mcs:def-algorithm)
+that repeats one step:
+multiply the current [vector](@lads:def-column-vector) by the [Gram matrix](@lads:def-gram-matrix) $\stprod{\mX}$,
+then divide the result by its length
+[@wikipedia_power_iteration].
+
+$$
+\iterpoint{\vu}{t+1} = \frac{\ccprod{\mX}{\paren{\mX \iterpoint{\vu}{t}}}}{\norm{\ccprod{\mX}{\paren{\mX \iterpoint{\vu}{t}}}}}
+$$ {#eq-power-step}
+
+The product is computed from right to left, as in @blum2018foundations [Section 3.7.1].
+The step is defined as long as its numerator is not $\vzero$.
+
+<!-- no-figure: an update rule; the example at the end of the section plots its steps -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D and t are the letters of the operation counts on this page -->

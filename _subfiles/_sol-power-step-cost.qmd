@@ -1,0 +1,32 @@
+::: {#sol-power-step-cost}
+
+@tbl-power-step-cost counts the operations in the order they run.
+
+| Computation | Operations |
+|:--|--:|
+| multiply $\mX$ by $\iterpoint{\vu}{t}$ (@exm-matrix-vector-cost) | $n (2D - 1)$ |
+| multiply $\tp{\mX}$ by the result (@exm-matrix-vector-cost) | $D (2n - 1)$ |
+| take the inner product of the new [vector](@lads:def-column-vector) with itself | $2D - 1$ |
+| take the square root | $1$ |
+| divide each entry by the length | $D$ |
+
+: Arithmetic operations in one step of [power iteration](#def-power-iteration)
+for a matrix with $n$ rows and $D$ columns. {#tbl-power-step-cost}
+
+The counts add up to
+
+$$
+\ba
+&n (2D - 1) + D (2n - 1) + (2D - 1) + 1 + D
+\\
+&\quad= 2nD - n + 2nD - D + 2D + D
+&& \text{(expand)}
+\\
+&\quad= 4nD - n + 2D.
+&& \text{(add)}
+\ea
+$$ {#eq-power-step-count}
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D and t are the letters of the operation counts on this page -->

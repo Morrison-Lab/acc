@@ -1,0 +1,83 @@
+::: {#exm-power-iteration}
+#### The first principal component of a volcano's elevations
+
+[The `volcano` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/volcano.html) come with R.
+They are the elevations of Maunga Whau, a volcano in Auckland, on a grid of points 10 meters apart.
+The matrix has $n = 87$ rows and $D = 61$ columns.
+With every column centered at 0,
+the [eigenvector](@lads:def-eigenvector) of $\stprod{\mX}$ for the largest [eigenvalue](@lads:def-eigenvalue)
+is the direction of the [first principal component](@lds:sec-pca).
+
+@fig-power-iteration follows [power iteration](#def-power-iteration) from a [vector](@lads:def-column-vector) with equal entries.
+
+```{r}
+#| label: fig-power-iteration
+#| fig-cap: >-
+#|   Error of power iteration on the volcano elevations,
+#|   and the bound of @thm-power-iteration-rate,
+#|   against the operations used so far, with one point for each step.
+#|   The dashed line marks the operations that form the Gram matrix.
+#| fig-alt: >-
+#|   Two sets of points fall along nearly straight lines
+#|   on a logarithmic vertical axis.
+#|   The error falls from about 0.4 at no operations to about 0.0000002
+#|   after 5 steps, near 106,000 operations,
+#|   and the bound stays above it at every later step.
+#|   A dashed vertical line is far to the right of all the points,
+#|   near 644,000 operations.
+
+x <- scale(volcano, scale = FALSE)
+n_obs <- nrow(x)
+n_coef <- ncol(x)
+
+eigen_gram <- eigen(crossprod(x))
+first <- eigen_gram$vectors[, 1]
+shrink <- eigen_gram$values[2] / eigen_gram$values[1]
+
+n_steps <- 5
+error <- numeric(n_steps + 1)
+u <- rep(1, n_coef) / sqrt(n_coef)
+for (step in 0:n_steps) {
+  along <- sum(first * u)
+  error[step + 1] <- sqrt(sum((u - along * first)^2)) / abs(along)
+  product <- crossprod(x, x %*% u)
+  u <- product / sqrt(sum(product^2))
+}
+
+step_cost <- 4 * n_obs * n_coef - n_obs + 2 * n_coef
+gram_cost <- n_coef^2 * (2 * n_obs - 1)
+power <- tibble::tibble(step = 0:n_steps, error = error) |>
+  dplyr::mutate(bound = shrink^step * error[1]) |>
+  tidyr::pivot_longer(c(error, bound), names_to = "quantity")
+
+ggplot2::ggplot(
+  power,
+  ggplot2::aes(x = step * step_cost, y = value, shape = quantity)
+) +
+  ggplot2::geom_vline(xintercept = gram_cost, linetype = "dashed") +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_shape_manual(values = c(bound = 1, error = 16)) +
+  ggplot2::scale_x_continuous(labels = scales::label_comma()) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "arithmetic operations", y = "error (ratio of lengths)", shape = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The second eigenvalue is `r round(shrink, 3)` times the first,
+so @thm-power-iteration-rate promises that each step makes the error at least `r floor(1 / shrink)` times smaller.
+One step takes `r format(step_cost, big.mark = ",")` operations by @thm-power-step-cost,
+and forming the [Gram matrix](@lads:def-gram-matrix) takes `r format(gram_cost, big.mark = ",")`.
+So `r floor(gram_cost / step_cost)` steps fit in the operations that form the Gram matrix,
+and `r min(which(error < 1e-3)) - 1` steps are enough for an error below 0.001.
+
+Power iteration finds one direction.
+When the first two eigenvalues are nearly equal,
+the ratio in @eq-power-rate is near 1,
+and many steps can be needed.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D and t are the letters of the operation counts on this page -->
