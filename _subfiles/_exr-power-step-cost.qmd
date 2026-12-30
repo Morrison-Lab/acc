@@ -1,0 +1,13 @@
+::: {#exr-power-step-cost}
+#### Counting the operations in one step of power iteration
+
+One step of [power iteration](#def-power-iteration) computes $\mX \iterpoint{\vu}{t}$ first,
+and then multiplies the result by $\tp{\mX}$.
+The length in the denominator of @eq-power-step is the square root of an inner product.
+Each division counts as one operation, as does the square root.
+
+Derive the number of arithmetic operations in one step.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: n, D and t are the letters of the operation counts on this page -->
