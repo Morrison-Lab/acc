@@ -19,6 +19,8 @@ on:
   # whoever made the push starts the review by hand, once, with
   # `gh workflow run opencode-code-review.yml -f pr_number=<N>`.
   # A push with a person's token has that person as sender and is reviewed.
+  # A run started by workflow_dispatch is never skipped, whoever starts it,
+  # so a run that pr-ci-watchdog.yml starts does review.
   workflow_dispatch:
     inputs:
       pr_number:
