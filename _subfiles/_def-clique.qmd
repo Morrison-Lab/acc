@@ -1,5 +1,6 @@
 :::{#def-clique}
 #### The clique problem CLIQUE
+<!-- check-example-placement: allow: the 6-cycle example after the clique theorem, two blocks on, shows a clique and a complement -->
 
 A *clique* in a graph is a set of vertices every two of which are joined by an edge.
 The [decision problem](p-and-np.qmd#def-decision-problem) **CLIQUE** asks:
