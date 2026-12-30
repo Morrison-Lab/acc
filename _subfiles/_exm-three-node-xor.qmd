@@ -2,8 +2,9 @@
 ::: {#exm-three-node-xor}
 #### A three-node network for the exclusive or
 
-Let $x_1$ and $x_2$ be two bits.
-[No linear threshold function gives their exclusive or](#thm-xor-threshold).
+Let $f$ be the exclusive or of two bits $x_1$ and $x_2$:
+$f = 1$ if $x_1 \ne x_2$, and $f = 0$ if $x_1 = x_2$.
+[No linear threshold function gives it](#thm-xor-threshold).
 A [three-node network](#def-three-node-network) does.
 Let its three nodes be such that
 
