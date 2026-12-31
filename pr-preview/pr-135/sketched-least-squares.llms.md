@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:23:26 (PST)
+Last modified: 2026-12-31 04:40:38 (PST)
 
 [Solving a least squares problem](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) by the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) takes [time proportional to the number of observations](matrix-operations.llms.md#exm-least-squares-cost) and to the square of the number of coefficients. When there are many observations, a [sparse embedding matrix](#def-sparse-embedding) can first compress them at random to a much smaller number of rows. With a high [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the [solution of the compressed problem](#def-sketched-least-squares) [fits the full data almost as well as the best coefficients do](#cor-sketched-least-squares).
 
@@ -361,7 +361,7 @@ Last modified: 2026-12-31 04:23:26 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The price of sketching is a slightly larger residual sum of squares)** For the [diamonds line](#exm-sketched-least-squares), [Figure 5](#fig-sketched-residuals) draws 200 [sparse embedding matrices](#def-sparse-embedding) with $500$ rows. For each one, it finds the smallest $\varepsilon$ for which the matrix is an $\varepsilon$-embedding of $V$, and compares the two sides of [Equation 12](#eq-sketched-residual), each divided by the smallest residual sum of squares.
+> **Example 6 (Sketching gives a slightly larger residual sum of squares)** For the [diamonds line](#exm-sketched-least-squares), [Figure 5](#fig-sketched-residuals) draws 200 [sparse embedding matrices](#def-sparse-embedding) with $500$ rows. For each one, it finds the smallest $\varepsilon$ for which the matrix is an $\varepsilon$-embedding of $V$, and compares the two sides of [Equation 12](#eq-sketched-residual), each divided by the smallest residual sum of squares.
 >
 > Show code
 >
@@ -426,7 +426,7 @@ Last modified: 2026-12-31 04:23:26 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Sketching pays off once there are more observations than sketched rows)** Take $D = 20$ coefficients, $\varepsilon= 1/2$, and $\delta = 1/10$. [Corollary 1](#cor-sketched-least-squares) then asks for $2 \cdot 21^2 / (0.1 \cdot 0.25)$ rows, which is $m = 35,280$.
+> **Example 7 (Sketching takes fewer operations when there are many more observations than sketched rows)** Take $D = 20$ coefficients, $\varepsilon= 1/2$, and $\delta = 1/10$. [Corollary 1](#cor-sketched-least-squares) then asks for $2 \cdot 21^2 / (0.1 \cdot 0.25)$ rows, which is $m = 35,280$.
 >
 > [Forming the normal equations](matrix-operations.llms.md#exm-least-squares-cost) takes $D (D + 1) (2n - 1)$ operations for all $n$ rows. The compressed problem takes [at most](#exm-sparse-embedding-cost) $2 n (D + 1)$ operations to compress $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, and then $D (D + 1) (2m - 1)$ to form its own normal equations. Both methods end with a system of $D$ equations, which costs the same for both and is left out here.
 >
