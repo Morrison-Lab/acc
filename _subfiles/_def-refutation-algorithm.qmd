@@ -7,8 +7,11 @@ An [algorithm](@mcs:def-algorithm) $R$ answers "no solution" or "unknown" on eve
 It is a **refutation algorithm** for $m(n)$ clauses
 if it [runs in polynomial time](p-and-np.qmd#def-runs-in-time) and has these properties:
 
-- $R$ is never wrong: if $R$ answers "no solution", then the formula has no [solution](#def-formula-solution).
-- $R$ is rarely silent: it settles almost every [random 3-CNF formula](#def-random-three-cnf):
+- $R$ is never wrong:
+  if $R$ answers "no solution",
+  then the formula has no [solution](#def-formula-solution).
+- $R$ is rarely silent:
+  it settles almost every [random 3-CNF formula](#def-random-three-cnf):
 
 $$
 \lim_{n \to \infty} \Prf{R(F_{n, m(n)}) = \text{no solution}} = 1
