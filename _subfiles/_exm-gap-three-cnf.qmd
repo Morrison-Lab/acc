@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-gap-three-cnf}
+#### Two clauses for two equal bits
+
+Take the constraint that two [bits](@itds:def-bit) $u_1$ and $u_2$ are equal.
+Two settings make it false:
+$u_1 = 1$ with $u_2 = 0$,
+and $u_1 = 0$ with $u_2 = 1$.
+Step 1 of the proof of @thm-gap-three-cnf gives one clause for each setting:
+
+$$
+(\text{NOT } u_1 \OR u_2) \text{ AND } (u_1 \OR \text{NOT } u_2)
+$$ {#eq-exm-gap-three-cnf}
+
+Neither clause has more than three [literals](#def-three-cnf-formula),
+so step 2 leaves them as they are.
+If the two bits differ,
+one of the two clauses is false.
+So an unequal pair turns one false constraint out of one into one false clause out of two.
+This kind of loss is why the gap for [formulas](reductions.qmd#def-sat) is narrower than the gap that the proof starts from.
+
+<!-- no-figure: the example lists two short clauses -->
+
+:::

@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#prp-split-clause}
+#### A long clause is equivalent to several short ones with new variables
+
+Let $C$ be an OR of $k$ [literals](#def-three-cnf-formula) $a_1, \dots, a_k$,
+where the number $k$ is more than three: $k > 3$.
+There is a [3-CNF formula](#def-three-cnf-formula) of $k - 2$ clauses, with $k - 3$ new variables $y_1, \dots, y_{k-3}$:
+
+$$
+\begin{aligned}
+&(a_1 \OR a_2 \OR y_1) \\
+&(\text{NOT } y_{j-1} \OR a_{j+1} \OR y_j) \quad \text{for } j = 2, \dots, k - 3 \\
+&(\text{NOT } y_{k-3} \OR a_{k-1} \OR a_k)
+\end{aligned}
+$$ {#eq-split-clause}
+
+For $k = 4$ the range of $j$ is empty,
+and only the first and the last clause remain.
+Some values of the new variables make all the clauses true if and only if $C$ is true.
+This result is adapted from @arora2009computational [chapter 2].
+
+:::
+
+::: {.proof}
+*If $C$ is true,* some [literal](#def-three-cnf-formula) $a_i$ is true.
+Set the new variables of the clauses before the one with $a_i$ to true, and all others to false.
+Each clause before it holds through its last new variable,
+and each clause after it through its negated one.
+
+*If $C$ is false,* every $a_i$ is false.
+Suppose that all the clauses were true.
+Then the first clause needs $y_1$ to be true.
+In each middle clause, a true $y_{j-1}$ forces $y_j$ to be true,
+so $y_{k-3}$ is true.
+But the last clause needs $y_{k-3}$ to be false,
+a contradiction.
+:::

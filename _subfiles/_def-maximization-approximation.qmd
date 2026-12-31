@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-maximization-approximation}
+#### Approximating the value of a system
+
+Let $0 < \rho$ and $\rho \le 1$.
+An [algorithm](@mcs:def-algorithm) **$\rho$-approximates the value** of a kind of [constraint system](#def-constraint-system)
+if it [runs in polynomial time](p-and-np.qmd#def-runs-in-time)
+and turns each such system $\phi$ into a [string](@mcs:def-string) $A(\phi)$
+whose share of true constraints is at least $\rho$ times the [value](#def-constraint-system-value):
+
+$$
+\frac{N_\phi(A(\phi))}{m} \ge \rho \cd \text{val}(\phi)
+$$ {#eq-maximization-approximation}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::

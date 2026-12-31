@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-np-hard-gap}
+#### NP-hard gap
+
+Let $0 < \rho$ and $\rho \le 1$.
+A kind of [constraint system](#def-constraint-system) has an **NP-hard gap** below $\rho$
+if for every problem $L$ in [NP](p-and-np.qmd#def-class-np)
+there is a function $f$, computable in [polynomial time](p-and-np.qmd#def-runs-in-time),
+that turns each input $x$ into such a system,
+whose [value](#def-constraint-system-value) is $1$ or below $\rho$:
+
+$$
+\begin{aligned}
+\text{val}(f(x)) &= 1 &&\quad \text{if } x \in L, \\
+\text{val}(f(x)) &< \rho &&\quad \text{if } x \notin L
+\end{aligned}
+$$ {#eq-np-hard-gap}
+
+[@wikipedia_gap_reduction; adapted from @arora2009computational, chapter 11].
+
+:::

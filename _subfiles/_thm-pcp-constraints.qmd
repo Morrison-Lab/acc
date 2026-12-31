@@ -1,0 +1,95 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-pcp-constraints}
+#### The PCP theorem is equivalent to an NP-hard gap for constraint systems
+
+Two statements are equivalent:
+
+- Every problem in [NP](p-and-np.qmd#def-class-np) has a [verifier](pcp-theorem.qmd#def-pcp-verifier)
+  that draws $O(\log \strlen{x})$ [bits](@itds:def-bit) on an input $x$ and reads a constant number of bits,
+  as the [PCP theorem](pcp-theorem.qmd#thm-pcp) says.
+- For some constant number $q$ of bits and some constant ratio $\rho$ less than one, $\rho < 1$,
+  the [$q$-constraint systems](#def-constraint-system) have an [NP-hard gap](#def-np-hard-gap) below $\rho$.
+
+In symbols, the first statement is
+
+$$
+\classNP = \text{PCP}(\log_2 n, 1),
+$$ {#eq-pcp-constraints}
+
+and it holds if and only if such a gap exists.
+One half of that equation holds without any gap:
+[every problem in PCP$(\log_2 n, 1)$ is in NP](pcp-theorem.qmd#thm-pcp-log-in-np).
+This theorem is adapted from @arora2009computational [chapter 11].
+
+:::
+
+::: {.proof}
+**From checks to constraints.**
+The constant number of [bits](@itds:def-bit) may differ from problem to problem,
+so take one [NP-complete problem](reductions.qmd#def-np-complete) $L_0$,
+such as [SAT](reductions.qmd#thm-cook-levin).
+Let $V$ be such a [verifier](pcp-theorem.qmd#def-pcp-verifier) for $L_0$,
+which reads at most $q$ bits.
+Fix an input $x$.
+Each draw $r$ of the verifier gives one constraint on the proof:
+the verifier accepts if it draws $r$.
+The positions that it reads depend only on $x$ and $r$,
+so the constraint depends on at most $q$ bits of the proof.
+The [string](@mcs:def-string) $u$ of the system holds the bits at the positions that some draw reads.
+The number of draws is $2^{O(\log \strlen{x})}$,
+which is at most a polynomial in the length of $x$,
+so the whole list can be computed in [polynomial time](p-and-np.qmd#def-runs-in-time).
+The share of true constraints is the [probability](@pds:def-probability) that $V$ accepts the proof.
+
+- If $x \in L_0$,
+  some proof is always accepted,
+  so the [value](#def-constraint-system-value) is $1$.
+- If $x \notin L_0$,
+  no proof is accepted with probability above $1/2$,
+  so the value is below $3/4$.
+
+For any other problem $L$ in NP,
+first apply a [reduction](reductions.qmd#def-reduction) from $L$ to $L_0$,
+and then build the system for its output.
+So the same $q$ and the same $\rho = 3/4$ work for every $L$.
+
+**From constraints to checks.**
+Let $f$ be the function for a problem $L$ from @def-np-hard-gap.
+The new verifier stores the answers for inputs of one bit,
+because it may draw no bits there.
+On a longer input $x$, it computes the system $f(x)$.
+It treats its proof as the string $u$.
+Let $m$ be the number of constraints,
+and let $2^k$ be the smallest power of two with $m \le 2^k$.
+The verifier draws $k$ bits,
+which give a number from $1$ to $2^k$.
+Call that number $j$.
+If $j \le m$,
+the verifier checks constraint $j$,
+which takes at most $q$ reads.
+Otherwise it accepts.
+
+- If $x \in L$,
+  some $u$ makes every constraint true,
+  and it is always accepted.
+- If $x \notin L$,
+  every $u$ makes more than $(1 - \rho) m$ constraints false.
+  Since $2^k < 2m$,
+  the verifier rejects with probability above $(1 - \rho)/2$.
+
+Repeat the check for $t$ rounds with fresh draws,
+and accept if every round accepts.
+For $x \notin L$, the rounds are [independent](@pds:def-indpt),
+so all of them accept with a probability that shrinks with $t$:
+
+$$
+\Prf{\text{all } t \text{ rounds accept}} < \paren{1 - \frac{1 - \rho}{2}}^t.
+$$ {#eq-pcp-constraints-rounds}
+
+Some constant $t$ makes the right side at most $1/2$.
+The $t$ rounds draw $t k$ bits,
+which is $O(\log \strlen{x})$
+because $m$ is at most a polynomial in the length of $x$.
+They read at most $t q$ bits,
+which is a constant number.
+:::

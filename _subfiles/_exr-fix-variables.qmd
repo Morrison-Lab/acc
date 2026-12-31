@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exr-fix-variables}
+#### Fixing the variables one at a time
+
+Let $\phi$ be a [3-CNF formula](#def-three-cnf-formula) whose clauses each have three different variables.
+An [algorithm](@mcs:def-algorithm) fixes the variables one after another.
+Each time it takes the value with the larger [expected](@pds:def-expectation) number of true clauses,
+where the remaining variables are drawn [uniformly](@pds:def-random-choice).
+
+Show that the final assignment makes at least seven eighths of the clauses true.
+
+:::

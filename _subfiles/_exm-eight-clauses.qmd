@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-eight-clauses}
+#### A formula that always misses one clause of eight
+
+On three variables there are eight clauses of three different variables,
+one for each choice of negations.
+Take the [3-CNF formula](#def-three-cnf-formula) with all eight.
+In @fig-eight-clauses each assignment makes exactly one clause false.
+So the [value](#def-constraint-system-value) of the formula is $7/8$.
+
+```{r}
+#| label: fig-eight-clauses
+#| fig-cap: >-
+#|   The eight clauses on three variables,
+#|   and the assignment that makes each one false (black).
+#| fig-alt: >-
+#|   A grid of 8 clauses by 8 assignments.
+#|   Each row and each column has one black square.
+#|   The black squares form a diagonal from the top left
+#|   to the bottom right.
+#| fig-height: 4
+
+bits <- expand.grid(z = 0:1, y = 0:1, x = 0:1)
+assignment <- paste0(bits$x, bits$y, bits$z)
+literal <- function(name, bit) {
+  ifelse(bit == 1, paste("not", name), name)
+}
+clause <- paste(
+  literal("x", bits$x), "or",
+  literal("y", bits$y), "or", literal("z", bits$z)
+)
+grid <- tidyr::expand_grid(row = 1:8, column = 1:8)
+grid$clause <- factor(clause[grid$row], levels = rev(clause))
+grid$assignment <- assignment[grid$column]
+grid$result <- ifelse(grid$row == grid$column, "false", "true")
+
+ggplot2::ggplot(grid, ggplot2::aes(assignment, clause)) +
+  ggplot2::geom_tile(ggplot2::aes(fill = result), color = "gray") +
+  ggplot2::scale_fill_manual(values = c("black", "white")) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = "values of x, y, and z", y = "clause", fill = "clause is"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

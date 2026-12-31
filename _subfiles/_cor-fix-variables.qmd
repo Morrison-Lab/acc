@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#cor-fix-variables}
+#### An algorithm without random bits can make seven eighths of the clauses true
+
+Some [algorithm](@mcs:def-algorithm) turns every [3-CNF formula](#def-three-cnf-formula) $\phi$
+whose $m$ clauses each have three different variables
+into an assignment $A(\phi)$ with at least seven eighths of the clauses true,
+in [polynomial time](p-and-np.qmd#def-runs-in-time).
+In symbols, with $N_\phi(u)$ for the number of clauses that an assignment $u$ makes true:
+
+$$
+N_\phi(A(\phi)) \ge \frac{7}{8} m.
+$$ {#eq-fix-variables}
+
+:::
+
+::: {.proof}
+This result is the solution to @exr-fix-variables,
+which starts from the average in @prp-random-assignment.
+:::

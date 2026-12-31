@@ -1,0 +1,64 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-gap-three-cnf}
+#### Formulas with three literals per clause have an NP-hard gap
+
+There is a constant ratio $\rho$ less than one, $\rho < 1$,
+for which the [3-CNF formulas](#def-three-cnf-formula) have an [NP-hard gap](#def-np-hard-gap) below $\rho$:
+
+$$
+\begin{aligned}
+\text{val}(f(x)) &= 1 &&\quad \text{if } x \in L, \\
+\text{val}(f(x)) &< \rho &&\quad \text{if } x \notin L
+\end{aligned}
+$$ {#eq-gap-three-cnf}
+
+for every problem $L$ in [NP](p-and-np.qmd#def-class-np) and some function $f$
+that is computable in [polynomial time](p-and-np.qmd#def-runs-in-time).
+@arora1998proof proved this theorem,
+and the proof here is adapted from @arora2009computational [chapter 11].
+
+:::
+
+::: {.proof}
+The [PCP theorem](pcp-theorem.qmd#thm-pcp) and @thm-pcp-constraints give constants $q$ and $\rho_0$, with $\rho_0 < 1$,
+for which the [$q$-constraint systems](#def-constraint-system) have an [NP-hard gap](#def-np-hard-gap) below $\rho_0$.
+We can take $q \ge 3$.
+A constraint that depends on no [bits](@itds:def-bit) can be read as one that depends on a single bit.
+Turn each constraint of such a system into short clauses, in two steps:
+
+1. For each of the at most $2^q$ settings of its bits that make the constraint false,
+   take the clause that is false for this setting only.
+   The constraint is the AND of these clauses.
+2. Split each clause that has more than three [literals](#def-three-cnf-formula), [with new variables](#prp-split-clause).
+   It becomes fewer than $q$ clauses.
+
+If no constraint can be false,
+the two steps give no clause,
+and we take one clause that can be made true instead.
+So $m$ constraints become $M$ clauses,
+where
+
+$$
+M \le q \, 2^q \, m.
+$$ {#eq-gap-three-cnf-count}
+
+- If one [string](@mcs:def-string) makes all constraints true,
+  then the new variables can be set to make all clauses true,
+  so the [value](#def-constraint-system-value) stays $1$.
+- If every string makes more than $(1 - \rho_0) m$ constraints false,
+  then each false constraint has a false clause,
+  whatever the new variables are.
+
+In the second case, the share of false clauses is large enough for a gap:
+
+$$
+\frac{(1 - \rho_0) m}{M} \ge \frac{1 - \rho_0}{q \, 2^q}.
+$$ {#eq-gap-three-cnf-share}
+
+So the value is below $\rho$ if we set
+
+$$
+\rho = 1 - \frac{1 - \rho_0}{q \, 2^q}.
+$$ {#eq-gap-three-cnf-constant}
+
+:::

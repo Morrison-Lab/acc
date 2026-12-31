@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-pcp-constraints}
+#### One object with two names
+
+@tbl-pcp-constraints matches the parts of a [verifier](pcp-theorem.qmd#def-pcp-verifier) with those of its [constraint system](#def-constraint-system),
+following the proof of @thm-pcp-constraints.
+
+::: {#tbl-pcp-constraints}
+
+| [verifier](pcp-theorem.qmd#def-pcp-verifier) | [constraint system](#def-constraint-system) |
+|:---|:---|
+| proof | [string](@mcs:def-string) $u$ |
+| length of the proof | number of [bits](@itds:def-bit) $n$ |
+| one draw | one constraint |
+| number of random bits | $\log_2$ of the number of constraints |
+| number of bits read | $q$ |
+| [probability](@pds:def-probability) of accepting a proof | share of constraints that $u$ makes true |
+
+: A verifier and its constraint system.
+
+:::
+
+The verifier that [reads one clause of a formula](pcp-theorem.qmd#exm-read-one-clause) is the simplest case:
+its constraint system is the formula itself.
+
+<!-- no-figure: the table matches the parts -->
+
+:::

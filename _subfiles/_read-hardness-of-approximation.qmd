@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [{chapters 11 and 22}]: [NP-hard gaps](hardness-of-approximation.qmd#def-np-hard-gap), their [equivalence with the PCP theorem](hardness-of-approximation.qmd#thm-pcp-constraints), and stronger results, which this page leaves out.
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+:::

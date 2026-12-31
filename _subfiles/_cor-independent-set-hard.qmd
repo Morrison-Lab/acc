@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#cor-independent-set-hard}
+#### Nearly largest independent sets are NP-hard to find
+
+Take the constant ratio $\rho$ from @thm-gap-three-cnf,
+which is less than one:
+$\rho < 1$.
+Suppose that a [polynomial-time](p-and-np.qmd#def-runs-in-time) [algorithm](@mcs:def-algorithm) finds, in every [graph](@dsc:def-simple-graph) $G$,
+an [independent set](p-and-np.qmd#def-indset) $S$ that is nearly largest:
+
+$$
+\card{S} \ge \rho \cd \alpha(G).
+$$ {#eq-independent-set-hard}
+
+Then P equals NP.
+This result is adapted from @arora2009computational [chapter 11].
+
+:::
+
+::: {.proof}
+Run the [algorithm](@mcs:def-algorithm) on the [graph](@dsc:def-simple-graph) of a [3-CNF formula](#def-three-cnf-formula) with $m$ clauses.
+The proof of @thm-clauses-to-independent-set turns the set $S$ into an assignment that makes at least $\rho \cd \alpha(G)$ clauses true.
+That number is $\rho \cd \text{val}(\phi) \cd m$.
+So the two steps together [$\rho$-approximate the value](#def-maximization-approximation) of 3-CNF formulas.
+@prp-gap-rules-out-approximation then says that P equals NP.
+:::

@@ -1,0 +1,44 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-np-hard-gap}
+#### An ordinary reduction leaves no gap
+
+Take a [reduction](reductions.qmd#def-reduction) from a problem $L$ to [formulas](reductions.qmd#def-sat),
+and let $f(x)$ have $1000$ clauses.
+For $x \notin L$, the reduction only promises that the formula cannot be made true.
+One false clause is enough,
+so the [value](#def-constraint-system-value) may be $0.999$.
+A function for an [NP-hard gap](#def-np-hard-gap) below $0.9$ promises much more,
+as @fig-np-hard-gap shows:
+more than $100$ clauses are false for every assignment.
+
+```{r}
+#| label: fig-np-hard-gap
+#| fig-cap: >-
+#|   Values that the system $f(x)$ can have.
+#| fig-alt: >-
+#|   Two number lines from 0 to 1.
+#|   On both, inputs in L have a single point at 1.
+#|   For an ordinary reduction,
+#|   the bar for inputs outside L reaches almost to 1.
+#|   For an NP-hard gap, that bar ends at 0.9.
+#| fig-height: 2.5
+
+bars <- tibble::tibble(
+  kind = c("ordinary reduction", "NP-hard gap below 0.9"),
+  end = c(0.999, 0.9)
+)
+
+ggplot2::ggplot(bars, ggplot2::aes(y = kind)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = 0, xend = end, color = "x outside L"),
+    linewidth = 4
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(x = 1, color = "x in L"), size = 4
+  ) +
+  ggplot2::labs(x = "value of the system", y = NULL, color = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

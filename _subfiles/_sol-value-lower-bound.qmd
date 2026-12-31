@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#sol-value-lower-bound}
+
+Let $\phi$ be the system in @exr-value-lower-bound,
+whose constraints each depend on at most $q$ [bits](@itds:def-bit).
+Draw all bits [uniformly](@pds:def-random-choice).
+A constraint depends on at most $q$ of them,
+and at least one of their at most $2^q$ settings makes it true.
+So it is true with [probability](@pds:def-probability) at least $2^{-q}$.
+The [expected](@pds:def-expectation) share of true constraints is then also at least $2^{-q}$,
+and some [string](@mcs:def-string) reaches the average:
+
+$$
+\text{val}(\phi) \ge 2^{-q}.
+$$ {#eq-sol-value-lower-bound}
+
+For the clauses of @exm-eight-clauses this bound is only $1/8$,
+because it ignores that seven of the eight settings make a clause true.
+
+:::

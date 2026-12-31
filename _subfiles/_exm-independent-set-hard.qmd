@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-independent-set-hard}
+#### The size of a set separates two kinds of formulas
+
+Take a [3-CNF formula](#def-three-cnf-formula) with $1000$ clauses,
+and let $G$ be its [graph](@dsc:def-simple-graph).
+Suppose that $\rho = 0.99$.
+
+- If some assignment makes all clauses true,
+  the largest [independent set](p-and-np.qmd#def-indset) of $G$ has $1000$ vertices.
+  The [algorithm](@mcs:def-algorithm) in @cor-independent-set-hard finds one with at least $990$.
+- If every assignment makes fewer than $990$ clauses true,
+  no independent set has $990$ vertices.
+
+So the size of the set that the algorithm finds separates the two cases.
+
+<!-- no-figure: the example compares two sizes, and a graph with 1000 groups of vertices cannot be read -->
+
+:::

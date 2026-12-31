@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exr-value-lower-bound}
+#### A value that no system can go below
+
+Let $\phi$ be a [$q$-constraint system](#def-constraint-system)
+in which every constraint can be made true by some setting of its [bits](@itds:def-bit).
+
+Find a lower bound on its [value](#def-constraint-system-value) that depends only on $q$.
+
+:::

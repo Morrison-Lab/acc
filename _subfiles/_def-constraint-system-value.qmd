@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-constraint-system-value}
+#### Value of a system of constraints
+
+Let $\phi$ be a [$q$-constraint system](#def-constraint-system) with $m$ constraints on $n$ [bits](@itds:def-bit),
+and let $N_\phi(u)$ be the number of constraints that are true for the [string](@mcs:def-string) $u$.
+The **value** of $\phi$ is the largest share of the constraints that one string makes true:
+
+$$
+\text{val}(\phi) = \max_{u \in \set{0, 1}^n} \frac{N_\phi(u)}{m}
+$$ {#eq-constraint-system-value}
+
+[adapted from @arora2009computational, chapter 11].
+
+<!-- local-definition-ok: the value of a function is its output at one input; the value of a constraint system is the largest share of true constraints over all inputs -->
+
+:::
