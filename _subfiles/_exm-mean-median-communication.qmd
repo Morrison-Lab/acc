@@ -28,7 +28,7 @@ Take the [diamond prices](#exm-split-diamonds), with half of them on each machin
   The mean of all $2m = 53{,}940$ prices is at least $4{,}000$
   if their sum is at least
   $t = 4{,}000 \cdot 53{,}940$.
-  Let $g$ read a record as an integer,
+  Let $g$ map a record to the integer that it encodes,
   so $M = 2^{15} - 1$.
   Then 31 [bits](@itds:def-bit) are enough,
   as @thm-sum-communication shows.

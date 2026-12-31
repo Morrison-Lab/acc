@@ -7,7 +7,12 @@
 An estimate needs much less.
 Each machine can compute the [k-minimum-values sketch](streaming.qmd#def-kmv) of its own list
 with the same [random hash function](streaming.qmd#def-random-line-hash).
-Alice sends her [sketch](streaming.qmd#def-kmv).
+Alice draws that function and sends its two coefficients with her [sketch](streaming.qmd#def-kmv).
+Let $p$ be the [prime](@mcs:def-prime) modulus of the function.
+When the sketch is full,
+her message has $k + 2$ numbers below $p$,
+so it has $(k + 2) \ceil{\log_2 p}$ [bits](@itds:def-bit).
+Bob then computes the sketch of the joined list.
 The $k$ smallest different values in the two sketches together
 are the sketch of the joined list,
 because each of them is among the $k$ smallest on its own machine.

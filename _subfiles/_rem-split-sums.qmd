@@ -9,7 +9,9 @@ So two machines can compute any statistic that depends on the data through a few
 One example is a [least squares](@lads:def-least-squares) fit:
 every entry of the matrix and the [vector](@lads:def-column-vector) in the [normal equations](@lads:def-normal-equations)
 is a sum over the records.
-With $D$ coefficients, that takes at most $D(D + 1)$ sums,
-however many records there are.
+With $D$ coefficients, the matrix is [symmetric](@lads:def-symmetric-matrix),
+so it has $D(D + 1)/2$ different entries.
+The vector has $D$ more.
+The number of sums does not depend on the number of records.
 
 :::
