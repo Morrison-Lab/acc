@@ -1,5 +1,5 @@
 :::{#exm-sketched-cost}
-#### Sketching pays off once there are more observations than sketched rows
+#### Sketching takes fewer operations when there are many more observations than sketched rows
 
 ```{r}
 #| label: sketched-cost-setup

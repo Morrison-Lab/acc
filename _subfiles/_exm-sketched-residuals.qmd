@@ -1,5 +1,5 @@
 :::{#exm-sketched-residuals}
-#### The price of sketching is a slightly larger residual sum of squares
+#### Sketching gives a slightly larger residual sum of squares
 
 For the [diamonds line](#exm-sketched-least-squares),
 @fig-sketched-residuals draws 200 [sparse embedding matrices](#def-sparse-embedding) with $500$ rows.
