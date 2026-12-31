@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:56:41 (PST)
+Last modified: 2026-12-30 22:17:35 (PST)
 
 A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy) needs [a key as long as the message](https://morrison-lab.github.io/itds/perfect-secrecy.html#thm-perfect-secrecy-key-entropy). Ciphers in daily use have short keys, so they are safe only from an attacker whose computing time is limited. [One-way functions](#def-one-way-function) are fast to compute and hard to invert. Nobody has proved that they exist, because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np). If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
 
@@ -22,7 +22,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> **Definition 1 (Negligible function)** Let $\varepsilon$ be a function from the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) to $[0, 1]$. It is **negligible** if it falls below the inverse of every polynomial:
+> **Definition 1 (Negligible function)** Let $\varepsilon$ be a function from the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) to $[0, \infty)$. It is **negligible** if it falls below the inverse of every polynomial:
 >
 > $$\varepsilon(n) < n^{-c}
 > \quad \text{for every positive integer } c \text{ and every large enough } n
@@ -77,7 +77,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> **Proposition 1 (The sum of two negligible functions is negligible)** Let $\varepsilon_1$ and $\varepsilon_2$ be [negligible functions](#def-negligible) whose sum never exceeds $1$. Then their sum is [negligible](#def-negligible) too:
+> **Proposition 1 (The sum of two negligible functions is negligible)** Let $\varepsilon_1$ and $\varepsilon_2$ be [negligible functions](#def-negligible). Then their sum is [negligible](#def-negligible) too:
 >
 > $$\varepsilon_1(n) + \varepsilon_2(n) < n^{-c}
 > \quad \text{for every positive integer } c \text{ and every large enough } n
@@ -397,7 +397,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> *Proof*. Let $U$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{m(n)}$. Consider the machine that maps $w$ to $D(w \oplus x_n)$. It finds $n$ from the length of $w$ by computing $m(1), m(2), \dots$ until one equals that length, because $m$ takes no value twice. Computing $m(i)$ takes one run of $G$ on $i$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), so all of this [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time). By [Equation 9](#eq-cryptographic-generator) its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
+> *Proof*. Let $U$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{m(n)}$. Consider the machine that maps $w$ to $D(w \oplus x_n)$. It finds $n$ from the length of $w$ by computing $m(1), m(2), \dots$ until one is at least that length. If that value equals the length, its index is $n$, because $m$ is strictly increasing. Otherwise the machine outputs $0$. Since $m(i) \ge i$, the search ends within as many values as $w$ has [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Computing $m(i)$ takes one run of $G$ on $i$ bits, so all of this [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time). By [Equation 9](#eq-cryptographic-generator) its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
 >
 > $$\varepsilon(n) = \mathopen{}\left|{\Pr\mathopen{}\left(D(G(K) \oplus x_n) = 1\right)\mathclose{}} - {\Pr\mathopen{}\left(D(U \oplus x_n) = 1\right)\mathclose{}}\right|\mathclose{}.
 > \tag{14}$$
