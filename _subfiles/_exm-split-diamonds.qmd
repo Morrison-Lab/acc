@@ -1,0 +1,61 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-split-diamonds}
+#### Diamond prices on two machines
+
+R's [`diamonds`](https://ggplot2.tidyverse.org/reference/diamonds.html) data list the prices of 53,940 diamonds in dollars.
+Suppose that one machine holds the first half of the list and another holds the second half,
+so $m = 26{,}970$.
+Every price is a [positive integer](@mcs:def-positive-integer) below $2^{15} = 32{,}768$,
+so $b = 15$ [bits](@itds:def-bit) are enough for a record.
+The list is not in order of price.
+The largest price, 18,823 dollars, is at diamond 27,750,
+and every diamond after it costs at most 2,757 dollars.
+The prices are then a [split data set](#def-split-data-set),
+and each machine holds
+$26{,}970 \cdot 15 = 404{,}550$ bits.
+
+```{r}
+#| label: fig-split-diamonds
+#| fig-cap: >-
+#|   Prices of the diamonds on each machine, in bars 1,000 dollars wide.
+#| fig-alt: >-
+#|   Two histograms side by side.
+#|   On the first machine, a group of prices below 1,000 dollars is on the left,
+#|   and the bars then peak between 4,000 and 5,000 dollars
+#|   and fall off slowly up to 18,000 dollars.
+#|   On the second machine, 97 percent of the prices are below 3,000 dollars,
+#|   and the others are all between 17,000 and 19,000 dollars.
+
+half <- nrow(ggplot2::diamonds) / 2
+split_prices <- tibble::tibble(
+  price = ggplot2::diamonds$price,
+  machine = rep(c("first machine", "second machine"), each = half)
+)
+
+ggplot2::ggplot(split_prices, ggplot2::aes(price)) +
+  ggplot2::geom_histogram(binwidth = 1000, boundary = 0) +
+  ggplot2::facet_wrap(ggplot2::vars(machine)) +
+  ggplot2::labs(x = "price (dollars)", y = "number of diamonds") +
+  ggplot2::theme_minimal()
+
+prices_by_machine <- split(split_prices$price, split_prices$machine)
+# The rows of diamonds are not sorted by price:
+# the prices drop back after row 27,750, so most of the second half is cheap.
+second <- prices_by_machine[["second machine"]]
+stopifnot(
+  which.max(split_prices$price) == 27750,
+  split_prices$price[27750] == 18823,
+  max(split_prices$price[27751:53940]) == 2757,
+  round(mean(second < 3000), 2) == 0.97,
+  second[second >= 3000] >= 17000
+)
+```
+
+The bin width of 1,000 dollars is chosen
+because it keeps the group of cheap diamonds on the first machine apart from the rest
+and still leaves 19 bars for the whole range.
+Neither half in @fig-split-diamonds looks like the whole data set,
+so one machine cannot answer a question about all prices alone.
+
+:::

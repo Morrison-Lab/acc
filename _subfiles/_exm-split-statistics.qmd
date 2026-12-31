@@ -1,0 +1,79 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-split-statistics}
+#### Two web servers need far fewer bits for the mean than for the number of visitors
+
+Two web servers log $m$ visits each.
+For every visit they record the visitor's IPv4 address
+and the number of bytes sent.
+Each of the two is a number of 32 [bits](@itds:def-bit).
+@fig-split-statistics shows how many bits three tasks take:
+
+- *Send one server's list of addresses.*
+  This takes $32 m$ bits.
+- *Count the distinct visitors exactly.*
+  Any [protocol](#def-communication-protocol) that does so for every pair of lists needs at least $m + 1$ bits,
+  as @thm-split-distinct shows for $m \le 2^{31}$.
+- *Compare the mean number of bytes with a threshold.*
+  This takes at most $\ceil{\log_2 (m (2^{32} - 1) + 1)} + 1$ bits,
+  as @thm-sum-communication shows.
+
+```{r}
+#| label: fig-split-statistics
+#| fig-cap: >-
+#|   Bits that two servers with m visits each exchange:
+#|   to send all addresses of one server (solid),
+#|   the lower bound for an exact
+#|   [count of distinct visitors](streaming.qmd#def-distinct-count) (dotted),
+#|   and the upper bound for comparing the mean with a threshold (dashed).
+#|   Both axes are logarithmic.
+#| fig-alt: >-
+#|   The solid and the dotted line are straight and parallel.
+#|   Both rise by a factor of ten for each factor of ten in m,
+#|   and the solid line is about 32 times higher.
+#|   The dashed curve stays almost flat:
+#|   it goes from 40 bits at 100 visits to 55 bits at 4 million.
+
+records <- 10^seq(2, log10(4e6), length.out = 200)
+bits <- tibble::tibble(
+  visits = rep(records, 3),
+  exchanged = c(
+    32 * records,
+    records + 1,
+    ceiling(log2(records * (2^32 - 1) + 1)) + 1
+  ),
+  task = rep(
+    c(
+      "send all addresses",
+      "count distinct visitors",
+      "compare the mean"
+    ),
+    each = 200
+  )
+)
+bits$task <- factor(bits$task, levels = unique(bits$task))
+
+ggplot2::ggplot(
+  bits,
+  ggplot2::aes(visits, exchanged, linetype = task)
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_linetype_manual(
+    values = c("solid", "dotted", "dashed")
+  ) +
+  ggplot2::scale_x_log10(labels = scales::label_comma()) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::labs(
+    x = "number of visits on each server m",
+    y = "number of bits exchanged",
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+With a million visits on each server,
+the comparison of the mean takes at most 53 bits,
+and the exact count of visitors at least 1,000,001.
+
+:::

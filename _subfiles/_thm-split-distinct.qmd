@@ -1,0 +1,50 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-split-distinct}
+#### Counting distinct records exactly needs at least one bit for every record on a side, when at least twice as many different records are possible
+
+Let $m$ and $b$ be [positive integers](@mcs:def-positive-integer),
+where the number of possible records $2^b$ is at least $2m$, twice the number on a side.
+Take a [split data set](#def-split-data-set) with $m$ records of $b$ [bits](@itds:def-bit) on each side,
+and let each record stand for one of the items $1, \dots, 2^b$.
+Let $f(x, y)$ be $1$
+if the two lists together have at most $m$ [distinct items](streaming.qmd#def-distinct-count),
+and $0$ otherwise.
+The [communication complexity](#def-communication-complexity) of $f$
+is at least one bit for every record on a side, and one more:
+
+$$
+D(f) \ge m + 1.
+$$ {#eq-split-distinct}
+
+:::
+
+::: {.proof}
+Take any [protocol](#def-communication-protocol) that [computes](#def-protocol-computes) $f$.
+We use it to test two [strings](@mcs:def-string) $u, v \in \set{0, 1}^m$ for [equality](#def-equality-function).
+
+Alice turns $u$ into the list $L(u)$ of the $m$ numbers $2i - 1 + u_i$, for $i = 1, \dots, m$.
+Bob turns $v$ into $L(v)$ in the same way.
+The numbers are in $\set{1, \dots, 2m}$,
+so each one is an item.
+By @eq-distinct-count-equality,
+the two lists together have $m$ [distinct items](streaming.qmd#def-distinct-count) if $u = v$,
+and more than $m$ if $u \ne v$.
+So $f$ is $1$ on the two lists if $u = v$,
+and $0$ if $u \ne v$.
+
+Alice and Bob build their lists without sending any [bit](@itds:def-bit).
+Running the protocol for $f$ on the lists therefore computes $\mathrm{EQ}_m$
+with no more bits than the protocol for $f$ sends:
+
+$$
+\begin{aligned}
+D(f)
+&\ge D(\mathrm{EQ}_m) \\
+&= m + 1.
+\end{aligned}
+$$ {#eq-split-distinct-equality}
+
+The last row is @thm-equality-communication.
+
+:::
