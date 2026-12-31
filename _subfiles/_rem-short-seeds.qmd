@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+::: {#rem-short-seeds}
+#### The vote needs an extractor with a short seed
+
+The vote in @thm-weak-source-majority runs $M$ once for each of the $2^d$ seeds,
+so it takes [polynomial time](p-and-np.qmd#def-class-p) only
+if $d$ is $\asymub{\log n}$.
+The seed of the [matrix family](#prp-matrix-hash) is far longer.
+[Extractors](#def-extractor) with seeds of $\asymub{\log n}$ [bits](@itds:def-bit) do exist,
+and Trevisan's is built from an [error-correcting code](@itds:def-block-code)
+and a [pseudorandom generator](pseudorandom-generators.qmd#def-pseudorandom-generator)
+[@arora2009computational, chapter 21].
+
+:::

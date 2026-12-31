@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+::: {#sol-biased-coin-source}
+
+```{r}
+#| label: biased-coin-numbers
+#| include: false
+
+flips_ratio <- 300 / -log2(0.75)
+```
+
+The most likely [string](@mcs:def-string) of $n$ flips is all ones,
+with [probability](@pds:def-probability) $(3/4)^n$.
+So the [min-entropy](@itds:def-min-entropy) is $n \log_2 (4/3)$ [bits](@itds:def-bit).
+It is at least $300$
+if
+
+$$
+n \ge \frac{300}{\log_2 (4/3)} \approx `r round(flips_ratio, 2)`,
+$$ {#eq-biased-coin-source}
+
+so the smallest number of flips is `r ceiling(flips_ratio)`.
+<!-- no-figure: the figure in the example on three sources shows the min-entropy of one flip of every coin -->
+<!-- restated-ok: the answer is one number, and no later page uses it -->
+
+:::

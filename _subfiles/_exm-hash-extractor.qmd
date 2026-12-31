@@ -1,0 +1,72 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-hash-extractor}
+#### Nearly uniform bits from a string of a thousand bits
+
+```{r}
+#| label: hash-extractor-numbers
+#| include: false
+
+hash_length <- function(entropy, distance) {
+  floor(entropy - 2 * log2(1 / (2 * distance)))
+}
+example_length <- hash_length(300, 1e-6)
+```
+
+Let $X$ be a $(1000, 300)$-[source](#def-weak-source),
+and let $\eps = 10^{-6}$.
+@cor-hash-extractor allows hash values of `r example_length` [bits](@itds:def-bit).
+The other `r 300 - example_length` bits of [min-entropy](@itds:def-min-entropy) are lost,
+and @fig-hash-extractor shows that this loss does not grow with $k$.
+With the [matrix family](#prp-matrix-hash),
+the seed has $1000 \cd `r example_length`$ bits,
+far more than the hash value.
+The seed is not used up, though:
+it is part of the output,
+which is close to uniform as a whole.
+
+```{r}
+#| label: fig-hash-extractor
+#| fig-cap: >-
+#|   Longest hash value that the corollary allows
+#|   against the min-entropy $k$ of the source,
+#|   for three statistical distances $\varepsilon$.
+#|   The dotted line is $m = k$.
+#| fig-alt: >-
+#|   Three parallel lines below the dotted line,
+#|   each rising by one bit for each bit of min-entropy.
+#|   The line for distance 0.01 is 12 bits below the dotted line,
+#|   the line for 1e-06 about 38 bits below,
+#|   and the line for 1e-12 about 78 bits below.
+
+length_grid <- tidyr::expand_grid(
+  entropy = 80:400,
+  distance = c(1e-2, 1e-6, 1e-12)
+)
+length_values <- dplyr::mutate(
+  length_grid,
+  output = hash_length(entropy, distance),
+  distance = factor(distance, levels = c(1e-2, 1e-6, 1e-12))
+)
+
+ggplot2::ggplot(
+  length_values,
+  ggplot2::aes(
+    x = entropy,
+    y = output,
+    color = distance,
+    linetype = distance
+  )
+) +
+  ggplot2::geom_abline(linetype = "dotted") +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "min-entropy of the source, k",
+    y = "length of the hash value, m",
+    color = "statistical distance",
+    linetype = "statistical distance"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

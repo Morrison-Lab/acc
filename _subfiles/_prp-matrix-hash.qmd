@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#prp-matrix-hash}
+#### Products with a random matrix of bits form a universal hash family
+
+Let $n$ and $m$ be positive integers.
+For each $s \in \set{0, 1}^{mn}$,
+let $s_{ij}$ be the bit of $s$ at position $(i - 1) n + j$,
+and let bit $i$ of $h_s(x)$ be
+
+$$
+(s_{i1} \land x_1) \oplus \cdots \oplus (s_{in} \land x_n)
+\quad \text{for } i = 1, \dots, m.
+$$ {#eq-matrix-hash}
+
+These functions form a [universal hash family](#def-universal-hash).
+
+:::
+
+::: {.proof}
+Let $S$ be uniform on $\set{0, 1}^{mn}$,
+and let $x$ and $y$ be different [strings](@mcs:def-string).
+Pick a position $j$ at which they differ.
+Fix all the [bits](@itds:def-bit) of $S$ except $S_{1j}, \dots, S_{mj}$.
+
+Bit $i$ of $h_S(x)$ equals bit $i$ of $h_S(y)$ for only one of the two values of $S_{ij}$,
+because a change of $S_{ij}$ flips exactly one of the two bits.
+So the two bits agree with [probability](@pds:def-probability) $1/2$.
+The bits $S_{1j}, \dots, S_{mj}$ are [independent](@pds:def-indpt),
+so $h_S(x)$ and $h_S(y)$ agree in all $m$ bits with probability $2^{-m}$.
+
+:::

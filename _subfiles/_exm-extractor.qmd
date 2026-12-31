@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-extractor}
+#### One bit from two bits, with a seed of two bits
+
+For $x = x_1 x_2$ and the seed $s = s_1 s_2$, let
+
+$$
+E(x, s) = (x_1 \land s_1) \oplus (x_2 \land s_2),
+$$ {#eq-exm-extractor}
+
+where $\oplus$ is the [exclusive or](circuits.qmd#exm-xor-circuit).
+The output is $0$ for every seed
+if $x$ is $00$.
+For the other three [strings](@mcs:def-string) $x$,
+it is $1$ for exactly two of the four seeds.
+
+Let $X$ be a $(2, 1)$-[source](#def-weak-source).
+It is $00$ with [probability](@pds:def-probability) at most $1/2$,
+so $E(X, U_2)$ is $1$ with probability at least $1/4$ and at most $1/2$.
+Its [statistical distance](@pds:def-tv-distance) from a fair bit is then at most $1/4$,
+so $E$ is a $(1, 1/4)$-[extractor](#def-extractor).
+@fig-extractor shows the sources that are uniform on two strings.
+
+```{r}
+#| label: fig-extractor
+#| fig-height: 3
+#| fig-cap: >-
+#|   Probability that the output bit is $1$,
+#|   for each source that is uniform on two strings of two bits.
+#|   The dotted line is a fair bit.
+#| fig-alt: >-
+#|   Six points.
+#|   The three sources that can give the string 00 are at 0.25,
+#|   and the other three are on the dotted line at 0.5.
+
+pair_sources <- tibble::tibble(
+  source = c(
+    "00 or 01", "00 or 10", "00 or 11",
+    "01 or 10", "01 or 11", "10 or 11"
+  ),
+  one = c(1, 1, 1, 2, 2, 2) / 4
+)
+
+ggplot2::ggplot(pair_sources, ggplot2::aes(x = one, y = source)) +
+  ggplot2::geom_vline(xintercept = 1 / 2, linetype = "dotted") +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::labs(
+    x = "probability of output 1",
+    y = "source is uniform on"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

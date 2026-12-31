@@ -72,6 +72,7 @@ website:
           - randomized-computation.qmd
           - pseudorandom-generators.qmd
           - hardness-amplification.qmd
+          - extractors.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"
@@ -115,6 +116,7 @@ website:
           - randomized-computation.qmd
           - pseudorandom-generators.qmd
           - hardness-amplification.qmd
+          - extractors.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"

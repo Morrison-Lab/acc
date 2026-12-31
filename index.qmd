@@ -76,6 +76,9 @@ The pages written so far are:
 - [Hardness amplification](hardness-amplification.qmd): <!-- check-title-references: allow -->
   how to turn a function that is [hard on a few inputs](hardness-amplification.qmd#def-hard-on-share)
   into one that small circuits [barely compute better than a coin toss does](hardness-amplification.qmd#thm-yao-xor)
+- [Randomness extractors](extractors.qmd): <!-- check-title-references: allow -->
+  how to turn [biased and dependent bits](extractors.qmd#def-weak-source) into nearly uniform ones
+  with the help of [a short seed](extractors.qmd#def-extractor)
 - [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,

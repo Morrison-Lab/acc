@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#def-weak-source}
+#### Weak random source
+
+Let $n$ be a positive integer,
+and let $k$ be a number in $[0, n]$.
+An **$(n, k)$-source** is a random [string](@mcs:def-string) $X$ in $\set{0, 1}^n$
+whose [min-entropy](@itds:def-min-entropy) is at least $k$ [bits](@itds:def-bit):
+
+$$
+\Prf{X = x} \le 2^{-k}
+\quad \text{for every } x \in \set{0, 1}^n
+$$ {#eq-weak-source}
+
+[adapted from @arora2009computational, chapter 21].
+
+:::

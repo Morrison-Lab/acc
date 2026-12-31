@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-weak-source-majority}
+#### A little more min-entropy makes an error very rare
+
+Suppose that $E$ is a $(300, 1/8)$-[extractor](#def-extractor) for [strings](@mcs:def-string) of $1000$ [bits](@itds:def-bit).
+On a $(1000, 400)$-[source](#def-weak-source),
+@thm-weak-source-majority bounds the [probability](@pds:def-probability) of a wrong majority by $2^{300 - 400}$,
+which is $2^{-100}$.
+The machine $M$ alone may be wrong one time in four.
+<!-- no-figure: the example puts two numbers into one bound -->
+
+:::

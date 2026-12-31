@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-matrix-hash}
+#### Hashing three bits to two bits
+
+```{r}
+#| label: matrix-hash-numbers
+#| include: false
+
+all_bits <- as.matrix(expand.grid(rep(list(0:1), 6)))
+hash_bits <- function(seed, input) {
+  rows <- matrix(seed, nrow = 2, byrow = TRUE)
+  as.vector(rows %*% input) %% 2
+}
+one_seed <- hash_bits(c(1, 0, 1, 0, 1, 1), c(1, 1, 0))
+stopifnot(identical(one_seed, c(1, 1)))
+same_value <- apply(
+  all_bits,
+  1,
+  function(seed) all(hash_bits(seed, c(1, 1, 0)) == hash_bits(seed, c(0, 1, 1)))
+)
+```
+
+Take $n = 3$, $m = 2$, and the seed $s = 101011$,
+which holds the rows $101$ and $011$.
+For $x = 110$, @eq-matrix-hash gives
+
+- first bit: $(1 \land 1) \oplus (0 \land 1) \oplus (1 \land 0) = 1$
+- second bit: $(0 \land 1) \oplus (1 \land 1) \oplus (1 \land 0) = 1$
+
+So $h_s(110) = 11$.
+Of the $64$ seeds, `r sum(same_value)` give the [strings](@mcs:def-string) $110$ and $011$ the same value,
+which is the share $2^{-2}$ that a [universal hash family](#def-universal-hash) allows.
+<!-- no-figure: the example computes one hash value by hand -->
+
+:::
