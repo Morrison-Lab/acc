@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, algorithms, functions, events, sizes, and counts of steps -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#def-dist-np}
 #### The class distNP
 
