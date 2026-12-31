@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#prp-random-value}
+#### Many random clauses keep the value near seven eighths
+
+<!-- check-example-placement: allow: the theorem on approximation below is its use -->
+
+Let $\eps$ be a positive number.
+The [value](hardness-of-approximation.qmd#def-constraint-system-value) of the [random 3-CNF formula](#def-random-three-cnf) $F_{n, m}$ is rarely much above seven eighths:
+
+$$
+\Prf{\text{val}(F_{n, m}) \ge \frac{7}{8} + \eps} \le 2^n \e{-2 \eps^2 m}.
+$$ {#eq-random-value}
+
+For $m \ge n / \eps^2$, this bound tends to $0$ as $n$ grows.
+
+:::
+
+::: {.proof}
+For a fixed assignment, each clause is true with [probability](@pds:def-probability) $7/8$, [independently](@pds:def-indpt) of the others.
+[Hoeffding's inequality](@pds:thm-hoeffding) bounds the probability that the share of true clauses is $7/8 + \eps$ or more by $\e{-2 \eps^2 m}$.
+The [value](hardness-of-approximation.qmd#def-constraint-system-value) is the largest share over the $2^n$ assignments,
+so the sum of their bounds gives @eq-random-value.
+For $m \ge n / \eps^2$, the sum is at most $\paren{2 \e{-2}}^n$.
+This bound tends to $0$,
+because $2 \e{-2}$ is about $0.27$.
+:::

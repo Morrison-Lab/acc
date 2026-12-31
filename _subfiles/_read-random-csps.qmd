@@ -1,0 +1,5 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @bogdanov2006average [section 8.1]: [random formulas](random-csps.qmd#def-random-three-cnf), [algorithms that refute them](random-csps.qmd#def-refutation-algorithm), and [Feige's hypothesis](random-csps.qmd#def-feige-hypothesis).
+:::

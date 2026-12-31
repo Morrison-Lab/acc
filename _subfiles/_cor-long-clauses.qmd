@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#cor-long-clauses}
+#### Formulas with k literals per clause have no solution above some ratio
+
+Let $N$ be the number of [solutions](#exm-random-three-cnf) of a random [formula](reductions.qmd#def-sat)
+with $\alpha n$ clauses on $k$ of its $n$ variables each.
+For a constant ratio $\alpha$ above $2^k \lnf{2}$, a solution is exponentially unlikely:
+
+$$
+\Prf{N \ge 1} \le \e{-\paren{\alpha 2^{-k} - \lnf{2}} n}
+$$ {#eq-long-clauses}
+
+[adapted from @bogdanov2006average, section 8.1].
+
+:::
+
+::: {.proof}
+This result is the solution to @exr-long-clauses,
+which follows the proof of @thm-first-moment.
+:::

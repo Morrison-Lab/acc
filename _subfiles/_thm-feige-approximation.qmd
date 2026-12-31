@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#thm-feige-approximation}
+#### Feige's hypothesis makes seven eighths the limit of approximation
+
+<!-- check-example-placement: allow: the remark after it lists its uses -->
+
+Suppose that [Feige's hypothesis](#def-feige-hypothesis) is true, and let $\eps$ be a positive number below $1/8$.
+Then no [algorithm](@mcs:def-algorithm) that [runs in polynomial time](p-and-np.qmd#def-runs-in-time) tells these two kinds of [3-CNF formulas](hardness-of-approximation.qmd#def-three-cnf-formula) apart:
+
+$$
+\begin{aligned}
+\text{val}(\phi) &= 1, \\
+\text{val}(\phi) &< \frac{7}{8} + \eps.
+\end{aligned}
+$$ {#eq-feige-approximation}
+
+It cannot accept every formula of the first kind and reject every formula of the second kind
+[adapted from @feige2002relations].
+
+:::
+
+::: {.proof}
+Suppose that an [algorithm](@mcs:def-algorithm) $A$ does so.
+Let $c \ge 1 / \eps^2$ be a constant.
+Let $R$ answer "no solution"
+when $A$ rejects,
+and "unknown"
+when $A$ accepts.
+
+- *Never wrong.* A [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) with a [solution](#exm-random-three-cnf) has [value](hardness-of-approximation.qmd#def-constraint-system-value) $1$,
+  so $A$ accepts it.
+- *Rarely silent.* By @prp-random-value, the value of a [random 3-CNF formula](#def-random-three-cnf) with $\ceil{c n}$ clauses is below $7/8 + \eps$
+  with [probability](@pds:def-probability) tending to $1$,
+  and then $A$ rejects it.
+
+So $R$ is a [refutation algorithm](#def-refutation-algorithm) for $\ceil{c n}$ clauses, against the hypothesis.
+:::

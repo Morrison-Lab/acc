@@ -93,6 +93,9 @@ The pages written so far are:
   what it means to be [fast on random inputs](average-case-complexity.qmd#def-average-polynomial-time),
   and [a problem that is as hard on average as any other](average-case-complexity.qmd#thm-bounded-halting-complete)
   in [distNP](average-case-complexity.qmd#def-dist-np)
+- [Random constraint satisfaction problems](random-csps.qmd): <!-- check-title-references: allow -->
+  [random formulas](random-csps.qmd#def-random-three-cnf) and
+  the [satisfiability threshold](random-csps.qmd#def-satisfiability-threshold), where their solutions disappear
 - [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,

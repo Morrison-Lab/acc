@@ -1,0 +1,54 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#rem-refutation-gap}
+#### Between linear and quadratic, refutation seems hard
+
+Almost no [random 3-CNF formula](#def-random-three-cnf) with more than $4.49 n$ clauses has a [solution](#exm-random-three-cnf).
+But a [refutation algorithm](#def-refutation-algorithm) must be sure,
+and the best ones known need somewhat more than $n^{3/2}$ clauses
+[@bogdanov2006average, section 8.1.1].
+@fig-refutation-gap shows the gap.
+
+```{r}
+#| label: fig-refutation-gap
+#| fig-height: 3.2
+#| fig-cap: >-
+#|   Numbers of clauses that matter for refutation.
+#|   In the shaded region almost no formula has a solution,
+#|   but no fast algorithm is known that proves it.
+#| fig-alt: >-
+#|   Three straight lines on logarithmic axes,
+#|   for 100 to one million variables.
+#|   The steepest is 3 n squared, then n to the power 1.5,
+#|   then 4.49 n.
+#|   The region between the lower two is shaded
+#|   and widens to the right.
+
+sizes <- tibble::tibble(variables = 10^seq(2, 6, by = 0.1))
+curves <- tidyr::expand_grid(
+  sizes, bound = c("3 n^2", "n^1.5", "4.49 n")
+) |>
+  dplyr::mutate(
+    bound = factor(bound, levels = unique(bound)),
+    clauses = dplyr::case_when(
+      bound == "3 n^2" ~ 3 * variables^2,
+      bound == "n^1.5" ~ variables^1.5,
+      bound == "4.49 n" ~ 4.49 * variables
+    )
+  )
+
+ggplot2::ggplot(curves, ggplot2::aes(variables)) +
+  ggplot2::geom_ribbon(
+    data = sizes, fill = "gray85",
+    ggplot2::aes(ymin = 4.49 * variables, ymax = variables^1.5)
+  ) +
+  ggplot2::geom_line(ggplot2::aes(y = clauses, linetype = bound)) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "number of variables, n", y = "number of clauses",
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

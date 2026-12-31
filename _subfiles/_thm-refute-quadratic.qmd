@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#thm-refute-quadratic}
+#### Random formulas with quadratically many clauses can be refuted
+
+<!-- check-example-placement: allow: the remark after it draws its number of clauses in a figure -->
+
+Some [refutation algorithm](#def-refutation-algorithm) $R$ handles [random 3-CNF formulas](#def-random-three-cnf) with $3 n^2$ clauses.
+It is rarely silent:
+
+$$
+\Prf{R(F_{n, 3n^2}) = \text{unknown}} \le \frac{4}{n} + \paren{\frac{27}{32}}^n
+$$ {#eq-refute-quadratic}
+
+[adapted from @bogdanov2006average, section 8.1.1].
+
+:::
+
+::: {.proof}
+*The method.*
+Set $x_1$ to true.
+Take the clauses that contain "not $x_1$", and remove this [literal](hardness-of-approximation.qmd#def-three-cnf-formula) from them.
+What is left is a [formula](reductions.qmd#def-sat) $G$ with two literals per clause.
+Setting $x_1$ to false gives a formula $G'$ in the same way.
+Every [solution](#exm-random-three-cnf) of the given formula solves $G$ or $G'$.
+So $R$ answers "no solution" if the [algorithm](@mcs:def-algorithm) of @thm-two-literals rejects both.
+
+*Enough clauses.*
+Let $G$ have $M$ clauses.
+A random clause contains "not $x_1$" with [probability](@pds:def-probability) $3 / (2n)$:
+it contains $x_1$ or "not $x_1$" with probability $3 / n$,
+and a fair coin sets the sign.
+So $M$ is a sum of $3n^2$ [independent](@pds:def-indpt) indicators with mean $4.5 n$ and [variance](@pds:def-variance) at most $4.5 n$.
+[Chebyshev's inequality](@pds:thm-chebyshev) shows that $M$ is rarely below $3n$:
+
+$$
+\begin{aligned}
+\Prf{M < 3n} &\le \frac{4.5 n}{(1.5 n)^2} \\
+&= \frac{2}{n}.
+\end{aligned}
+$$ {#eq-refute-enough}
+
+*No solution.*
+Given $M$, the clauses of $G$ are independent and [uniform](@pds:def-random-choice)
+on the clauses with two of the other $n - 1$ variables.
+Each is false for a fixed assignment with probability $1/4$.
+As in the proof of @thm-first-moment,
+for $M \ge 3n$ the formula $G$ has a solution with probability at most
+
+$$
+2^{n - 1} \paren{\frac{3}{4}}^{3n} = \frac{1}{2} \paren{\frac{27}{32}}^n.
+$$ {#eq-refute-no-solution}
+
+The formula $G'$ has the same [distribution](@pds:def-distribution).
+Adding @eq-refute-enough and @eq-refute-no-solution, twice each, gives @eq-refute-quadratic.
+:::

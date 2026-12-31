@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#exm-satisfiability-threshold}
+#### The drop gets steeper as formulas grow
+
+@fig-satisfiability-threshold shows the share of [random 3-CNF formulas](#def-random-three-cnf) that have a [solution](#exm-random-three-cnf).
+Each curve falls from $1$ to $0$,
+and the curve for more variables falls faster.
+A [satisfiability threshold](#def-satisfiability-threshold) would turn the limit of the curves into a single step.
+
+```{r}
+#| label: fig-satisfiability-threshold
+#| fig-height: 3.3
+#| fig-cap: >-
+#|   Share of 300 random formulas that have a solution.
+#|   The dashed line is the threshold that physicists predict, 4.267.
+#| fig-alt: >-
+#|   Three falling curves, for 6, 12, and 18 variables,
+#|   over 1 to 9 clauses per variable.
+#|   All are near 1 up to ratio 3.
+#|   The curve for 18 variables falls the most steeply
+#|   and is near 0 at ratio 6.
+#|   The curve for 6 variables is still above 0 at ratio 9.
+
+set.seed(4)
+
+# solutions_left() is defined with the first figure of this page
+# nolint start: object_usage_linter.
+satisfiable_share <- function(variables, formulas = 300) {
+  clauses <- 9 * variables
+  counts <- replicate(formulas, solutions_left(variables, clauses))
+  tibble::tibble(
+    ratio = seq_len(clauses) / variables,
+    share = rowMeans(counts > 0),
+    variables = factor(variables)
+  )
+}
+
+# nolint end
+
+shares <- purrr::map(c(6, 12, 18), satisfiable_share) |>
+  dplyr::bind_rows() |>
+  dplyr::filter(ratio >= 1)
+
+ggplot2::ggplot(
+  shares,
+  ggplot2::aes(ratio, share, color = variables, linetype = variables)
+) +
+  ggplot2::geom_vline(xintercept = 4.267, linetype = "dashed") +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "clauses per variable", y = "share with a solution"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

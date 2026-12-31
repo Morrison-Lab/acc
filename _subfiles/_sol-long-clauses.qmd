@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#sol-long-clauses}
+
+For the [formula](reductions.qmd#def-sat) in @exr-long-clauses, a fixed assignment makes a random clause false with [probability](@pds:def-probability) $2^{-k}$.
+As in the proof of @thm-first-moment,
+the [expected](@pds:def-expectation) number of solutions bounds the probability of one:
+
+$$
+\Prf{N \ge 1} \le 2^n \paren{1 - 2^{-k}}^{\alpha n}.
+$$ {#eq-long-clauses-mean}
+
+Use $1 - u \le \e{-u}$ with $u = 2^{-k}$, and $2 = \e{\lnf{2}}$:
+
+$$
+\begin{aligned}
+2^n \paren{1 - 2^{-k}}^{\alpha n} &\le \e{n \lnf{2}} \e{-\alpha n 2^{-k}} \\
+&= \e{-\paren{\alpha 2^{-k} - \lnf{2}} n}.
+\end{aligned}
+$$ {#eq-long-clauses-bound}
+
+:::

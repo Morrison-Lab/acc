@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#thm-first-moment}
+#### A random formula with many clauses has no solution
+
+Let $N$ be the number of [solutions](#exm-random-three-cnf) of the [random 3-CNF formula](#def-random-three-cnf) $F_{n, m}$,
+and let $\alpha = m / n$ be its ratio of clauses to variables.
+The [probability](@pds:def-probability) $\Prf{N \ge 1}$ of a solution is at most the [expected](@pds:def-expectation) number of solutions:
+
+$$
+\begin{aligned}
+\Prf{N \ge 1} &\le \E{N} && \text{(Markov)} \\
+&= 2^n \paren{\frac{7}{8}}^m && \text{(add)} \\
+&= 2^{\paren{1 - \alpha \log_2 (8/7)} n}. && \text{(rewrite)}
+\end{aligned}
+$$ {#eq-first-moment}
+
+For a constant ratio $\alpha$ above $1 / \log_2 (8/7)$,
+which is about $5.19$,
+this bound tends to $0$ as $n$ grows.
+
+:::
+
+::: {.proof}
+[Markov's inequality](@pds:thm-markov) gives the first row of @eq-first-moment.
+
+Fix one of the $2^n$ assignments.
+A random clause is false for it with [probability](@pds:def-probability) $1/8$,
+because the signs of the three variables are fair coins.
+The $m$ clauses are [independent](@pds:def-indpt),
+so all of them are true with probability $(7/8)^m$.
+By [linearity of expectation](@pds:thm-linearity-expectation), the sum of these probabilities over all assignments is $\E{N}$.
+For the last row, $7/8 = 2^{-\log_2 (8/7)}$ and $m = \alpha n$.
+:::

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#exr-square-system}
+#### As many equations as unknowns
+
+Take a [random linear system](#def-random-linear-system) with $n$ equations in $n$ unknowns.
+It has exactly one solution
+if and only if the $n$ rows of its coefficients are [linearly independent](@lads:def-linearly-independent),
+where sums are [exclusive ors](circuits.qmd#exm-xor-circuit).
+
+Find the [probability](@pds:def-probability) of exactly one solution.
+
+:::

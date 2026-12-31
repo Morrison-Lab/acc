@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#rem-feige-uses}
+#### A hypothesis about random inputs reaches further
+
+For [3-CNF formulas](hardness-of-approximation.qmd#def-three-cnf-formula), [the assumption that P differs from NP already gives the same limit](hardness-of-approximation.qmd#rem-seven-eighths-threshold).
+[Feige's hypothesis](#def-feige-hypothesis) is a stronger assumption,
+and it gives new results.
+@feige2002relations used it to show that several problems on [graphs](@dsc:def-simple-graph) are hard to approximate,
+which nobody has derived from P differing from NP
+[see also @bogdanov2006average, section 8.1.2].
+
+:::

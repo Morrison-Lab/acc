@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#def-satisfiability-threshold}
+#### Satisfiability threshold
+
+A number $r$ is the **satisfiability threshold** of [random 3-CNF formulas](#def-random-three-cnf)
+if a ratio below it almost surely leaves a [solution](#exm-random-three-cnf),
+and a ratio above it almost surely leaves none.
+In symbols, for every $\eps > 0$:
+
+$$
+\begin{aligned}
+\lim_{n \to \infty} \Prf{F_{n, \ceil{(r - \eps) n}} \text{ has a solution}} &= 1, \\
+\lim_{n \to \infty} \Prf{F_{n, \ceil{(r + \eps) n}} \text{ has a solution}} &= 0
+\end{aligned}
+$$ {#eq-satisfiability-threshold}
+
+[adapted from @bogdanov2006average, section 8.1].
+
+<!-- def-equiv-ok: the threshold is defined by two limits, one on each side -->
+
+:::

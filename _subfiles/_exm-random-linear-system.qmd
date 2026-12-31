@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#exm-random-linear-system}
+#### Each equation removes about half of the solutions
+
+<!-- no-figure: the system has two unknowns, and its solutions are listed in the text -->
+
+A [random linear system](#def-random-linear-system) with two unknowns may start with the equation $x_1 \oplus x_2 = 1$.
+It removes two of the four assignments and leaves $01$ and $10$.
+The next equation may be $x_1 = 0$,
+which leaves $01$.
+If the third equation is $x_2 = 0$,
+no solution is left.
+
+:::

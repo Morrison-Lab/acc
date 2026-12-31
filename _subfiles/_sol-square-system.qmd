@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#sol-square-system}
+
+For the system in @exr-square-system, draw the rows one at a time.
+Suppose that the first $i$ rows are [linearly independent](@lads:def-linearly-independent).
+Their [exclusive ors](circuits.qmd#exm-xor-circuit) are $2^i$ different [strings](@mcs:def-string).
+The next row keeps this property
+if and only if it is none of these strings,
+which has [probability](@pds:def-probability) $1 - 2^i / 2^n$.
+Multiply these probabilities for $i$ from $0$ to $n - 1$:
+
+$$
+\begin{aligned}
+\Prf{N = 1} &= \prod_{i = 0}^{n - 1} \paren{1 - 2^{i - n}} \\
+&= \prodto{j}{n} \paren{1 - 2^{-j}}.
+\end{aligned}
+$$ {#eq-square-system-product}
+
+:::

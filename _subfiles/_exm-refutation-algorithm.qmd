@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#exm-refutation-algorithm}
+#### Eight clauses on the same three variables settle a formula
+
+<!-- no-figure: the argument is one inequality about a search for eight clauses, with no data to plot -->
+
+Let $R$ look for all eight clauses on $x_1$, $x_2$, and $x_3$,
+and answer "no solution"
+if it finds them.
+[Every assignment makes one of the eight false](hardness-of-approximation.qmd#exm-eight-clauses),
+so $R$ is never wrong.
+
+Now draw a [random 3-CNF formula](#def-random-three-cnf) with $n^4$ clauses.
+Each of them is a given clause with [probability](@pds:def-probability) at least $3 / (4 n^3)$, by @eq-random-three-cnf.
+Therefore some clause of the eight is missing with probability at most
+
+$$
+8 \paren{1 - \frac{3}{4 n^3}}^{n^4} \le 8 \e{-3n/4}.
+$$ {#eq-refute-eight}
+
+So $R$ is a [refutation algorithm](#def-refutation-algorithm) for $n^4$ clauses.
+This number is far more than the clauses that [make a solution unlikely](#thm-first-moment).
+
+:::

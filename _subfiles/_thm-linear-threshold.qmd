@@ -1,0 +1,62 @@
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+:::{#thm-linear-threshold}
+#### Random linear systems have a threshold at one equation per unknown
+
+Let $N$ be the number of solutions of a [random linear system](#def-random-linear-system) with $m$ equations in $n$ unknowns.
+The [probability](@pds:def-probability) $\Prf{N \ge 1}$ of a solution is small
+when there are more equations than unknowns,
+and close to $1$
+when there are fewer:
+
+$$
+\begin{aligned}
+\Prf{N \ge 1} &\le 2^{n - m}, \\
+\Prf{N = 0} &\le 2^{m - n}.
+\end{aligned}
+$$ {#eq-linear-threshold}
+
+:::
+
+::: {.proof}
+*The mean.*
+A fixed assignment solves an equation if and only if $b_i$ is the value of the left side.
+This event has [probability](@pds:def-probability) $1/2$,
+so it solves all $m$ equations with probability $2^{-m}$.
+There are $2^n$ assignments:
+
+$$
+\E{N} = 2^{n - m}.
+$$ {#eq-linear-mean}
+
+[Markov's inequality](@pds:thm-markov) gives the first row of @eq-linear-threshold.
+
+*Two assignments.*
+Let $x$ and $y$ be different assignments, and let $x$ solve equation $i$.
+Then $y$ solves it as well if and only if the left side has the value $0$ at $x \oplus y$.
+Some [bit](@itds:def-bit) $j$ of $x \oplus y$ is $1$,
+so the coin $\genent{i}{j}$ gives this event the probability $1/2$, whatever the other coins show.
+Therefore both solve all $m$ equations with probability $4^{-m}$,
+the product of the two single probabilities.
+The indicators of two assignments are [independent](@pds:def-indpt).
+
+*The spread.*
+The [variance](@pds:def-variance) of a sum of pairwise independent indicators is the sum of their variances.
+Each of them is at most the mean of its indicator:
+
+$$
+\Var{N} \le \E{N}.
+$$ {#eq-linear-variance}
+
+If $N = 0$,
+then $N$ is $\E{N}$ away from its mean.
+[Chebyshev's inequality](@pds:thm-chebyshev) bounds the probability:
+
+$$
+\begin{aligned}
+\Prf{N = 0} &\le \frac{\Var{N}}{\E{N}^2} \\
+&\le \frac{1}{\E{N}}.
+\end{aligned}
+$$ {#eq-linear-chebyshev}
+
+By @eq-linear-mean, the last bound is $2^{m - n}$.
+:::
