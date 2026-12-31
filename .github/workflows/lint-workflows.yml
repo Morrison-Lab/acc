@@ -4,9 +4,10 @@
 #
 # Blocking: both tools report zero findings against this repo as of this
 # workflow's introduction, so a new finding means a new problem rather than a
-# pre-existing backlog. `.github/zizmor.yml` accepts tag pins (dependabot keeps
-# them current) while still flagging a branch pin such as `@HEAD`, and each
-# false positive carries an inline `# zizmor: ignore[...]` with its reason.
+# pre-existing backlog. `.github/zizmor.yml` accepts a tag only on the lab's
+# own workflows and actions. Every other action must name a full commit, which
+# `.github/dependabot.yml` keeps current. Each false positive carries an
+# inline `# zizmor: ignore[...]` with its reason.
 name: Lint Workflows
 
 on:
