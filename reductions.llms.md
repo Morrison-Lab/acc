@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:10:25 (PST)
+Last modified: 2026-12-30 19:54:45 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them. The [next page](hard-fitting-problems.llms.md#thm-sparse-regression-hard) uses one to show that a problem in data analysis is hard.
 

@@ -83,6 +83,10 @@
     {
      "page": "pseudorandom-generators",
      "title": "Pseudorandom generators"
+    },
+    {
+     "page": "hardness-amplification",
+     "title": "Hardness amplification"
     }
    ]
   },
@@ -671,6 +675,76 @@
    "div": "thm-xor-threshold",
    "kind": "thm",
    "title": "No linear threshold function equals the exclusive or",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/hardness-amplification#def-distribution-density",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "def-distribution-density",
+   "kind": "def",
+   "title": "Density of a distribution on strings",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/hardness-amplification#def-hard-on-share",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "def-hard-on-share",
+   "kind": "def",
+   "title": "Hard on a share of the inputs",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/hardness-amplification#def-xor-power",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "def-xor-power",
+   "kind": "def",
+   "title": "Exclusive or of k copies",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/hardness-amplification#lem-hardcore",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "lem-hardcore",
+   "kind": "lem",
+   "title": "A hard function is almost random on some large part of its inputs",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/hardness-amplification#prp-xor-of-guesses",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "prp-xor-of-guesses",
+   "kind": "prp",
+   "title": "The exclusive or of many unsure guesses is almost a coin toss",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/hardness-amplification#thm-minimax",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "thm-minimax",
+   "kind": "thm",
+   "title": "The order of play does not matter in a zero-sum game",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/hardness-amplification#thm-yao-xor",
+   "site": "acc",
+   "page": "hardness-amplification",
+   "div": "thm-yao-xor",
+   "kind": "thm",
+   "title": "Exclusive or turns mild hardness into strong hardness",
    "external": false,
    "position": 6
   },
@@ -2341,6 +2415,46 @@
   [
    "acc/hard-fitting-problems#thm-xor-threshold",
    "acc/hard-fitting-problems#def-linear-threshold-function"
+  ],
+  [
+   "acc/hardness-amplification#def-hard-on-share",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/hardness-amplification#def-hard-on-share",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/hardness-amplification#lem-hardcore",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/hardness-amplification#lem-hardcore",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/hardness-amplification#lem-hardcore",
+   "acc/hardness-amplification#def-distribution-density"
+  ],
+  [
+   "acc/hardness-amplification#lem-hardcore",
+   "acc/hardness-amplification#def-hard-on-share"
+  ],
+  [
+   "acc/hardness-amplification#thm-yao-xor",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/hardness-amplification#thm-yao-xor",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/hardness-amplification#thm-yao-xor",
+   "acc/hardness-amplification#def-hard-on-share"
+  ],
+  [
+   "acc/hardness-amplification#thm-yao-xor",
+   "acc/hardness-amplification#def-xor-power"
   ],
   [
    "acc/information-complexity#cor-communication-copies",
