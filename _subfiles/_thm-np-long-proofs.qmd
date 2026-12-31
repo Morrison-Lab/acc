@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+<!-- check-literal-math-letters: ignore-file: letters name decision problems, strings, functions, verifiers, constants, and counts, and delta is a share -->
 :::{#thm-np-long-proofs}
 #### A long proof of any NP statement can be checked by reading 168 bits
 
@@ -68,6 +68,8 @@ $$ {#eq-np-long-proofs-products}
 
 **A false statement.**
 Suppose that no $u$ solves the system, and take any $f$ and $g$.
+Two functions are *close* here
+if they differ on less than $1/20$ of the inputs.
 Each round rejects with [probability](@pds:def-probability) at least $1/20$, in one of three ways.
 
 - *$f$ or $g$ differs from every [linear function](#def-linear-bit-function) on at least $1/20$ of its inputs.*
@@ -78,7 +80,7 @@ Each round rejects with [probability](@pds:def-probability) at least $1/20$, in 
   Its dot product with $R'$ is $1$ [with probability $1/2$](#prp-half-the-strings).
   Given that, the string of all rows' dot products with $R'$ is not zero,
   so its dot product with $R$ is $1$ with probability $1/2$.
-  Then $\dprod{w}{(R \otimes R')}$ differs from $(\dprod{u}{R}) (\dprod{u}{R'})$,
+  Then $\dprod{w}{(R \otimes R')}$ differs from $(\dprod{u}{R}) (\dprod{u}{R'})$
   with probability at least $1/4$.
   Each of the $4$ reads is wrong with probability at most $1/20$,
   so check 2 rejects with probability at least $1/4 - 4/20 = 1/20$.

@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+<!-- check-literal-math-letters: ignore-file: letters name decision problems, strings, functions, verifiers, constants, and counts, and delta is a share -->
 :::{#rem-pcp-theorem}
 #### Proofs can be rewritten to spread out every error
 
@@ -9,6 +9,6 @@ A false statement then leaves a mistake wherever the [verifier](#def-pcp-verifie
 however the proof is written.
 @dinur2007pcp gives a short proof of this direction,
 which this page leaves out.
-[The last section](#sec-long-proofs) proves a weaker result with a very long proof.
+[A later section](#sec-long-proofs) proves a weaker result with a very long proof.
 
 :::

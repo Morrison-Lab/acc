@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+<!-- check-literal-math-letters: ignore-file: letters name decision problems, strings, functions, verifiers, constants, and counts, and delta is a share -->
 :::{#rem-linear-functions-code}
 #### The values of a linear function form a codeword
 

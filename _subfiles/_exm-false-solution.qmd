@@ -1,9 +1,10 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+<!-- check-literal-math-letters: ignore-file: letters name decision problems, strings, functions, verifiers, constants, and counts, and delta is a share -->
 :::{#exm-false-solution}
 #### A dishonest proof that all unknown bits are zero
 
 The [string](@mcs:def-string) $u = 000$ solves neither of the [two equations](#exm-quadratic-system).
-Someone claims that it does, and sends a proof in which every [bit](@itds:def-bit) is $0$.
+Someone claims that it does,
+and sends a proof in which every [bit](@itds:def-bit) is $0$.
 
 - Checks 1 and 2 of the [verifier](#thm-np-long-proofs) always pass,
   because both parts are [linear](#def-linear-bit-function)
