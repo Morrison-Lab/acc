@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:27:10 (PST)
+Last modified: 2026-12-31 06:00:18 (PST)
 
 Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the [distinct items](streaming.llms.md#def-distinct-count) exactly.
 
@@ -519,7 +519,7 @@ Large data sets are often stored on several machines, and sending records betwee
 
 > **NOTE:**
 >
-> **Example 11 (Diamond prices on two machines)** R’s [`diamonds`](https://ggplot2.tidyverse.org/reference/diamonds.html) data list the prices of 53,940 diamonds in dollars. Suppose that one machine holds the first half of the list and another holds the second half, so $m = 26{,}970$. Every price is a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) below $2^{15} = 32{,}768$, so $b = 15$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) are enough for a record. The prices are then a [split data set](#def-split-data-set), and each machine holds $26{,}970 \cdot 15 = 404{,}550$ bits.
+> **Example 11 (Diamond prices on two machines)** R’s [`diamonds`](https://ggplot2.tidyverse.org/reference/diamonds.html) data list the prices of 53,940 diamonds in dollars. Suppose that one machine holds the first half of the list and another holds the second half, so $m = 26{,}970$. Every price is a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) below $2^{15} = 32{,}768$, so $b = 15$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) are enough for a record. The list is not in order of price. The largest price, 18,823 dollars, is at diamond 27,750, and every diamond after it costs at most 2,757 dollars. The prices are then a [split data set](#def-split-data-set), and each machine holds $26{,}970 \cdot 15 = 404{,}550$ bits.
 >
 > Show code
 >
@@ -537,8 +537,13 @@ Large data sets are often stored on several machines, and sending records betwee
 >   ggplot2::theme_minimal()
 >
 > prices_by_machine <- split(split_prices$price, split_prices$machine)
+> # The rows of diamonds are not sorted by price:
+> # the prices drop back after row 27,750, so most of the second half is cheap.
 > second <- prices_by_machine[["second machine"]]
 > stopifnot(
+>   which.max(split_prices$price) == 27750,
+>   split_prices$price[27750] == 18823,
+>   max(split_prices$price[27751:53940]) == 2757,
 >   round(mean(second < 3000), 2) == 0.97,
 >   second[second >= 3000] >= 17000
 > )
@@ -568,12 +573,12 @@ Large data sets are often stored on several machines, and sending records betwee
 
 > **NOTE:**
 >
-> **Example 12 (Comparing the mean or the median price with a threshold needs a few bytes)**  
+> **Example 12 (Comparing the mean or a middle price with a threshold needs a few bytes)**  
 >
 > Take the [diamond prices](#exm-split-diamonds), with half of them on each machine.
 >
-> - *Is the mean price at least 4,000 dollars?* The mean of all $2m = 53{,}940$ prices is at least $4{,}000$ if their sum is at least $t = 4{,}000 \cdot 53{,}940$. Let $g$ read a record as an integer, so $M = 2^{15} - 1$. Then 31 [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) are enough, as [Theorem 7](#thm-sum-communication) shows.
-> - *Do at least half of the diamonds have a price of 2,500 dollars or more?* This question compares the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) with a threshold. Let $g$ be $1$ for a price of at least 2,500 dollars and $0$ for any other price, so $M = 1$ and $t = 26{,}970$. Then 16 bits are enough.
+> - *Is the mean price at least 4,000 dollars?* The mean of all $2m = 53{,}940$ prices is at least $4{,}000$ if their sum is at least $t = 4{,}000 \cdot 53{,}940$. Let $g$ map a record to the integer that it encodes, so $M = 2^{15} - 1$. Then 31 [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) are enough, as [Theorem 7](#thm-sum-communication) shows.
+> - *Do at least half of the diamonds have a price of 2,500 dollars or more?* The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) of an even number of prices is the average of the two middle ones, and this question compares the larger of those two with 2,500 dollars. Let $g$ be $1$ for a price of at least 2,500 dollars and $0$ for any other price, so $M = 1$ and $t = 26{,}970$. Then 16 bits are enough.
 >
 > Sending every price of one machine takes 404,550 bits. The answer to both questions is no: the mean price is 3,933 dollars, and 26,400 prices are at least 2,500 dollars.
 
@@ -636,6 +641,9 @@ Large data sets are often stored on several machines, and sending records betwee
 >   ggplot2::aes(visits, exchanged, linetype = task)
 > ) +
 >   ggplot2::geom_line() +
+>   ggplot2::scale_linetype_manual(
+>     values = c("solid", "dotted", "dashed")
+>   ) +
 >   ggplot2::scale_x_log10(labels = scales::label_comma()) +
 >   ggplot2::scale_y_log10(labels = scales::label_comma()) +
 >   ggplot2::labs(
@@ -655,11 +663,11 @@ Large data sets are often stored on several machines, and sending records betwee
 
 > **NOTE:**
 >
-> *Remark 3* (Many statistics of a split data set are sums over the records). [Theorem 7](#thm-sum-communication) is about a yes-or-no question, but the [protocol](#def-communication-protocol) in its proof sends a whole sum. So two machines can compute any statistic that depends on the data through a few sums. One example is a [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) fit: every entry of the matrix and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) in the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) is a sum over the records. With $D$ coefficients, that takes at most $D(D + 1)$ sums, however many records there are.
+> *Remark 3* (Many statistics of a split data set are sums over the records). [Theorem 7](#thm-sum-communication) is about a yes-or-no question, but the [protocol](#def-communication-protocol) in its proof sends a whole sum. So two machines can compute any statistic that depends on the data through a few sums. One example is a [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) fit: every entry of the matrix and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) in the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) is a sum over the records. With $D$ coefficients, the matrix is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), so it has $D(D + 1)/2$ different entries. The vector has $D$ more. The number of sums does not depend on the number of records.
 
 > **NOTE:**
 >
-> *Remark 4* (An estimate of the number of distinct items needs few bits). [Theorem 8](#thm-split-distinct) is about [protocols](#def-communication-protocol) that are always right. An estimate needs much less. Each machine can compute the [k-minimum-values sketch](streaming.llms.md#def-kmv) of its own list with the same [random hash function](streaming.llms.md#def-random-line-hash). Alice sends her [sketch](streaming.llms.md#def-kmv). The $k$ smallest different values in the two sketches together are the sketch of the joined list, because each of them is among the $k$ smallest on its own machine.
+> *Remark 4* (An estimate of the number of distinct items needs few bits). [Theorem 8](#thm-split-distinct) is about [protocols](#def-communication-protocol) that are always right. An estimate needs much less. Each machine can compute the [k-minimum-values sketch](streaming.llms.md#def-kmv) of its own list with the same [random hash function](streaming.llms.md#def-random-line-hash). Alice draws that function and sends its two coefficients with her [sketch](streaming.llms.md#def-kmv). Let $p$ be the [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) modulus of the function. When the sketch is full, her message has $k + 2$ numbers below $p$, so it has $(k + 2) {\mathopen{}\left\lceil\log_2 p\right\rceil\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Bob then computes the sketch of the joined list. The $k$ smallest different values in the two sketches together are the sketch of the joined list, because each of them is among the $k$ smallest on its own machine.
 
 # 6 Exercises
 
