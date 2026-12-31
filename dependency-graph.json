@@ -103,6 +103,10 @@
     {
      "page": "hardness-of-approximation",
      "title": "Hardness of approximation"
+    },
+    {
+     "page": "average-case-complexity",
+     "title": "Average-case complexity"
     }
    ]
   },
@@ -243,6 +247,126 @@
    "title": "Rounding the linear relaxation gives a cover at most twice the smallest",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "acc/average-case-complexity#def-average-polynomial-time",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "def-average-polynomial-time",
+   "kind": "def",
+   "title": "Polynomial time on average",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/average-case-complexity#def-average-reduction",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "def-average-reduction",
+   "kind": "def",
+   "title": "Reduction between distributional problems",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "acc/average-case-complexity#def-bounded-halting",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "def-bounded-halting",
+   "kind": "def",
+   "title": "Bounded halting problem",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "acc/average-case-complexity#def-computable-distribution",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "def-computable-distribution",
+   "kind": "def",
+   "title": "Computable distributions",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/average-case-complexity#def-dist-np",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "def-dist-np",
+   "kind": "def",
+   "title": "The class distNP",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/average-case-complexity#def-distributional-problem",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "def-distributional-problem",
+   "kind": "def",
+   "title": "Distributional problem",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/average-case-complexity#prp-likely-strings-short",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "prp-likely-strings-short",
+   "kind": "prp",
+   "title": "Likely strings can be coded with few bits",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "acc/average-case-complexity#prp-mean-of-power",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "prp-mean-of-power",
+   "kind": "prp",
+   "title": "A polynomial mean of a power is enough",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/average-case-complexity#prp-slower-machine",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "prp-slower-machine",
+   "kind": "prp",
+   "title": "A polynomially slower machine keeps polynomial time on average",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/average-case-complexity#thm-average-reduction",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "thm-average-reduction",
+   "kind": "thm",
+   "title": "A fast algorithm on average carries over through a reduction",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "acc/average-case-complexity#thm-bounded-halting-complete",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "thm-bounded-halting-complete",
+   "kind": "thm",
+   "title": "Bounded halting is complete for distNP",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "acc/average-case-complexity#thm-random-three-coloring",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "thm-random-three-coloring",
+   "kind": "thm",
+   "title": "Three-coloring a random graph takes polynomial time on average",
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/circuits#def-boolean-circuit",
@@ -2327,6 +2451,138 @@
   [
    "acc/approximation-algorithms#thm-rounding-cover",
    "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/average-case-complexity#def-average-polynomial-time",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-average-polynomial-time",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/average-case-complexity#def-average-reduction",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-average-reduction",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/average-case-complexity#def-bounded-halting",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/average-case-complexity#def-bounded-halting",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/average-case-complexity#def-computable-distribution",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-dist-np",
+   "acc/average-case-complexity#def-computable-distribution"
+  ],
+  [
+   "acc/average-case-complexity#def-dist-np",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-dist-np",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/average-case-complexity#def-dist-np",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-distributional-problem",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "acc/average-case-complexity#def-computable-distribution"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "acc/average-case-complexity#def-average-polynomial-time"
+  ],
+  [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/average-case-complexity#prp-slower-machine",
+   "acc/average-case-complexity#def-average-polynomial-time"
+  ],
+  [
+   "acc/average-case-complexity#thm-average-reduction",
+   "acc/average-case-complexity#def-average-polynomial-time"
+  ],
+  [
+   "acc/average-case-complexity#thm-average-reduction",
+   "acc/average-case-complexity#def-average-reduction"
+  ],
+  [
+   "acc/average-case-complexity#thm-average-reduction",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/average-case-complexity#def-average-reduction"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/average-case-complexity#def-bounded-halting"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/average-case-complexity#def-computable-distribution"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/average-case-complexity#def-dist-np"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/average-case-complexity#prp-likely-strings-short"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/models-of-computation#thm-universal-tm"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "acc/models-of-computation#def-tm-computes"
   ],
   [
    "acc/circuits#def-circuit-computes",
