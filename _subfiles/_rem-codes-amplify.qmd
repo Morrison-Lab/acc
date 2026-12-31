@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#rem-codes-amplify}
+#### Error-correcting codes make one hard input into many
+
+Another step has to come before @thm-yao-xor.
+It turns a function $f$ that is hard on one input
+into a function $g$ that is hard on a fixed share of its inputs,
+and it uses an [error-correcting code](@itds:def-block-code)
+[@arora2009computational, sections 19.2 to 19.4]:
+
+- The message is the list of the values of $f$ on all $2^n$ [strings](@mcs:def-string) of length $n$.
+- The codeword is the list of the values of $g$,
+  on strings whose length is a constant multiple of $n$.
+- Any two codewords differ in many places.
+  So a list that agrees with the codeword in nearly all places still determines the message.
+
+Suppose that a small [circuit](circuits.qmd#def-boolean-circuit) computes $g$ on nearly all strings.
+Its answers are the codeword with a few errors,
+and decoding them gives the values of $f$.
+A small circuit cannot read the whole list,
+so the code needs a decoder that finds one value of $f$ from a few places of the list.
+With such a decoder, a small circuit for $g$ gives a small circuit that computes $f$ on every string.
+No small circuit does that when $f$ is hard on one input,
+so $g$ is mildly hard.
+
+<!-- one-point-remark-ok: every sentence describes the one construction that the title names -->
+
+:::

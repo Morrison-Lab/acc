@@ -1,0 +1,72 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-one-hard-input}
+#### Yao's lemma asks for too many copies when one input is hard
+
+```{r}
+#| label: one-hard-input-numbers
+#| include: false
+
+# copies that Yao's lemma needs when delta = 2^(-bits)
+hard_input <- tibble::tibble(
+  bits = 1:20,
+  strings = 2^bits,
+  copies = ceiling(log(0.01 / 2) / log1p(-1 / (2 * strings)))
+)
+stopifnot(all(hard_input$copies > hard_input$strings))
+copies_twenty <- hard_input$copies[20] / 1e6
+copies_text <- sprintf("%.1f", copies_twenty)
+```
+
+Let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$.
+Suppose we know only that every [circuit](circuits.qmd#def-boolean-circuit) of [size](circuits.qmd#def-circuit-size) at most $S$
+is wrong about $f$ on at least one [string](@mcs:def-string).
+That string is one of $2^n$,
+so $f$ is [$2^{-n}$-hard](#def-hard-on-share) for size $S$.
+
+For $n = 20$ and $\eps = 0.01$,
+@eq-yao-copies holds only from about `r copies_text` million copies on.
+There are only about 1.0 million strings of 20 [bits](@itds:def-bit).
+So the input of the
+[$k$-fold exclusive or](#def-xor-power) is longer than a list of all the values of $f$.
+@fig-one-hard-input shows the same for every $n$ up to 20.
+
+```{r}
+#| label: fig-one-hard-input
+#| fig-cap: >-
+#|   Copies that Yao's lemma needs for $\eps = 0.01$
+#|   when $f$ is $2^{-n}$-hard,
+#|   and the number $2^n$ of strings of length $n$.
+#|   The vertical axis is logarithmic.
+#| fig-alt: >-
+#|   Two rows of points against n from 1 to 20,
+#|   on a logarithmic vertical axis.
+#|   Both rise in nearly straight lines.
+#|   The copies stay about ten times higher than the strings.
+
+copies_long <- tidyr::pivot_longer(
+  hard_input,
+  cols = c("copies", "strings"),
+  names_to = "count"
+)
+copies_shown <- dplyr::mutate(
+  copies_long,
+  count = ifelse(count == "copies", "copies needed", "strings of length n")
+)
+
+ggplot2::ggplot(
+  copies_shown,
+  ggplot2::aes(x = bits, y = value, color = count, shape = count)
+) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::labs(
+    x = "string length n (bits)",
+    y = "number of copies or strings",
+    color = NULL,
+    shape = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

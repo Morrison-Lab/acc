@@ -1,6 +1,6 @@
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
 
 ::: {.reading}
-- @arora2009computational [section 19.1]: [Yao's XOR lemma](hardness-amplification.qmd#thm-yao-xor) and [Impagliazzo's hardcore lemma](hardness-amplification.qmd#lem-hardcore).
+- @arora2009computational [sections 19.1 to 19.4]: [Yao's XOR lemma](hardness-amplification.qmd#thm-yao-xor), [Impagliazzo's hardcore lemma](hardness-amplification.qmd#lem-hardcore), and the [error-correcting codes that make one hard input into many](hardness-amplification.qmd#rem-codes-amplify).
   A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
 :::
