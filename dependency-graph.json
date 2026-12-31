@@ -138,6 +138,15 @@
    "external": false
   },
   {
+   "id": "acc/circuits#def-nonuniform",
+   "site": "acc",
+   "page": "circuits",
+   "div": "def-nonuniform",
+   "kind": "def",
+   "title": "Nonuniform model of computation",
+   "external": false
+  },
+  {
    "id": "acc/circuits#def-p-poly",
    "site": "acc",
    "page": "circuits",
@@ -1128,6 +1137,15 @@
    "external": false
   },
   {
+   "id": "acc/reductions#thm-clique-np-complete",
+   "site": "acc",
+   "page": "reductions",
+   "div": "thm-clique-np-complete",
+   "kind": "thm",
+   "title": "Clique is NP-complete",
+   "external": false
+  },
+  {
    "id": "acc/reductions#thm-cook-levin",
    "site": "acc",
    "page": "reductions",
@@ -1480,6 +1498,18 @@
   [
    "acc/circuits#def-circuit-size",
    "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#def-nonuniform",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#def-nonuniform",
+   "acc/circuits#def-circuit-family"
+  ],
+  [
+   "acc/circuits#def-nonuniform",
+   "acc/circuits#def-circuit-family-decides"
   ],
   [
    "acc/circuits#def-p-poly",
@@ -2300,6 +2330,14 @@
   [
    "acc/reductions#def-vertex-cover",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "acc/reductions#def-clique"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "acc/reductions#def-np-complete"
   ],
   [
    "acc/reductions#thm-cook-levin",
