@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#prp-negligible-sum}
 #### The sum of two negligible functions is negligible
 

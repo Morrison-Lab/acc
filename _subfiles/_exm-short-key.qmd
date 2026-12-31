@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#exm-short-key}
 #### A short key for a long message
 
@@ -16,8 +16,10 @@ and so does [every cipher with perfect secrecy](@itds:thm-perfect-secrecy-key-en
 if all films of that length are equally likely.
 A [stream cipher](#def-stream-cipher) can use a key of $128$ bits.
 
-The stream cipher lacks [perfect secrecy](@itds:def-perfect-secrecy):
-an attacker can try all $2^{128}$ keys.
+For such films the stream cipher lacks [perfect secrecy](@itds:def-perfect-secrecy),
+because its key is shorter than the film.
+An attacker with enough time can also try all $2^{128}$ keys,
+and keep those that give a film that plays.
 At $10^{12}$ keys a second, that takes about $`r round(search_years / 10^year_power)` \cd 10^{`r year_power`}$ years.
 @thm-stream-cipher-hides is about attackers with less time than such a search takes.
 <!-- no-figure: the example compares three numbers -->

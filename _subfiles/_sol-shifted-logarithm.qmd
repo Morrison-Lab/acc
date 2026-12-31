@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: p is a prime, g is a primitive root, the other lowercase letters are remainders and exponents, and capital letters are machines and random values -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 ::: {#sol-shifted-logarithm}
 
 Since $7 \cd 2^4 = 10 \cd 11 + 2$,

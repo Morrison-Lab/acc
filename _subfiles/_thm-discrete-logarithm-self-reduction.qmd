@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: p is a prime, g is a primitive root, the other lowercase letters are remainders and exponents, and capital letters are machines and random values -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#thm-discrete-logarithm-self-reduction}
 #### An algorithm for some discrete logarithms gives one for all of them
 

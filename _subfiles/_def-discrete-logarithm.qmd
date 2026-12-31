@@ -1,11 +1,11 @@
-<!-- check-literal-math-letters: ignore-file: p is a prime, g is a primitive root, the other lowercase letters are remainders and exponents, and capital letters are machines and random values -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#def-discrete-logarithm}
 #### Discrete logarithm
 
 Let $p$ be a [prime](@mcs:def-prime),
 and let $g$ be a *primitive root* of $p$:
-an integer whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](@mcs:def-remainder) after division by $p$,
-none of them $0$.
+an integer that $p$ does not divide,
+and whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](@mcs:def-remainder) after division by $p$.
 The **discrete logarithm** of $y \in \set{1, \dots, p - 1}$ is the exponent $x \in \set{0, \dots, p - 2}$ whose power is [congruent](@mcs:def-congruence) to $y$:
 
 $$

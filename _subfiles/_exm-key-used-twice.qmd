@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#exm-key-used-twice}
 #### Two pictures under one key
 
@@ -63,7 +63,8 @@ ordered_panels <- dplyr::mutate(
 #|   Five small square pictures.
 #|   The first shows a ring and the second a diagonal cross.
 #|   The two ciphertexts look like random dots.
-#|   Their exclusive or shows the ring and the cross on top of each other.
+#|   Their exclusive or shows the ring and the cross together,
+#|   with white gaps where they overlap.
 #| fig-height: 4.5
 
 ggplot2::ggplot(
