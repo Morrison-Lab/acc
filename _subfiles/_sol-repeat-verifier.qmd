@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name decision problems, strings, functions, verifiers, constants, and counts, and delta is a share -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-repeat-verifier}
 
 Run the [verifier](#def-pcp-verifier) $k$ times on the same proof $\pi$, with [independent](@pds:def-indpt) draws,
