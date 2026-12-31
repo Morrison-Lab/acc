@@ -34,7 +34,7 @@ which is close to uniform as a whole.
 #| fig-alt: >-
 #|   Three parallel lines below the dotted line,
 #|   each rising by one bit for each bit of min-entropy.
-#|   The line for distance 0.01 is about 11 bits below the dotted line,
+#|   The line for distance 0.01 is 12 bits below the dotted line,
 #|   the line for 1e-06 about 38 bits below,
 #|   and the line for 1e-12 about 78 bits below.
 

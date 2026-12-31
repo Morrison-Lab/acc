@@ -4,7 +4,8 @@
 
 Let $B_1$ and $B_2$ be [independent](@pds:def-indpt) flips of a coin that shows $1$ with [probability](@pds:def-probability) $\rho$,
 a number in $(0, 1)$.
-If the two flips differ, then the first one is fair:
+If the two flips differ,
+then the first one is fair:
 
 $$
 \condPr{B_1 = 1}{B_1 \ne B_2} = \frac{1}{2}
@@ -15,7 +16,8 @@ $$ {#eq-von-neumann-coin}
 :::
 
 ::: {.proof}
-The flips differ in two ways, and both have the same [probability](@pds:def-probability):
+There are two ways for the flips to differ,
+and both have the same [probability](@pds:def-probability):
 
 $$
 \begin{aligned}
@@ -24,6 +26,7 @@ $$
 \end{aligned}
 $$ {#eq-von-neumann-coin-proof}
 
-So each way has [conditional probability](@pds:def-conditional-prob) $1/2$ once we know that the flips differ.
+So each way has [conditional probability](@pds:def-conditional-prob) $1/2$
+once we know that the flips differ.
 
 :::

@@ -9,7 +9,8 @@ E(x, s) = (x_1 \land s_1) \oplus (x_2 \land s_2),
 $$ {#eq-exm-extractor}
 
 where $\oplus$ is the [exclusive or](circuits.qmd#exm-xor-circuit).
-The output is $0$ for every seed if $x$ is $00$.
+The output is $0$ for every seed
+if $x$ is $00$.
 For the other three [strings](@mcs:def-string) $x$,
 it is $1$ for exactly two of the four seeds.
 

@@ -18,7 +18,8 @@ but physical sources of randomness are biased, and their [bits](@itds:def-bit) d
 [No fixed function](#thm-no-seedless-extractor) turns every weak source into even one fair bit.
 An [extractor](#def-extractor) succeeds with the help of a seed of uniform bits,
 and [hashing](#thm-leftover-hash) is one way to build it.
-When the seed is short, [a vote over all seeds](#thm-weak-source-majority) removes the need for uniform bits.
+When the seed is short,
+[a vote over all seeds](#thm-weak-source-majority) removes the need for uniform bits.
 
 # Sources that are not uniform {#sec-weak-sources}
 

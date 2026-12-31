@@ -12,10 +12,11 @@ flips_needed <- function(heads) 1 / (heads * (1 - heads))
 Flip the coin in pairs,
 write down the first flip of each pair that differs,
 and drop the other pairs.
-With $\rho = 3/4$, a pair differs with [probability](@pds:def-probability) $2 \cd (3/4) \cd (1/4)$, which is $3/8$.
+With $\rho = 3/4$, a pair differs with [probability](@pds:def-probability) $2 \cd (3/4) \cd (1/4)$,
+which is $3/8$.
 So one fair bit takes $8/3$ pairs on average,
 or `r round(flips_needed(0.75), 1)` flips.
-@fig-von-neumann-coin shows the cost for other coins.
+@fig-von-neumann-coin shows the average number of flips for other coins.
 
 ```{r}
 #| label: fig-von-neumann-coin

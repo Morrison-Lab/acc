@@ -2,7 +2,7 @@
 ::: {#exr-extractor-output-length}
 #### An extractor cannot create randomness
 
-Let $k$ be a positive integer,
+Let $k$ be one of the integers from $1$ to $n$,
 and let $E$ be a $(k, \eps)$-[extractor](#def-extractor)
 from $\set{0, 1}^n \times \set{0, 1}^d$ to $\set{0, 1}^m$,
 for a number $\eps$ in $[0, 1)$.
