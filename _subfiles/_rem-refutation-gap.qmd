@@ -1,6 +1,6 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
 :::{#rem-refutation-gap}
-#### Between linear and quadratic, refutation seems hard
+#### Refutation seems to need many more clauses than the threshold
 
 Almost no [random 3-CNF formula](#def-random-three-cnf) with more than $4.49 n$ clauses has a [solution](#exm-random-three-cnf).
 But a [refutation algorithm](#def-refutation-algorithm) must be sure,

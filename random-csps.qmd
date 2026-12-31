@@ -15,7 +15,7 @@ format:
 Draw the clauses of a [formula](reductions.qmd#def-sat) at random.
 With few clauses it almost surely has a solution, and with many it almost surely has none.
 The change happens near [the satisfiability threshold](#def-satisfiability-threshold).
-Above it, [proving that a formula has no solution](#def-refutation-algorithm) seems to be hard,
+Not far above it, [proving that a formula has no solution](#def-refutation-algorithm) seems to be hard,
 and [that hardness limits how well problems can be approximated](#thm-feige-approximation).
 
 # Random formulas {#sec-random-formulas}

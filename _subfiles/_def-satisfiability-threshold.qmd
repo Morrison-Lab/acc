@@ -1,11 +1,11 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
 :::{#def-satisfiability-threshold}
 #### Satisfiability threshold
 
 A number $r$ is the **satisfiability threshold** of [random 3-CNF formulas](#def-random-three-cnf)
 if a ratio below it almost surely leaves a [solution](#exm-random-three-cnf),
 and a ratio above it almost surely leaves none.
-In symbols, for every $\eps > 0$:
+In symbols, for every positive $\eps$ below $r$:
 
 $$
 \begin{aligned}

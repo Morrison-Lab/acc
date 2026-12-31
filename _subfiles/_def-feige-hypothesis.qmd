@@ -1,10 +1,10 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
 :::{#def-feige-hypothesis}
 #### Feige's hypothesis
 
 **Feige's hypothesis** is the unproved statement that for every constant $c > 0$
-no [refutation algorithm](#def-refutation-algorithm) exists for $\ceil{c n}$ clauses
-[a form of the hypothesis in @feige2002relations].
+no [refutation algorithm](#def-refutation-algorithm) exists for $\ceil{c n}$ clauses.
+This definition is a form of the hypothesis in @feige2002relations.
 
 <!-- def-prose-ok: a statement that no algorithm exists, with no formula of its own -->
 <!-- check-example-placement: allow: the theorem after it is its use -->

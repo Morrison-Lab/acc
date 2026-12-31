@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
 :::{#thm-two-literals}
 #### Formulas with two literals per clause are solved in polynomial time
 
@@ -32,6 +32,8 @@ A clause that has one literal from the start is handled first.
 Its literal must be true,
 so the algorithm rejects
 if the trial of this literal fails.
+It also rejects
+if some clause has no literal from the start.
 
 *Correct.*
 The values that a trial sets after the first one are forced.

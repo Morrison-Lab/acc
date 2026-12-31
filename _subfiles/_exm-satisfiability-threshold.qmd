@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
 :::{#exm-satisfiability-threshold}
 #### The drop gets steeper as formulas grow
 

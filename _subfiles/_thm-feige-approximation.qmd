@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, algorithms, and counts of clauses -->
+<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
 :::{#thm-feige-approximation}
 #### Feige's hypothesis makes seven eighths the limit of approximation
 
@@ -14,8 +14,8 @@ $$
 \end{aligned}
 $$ {#eq-feige-approximation}
 
-It cannot accept every formula of the first kind and reject every formula of the second kind
-[adapted from @feige2002relations].
+It cannot accept every formula of the first kind and reject every formula of the second kind.
+This theorem is adapted from @feige2002relations.
 
 :::
 
