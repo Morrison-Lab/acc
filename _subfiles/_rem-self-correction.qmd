@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#rem-self-correction}
+#### One read is not enough
+
+A [verifier](#def-pcp-verifier) could read $f(x)$ itself,
+but it may be one of the wrong values.
+A dishonest proof can put its few mistakes exactly where the verifier needs to read.
+The two reads in @prp-self-correction are each at a [uniform](@pds:def-random-choice) place,
+so no choice of the wrong places helps.
+[Local decoding of the Hadamard code](@itds:thm-hadamard-local-decoding) uses the same two reads for one letter of the message.
+
+:::

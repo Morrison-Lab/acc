@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-class-pcp}
+#### Class PCP
+
+Let $r$ and $q$ be functions from the [positive integers](@mcs:def-positive-integer) to the nonnegative real numbers.
+The class **PCP**$(r, q)$, for *probabilistically checkable proofs*,
+holds each [decision problem](p-and-np.qmd#def-decision-problem) $L$
+for which some constant $c$ gives a [verifier](#def-pcp-verifier)
+that draws at most $c \cd r(n)$ [bits](@itds:def-bit) and reads at most $c \cd q(n)$ bits:
+
+$$
+L \in \text{PCP}(r, q)
+\quad \text{if} \quad
+L \text{ has a } (c r, c q)\text{-verifier}
+$$ {#eq-class-pcp}
+
+[@wikipedia_pcp; adapted from @arora2009computational, chapter 11].
+
+:::

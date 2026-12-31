@@ -1,0 +1,71 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-linearity-test}
+#### Spoiling a linear function bit by bit
+
+```{r}
+#| label: linearity-test-numbers
+#| include: false
+
+parity <- function(value) {
+  bits <- vapply(0:5, function(k) bitwAnd(bitwShiftR(value, k), 1L), value)
+  rowSums(bits) %% 2
+}
+strings <- 0:63
+all_pairs <- tidyr::expand_grid(x = strings, y = strings)
+products <- parity(bitwAnd(all_pairs$x, all_pairs$y))
+dot_table <- matrix(products, nrow = 64, byrow = TRUE)
+pair_xor <- bitwXor(all_pairs$x, all_pairs$y)
+distance_to_linear <- function(values) {
+  min(rowMeans(sweep(dot_table, 2, values) != 0))
+}
+failure_share <- function(values) {
+  pair_sum <- values[all_pairs$x + 1] + values[all_pairs$y + 1]
+  mean(pair_sum %% 2 != values[pair_xor + 1])
+}
+set.seed(11)
+flip_order <- sample(64)
+spoil <- function(flips) {
+  (dot_table[46, ] + (flip_order <= flips)) %% 2
+}
+spoiled <- lapply(0:40, spoil)
+linearity_points <- tibble::tibble(
+  distance = vapply(spoiled, distance_to_linear, numeric(1)),
+  failure = vapply(spoiled, failure_share, numeric(1))
+)
+stopifnot(all(linearity_points$failure >= linearity_points$distance))
+```
+
+Start from a [linear function](#def-linear-bit-function) of six [bits](@itds:def-bit),
+and flip its $64$ values one after another, in a random order, until $40$ are flipped.
+@fig-linearity-test shows each function on the way.
+Every point is on or above the line,
+as @thm-linearity-test says.
+While few values are flipped,
+the test fails about three times as often as the bound says,
+because it reads three values.
+
+```{r}
+#| label: fig-linearity-test
+#| fig-cap: >-
+#|   Failure probability of the test against the distance
+#|   to the nearest linear function.
+#|   The line is the bound $\delta$.
+#| fig-alt: >-
+#|   Points that start at the origin
+#|   and rise steeply, about three times as fast as the line below them.
+#|   They bend toward the right
+#|   and end in a cloud with failure probability near one half
+#|   and distance near one third.
+
+ggplot2::ggplot(linearity_points, ggplot2::aes(distance, failure)) +
+  ggplot2::geom_abline(slope = 1, linetype = "dashed") +
+  ggplot2::geom_point() +
+  ggplot2::expand_limits(x = 0, y = 0) +
+  ggplot2::labs(
+    x = "share of values that differ from the nearest linear function",
+    y = "probability that the test fails"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

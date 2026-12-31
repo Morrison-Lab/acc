@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-self-correction}
+#### Repairing one wrong value
+
+Take the [linear function](#def-linear-bit-function) of $u = 101$ on three [bits](@itds:def-bit),
+and let $f$ have the wrong value at $x = 111$ only,
+so $\delta = 1/8$.
+Two reads at $Z$ and $Z \oplus 111$ recover the right value
+unless one of the two places is $111$ itself.
+Only $Z = 111$ and $Z = 000$ read that place.
+So the reads are right for $6$ of the $8$ choices of $Z$.
+The bound in @prp-self-correction is the same share:
+
+$$
+1 - 2 \cd \frac{1}{8} = \frac{6}{8}.
+$$ {#eq-exm-self-correction}
+
+<!-- no-figure: the example counts eight cases by hand -->
+
+:::

@@ -1,0 +1,118 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-np-long-proofs}
+#### A long proof of any NP statement can be checked by reading 168 bits
+
+```{r}
+#| label: np-long-proofs-numbers
+#| include: false
+
+wrong <- 1 / 20
+round_rejects <- min(wrong, 1 / 4 - 4 * wrong, 1 / 2 - 2 * wrong)
+rounds <- ceiling(log(1 / 2) / log(1 - round_rejects))
+stopifnot(abs(round_rejects - wrong) < 1e-12, rounds * (6 + 4 + 2) == 168)
+```
+
+For every [decision problem](p-and-np.qmd#def-decision-problem) $L$ in [NP](p-and-np.qmd#def-class-np),
+some polynomial $r$ gives an $(r, 168)$-[verifier](#def-pcp-verifier) for $L$:
+
+$$
+L \in \classNP
+\quad \text{implies} \quad
+L \text{ has an } (r, 168)\text{-verifier}
+$$ {#eq-np-long-proofs}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+
+[QUADEQ](#def-quadratic-system) is [NP-complete](#thm-quadeq-np-complete),
+so $L$ [reduces to it](reductions.qmd#def-reduction).
+A [verifier](#def-pcp-verifier) for $L$ can first compute the [reduction](reductions.qmd#def-reduction),
+so it is enough to find a verifier for QUADEQ.
+
+**The proof.**
+It has two parts:
+a list of values of a function $f$ on $\set{0, 1}^n$,
+and a list of values of a function $g$ on $\set{0, 1}^{n^2}$.
+For a solution $u$, let $f(x) = \dprod{u}{x}$.
+Let $u \otimes u$ be the [string](@mcs:def-string) of all products $u_i u_j$,
+and let $g(z) = \dprod{(u \otimes u)}{z}$.
+
+**One round.**
+All draws are [uniform](@pds:def-random-choice) and [independent](@pds:def-indpt):
+
+1. *Are both parts linear?*
+   Run the [three-read test](#thm-linearity-test) on $f$ and on $g$.
+   This takes $6$ reads.
+2. *Does $g$ hold the products?*
+   Draw $R$ and $R'$ from $\set{0, 1}^n$.
+   Read $f(R)$ and $f(R')$,
+   and recover the value of $g$ at $R \otimes R'$ with [two reads](#prp-self-correction).
+   Reject if $f(R) f(R')$ is not that value.
+   This takes $4$ reads.
+3. *Are the equations true?*
+   Draw a [bit](@itds:def-bit) $S_k$ for each equation,
+   and add up the equations with $S_k = 1$.
+   Their sum is one equation, with coefficients $z_{ij}$ and right side $b$.
+   Recover the value of $g$ at $z$ with two reads,
+   and reject if it is not $b$.
+
+The round reads $6 + 4 + 2 = 12$ bits.
+It draws $4 n^2 + 4 n + m$ bits:
+$2 n + 2 n^2$ for check 1,
+$2 n + n^2$ for check 2,
+and $m + n^2$ for check 3.
+Both $n$ and $m$ are at most a polynomial in the length of the input of $L$,
+because the reduction [runs in polynomial time](p-and-np.qmd#def-runs-in-time).
+
+**A true statement.**
+The proof made from a solution $u$ passes every check.
+For the second one,
+
+$$
+\dprod{(u \otimes u)}{(R \otimes R')} = (\dprod{u}{R}) (\dprod{u}{R'}).
+$$ {#eq-np-long-proofs-products}
+
+**A false statement.**
+Suppose that no $u$ solves the system,
+and take any $f$ and $g$.
+Each round rejects with [probability](@pds:def-probability) at least $1/20$, in one of three ways.
+
+- *$f$ or $g$ differs from every [linear function](#def-linear-bit-function) on at least $1/20$ of its inputs.*
+  Then check 1 rejects with probability at least $1/20$, by @thm-linearity-test.
+- *$f$ differs from $\dprod{u}{x}$ on less than $1/20$ of its inputs,
+  and $g$ differs from $\dprod{w}{z}$ on less than $1/20$ of its inputs,
+  for some $u$ and some $w$ other than $u \otimes u$.*
+  Let $D$ be the table of the bits $w_{ij} \oplus u_i u_j$.
+  Some row of $D$ is not zero.
+  Its dot product with $R'$ is $1$ [with probability $1/2$](#prp-half-the-strings).
+  Given that, the string of all rows' dot products with $R'$ is not zero,
+  so its dot product with $R$ is $1$ with probability $1/2$.
+  Then $\dprod{w}{(R \otimes R')}$ differs from $(\dprod{u}{R}) (\dprod{u}{R'})$
+  with probability at least $1/4$.
+  Each of the $4$ reads is wrong with probability at most $1/20$,
+  so check 2 rejects with probability at least $1/4 - 4/20 = 1/20$.
+- *$f$ differs from $\dprod{u}{x}$ on less than $1/20$ of its inputs,
+  and $g$ differs from $\dprod{(u \otimes u)}{z}$ on less than $1/20$ of its inputs,
+  for some $u$.*
+  Some equation is false for $u$.
+  The random sum of equations is then false [with probability $1/2$](#prp-half-the-strings).
+  Each of the $2$ reads is wrong with probability at most $1/20$,
+  so check 3 rejects with probability at least $1/2 - 2/20 = 2/5$.
+
+**Repeat.**
+Let the verifier run $14$ independent rounds.
+A false statement passes them all with a probability below one half:
+
+$$
+\begin{aligned}
+\Prf{\text{all accept}} &\le \paren{\frac{19}{20}}^{14} \\
+&\approx `r round((1 - round_rejects)^rounds, 2)`.
+\end{aligned}
+$$ {#eq-np-long-proofs-repeat}
+
+The verifier reads $14 \cd 12 = 168$ bits.
+
+:::

@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-class-pcp}
+#### Two familiar classes
+
+- A [verifier](#def-pcp-verifier) that draws nothing and reads nothing gets no help from the proof.
+  It never errs,
+  because its answer has [probability](@pds:def-probability) $0$ or $1$.
+  So $\text{PCP}(0, 0)$ is [the class P](p-and-np.qmd#def-class-p).
+- A verifier that draws nothing and reads polynomially many [bits](@itds:def-bit) reads a [certificate](p-and-np.qmd#def-class-np).
+  So each problem in [NP](p-and-np.qmd#def-class-np) is in $\text{PCP}(0, n^k)$ for some $k$.
+
+<!-- no-figure: the example compares definitions of classes, which have no quantity to plot -->
+
+:::

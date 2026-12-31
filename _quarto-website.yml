@@ -74,6 +74,7 @@ website:
           - hardness-amplification.qmd
           - extractors.qmd
           - cryptography.qmd
+          - pcp-theorem.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"
@@ -119,6 +120,7 @@ website:
           - hardness-amplification.qmd
           - extractors.qmd
           - cryptography.qmd
+          - pcp-theorem.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"

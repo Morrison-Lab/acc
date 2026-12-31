@@ -1,0 +1,64 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-read-one-clause}
+#### Reading one clause of a formula
+
+Take a [formula](reductions.qmd#def-sat) that is an AND of $m$ clauses,
+each an OR of three variables or negated variables.
+The proof $\pi$ lists a value for every variable.
+A [verifier](#def-pcp-verifier) draws one clause, reads its three values,
+and accepts if they make the clause true.
+
+- If the formula can be made true,
+  some $\pi$ is always accepted.
+- If not,
+  every $\pi$ fails at least one clause,
+  so the verifier rejects with [probability](@pds:def-probability) at least $1/m$.
+
+```{r}
+#| label: read-one-clause-numbers
+#| include: false
+
+rounds_needed <- function(clauses) {
+  ceiling(log(1 / 2) / log(1 - 1 / clauses))
+}
+```
+
+No better bound holds.
+On three variables there are eight clauses, one for each choice of negations,
+and every assignment fails exactly one of the eight.
+@fig-read-one-clause repeats the check.
+With $1000$ clauses it can take $`r rounds_needed(1000)`$ rounds to reject half the time,
+which is $3 \cd `r rounds_needed(1000)` = `r 3 * rounds_needed(1000)`$ reads.
+
+```{r}
+#| label: fig-read-one-clause
+#| fig-cap: >-
+#|   Probability of accepting a proof that fails one clause,
+#|   after several clauses are drawn.
+#| fig-alt: >-
+#|   Three falling curves of acceptance probability against rounds.
+#|   With 8 clauses the curve is below one half after 6 rounds.
+#|   With 100 clauses it is below one half after 69 rounds.
+#|   With 1000 clauses it is still above 0.9 after 100 rounds.
+
+grid <- tidyr::expand_grid(rounds = 0:100, clauses = c(8, 100, 1000))
+acceptance <- dplyr::mutate(
+  grid,
+  accepted = (1 - 1 / clauses)^rounds,
+  clauses = factor(clauses)
+)
+
+ggplot2::ggplot(acceptance, ggplot2::aes(rounds, accepted)) +
+  ggplot2::geom_line(
+    ggplot2::aes(color = clauses, linetype = clauses), linewidth = 1
+  ) +
+  ggplot2::geom_hline(yintercept = 1 / 2, color = "gray50") +
+  ggplot2::labs(
+    x = "number of rounds", y = "probability of acceptance",
+    color = "number of clauses, m", linetype = "number of clauses, m"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

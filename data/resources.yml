@@ -79,6 +79,12 @@ resources:
           [one-way functions](cryptography.qmd#def-one-way-function),
           [cryptographic generators](cryptography.qmd#def-cryptographic-generator),
           and zero-knowledge proofs, which this page leaves out.
+      pcp-theorem:
+        locator: chapters 11 and 22
+        covers: >-
+          the [PCP theorem](pcp-theorem.qmd#thm-pcp),
+          [a version with long proofs](pcp-theorem.qmd#thm-np-long-proofs),
+          and the full proof, which this page leaves out.
       communication-complexity:
         locator: chapter 13
         covers: >-

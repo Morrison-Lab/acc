@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-quadeq-gates}
+#### A formula with three gates becomes four equations
+
+Take the [formula](reductions.qmd#def-sat) $(x \lor y) \land \lnot y$.
+Let $z_1$ be the [bit](@itds:def-bit) of $x \lor y$,
+let $z_2$ be the bit of $\lnot y$,
+and let $z_3$ be the bit of the whole formula.
+The [reduction](#thm-quadeq-np-complete) gives an input of [QUADEQ](#def-quadratic-system)
+with $5$ unknown bits and $4$ equations:
+
+$$
+\begin{aligned}
+z_1 \oplus x \oplus y \oplus x y &= 0, \\
+z_2 \oplus y &= 1, \\
+z_3 \oplus z_1 z_2 &= 0, \\
+z_3 &= 1.
+\end{aligned}
+$$ {#eq-exm-quadeq-gates}
+
+The formula is true only for $x = 1$ and $y = 0$.
+Those values make $z_1$, $z_2$, and $z_3$ all equal to $1$,
+which is the only solution of the four equations.
+
+<!-- no-figure: the example is a list of equations to check by hand -->
+
+:::

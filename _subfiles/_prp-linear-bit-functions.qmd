@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#prp-linear-bit-functions}
+#### Every linear function of bits is a dot product
+
+<!-- check-example-placement: allow: the figure two divs below shows every such function of three bits -->
+
+A function $f$ from $\set{0, 1}^n$ to $\set{0, 1}$ is [linear over the bits](#def-linear-bit-function)
+if and only if some $u \in \set{0, 1}^n$ gives its values by a dot product modulo $2$:
+
+$$
+\begin{aligned}
+f(x) &= \dprod{u}{x} \\
+&= u_1 x_1 \oplus \cdots \oplus u_n x_n
+\quad \text{for all } x \in \set{0, 1}^n
+\end{aligned}
+$$ {#eq-linear-bit-functions}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+
+A dot product is linear,
+because $u_i (x_i \oplus y_i) = u_i x_i \oplus u_i y_i$ for each $i$.
+
+Now let $f$ be linear.
+Let $e_i$ be the [string](@mcs:def-string) whose only $1$ is in place $i$,
+and let $u_i = f(e_i)$.
+Each $x$ is the [exclusive or](circuits.qmd#exm-xor-circuit) of the $e_i$ with $x_i = 1$.
+Apply @eq-linear-bit-function once for each of them:
+$f(x)$ is the exclusive or of the $u_i$ with $x_i = 1$,
+which is $\dprod{u}{x}$.
+
+:::

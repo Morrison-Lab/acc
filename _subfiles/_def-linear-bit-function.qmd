@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-linear-bit-function}
+#### Linear function of bits
+
+Let $n$ be a [positive integer](@mcs:def-positive-integer),
+and let $x \oplus y$ denote the [exclusive or](circuits.qmd#exm-xor-circuit) of two [strings](@mcs:def-string), [bit](@itds:def-bit) by bit.
+A function $f$ from $\set{0, 1}^n$ to $\set{0, 1}$ is **linear over the bits**
+if it turns an exclusive or of inputs into an exclusive or of values:
+
+$$
+f(x \oplus y) = f(x) \oplus f(y)
+\quad \text{for all } x, y \in \set{0, 1}^n
+$$ {#eq-linear-bit-function}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
