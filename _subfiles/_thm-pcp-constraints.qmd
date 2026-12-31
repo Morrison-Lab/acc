@@ -25,10 +25,10 @@ This theorem is adapted from @arora2009computational [chapter 11].
 
 ::: {.proof}
 **From checks to constraints.**
-The number of [bits](@itds:def-bit) that a [verifier](pcp-theorem.qmd#def-pcp-verifier) reads may differ from problem to problem,
+The constant number of [bits](@itds:def-bit) may differ from problem to problem,
 so take one [NP-complete problem](reductions.qmd#def-np-complete) $L_0$,
 such as [SAT](reductions.qmd#thm-cook-levin).
-Let $V$ be such a verifier for $L_0$,
+Let $V$ be such a [verifier](pcp-theorem.qmd#def-pcp-verifier) for $L_0$,
 which reads at most $q$ bits.
 Fix an input $x$.
 Each draw $r$ of the verifier gives one constraint on the proof:
