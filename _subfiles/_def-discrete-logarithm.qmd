@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-discrete-logarithm}
+#### Discrete logarithm
+
+Let $p$ be a [prime](@mcs:def-prime),
+and let $g$ be a *primitive root* of $p$:
+an integer that $p$ does not divide,
+and whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](@mcs:def-remainder) after division by $p$.
+The **discrete logarithm** of $y \in \set{1, \dots, p - 1}$ is the exponent $x \in \set{0, \dots, p - 2}$ whose power is [congruent](@mcs:def-congruence) to $y$:
+
+$$
+x = \log_g y
+\quad \text{if and only if} \quad
+g^x \equiv y \pmod{p}
+$$ {#eq-discrete-logarithm}
+
+[@wikipedia_discrete_logarithm;
+adapted from @arora2009computational, chapter 9].
+
+:::

@@ -1,0 +1,50 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-discrete-logarithm-self-reduction}
+#### Solving one input in ten is enough
+
+```{r}
+#| label: discrete-logarithm-tries
+#| include: false
+
+tries_needed <- function(share, error) ceiling(log(1 / error) / share)
+```
+
+Suppose that $A$ finds the [discrete logarithm](#def-discrete-logarithm) of one number in ten.
+To find any discrete logarithm with [probability](@pds:def-probability) at least $0.999$,
+@thm-discrete-logarithm-self-reduction needs at most $`r tries_needed(0.1, 0.001)`$ runs of $A$.
+@fig-discrete-logarithm-self-reduction shows the probability of success for other shares.
+
+```{r}
+#| label: fig-discrete-logarithm-self-reduction
+#| fig-cap: >-
+#|   Probability that at least one of several tries succeeds,
+#|   when the algorithm $A$ solves a given share of the inputs.
+#| fig-alt: >-
+#|   Three rising curves that level off at 1.
+#|   For share 0.5 the curve is above 0.99 after 7 tries.
+#|   For share 0.1 it is above 0.99 after 44 tries.
+#|   For share 0.02 it reaches about 0.87 after 100 tries.
+
+try_grid <- tidyr::expand_grid(tries = 0:100, share = c(0.5, 0.1, 0.02))
+try_values <- dplyr::mutate(
+  try_grid,
+  success = 1 - (1 - share)^tries,
+  share = factor(share, levels = c(0.5, 0.1, 0.02))
+)
+
+ggplot2::ggplot(
+  try_values,
+  ggplot2::aes(x = tries, y = success, color = share, linetype = share)
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "number of tries",
+    y = "probability of success",
+    color = "share that A solves",
+    linetype = "share that A solves"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

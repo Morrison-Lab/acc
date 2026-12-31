@@ -1,0 +1,70 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-discrete-logarithm-self-reduction}
+#### An algorithm for some discrete logarithms gives one for all of them
+
+Let $p$ be a [prime](@mcs:def-prime) with a primitive root $g$,
+and let $\delta \in (0, 1]$ and $\eps \in (0, 1)$.
+Let $A$ be an [algorithm](@mcs:def-algorithm) that finds the [discrete logarithm](#def-discrete-logarithm)
+of at least a share $\delta$ of the numbers in $\set{1, \dots, p - 1}$.
+Let $t = \ceil{\frac{1}{\delta} \lnf{\frac{1}{\eps}}}$.
+Then an algorithm $B$ that makes random choices and runs $A$ at most $t$ times finds the discrete logarithm of every number in that set with high [probability](@pds:def-probability):
+
+$$
+\Prf{B(y) = \log_g y} \ge 1 - \eps
+\quad \text{for every } y \in \set{1, \dots, p - 1}
+$$ {#eq-discrete-logarithm-self-reduction}
+
+[adapted from @arora2009computational, chapter 9].
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+**One try.**
+Draw $R$ [uniformly](@pds:def-random-choice) from $\set{0, \dots, p - 2}$,
+and let $Z$ be the [remainder](@mcs:def-remainder) of $y g^R$ after division by $p$.
+Run $A$ on $Z$,
+and call its answer $a$.
+If $g^a \equiv Z \pmod{p}$,
+output the remainder of $a - R$ after division by $p - 1$.
+
+**The powers repeat.**
+The remainder of $g^{p - 1}$ equals that of $g^j$ for some $j \in \set{0, \dots, p - 2}$.
+If $j \ge 1$,
+divide by $g^j$:
+then $g^{p - 1 - j}$ has the same remainder as $g^0$,
+which a primitive root does not allow.
+So $j = 0$, and
+
+$$
+g^{p - 1} \equiv 1 \pmod{p}.
+$$ {#eq-generator-period}
+
+By @eq-generator-period,
+the remainder of a power of $g$ depends only on the remainder of the exponent after division by $p - 1$.
+
+**A try that passes the test is right.**
+If $g^a \equiv y g^R \pmod{p}$,
+then $g^{a - R} \equiv y \pmod{p}$,
+so the output is the [discrete logarithm](#def-discrete-logarithm) of $y$.
+
+**A try succeeds with [probability](@pds:def-probability) at least $\delta$.**
+Let $x = \log_g y$.
+Then $Z \equiv g^{x + R} \pmod{p}$.
+The remainder of $x + R$ after division by $p - 1$ is uniform on $\set{0, \dots, p - 2}$,
+so $Z$ is uniform on $\set{1, \dots, p - 1}$, whatever $y$ is.
+
+**Repeat.**
+The [algorithm](@mcs:def-algorithm) $B$ makes up to $t$ [independent](@pds:def-indpt) tries.
+It fails only if all of them fail:
+
+$$
+\begin{aligned}
+\Prf{B \text{ fails}} &\le \paren{1 - \delta}^t && \text{(independent)} \\
+&\le \expf{- \delta t} && \text{(} 1 - \delta \le \e{-\delta} \text{)} \\
+&\le \eps. && \text{(choice of the count)}
+\end{aligned}
+$$ {#eq-discrete-logarithm-tries}
+
+:::

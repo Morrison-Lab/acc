@@ -73,6 +73,7 @@ website:
           - pseudorandom-generators.qmd
           - hardness-amplification.qmd
           - extractors.qmd
+          - cryptography.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"
@@ -117,6 +118,7 @@ website:
           - pseudorandom-generators.qmd
           - hardness-amplification.qmd
           - extractors.qmd
+          - cryptography.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"

@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-one-way-function}
+#### One-way function
+
+Let $f$ be a function from $\set{0, 1}^*$ to $\set{0, 1}^*$
+that some [Turing machine](models-of-computation.qmd#def-turing-machine) computes in time polynomial in the length of its input,
+and let $X_n$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$.
+The function $f$ is a **one-way function**
+if every [probabilistic Turing machine](randomized-computation.qmd#def-probabilistic-turing-machine) $A$
+that [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time)
+finds a [preimage](@mcs:def-preimage) of $f(X_n)$ only with [negligible](#def-negligible) [probability](@pds:def-probability):
+
+$$
+\eps_A(n) = \Prf{f(A(1^n, f(X_n))) = f(X_n)}
+\quad \text{is negligible}
+$$ {#eq-one-way-function}
+
+[@wikipedia_one_way_function; @diffie1976new;
+adapted from @arora2009computational, chapter 9].
+
+The machine also reads $1^n$, a [string](@mcs:def-string) of $n$ ones,
+so it may use time polynomial in $n$ even
+when $f(X_n)$ is short.
+
+:::

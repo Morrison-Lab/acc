@@ -73,6 +73,12 @@ resources:
           [weak random sources](extractors.qmd#def-weak-source),
           [extractors](extractors.qmd#def-extractor),
           and expanders, which this page leaves out.
+      cryptography:
+        locator: chapter 9
+        covers: >-
+          [one-way functions](cryptography.qmd#def-one-way-function),
+          [cryptographic generators](cryptography.qmd#def-cryptographic-generator),
+          and zero-knowledge proofs, which this page leaves out.
       communication-complexity:
         locator: chapter 13
         covers: >-

@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-stream-cipher-hides}
+#### An efficient attacker cannot tell two messages apart
+
+Let $G$ be a [cryptographic pseudorandom generator](#def-cryptographic-generator).
+For each $n$, let $x_n$ and $x'_n$ be messages of $m(n)$ [bits](@itds:def-bit)
+that some [Turing machine](models-of-computation.qmd#def-turing-machine) computes from $1^n$ in [polynomial time](p-and-np.qmd#def-runs-in-time).
+Then every [probabilistic Turing machine](randomized-computation.qmd#def-probabilistic-turing-machine) $D$
+that [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time)
+answers alike on their ciphertexts, up to a small difference:
+
+$$
+\abs{\Prf{D(G(K) \oplus x_n) = 1} - \Prf{D(G(K) \oplus x'_n) = 1}}
+\quad \text{is negligible}
+$$ {#eq-stream-cipher-hides}
+
+[adapted from @arora2009computational, chapter 9].
+
+:::
+
+::: {.proof}
+Let $U$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^{m(n)}$.
+Consider the machine that maps $w$ to $D(w \oplus x_n)$.
+It finds $n$ from the length of $w$
+by computing $m(1), m(2), \dots$ until one is at least that length.
+If that value equals the length,
+its index is $n$,
+because $m$ is strictly increasing.
+Otherwise the machine outputs $0$.
+Since $m(i) \ge i$,
+the search ends within as many values as $w$ has [bits](@itds:def-bit).
+Computing $m(i)$ takes one run of $G$ on $i$ bits,
+so all of this [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time).
+By @eq-cryptographic-generator its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
+
+$$
+\eps(n) = \abs{\Prf{D(G(K) \oplus x_n) = 1} - \Prf{D(U \oplus x_n) = 1}}.
+$$ {#eq-stream-cipher-first-gap}
+
+The same holds for $x'_n$, with an advantage $\eps'(n)$.
+Both $U \oplus x_n$ and $U \oplus x'_n$ are uniform,
+because the [exclusive or](circuits.qmd#exm-xor-circuit) with a fixed [string](@mcs:def-string) only reorders the strings.
+So the two [probabilities](@pds:def-probability) with $U$ are equal,
+and the difference in @eq-stream-cipher-hides is at most $\eps(n) + \eps'(n)$.
+That sum is negligible by @prp-negligible-sum.
+
+:::

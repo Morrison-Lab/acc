@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-generator-is-one-way}
+#### Doubling a seed gives a one-way function
+
+Let $G$ be a [cryptographic pseudorandom generator](#def-cryptographic-generator) with $m(n) = 2 n$.
+Then $G$ is a [one-way function](#def-one-way-function):
+for every [probabilistic Turing machine](randomized-computation.qmd#def-probabilistic-turing-machine) $A$
+that [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time),
+some such machine $D$ has
+
+$$
+\eps_A(n) \le \eps_D(n) + 2^{-n}.
+$$ {#eq-generator-is-one-way}
+
+The right side is [negligible](#def-negligible).
+This theorem is adapted from @arora2009computational [chapter 9].
+
+:::
+
+::: {.proof}
+Let $D$ be the machine that reads a [string](@mcs:def-string) $w$ of $2 n$ [bits](@itds:def-bit),
+computes $z = A(1^n, w)$,
+and outputs $1$
+exactly when $G(z) = w$.
+
+- On $w = G(U_n)$, it outputs $1$
+  exactly when $A$ finds a [preimage](@mcs:def-preimage),
+  which has [probability](@pds:def-probability) $\eps_A(n)$.
+- On $w = U_{2 n}$, it outputs $1$ only if $w$ is a value of $G$.
+  There are at most $2^n$ values among the $2^{2 n}$ strings,
+  so such a $w$ has probability at most $2^{-n}$.
+
+The advantage of $D$ is therefore at least $\eps_A(n) - 2^{-n}$,
+which gives @eq-generator-is-one-way.
+Its right side is [negligible](#def-negligible) by @def-cryptographic-generator and @prp-negligible-sum.
+
+:::

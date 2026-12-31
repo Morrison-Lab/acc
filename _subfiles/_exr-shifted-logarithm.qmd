@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exr-shifted-logarithm}
+#### Finding a discrete logarithm through a shifted one
+
+Work modulo $11$ with the primitive root $2$, without the table in @exm-discrete-logarithm.
+Suppose that an [algorithm](@mcs:def-algorithm) $A$ only knows that $\log_2 1 = 0$ and $\log_2 2 = 1$.
+
+Find the [discrete logarithm](#def-discrete-logarithm) of $7$ with one try from the proof of @thm-discrete-logarithm-self-reduction, with $R = 4$.
+
+:::

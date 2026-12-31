@@ -1,0 +1,50 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-modular-powers}
+#### Powers of two modulo 101
+
+```{r}
+#| label: modular-powers
+#| include: false
+
+power_step <- function(value, unused) (2 * value) %% 101
+powers <- Reduce(power_step, seq_len(99), accumulate = TRUE, 1)
+stopifnot(length(unique(powers)) == 100)
+```
+
+Let $f(x)$ be the [remainder](@mcs:def-remainder) of $2^x$ after division by $101$,
+for $x$ from $0$ to $99$.
+Repeated squaring computes it fast, even for a large $x$:
+
+- $2^{8} = 256$ has remainder $`r powers[9]`$.
+- $2^{16}$ has the remainder of $`r powers[9]`^2$,
+  which is $`r powers[17]`$.
+- $2^{24}$ has the remainder of $`r powers[9]` \cd `r powers[17]`$,
+  which is $`r powers[25]`$.
+
+Going back is harder.
+@fig-modular-powers shows no pattern that leads from a height to its $x$.
+For a [prime](@mcs:def-prime) with hundreds of digits in place of $101$,
+no [polynomial-time](p-and-np.qmd#def-runs-in-time) [algorithm](@mcs:def-algorithm) for the way back is known [@arora2009computational, chapter 9].
+
+```{r}
+#| label: fig-modular-powers
+#| fig-cap: >-
+#|   Remainders of $2^x$ after division by $101$.
+#|   Each height from $1$ to $100$ occurs exactly once.
+#| fig-alt: >-
+#|   A hundred points scattered over the whole square
+#|   from 0 to 99 across and 1 to 100 up,
+#|   with no visible trend.
+
+power_points <- tibble::tibble(exponent = 0:99, remainder = powers)
+
+ggplot2::ggplot(
+  power_points,
+  ggplot2::aes(x = exponent, y = remainder)
+) +
+  ggplot2::geom_point() +
+  ggplot2::labs(x = "exponent, x", y = "remainder of 2^x") +
+  ggplot2::theme_minimal()
+```
+
+:::

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exr-one-way-with-copy}
+#### A one-way function that shows half of its input
+
+Let $f$ be a [one-way function](#def-one-way-function) whose values are as long as its inputs.
+For [strings](@mcs:def-string) $x$ and $z$ of the same length,
+let $h(xz) = f(x) z$:
+the value of $f$ on the first half, followed by the second half.
+
+Show that $h$ is a [one-way function](#def-one-way-function) on inputs of even length.
+
+:::

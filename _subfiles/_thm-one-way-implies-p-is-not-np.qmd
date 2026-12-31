@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-one-way-implies-p-is-not-np}
+#### A one-way function exists only if P is not NP
+
+If some function is [one-way](#def-one-way-function),
+then the classes [P](p-and-np.qmd#def-class-p) and [NP](p-and-np.qmd#def-class-np) differ:
+
+$$
+\classP \ne \classNP
+$$ {#eq-one-way-implies-p-is-not-np}
+
+[adapted from @arora2009computational, chapter 9].
+
+:::
+
+::: {.proof}
+Suppose that the two classes are equal.
+Let $f$ be a function that some [Turing machine](models-of-computation.qmd#def-turing-machine) computes in [polynomial time](p-and-np.qmd#def-runs-in-time).
+We show that $f$ is not [one-way](#def-one-way-function).
+
+Let $L$ be the set of triples $(1^n, y, u)$
+for which some $x \in \set{0, 1}^n$ starts with $u$ and has $f(x) = y$.
+Such an $x$ is a [certificate](p-and-np.qmd#def-class-np) that can be checked in polynomial time,
+so $L$ is in $\classNP$,
+and by assumption $L$ is in $\classP$.
+
+To invert $y = f(x)$ for an unknown $x \in \set{0, 1}^n$,
+start with the empty [string](@mcs:def-string) $u$ and repeat this step $n$ times:
+
+- Append $0$ to $u$ if $(1^n, y, u0)$ is in $L$.
+- Append $1$ to $u$ otherwise.
+
+After every step, some $x \in \set{0, 1}^n$ with $f(x) = y$ still starts with $u$.
+After $n$ steps,
+$u$ has $n$ [bits](@itds:def-bit),
+so it is $x$ or another [preimage](@mcs:def-preimage) of $y$.
+The $n$ tests take polynomial time in total,
+and they find a preimage with [probability](@pds:def-probability) $1$,
+so $f$ is not one-way.
+
+:::

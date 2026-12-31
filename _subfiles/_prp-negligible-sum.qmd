@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#prp-negligible-sum}
+#### The sum of two negligible functions is negligible
+
+Let $\eps_1$ and $\eps_2$ be [negligible functions](#def-negligible).
+Then their sum is [negligible](#def-negligible) too:
+
+$$
+\eps_1(n) + \eps_2(n) < n^{-c}
+\quad \text{for every positive integer } c \text{ and every large enough } n
+$$ {#eq-negligible-sum}
+
+:::
+
+::: {.proof}
+Let $c$ be a positive integer.
+By @eq-negligible, each function is below $n^{-(c + 1)}$ for every large enough $n$.
+So the sum is below $2 n^{-(c + 1)}$,
+and this bound is at most $n^{-c}$ for every $n \ge 2$.
+
+:::
