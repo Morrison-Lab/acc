@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-average-reduction}
+#### Strings that start with a one
+
+Let $D'_n$ be [uniform](@pds:def-random-choice) on the [strings](@mcs:def-string) of $n$ [bits](@itds:def-bit),
+and let $D_n$ be uniform on those that start with $1$.
+For any [decision problem](p-and-np.qmd#def-decision-problem) $L$,
+the function $f(x) = x$ [reduces $(L, D)$ to $(L, D')$ on average](#def-average-reduction),
+because no string is more than twice as likely under $D_n$:
+
+$$
+\Prf{X_n = y} \le 2 \cd \Prf{X'_n = y}.
+$$ {#eq-exm-average-reduction}
+
+So let an [algorithm](@mcs:def-algorithm) take a million steps or more on at most one input in $1000$ under $D'_n$.
+Under $D_n$ it does so on at most two inputs in $1000$.
+
+<!-- no-figure: the example compares two probabilities -->
+
+:::

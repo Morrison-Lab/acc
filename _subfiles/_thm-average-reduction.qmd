@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#thm-average-reduction}
+#### A fast algorithm on average carries over through a reduction
+
+Suppose that $(L, D)$ [reduces on average](#def-average-reduction) to $(L', D')$ through $f$,
+and that $A'$ [decides](models-of-computation.qmd#def-tm-computes) $L'$ in [polynomial time on average](#def-average-polynomial-time).
+Then the first problem also has a fast [algorithm](@mcs:def-algorithm) on average.
+The algorithm $A$ with $A(x) = A'(f(x))$ decides $L$,
+and for some polynomial $p$ and some constant $\eps > 0$,
+
+$$
+\Prf{t_A(X_n) \ge s} \le \frac{p(n)}{s^\eps}
+$$ {#eq-average-reduction-result}
+
+[adapted from @bogdanov2006average, section 3.1].
+
+:::
+
+::: {.proof}
+[The function $f$ gives correct answers](#def-average-reduction),
+so $A$ [decides](models-of-computation.qmd#def-tm-computes) $L$.
+
+Let $p'$ and $\eps$ belong to $A'$ in @def-average-polynomial-time.
+A smaller $\eps$ also works for $s \ge 1$,
+so let $\eps \le 1$.
+Let $Y$ be the set of [strings](@mcs:def-string) $y$ with $t_{A'}(y) \ge s$.
+Domination bounds the [probability](@pds:def-probability) that $f(X_n)$ is one of them:
+
+$$
+\begin{aligned}
+&\Prf{t_{A'}(f(X_n)) \ge s} \\
+&\quad= \sumover{y \in Y} \Prf{f(X_n) = y} && \text{(add)} \\
+&\quad\le q(n) \sumover{y \in Y} \Prf{X'_{r(n)} = y} && \text{(dominate)} \\
+&\quad= q(n) \cd \Prf{t_{A'}(X'_{r(n)}) \ge s} && \text{(collect)} \\
+&\quad\le \frac{q(n) \, p'(r(n))}{s^\eps}. && \text{(bound)}
+\end{aligned}
+$$ {#eq-average-reduction-bound}
+
+Computing $f(x)$ adds at most $c(n) \ge 1$ steps for some polynomial $c$.
+If $t_A(x) \ge s$,
+then $c(n) \ge s / 2$ or $t_{A'}(f(x)) \ge s / 2$.
+
+- If $s \le 2 c(n)$,
+  then $2 c(n) / s^\eps$ is at least $1$,
+  so it bounds every probability.
+- If $s > 2 c(n)$,
+  then $t_{A'}(f(x)) \ge s / 2$.
+  Use @eq-average-reduction-bound with $s / 2$ in place of $s$.
+  Since $\eps \le 1$,
+  we have $(s / 2)^\eps \ge s^\eps / 2$,
+  so the probability is at most $2 q(n) \, p'(r(n)) / s^\eps$.
+
+So @eq-average-reduction-result holds with $p(n) = 2 c(n) + 2 q(n) \, p'(r(n))$.
+For $s < 1$, it holds
+because $p(n) \ge 1$.
+:::

@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-distributional-problem}
+#### Distributional problem
+
+Let $m$ be a polynomial with [positive integer](@mcs:def-positive-integer) values,
+which is strictly increasing:
+$m(n) < m(n + 1)$ for every $n$.
+A **distributional problem** is a pair $(L, D)$
+of a [decision problem](p-and-np.qmd#def-decision-problem) $L$ and a sequence $D = (D_1, D_2, \dots)$.
+Each $D_n$ is a [distribution](@pds:def-distribution) on the [strings](@mcs:def-string) of length $m(n)$,
+and $X_n$ denotes an input drawn from it [@wikipedia_average-case_complexity].
+Since $m$ is strictly increasing,
+the length of an input determines $n$.
+This definition is adapted from @bogdanov2006average [section 2.1].
+
+<!-- def-prose-ok: a pair of two parts, with no formula of its own -->
+
+:::

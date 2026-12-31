@@ -1,0 +1,70 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-likely-strings-short}
+#### Codewords for three biased bits
+
+Take the [strings](@mcs:def-string) of three biased [bits](@itds:def-bit) from @exm-computable-distribution,
+and code them as in the proof of @prp-likely-strings-short.
+Four strings have [probability](@pds:def-probability) at most $1/8$,
+so their codewords are $0000$, $0001$, $0010$, and $0100$.
+@fig-likely-strings-short shows the other four.
+The most likely one, $111$, has the interval $(37/64, 1]$.
+It contains $3/4$,
+which is $0.11$ in binary,
+so $z = 1$ and $C(111) = 11$.
+
+```{r}
+#| label: fig-likely-strings-short
+#| fig-height: 2.5
+#| fig-cap: >-
+#|   Intervals of the eight strings.
+#|   A dot marks the binary fraction that gives the codeword.
+#| fig-alt: >-
+#|   A line from 0 to 1 cut into eight pieces.
+#|   Four short pieces have no dot.
+#|   Dots mark one quarter in the piece of 011,
+#|   three eighths in the piece of 101,
+#|   one half in the piece of 110,
+#|   and three quarters in the piece of 111.
+#|   Their codewords are 10, 101, 1 and 11.
+
+pieces <- tibble::tibble(
+  string = c("000", "001", "010", "011", "100", "101", "110", "111"),
+  end = c(1, 4, 7, 16, 19, 28, 37, 64) / 64,
+  start = c(0, end[-8])
+)
+marks <- tibble::tibble(
+  string = c("011", "101", "110", "111"),
+  fraction = c(1 / 4, 3 / 8, 1 / 2, 3 / 4),
+  codeword = c("10", "101", "1", "11")
+)
+inside <- pieces[match(marks$string, pieces$string), ]
+stopifnot(
+  marks$fraction > inside$start,
+  marks$fraction <= inside$end
+)
+
+ggplot2::ggplot(pieces) +
+  ggplot2::geom_rect(
+    ggplot2::aes(xmin = start, xmax = end, ymin = 0, ymax = 1),
+    fill = "aliceblue",
+    color = "gray40"
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes((start + end) / 2, 1.25, label = string),
+    data = inside
+  ) +
+  ggplot2::geom_point(ggplot2::aes(fraction, 0.5), data = marks) +
+  ggplot2::geom_text(
+    ggplot2::aes(fraction, -0.3, label = codeword),
+    data = marks,
+    color = "blue"
+  ) +
+  ggplot2::labs(x = "probability", y = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    axis.text.y = ggplot2::element_blank(),
+    panel.grid = ggplot2::element_blank()
+  )
+```
+
+:::

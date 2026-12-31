@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-computable-distribution}
+#### Computable distributions
+
+Let $D$ be the sequence of [distributions](@pds:def-distribution) of a [distributional problem](#def-distributional-problem).
+For two [strings](@mcs:def-string) $x$ and $y$ of length $m(n)$, let $x \le y$ compare them as binary numbers.
+The sequence $D$ is **polynomial-time computable**
+if some [algorithm](@mcs:def-algorithm) computes the exact value of
+
+$$
+F_n(x) = \Prf{X_n \le x}
+$$ {#eq-computable-distribution}
+
+from $n$ and $x$ in time polynomial in $n$.
+This definition is adapted from @bogdanov2006average [section 2.1].
+
+:::

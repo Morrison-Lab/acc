@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-average-polynomial-time}
+#### Polynomial time on average
+
+Let $(L, D)$ be a [distributional problem](#def-distributional-problem),
+and let $A$ be an [algorithm](@mcs:def-algorithm) that [decides](models-of-computation.qmd#def-tm-computes) $L$.
+Let $t_A(x)$ be its number of steps on the input $x$.
+The algorithm $A$ takes **polynomial time on average**
+if there are a polynomial $p$ and a constant $\eps > 0$
+such that slow inputs are rare:
+
+$$
+\Prf{t_A(X_n) \ge s} \le \frac{p(n)}{s^\eps}
+\quad \text{for every } n \text{ and every } s > 0
+$$ {#eq-average-polynomial-time}
+
+[adapted from @bogdanov2006average, section 2.2.1].
+
+:::

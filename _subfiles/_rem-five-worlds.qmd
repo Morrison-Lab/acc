@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#rem-five-worlds}
+#### Five worlds that may be ours
+
+@impagliazzo1995personal sorted the open questions into five possible worlds,
+shown in @tbl-five-worlds.
+Each world is consistent with everything that is proved today.
+
+::: {#tbl-five-worlds}
+
+| World | What is true there |
+|:-------------|:--------------------------------------------------------|
+| Algorithmica | P equals NP. |
+| Heuristica | P differs from NP, but [distNP](#def-dist-np) is fast on average. |
+| Pessiland | Some of distNP is slow on average, but no [one-way function](cryptography.qmd#def-one-way-function) exists. |
+| Minicrypt | One-way functions exist, but no cipher works without a shared key. |
+| Cryptomania | Two people who never met can agree on a secret key in public. |
+
+: Impagliazzo's five worlds.
+
+:::
+
+In Pessiland, some problems in [distNP](#def-dist-np) are slow on average,
+but that hardness gives no [one-way function](cryptography.qmd#def-one-way-function)
+from which to build a cipher.
+
+:::

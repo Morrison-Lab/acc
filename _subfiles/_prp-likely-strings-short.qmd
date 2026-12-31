@@ -1,0 +1,50 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#prp-likely-strings-short}
+#### Likely strings can be coded with few bits
+
+Let $X_n$ have [distributions](@pds:def-distribution) that are [computable in polynomial time](#def-computable-distribution).
+Some function $C$, computable in polynomial time,
+gives different [strings](@mcs:def-string) of length $m(n)$ different codewords.
+Each codeword has at most $m(n) + 1$ [bits](@itds:def-bit).
+If a string $x$ has a large [probability](@pds:def-probability) $\Prf{X_n = x}$,
+then its codeword $C(x)$ is short:
+
+$$
+\Prf{X_n = x} \le 2 \cd 2^{-\strlen{C(x)}}
+$$ {#eq-likely-strings-short}
+
+[adapted from @bogdanov2006average, section 3.2].
+
+:::
+
+::: {.proof}
+Let the [string](@mcs:def-string) $x$ have [probability](@pds:def-probability) $P$.
+If $P \le 2^{-m(n)}$,
+then let $C(x) = 0 x$.
+The $m(n) + 1$ [bits](@itds:def-bit) of this codeword give @eq-likely-strings-short.
+
+If $P > 2^{-m(n)}$,
+then let $a$ be the value of $F_n$ at the string before $x$,
+or $0$ if $x$ is the first one.
+The interval $(a, F_n(x)]$ has length $P$.
+Let $z$ be the shortest string
+such that the binary fraction $0.z1$ lies in this interval,
+and let $C(x) = 1 z$.
+
+Let $k$ be the smallest [positive integer](@mcs:def-positive-integer) with $2^{-k} < P$.
+An interval longer than $2^{-k}$ contains a multiple of $2^{-k}$.
+If the interval contains $1$,
+then it also contains the multiple $1 - 2^{-k}$.
+So it has a multiple of $2^{-k}$ strictly between $0$ and $1$.
+It is $0.z1$ for a string $z$ of at most $k - 1$ bits.
+The codeword $C(x)$ therefore has at most $k$ bits.
+By the choice of $k$, $P \le 2 \cd 2^{-k}$,
+which gives @eq-likely-strings-short.
+Also $k \le m(n)$,
+so some [algorithm](@mcs:def-algorithm) finds $z$ in [polynomial time](p-and-np.qmd#def-runs-in-time).
+
+Codewords of the first kind start with $0$ and contain $x$.
+Codewords of the second kind start with $1$,
+and their fractions $0.z1$ lie in intervals that do not overlap.
+So different strings of length $m(n)$ have different codewords.
+:::

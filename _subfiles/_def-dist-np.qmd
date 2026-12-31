@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-dist-np}
+#### The class distNP
+
+The class **distNP** consists of the [distributional problems](#def-distributional-problem)
+with a [decision problem](p-and-np.qmd#def-decision-problem) in [NP](p-and-np.qmd#def-class-np)
+and [distributions](@pds:def-distribution) that are [computable in polynomial time](#def-computable-distribution):
+
+$$
+\text{distNP} = \set{(L, D) : L \in \classNP \text{ and } D \text{ is computable in polynomial time}}
+$$ {#eq-dist-np}
+
+[adapted from @arora2009computational, chapter 18].
+
+:::

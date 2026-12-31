@@ -76,6 +76,7 @@ website:
           - cryptography.qmd
           - pcp-theorem.qmd
           - hardness-of-approximation.qmd
+          - average-case-complexity.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"
@@ -123,6 +124,7 @@ website:
           - cryptography.qmd
           - pcp-theorem.qmd
           - hardness-of-approximation.qmd
+          - average-case-complexity.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"

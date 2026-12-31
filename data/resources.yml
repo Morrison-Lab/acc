@@ -91,6 +91,12 @@ resources:
           [NP-hard gaps](hardness-of-approximation.qmd#def-np-hard-gap),
           their [equivalence with the PCP theorem](hardness-of-approximation.qmd#thm-pcp-constraints),
           and stronger results, which this page leaves out.
+      average-case-complexity:
+        locator: chapter 18
+        covers: >-
+          [distributional problems](average-case-complexity.qmd#def-distributional-problem),
+          the [class distNP](average-case-complexity.qmd#def-dist-np),
+          and [Impagliazzo's five worlds](average-case-complexity.qmd#rem-five-worlds).
       communication-complexity:
         locator: chapter 13
         covers: >-
@@ -193,6 +199,15 @@ resources:
         covers: >-
           estimating the [number of distinct items](streaming.qmd#def-distinct-count)
           and other statistics of a [stream](streaming.qmd#def-stream), and lower bounds on the memory they need.
+
+  - key: bogdanov2006average
+    pages:
+      average-case-complexity:
+        covers: >-
+          a survey with the definitions on this page,
+          [randomized algorithms](randomized-computation.qmd#def-probabilistic-turing-machine) that are fast on average,
+          and the links to [one-way functions](cryptography.qmd#def-one-way-function)
+          and [hardness amplification](hardness-amplification.qmd#thm-yao-xor).
 
   - title: "CS154: Introduction to the Theory of Computation"
     url: https://theory.stanford.edu/~liyang/teaching/computability.html

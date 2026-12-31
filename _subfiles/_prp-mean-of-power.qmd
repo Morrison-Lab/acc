@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#prp-mean-of-power}
+#### A polynomial mean of a power is enough
+
+Let $A$ [decide](models-of-computation.qmd#def-tm-computes) $L$ for the [distributional problem](#def-distributional-problem) $(L, D)$.
+Suppose that $\E{t_A(X_n)^\eps} \le p(n)$ for a polynomial $p$, a constant $\eps > 0$, and every $n$.
+Then $A$ takes [polynomial time on average](#def-average-polynomial-time):
+
+$$
+\Prf{t_A(X_n) \ge s} \le \frac{p(n)}{s^\eps}
+$$ {#eq-mean-of-power}
+
+[adapted from @bogdanov2006average, section 2.2.1].
+
+:::
+
+::: {.proof}
+The [algorithm](@mcs:def-algorithm) $A$ has $t_A(X_n) \ge s$ if and only if $t_A(X_n)^\eps \ge s^\eps$.
+[Markov's inequality](@pds:thm-markov) bounds the [probability](@pds:def-probability) of the second event by the [expectation](@pds:def-expectation) divided by $s^\eps$.
+:::

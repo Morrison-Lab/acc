@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-random-three-coloring}
+#### The bound helps only for large graphs
+
+The product $3^n (63/64)^{m^2}$ in @eq-random-three-coloring-mean bounds the work of the second part.
+@tbl-random-three-coloring shows its size for two numbers of vertices.
+
+::: {#tbl-random-three-coloring}
+
+| Vertices $n$ | Length $m$ of a row | $3^n$ | $(63/64)^{m^2}$ | Product |
+|---:|---:|---:|---:|---:|
+| $1000$ | $249$ | about $10^{477}$ | about $10^{-424}$ | about $10^{53}$ |
+| $2000$ | $499$ | about $10^{954}$ | about $10^{-1703}$ | about $10^{-749}$ |
+
+: The two factors of the bound on the second part.
+
+:::
+
+With $2000$ vertices the second part adds almost nothing to the [expected](@pds:def-expectation) number of steps.
+The bound for $1000$ vertices is far from exact,
+because the proof uses only a few of the groups of four vertices.
+
+<!-- no-figure: the table holds two rows of numbers -->
+
+:::
