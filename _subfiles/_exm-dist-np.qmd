@@ -8,7 +8,8 @@ so $L$ is in [NP](p-and-np.qmd#def-class-np).
 
 To compute $F_n(x)$, look at the first place
 where a smaller [string](@mcs:def-string) differs from $x$.
-There $x$ has a $1$ and the smaller string has a $0$.
+There $x$ has a $1$,
+and the smaller string has a $0$.
 For each such place, the [bits](@itds:def-bit) up to it fix the results of some number $c$ of coins,
 or contradict each other.
 So $F_n(x)$ is a sum of at most $n^2 + 1$ [probabilities](@pds:def-probability),

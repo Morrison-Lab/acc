@@ -45,7 +45,10 @@ then $c(n) \ge s / 2$ or $t_{A'}(f(x)) \ge s / 2$.
   so it bounds every probability.
 - If $s > 2 c(n)$,
   then $t_{A'}(f(x)) \ge s / 2$.
-  By @eq-average-reduction-bound, that has probability at most $2 q(n) \, p'(r(n)) / s^\eps$.
+  Use @eq-average-reduction-bound with $s / 2$ in place of $s$.
+  Since $\eps \le 1$,
+  we have $(s / 2)^\eps \ge s^\eps / 2$,
+  so the probability is at most $2 q(n) \, p'(r(n)) / s^\eps$.
 
 So @eq-average-reduction-result holds with $p(n) = 2 c(n) + 2 q(n) \, p'(r(n))$.
 For $s < 1$, it holds

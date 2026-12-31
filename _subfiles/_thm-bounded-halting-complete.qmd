@@ -34,8 +34,10 @@ which has at most $2 \log_2 n + 4$ [bits](@itds:def-bit).
 The doubled digits show where $\bar{n}$ ends.
 Some [Turing machine](models-of-computation.qmd#def-turing-machine) $M_w$ takes $z$ and a pair $u = (x, v)$.
 The length of $x$ gives $n$,
-and $M_w$ rejects if no $D_n$ has [strings](@mcs:def-string) of that length.
-The machine accepts if $z = \bar{n} C(x)$ and $V(x, v) = 1$.
+and $M_w$ rejects
+if no $D_n$ has [strings](@mcs:def-string) of that length.
+The machine accepts
+if $z = \bar{n} C(x)$ and $V(x, v) = 1$.
 Its [description](models-of-computation.qmd#def-tm-description) $w$ depends only on $(L, D)$.
 Let $N(n)$ be a polynomial that is at least the length of $w$, of $\bar{n} C(x)$, and of $u$,
 and at least the number of steps of $M_w$.

@@ -5,8 +5,11 @@
 Let $L$ be the set of [graphs](@dsc:def-simple-graph) whose vertices have a [coloring](@dsc:def-coloring) with three colors.
 Let $D_n$ be the [distribution](@pds:def-distribution) of a random graph on $n$ vertices,
 written as $n^2$ [bits](@itds:def-bit) that say which pairs of vertices are joined.
-It has a fair coin for each pair of vertices,
-and an edge joins the pair if the coin shows heads.
+Each pair of different vertices has one fair coin,
+and an edge joins the pair
+if the coin shows heads.
+So the two bits of a pair agree,
+and the bit of a vertex with itself is always $0$.
 Then $(L, D)$ is a [distributional problem](#def-distributional-problem).
 
 Four vertices that are all joined to each other need four colors.

@@ -5,9 +5,9 @@
 By @thm-average-reduction and @thm-bounded-halting-complete,
 one [algorithm](@mcs:def-algorithm) for [bounded halting](#def-bounded-halting) that is fast on average
 would make every problem in [distNP](#def-dist-np) fast on average.
-Thousands of natural problems are [NP-complete](reductions.qmd#def-np-complete).
-In contrast, @bogdanov2006average report only a few complete problems for distNP,
-and most of them look artificial.
+Many natural problems are [NP-complete](reductions.qmd#def-np-complete),
+such as [satisfiability](reductions.qmd#def-sat).
+No such wealth of natural complete problems is known for distNP [@bogdanov2006average, chapter 8].
 An ordinary [reduction](reductions.qmd#def-reduction) turns ordinary inputs into very special ones,
 which domination does not allow.
 

@@ -2,8 +2,9 @@
 :::{#exm-mean-running-time}
 #### One slow input can dominate the mean
 
-An [algorithm](@mcs:def-algorithm) $A$ gets a [uniform](@pds:def-random-choice) [string](@mcs:def-string) of $n$ [bits](@itds:def-bit).
-It takes $2^n$ steps on the string of $n$ zeros,
+The input $X_n$ of an [algorithm](@mcs:def-algorithm) $A$ is a [uniform](@pds:def-random-choice) [string](@mcs:def-string) of $n$ [bits](@itds:def-bit).
+Let $t_A(x)$ be the number of steps that $A$ takes on the string $x$:
+$2^n$ steps on the string of $n$ zeros,
 and $n$ steps on every other string.
 Its [expected](@pds:def-expectation) number of steps is small:
 

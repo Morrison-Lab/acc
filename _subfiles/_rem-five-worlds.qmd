@@ -20,8 +20,8 @@ Each world is consistent with everything that is proved today.
 
 :::
 
-Pessiland is the least useful of them:
-hard problems are everywhere,
-but nobody can make a hard problem together with its solution.
+In Pessiland, some problems in [distNP](#def-dist-np) are slow on average,
+but that hardness gives no [one-way function](cryptography.qmd#def-one-way-function)
+from which to build a cipher.
 
 :::
