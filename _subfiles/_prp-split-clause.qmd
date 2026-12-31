@@ -9,13 +9,14 @@ There is a [3-CNF formula](#def-three-cnf-formula) of $k - 2$ clauses, with $k -
 $$
 \begin{aligned}
 &(a_1 \OR a_2 \OR y_1) \\
-&(\text{NOT } y_1 \OR a_3 \OR y_2) \\
-&\quad \vdots \\
+&(\text{NOT } y_{j-1} \OR a_{j+1} \OR y_j) \quad \text{for } j = 2, \dots, k - 3 \\
 &(\text{NOT } y_{k-3} \OR a_{k-1} \OR a_k)
 \end{aligned}
 $$ {#eq-split-clause}
 
-Some values of the new variables make all its clauses true if and only if $C$ is true.
+For $k = 4$ the range of $j$ is empty,
+and only the first and the last clause remain.
+Some values of the new variables make all the clauses true if and only if $C$ is true.
 This result is adapted from @arora2009computational [chapter 2].
 
 :::
@@ -27,9 +28,10 @@ Each clause before it holds through its last new variable,
 and each clause after it through its negated one.
 
 *If $C$ is false,* every $a_i$ is false.
-Then the first clause needs $y_1$ to be true,
-the second one then needs $y_2$ to be true,
-and so on.
-The last clause needs $y_{k-3}$ to be false,
-so one of the clauses is false.
+Suppose that all the clauses were true.
+Then the first clause needs $y_1$ to be true.
+In each middle clause, a true $y_{j-1}$ forces $y_j$ to be true,
+so $y_{k-3}$ is true.
+But the last clause needs $y_{k-3}$ to be false,
+a contradiction.
 :::

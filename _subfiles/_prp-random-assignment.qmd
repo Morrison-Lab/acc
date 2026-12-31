@@ -4,7 +4,8 @@
 
 Let $\phi$ be a [3-CNF formula](#def-three-cnf-formula) with $m$ clauses,
 each on three different variables,
-and draw an assignment $U$ [uniformly](@pds:def-random-choice).
+and let $N_\phi(u)$ be the number of clauses that an assignment $u$ makes true.
+Draw an assignment $U$ [uniformly](@pds:def-random-choice).
 The [expected](@pds:def-expectation) share of true clauses is seven eighths:
 
 $$

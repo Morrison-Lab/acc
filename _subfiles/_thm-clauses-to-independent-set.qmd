@@ -2,7 +2,7 @@
 :::{#thm-clauses-to-independent-set}
 #### The largest independent set counts the clauses that can be true together
 
-Every [3-CNF formula](#def-three-cnf-formula) $\phi$ with $m$ clauses
+Every [3-CNF formula](#def-three-cnf-formula) $\phi$ with $m$ clauses and [value](#def-constraint-system-value) $\text{val}(\phi)$
 can be turned in [polynomial time](p-and-np.qmd#def-runs-in-time) into a [graph](@dsc:def-simple-graph) $G$,
 whose largest [independent set](p-and-np.qmd#def-indset) has $\alpha(G)$ vertices,
 one for each clause that a best assignment makes true:

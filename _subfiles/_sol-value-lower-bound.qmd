@@ -1,7 +1,9 @@
 <!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-value-lower-bound}
 
-Draw all [bits](@itds:def-bit) [uniformly](@pds:def-random-choice).
+Let $\phi$ be the system in @exr-value-lower-bound,
+whose constraints each depend on at most $q$ [bits](@itds:def-bit).
+Draw all bits [uniformly](@pds:def-random-choice).
 A constraint depends on at most $q$ of them,
 and at least one of their at most $2^q$ settings makes it true.
 So it is true with [probability](@pds:def-probability) at least $2^{-q}$.

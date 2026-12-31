@@ -8,6 +8,6 @@ unless P equals NP, no constant ratio can be reached in [polynomial time](p-and-
 [@arora1998proof].
 The [vertex cover problem](approximation-algorithms.qmd#def-vertex-cover-number) looks similar,
 because the vertices outside a cover form an independent set.
-But it has [an algorithm with ratio $2$](approximation-algorithms.qmd#rem-approximation-hardness).
+But it has [an algorithm with ratio $2$](approximation-algorithms.qmd#thm-matching-cover).
 
 :::

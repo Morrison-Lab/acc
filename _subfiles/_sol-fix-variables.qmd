@@ -1,7 +1,8 @@
 <!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-fix-variables}
 
-Let $E_i$ be the [expected](@pds:def-expectation) number of true clauses after $i$ of the $n$ variables are fixed.
+Let the [formula](reductions.qmd#def-sat) have $n$ variables and $m$ clauses,
+and let $E_i$ be the [expected](@pds:def-expectation) number of true clauses after $i$ of the variables are fixed.
 @prp-random-assignment gives the start:
 
 $$
