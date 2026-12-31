@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, algorithms, functions, events, sizes, and counts of steps -->
 :::{#thm-bounded-halting-complete}
 #### Bounded halting is complete for distNP
 
@@ -9,7 +9,7 @@ and every problem $(L, D)$ in distNP [reduces on average](#def-average-reduction
 For some fixed [string](@mcs:def-string) $w$ and polynomial $N(n)$, such a function $f$ satisfies
 
 $$
-\Prf{X_n = x} \le 2^{\strlen{w} + 1} N(n)^2 \cd \Prf{T_{N(n)} = f(x)}
+\Prf{X_n = x} \le 2^{\strlen{w} + 5} n^2 N(n)^2 \cd \Prf{T_{N(n)} = f(x)}
 $$ {#eq-bounded-halting-complete}
 
 [@levin1986average; adapted from @bogdanov2006average, section 3.2].
@@ -22,24 +22,32 @@ A [universal machine](models-of-computation.qmd#thm-universal-tm) checks the [ce
 Encode a triple as a [string](@mcs:def-string) of length $2 N + 2$:
 $w$, then a $1$, then zeros up to length $N + 1$,
 and the same for $z$.
-Counting the pairs $(w, z)$ that come before a given one takes [polynomial time](p-and-np.qmd#def-runs-in-time),
+For each choice of the two lengths,
+counting the pairs $(w, z)$ that come before a given one takes [polynomial time](p-and-np.qmd#def-runs-in-time),
 so the [distributions](@pds:def-distribution) are [computable](#def-computable-distribution).
 
 *Every problem in distNP [reduces on average](#def-average-reduction) to bounded halting.*
 Let $V$ check the certificates for $L$,
 and let $C$ be the code from @prp-likely-strings-short.
-Some [Turing machine](models-of-computation.qmd#def-turing-machine) $M_w$ takes $z$ and a pair $u = (x, v)$,
-and accepts if $C(x) = z$ and $V(x, v) = 1$.
+Inputs of different lengths may share a codeword,
+so put $n$ in front of it.
+Let $\bar{n}$ be the number $n$ in binary with every digit doubled, followed by $01$,
+which has at most $2 \log_2 n + 4$ [bits](@itds:def-bit).
+The doubled digits show where $\bar{n}$ ends.
+Some [Turing machine](models-of-computation.qmd#def-turing-machine) $M_w$ takes $z$ and a pair $u = (x, v)$.
+The length of $x$ gives $n$.
+The machine accepts if $z = \bar{n} C(x)$ and $V(x, v) = 1$.
 Its [description](models-of-computation.qmd#def-tm-description) $w$ depends only on $(L, D)$.
-Let $N(n)$ be a polynomial that is at least $\strlen{w}$, $m(n) + 1$, the length of $u$, and the number of steps of $M_w$.
+Let $N(n)$ be a polynomial that is at least the length of $w$, of $\bar{n} C(x)$, and of $u$,
+and at least the number of steps of $M_w$.
 Let
 
 $$
-f(x) = \paren{w, C(x), 1^{N(n)}}.
+f(x) = \paren{w, \bar{n} C(x), 1^{N(n)}}.
 $$ {#eq-bounded-halting-reduction}
 
 The code gives different strings different codewords,
-so $M_w$ accepts $(C(x), u)$ for some $u$
+so $M_w$ accepts $(\bar{n} C(x), u)$ for some $u$
 if and only if $x \in L$.
 For domination, use @eq-likely-strings-short and then @eq-bounded-halting:
 
@@ -47,7 +55,8 @@ $$
 \begin{aligned}
 &\Prf{X_n = x} \\
 &\quad\le 2 \cd 2^{-\strlen{C(x)}} && \text{(code)} \\
-&\quad= 2 \cd 2^{\strlen{w}} N(n)^2 \cd \Prf{T_{N(n)} = f(x)}. && \text{(solve)}
+&\quad\le 32 n^2 \cd 2^{-\strlen{\bar{n} C(x)}} && \text{(prefix)} \\
+&\quad= 32 n^2 \cd 2^{\strlen{w}} N(n)^2 \cd \Prf{T_{N(n)} = f(x)}. && \text{(solve)}
 \end{aligned}
 $$ {#eq-bounded-halting-domination}
 

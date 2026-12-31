@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, algorithms, functions, events, sizes, and counts of steps -->
 :::{#def-computable-distribution}
 #### Computable distributions
 
@@ -11,7 +11,7 @@ $$
 F_n(x) = \Prf{X_n \le x}
 $$ {#eq-computable-distribution}
 
-from $n$ and $x$ in time polynomial in $n$
-[adapted from @bogdanov2006average, section 2.1].
+from $n$ and $x$ in time polynomial in $n$.
+This definition is adapted from @bogdanov2006average [section 2.1].
 
 :::
