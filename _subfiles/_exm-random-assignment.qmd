@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-random-assignment}
+#### The average for two clauses
+
+Take the [formula](reductions.qmd#def-sat) with the two clauses ($x$ OR $y$ OR $z$) and (NOT $x$ OR $y$ OR $z$).
+
+- If $y$ or $z$ is true,
+  both clauses are true.
+  Six of the eight assignments are of this kind.
+- If $y$ and $z$ are both false,
+  one clause is true.
+  Two assignments are of this kind.
+
+The average share of true clauses is the number that @prp-random-assignment gives:
+
+$$
+\frac{1}{8} \paren{6 \cd 1 + 2 \cd \frac{1}{2}} = \frac{7}{8}
+$$ {#eq-exm-random-assignment}
+
+<!-- no-figure: the example counts eight assignments in two groups -->
+
+:::

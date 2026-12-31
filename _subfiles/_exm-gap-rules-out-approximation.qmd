@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-gap-rules-out-approximation}
+#### Counting true constraints decides the problem
+
+Suppose that a kind of [constraint system](#def-constraint-system) has an [NP-hard gap](#def-np-hard-gap) below $0.9$,
+and that an [algorithm](@mcs:def-algorithm) [$0.9$-approximates its value](#def-maximization-approximation).
+Let $L$ be a problem in [NP](p-and-np.qmd#def-class-np),
+and take an input $x$ whose system $f(x)$ has $1000$ constraints.
+
+- If $x \in L$,
+  the algorithm returns a [string](@mcs:def-string) that makes at least $900$ constraints true.
+- If $x \notin L$,
+  every string makes fewer than $900$ true.
+
+So counting the true constraints tells whether $x$ is in $L$.
+
+<!-- no-figure: the example compares two counts, 900 and fewer than 900 -->
+
+:::

@@ -2,8 +2,6 @@
 :::{#cor-independent-set-hard}
 #### Nearly largest independent sets are NP-hard to find
 
-<!-- check-example-placement: allow: the remark after it compares the result with vertex cover -->
-
 Take the constant ratio $\rho$ from @thm-gap-three-cnf,
 which is less than one:
 $\rho < 1$.

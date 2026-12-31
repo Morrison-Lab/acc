@@ -47,6 +47,10 @@ and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent set
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-random-assignment.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_rem-random-assignment.qmd >}}
 
 # Gaps between values {#sec-value-gaps}
@@ -70,6 +74,10 @@ and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent set
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_prp-gap-rules-out-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-gap-rules-out-approximation.qmd >}}
 
 # Verifiers as constraint systems {#sec-verifiers-as-constraints}
 
@@ -101,6 +109,10 @@ and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent set
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-gap-three-cnf.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_rem-seven-eighths-threshold.qmd >}}
 
 # Independent sets {#sec-gap-independent-sets}
@@ -119,6 +131,10 @@ and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent set
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-independent-set-hard.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_rem-independent-set-no-constant.qmd >}}
 
 # Exercises {#sec-hardness-of-approximation-exercises}
@@ -134,6 +150,10 @@ and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent set
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_cor-fix-variables.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-fix-variables.qmd >}}
 
 {{< slidebreak >}}
 

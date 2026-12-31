@@ -17,7 +17,8 @@ $$ {#eq-clauses-to-independent-set}
 
 ::: {.proof}
 Give $G$ one vertex for each [literal](#def-three-cnf-formula) in each clause.
-Join two vertices if they are in the same clause,
+Join two vertices
+if they are in the same clause,
 or if one is the negation of the other.
 
 **From an assignment to a set.**
@@ -28,7 +29,8 @@ so they form an [independent set](p-and-np.qmd#def-indset).
 
 **From a set to an assignment.**
 Take an independent set of $k$ vertices.
-They are in $k$ different clauses, and no two contradict each other.
+They are in $k$ different clauses,
+and no two contradict each other.
 So one assignment makes all $k$ literals true, and with them $k$ clauses.
 
 So the largest $k$ is the same for both.

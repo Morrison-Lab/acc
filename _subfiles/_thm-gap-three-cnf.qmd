@@ -2,8 +2,6 @@
 :::{#thm-gap-three-cnf}
 #### Formulas with three literals per clause have an NP-hard gap
 
-<!-- check-example-placement: allow: the example of the split clause is the step to see at work -->
-
 There is a constant ratio $\rho$ less than one, $\rho < 1$,
 for which the [3-CNF formulas](#def-three-cnf-formula) have an [NP-hard gap](#def-np-hard-gap) below $\rho$:
 
@@ -25,9 +23,10 @@ and the proof here is adapted from @arora2009computational [chapter 11].
 The [PCP theorem](pcp-theorem.qmd#thm-pcp) and @thm-pcp-constraints give constants $q$ and $\rho_0$, with $\rho_0 < 1$,
 for which the [$q$-constraint systems](#def-constraint-system) have an [NP-hard gap](#def-np-hard-gap) below $\rho_0$.
 We can take $q \ge 3$.
+Each constraint can name at least one of the [bits](@itds:def-bit).
 Turn each constraint of such a system into short clauses, in two steps:
 
-1. For each of the at most $2^q$ settings of its [bits](@itds:def-bit) that make the constraint false,
+1. For each of the at most $2^q$ settings of its bits that make the constraint false,
    take the clause that is false for this setting only.
    The constraint is the AND of these clauses.
 2. Split each clause that has more than three [literals](#def-three-cnf-formula), [with new variables](#prp-split-clause).
@@ -36,7 +35,8 @@ Turn each constraint of such a system into short clauses, in two steps:
 If no constraint can be false,
 the two steps give no clause,
 and we take one clause that can be made true instead.
-So $m$ constraints become $M$ clauses, and that number is bounded:
+So $m$ constraints become $M$ clauses,
+where
 
 $$
 M \le q \, 2^q \, m.
@@ -46,7 +46,8 @@ $$ {#eq-gap-three-cnf-count}
   then the new variables can be set to make all clauses true,
   so the [value](#def-constraint-system-value) stays $1$.
 - If every string makes more than $(1 - \rho_0) m$ constraints false,
-  then each false constraint has a false clause, whatever the new variables are.
+  then each false constraint has a false clause,
+  whatever the new variables are.
 
 In the second case, the share of false clauses is large enough for a gap:
 

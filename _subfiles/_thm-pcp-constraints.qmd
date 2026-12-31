@@ -17,6 +17,8 @@ $$
 $$ {#eq-pcp-constraints}
 
 and it holds if and only if such a gap exists.
+One half of that equation holds without any gap:
+[every problem in PCP$(\log_2 n, 1)$ is in NP](pcp-theorem.qmd#thm-pcp-log-in-np).
 This theorem is adapted from @arora2009computational [chapter 11].
 
 :::
@@ -28,7 +30,9 @@ which reads at most $q$ [bits](@itds:def-bit).
 Fix an input $x$ of $n$ bits.
 Each draw $r$ of the verifier gives one constraint on the proof:
 the verifier accepts if it draws $r$.
-That constraint depends on at most $q$ bits of the proof.
+The positions that it reads depend only on $x$ and $r$,
+so the constraint depends on at most $q$ bits of the proof.
+The [string](@mcs:def-string) $u$ of the system holds the bits at the positions that some draw reads.
 The number of draws is $2^{O(\log n)}$,
 which is polynomial,
 so the whole list can be computed in [polynomial time](p-and-np.qmd#def-runs-in-time).
@@ -43,7 +47,10 @@ The share of true constraints is the [probability](@pds:def-probability) that $V
 
 **From constraints to checks.**
 Let $f$ be the function for a problem $L$ from @def-np-hard-gap.
-On input $x$, the new verifier computes the system $f(x)$ and treats its proof as the [string](@mcs:def-string) $u$.
+The new verifier stores the answers for inputs of one bit,
+because it may draw no bits there.
+On a longer input $x$, it computes the system $f(x)$.
+It treats its proof as the string $u$.
 Let $m$ be the number of constraints,
 and let $2^k$ be the smallest power of two with $m \le 2^k$.
 The verifier draws $k$ bits,
@@ -62,7 +69,19 @@ Otherwise it accepts.
   Since $2^k < 2m$,
   the verifier rejects with probability above $(1 - \rho)/2$.
 
-A [constant number of rounds](pcp-theorem.qmd#exr-repeat-verifier) brings the probability of accepting down to $1/2$.
-All rounds together draw $O(\log m)$ bits,
-which is $O(\log n)$, and read a constant number of bits.
+Repeat the check for $t$ rounds with fresh draws,
+and accept if every round accepts.
+For $x \notin L$, the rounds are [independent](@pds:def-indpt),
+so all of them accept with a probability that shrinks with $t$:
+
+$$
+\Prf{\text{all } t \text{ rounds accept}} < \paren{1 - \frac{1 - \rho}{2}}^t.
+$$ {#eq-pcp-constraints-rounds}
+
+Some constant $t$ makes the right side at most $1/2$.
+The $t$ rounds draw $t k$ bits,
+which is $O(\log n)$
+because $m$ is at most a polynomial in $n$.
+They read at most $t q$ bits,
+which is a constant number.
 :::

@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-fix-variables}
+#### Three steps for two clauses
+
+The [algorithm](@mcs:def-algorithm) of @exr-fix-variables runs on the [formula](reductions.qmd#def-sat) of @exm-random-assignment.
+At the start the [expected](@pds:def-expectation) number of true clauses is $7/8 + 7/8 = 7/4$.
+
+1. For $x$, both values keep that number:
+   one clause becomes true,
+   and the other is true with [probability](@pds:def-probability) $3/4$.
+   Take $x$ true.
+2. For $y$, the value true makes both clauses true,
+   and the value false gives $3/2$.
+   Take $y$ true.
+3. For $z$, both values give $2$.
+
+The final assignment makes both clauses true,
+which is at least $7/4$ clauses.
+
+<!-- no-figure: the example follows three steps in words -->
+
+:::

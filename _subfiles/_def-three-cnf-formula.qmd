@@ -3,7 +3,7 @@
 #### Conjunctive normal form with short clauses
 
 A *literal* is a variable or its negation,
-and a *clause* is an OR of literals.
+and a *clause* is an OR of one or more literals.
 A [formula](reductions.qmd#def-sat) is a **3-CNF formula**
 if it is an AND of clauses with at most three literals each
 [@wikipedia_conjunctive_normal_form].

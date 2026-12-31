@@ -2,7 +2,8 @@
 :::{#exm-maximization-approximation}
 #### The better of two constant assignments
 
-Take a [3-CNF formula](#def-three-cnf-formula), and try two assignments:
+Take a [3-CNF formula](#def-three-cnf-formula).
+Try two assignments:
 all true, and all false.
 Each clause has a [literal](#def-three-cnf-formula),
 and one of the two assignments makes that literal true.

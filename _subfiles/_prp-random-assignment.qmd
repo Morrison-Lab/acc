@@ -2,8 +2,6 @@
 :::{#prp-random-assignment}
 #### A random assignment makes seven eighths of the clauses true on average
 
-<!-- check-example-placement: allow: the formula with eight clauses before it is the example -->
-
 Let $\phi$ be a [3-CNF formula](#def-three-cnf-formula) with $m$ clauses,
 each on three different variables,
 and draw an assignment $U$ [uniformly](@pds:def-random-choice).
