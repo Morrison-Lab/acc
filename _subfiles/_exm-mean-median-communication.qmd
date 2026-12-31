@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-mean-median-communication}
+#### Comparing the mean or the median price with a threshold needs a few bytes
+<!-- no-figure: the example computes two numbers from a formula, which leaves nothing to plot -->
+
+```{r}
+#| label: split-diamonds-check
+#| include: false
+
+prices <- ggplot2::diamonds$price
+half <- length(prices) / 2
+sum_bits <- ceiling(log2(half * (2^15 - 1) + 1)) + 1
+count_bits <- ceiling(log2(half + 1)) + 1
+stopifnot(
+  half == 26970,
+  max(prices) < 2^15,
+  sum_bits == 31,
+  count_bits == 16,
+  mean(prices) < 4000,
+  sum(prices >= 2500) < half
+)
+```
+
+Take the [diamond prices](#exm-split-diamonds), with half of them on each machine.
+
+- *Is the mean price at least 4,000 dollars?*
+  The mean of all $2m = 53{,}940$ prices is at least $4{,}000$
+  if their sum is at least
+  $t = 4{,}000 \cdot 53{,}940$.
+  Let $g$ read a record as an integer,
+  so $M = 2^{15} - 1$.
+  Then 31 [bits](@itds:def-bit) are enough,
+  as @thm-sum-communication shows.
+- *Do at least half of the diamonds have a price of 2,500 dollars or more?*
+  This question compares the [median](@sds:def-sample-median) with a threshold.
+  Let $g$ be $1$ for a price of at least 2,500 dollars and $0$ for any other price,
+  so $M = 1$ and $t = 26{,}970$.
+  Then 16 bits are enough.
+
+Sending every price of one machine takes 404,550 bits.
+The answer to both questions is no:
+the mean price is `r format(round(mean(prices)), big.mark = ",")` dollars,
+and `r format(sum(prices >= 2500), big.mark = ",")` prices are at least 2,500 dollars.
+
+:::

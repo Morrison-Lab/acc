@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#def-split-data-set}
+#### Split data set
+
+Let $m$ and $b$ be [positive integers](@mcs:def-positive-integer).
+In a **split data set** with $m$ records of $b$ [bits](@itds:def-bit) on each side,
+Alice holds a list of $m$ [strings](@mcs:def-string) of length $b$,
+and so does Bob.
+Each string is one record.
+Joining Alice's strings gives an input $x$,
+and joining Bob's gives an input $y$:
+
+$$
+x = x_1 x_2 \cdots x_m,
+\qquad
+y = y_1 y_2 \cdots y_m,
+\qquad
+x_i, y_i \in \set{0, 1}^b.
+$$ {#eq-split-data-set}
+
+Each input has $n = mb$ bits.
+<!-- def-equiv-ok: the two equations name the two halves of one data set -->
+
+:::

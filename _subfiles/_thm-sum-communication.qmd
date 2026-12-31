@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-sum-communication}
+#### Comparing a sum over all records with a threshold needs at most as many bits as sending the sum of one side, and one more
+
+Let $g$ be a [function](@mcs:def-function) from $\set{0, 1}^b$ to $\set{0, 1, \dots, M}$,
+where $b$ and $M$ are [positive integers](@mcs:def-positive-integer),
+and let $t$ be a number.
+For a [split data set](#def-split-data-set) with $m$ records of $b$ [bits](@itds:def-bit) on each side,
+let $f(x, y)$ be $1$ if
+
+$$
+\sumto{i}{m} g(x_i) + \sumto{i}{m} g(y_i) \ge t,
+$$ {#eq-sum-threshold}
+
+and $0$ otherwise.
+The [communication complexity](#def-communication-complexity) of $f$
+is at most the number of bits of one side's largest sum, and one more:
+
+$$
+D(f) \le \ceil{\log_2 (mM + 1)} + 1.
+$$ {#eq-sum-communication}
+
+:::
+
+::: {.proof}
+Alice's sum is one of the $mM + 1$ integers from $0$ to $mM$.
+So she can send it with $\ceil{\log_2 (mM + 1)}$ [bits](@itds:def-bit).
+Bob adds his own sum,
+compares the total with $t$,
+and sends the result.
+That result is one bit.
+The output is Bob's bit.
+This [protocol computes](#def-protocol-computes) $f$,
+and its [cost](#def-protocol-cost) is the right side of @eq-sum-communication.
+
+:::
