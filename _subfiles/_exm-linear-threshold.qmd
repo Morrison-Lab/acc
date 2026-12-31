@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#exm-linear-threshold}
 #### The step is already sharp for forty unknowns
 

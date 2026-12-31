@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name formulas, unknowns, assignments, algorithms, limits, and counts of clauses, variables, and solutions -->
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-long-clauses}
 
 For the [formula](reductions.qmd#def-sat) in @exr-long-clauses, a fixed assignment makes a random clause false with [probability](@pds:def-probability) $2^{-k}$.
