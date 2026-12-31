@@ -1,7 +1,9 @@
 :::{#def-clique}
 #### The clique problem CLIQUE
+<!-- def-prose-ok: a decision problem, stated as a question like INDSET and the other problems on these pages -->
+<!-- check-example-placement: allow: the 6-cycle example after the clique theorem, two blocks on, shows a clique and a complement -->
 
-A *clique* in a graph is a set of vertices every two of which are joined by an edge.
+A *clique* in a [graph](@dsc:def-graph-vertices-edges) is a set of vertices every two of which are joined by an edge.
 The [decision problem](p-and-np.qmd#def-decision-problem) **CLIQUE** asks:
 given a graph $G$ and an integer $k \ge 0$,
 does $G$ have a clique of $k$ vertices?

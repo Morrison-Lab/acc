@@ -78,6 +78,10 @@ would show that $\classP \ne \classNP$.
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_def-nonuniform.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_rem-nonuniform.qmd >}}
 
 # Circuit lower bounds {#sec-circuit-lower-bounds}
