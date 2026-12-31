@@ -1,0 +1,41 @@
+:::{#cor-sketched-least-squares}
+#### Sketching to enough rows gives nearly the smallest residual sum of squares
+
+Let $\mX$ be an $n \times D$ matrix, let $\vy \in \reals^n$,
+and let $\evb$ be a [least squares solution](@lads:def-least-squares) for them.
+Let $\eps \in (0, 1)$ and $\delta \in (0, 1)$,
+and let $\matr{S}$ be a [sparse embedding matrix](#def-sparse-embedding)
+whose number of rows $m$ is at least $2 (D + 1)^2 / (\delta \eps^2)$.
+With [probability](@pds:def-probability) at least $1 - \delta$,
+every [sketched least squares solution](#def-sketched-least-squares) $\vb_{\matr{S}}$ satisfies
+
+$$
+\normsq{\mX \vb_{\matr{S}} - \vy} \le \frac{1 + \eps}{1 - \eps} \normsq{\mX \evb - \vy}.
+$$ {#eq-sketched-residual-random}
+
+In words, such a solution has nearly the smallest residual sum of squares,
+and the number of rows that it needs does not depend on $n$.
+
+:::
+
+::: {.proof}
+The [span](@lads:def-span) $V$ of the $D$ columns of $\mX$ and $\vy$ has [dimension](@lads:def-dimension) $d \le D + 1$.
+If $d = 0$,
+both sides of @eq-sketched-residual-random are $0$.
+Otherwise, @thm-sparse-embedding says that $\matr{S}$ fails to be an [$\eps$-embedding](#def-subspace-embedding) of $V$
+with [probability](@pds:def-probability) at most
+
+$$
+\begin{aligned}
+\frac{2 d^2}{m \eps^2}
+&\le \frac{2 (D + 1)^2}{m \eps^2} &&\text{since } d \le D + 1 \\
+&\le \delta &&\text{since } m \ge \frac{2 (D + 1)^2}{\delta \eps^2}.
+\end{aligned}
+$$ {#eq-sketched-residual-failure}
+
+When $\matr{S}$ is such an embedding,
+@thm-sketched-least-squares gives the inequality.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the corollary introduces each letter -->

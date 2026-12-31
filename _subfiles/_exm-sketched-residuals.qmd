@@ -1,0 +1,59 @@
+:::{#exm-sketched-residuals}
+#### The price of sketching is a slightly larger residual sum of squares
+
+For the [diamonds line](#exm-sketched-least-squares),
+@fig-sketched-residuals draws 200 [sparse embedding matrices](#def-sparse-embedding) with $500$ rows.
+For each one, it finds the smallest $\eps$ for which the matrix is an [$\eps$-embedding](#def-subspace-embedding) of $V$,
+and compares the two sides of @eq-sketched-residual,
+each divided by the smallest residual sum of squares.
+
+```{r}
+#| label: fig-sketched-residuals
+#| fig-cap: >-
+#|   Residual sum of squares of the sketched line,
+#|   as a multiple of the smallest possible one,
+#|   for 200 random matrices with 500 rows (points),
+#|   and the bound $(1 + \varepsilon) / (1 - \varepsilon)$ (line).
+#|   The vertical axis starts at 1.
+#| fig-alt: >-
+#|   Points with embedding error from about 0.03 to about 0.25
+#|   lie in a flat band just above 1, and all of them are below 1.05.
+#|   A curve above them rises from less than 1.1 on the left
+#|   to more than 1.6 on the right.
+
+set.seed(204)
+# full_data comes from the figure of the 20 lines, earlier on this page
+# nolint start: object_usage_linter.
+residual_sum <- function(b) sum((full_data %*% c(b, -1))^2)
+# nolint end
+smallest_sum <- residual_sum(full_fit)
+to_basis <- solve(qr.R(qr(full_data)))
+trials <- replicate(200, {
+  sketch <- sparse_embed(full_data, 500)
+  gram <- crossprod(sketch %*% to_basis)
+  lengths <- eigen(gram, symmetric = TRUE)$values
+  c(max(abs(lengths - 1)), residual_sum(fit_rows(sketch)) / smallest_sum)
+})
+residuals <- tibble::tibble(error = trials[1, ], multiple = trials[2, ])
+stopifnot(
+  residuals$multiple < 1.05,
+  round(range(residuals$error), 2) == c(0.03, 0.25),
+  residuals$multiple <= (1 + residuals$error) / (1 - residuals$error)
+)
+
+ggplot2::ggplot(residuals, ggplot2::aes(error, multiple)) +
+  ggplot2::geom_function(fun = function(e) (1 + e) / (1 - e)) +
+  ggplot2::geom_point(alpha = 0.4, size = 0.8) +
+  ggplot2::labs(
+    x = "embedding error",
+    y = "multiple of the smallest sum"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The largest multiple in @fig-sketched-residuals is `r round(max(residuals$multiple), 3)`,
+well below the bound for every matrix.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the example takes each letter from the results it cites -->

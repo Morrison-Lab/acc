@@ -1,0 +1,16 @@
+:::{#rem-dense-sketches}
+#### Dense random matrices need fewer rows and cost more to apply
+
+The bound in @thm-sparse-embedding asks for a number of rows that grows like $d^2$.
+A matrix whose entries are all [independent](@pds:def-indpt) Gaussian draws needs a number that grows only like $d$
+[@woodruff2014sketching, theorem 6].
+But none of its entries is $0$,
+so multiplying it by an $n \times d$ matrix takes about $2 m n d$ operations,
+and the [sparse product](#exm-sparse-embedding-cost) takes at most $2 n d$.
+The two can be combined:
+a sparse matrix first compresses the $n$ rows,
+and a denser one then compresses the result.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the remark takes each letter from the results it links -->

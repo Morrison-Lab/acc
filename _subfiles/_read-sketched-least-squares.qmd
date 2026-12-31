@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @woodruff2014sketching [chapter 2]: [subspace embeddings](sketched-least-squares.qmd#def-subspace-embedding), [sparse embedding matrices](sketched-least-squares.qmd#def-sparse-embedding), and [sketched least squares](sketched-least-squares.qmd#def-sketched-least-squares).
+- @clarkson2017lowrank: the first [algorithm](@mcs:def-algorithm) to use a [sparse embedding matrix](sketched-least-squares.qmd#def-sparse-embedding) for a [least squares problem](sketched-least-squares.qmd#def-sketched-least-squares), in time proportional to the number of entries of the data that are not 0.
+:::

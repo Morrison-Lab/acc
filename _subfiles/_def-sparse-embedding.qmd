@@ -1,0 +1,20 @@
+:::{#def-sparse-embedding}
+#### Sparse embedding matrix
+
+Let $m$ and $n$ be [positive integers](@mcs:def-positive-integer).
+For each $i \in \set{1, \dots, n}$,
+draw a row number $h(i)$ [uniformly](@pds:def-random-choice) from $\set{1, \dots, m}$
+and a sign $\sigma_i$ uniformly from $\set{-1, 1}$,
+all $2n$ draws [independent](@pds:def-indpt).
+The $m \times n$ **sparse embedding matrix** is the random matrix $\matr{S}$
+whose column $i$ has the sign $\sigma_i$ in row $h(i)$ and $0$ in every other row:
+
+$$
+S_{ki} \eqdef \sigma_i \, \indicp{h(i) = k}
+$$ {#eq-sparse-embedding}
+
+[adapted from @woodruff2014sketching, section 2.1].
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the definition introduces each letter -->

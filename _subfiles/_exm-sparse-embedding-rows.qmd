@@ -1,0 +1,76 @@
+:::{#exm-sparse-embedding-rows}
+#### More rows keep the lengths closer
+
+Let $V$ be the [subspace](@lads:def-subspace) of all [linear combinations](@lads:def-linear-combination) of the [vector](@lads:def-column-vector) of ones,
+the log weights,
+and the log prices of the [diamonds](#exm-subspace-embedding).
+It has [dimension](@lads:def-dimension) $d = 3$.
+@fig-sparse-embedding-rows draws 100 [sparse embedding matrices](#def-sparse-embedding) for each of six values of $m$,
+and shows the smallest and the largest ratio $\normsq{\matr{S} \vv} / \normsq{\vv}$ over $V$ for each one.
+They are the smallest and the largest [eigenvalues](@lads:def-eigenvalue)
+of $\tprod{(\matr{S} \matr{U})}{(\matr{S} \matr{U})}$,
+where the columns of $\matr{U}$ are an [orthonormal basis](@lads:def-orthonormal-basis) of $V$.
+
+```{r}
+#| label: fig-sparse-embedding-rows
+#| fig-cap: >-
+#|   Smallest ratio (blue) and largest ratio (orange) of squared lengths
+#|   over a subspace of dimension 3, for 100 random matrices
+#|   at each number of rows. The horizontal axis is logarithmic.
+#| fig-alt: >-
+#|   Two groups of points above each of six numbers of rows, 100 to 3200.
+#|   At 100 rows the smallest ratios go down to about 0.55,
+#|   and the largest ratios go up to about 1.6.
+#|   Both groups close in on a horizontal line at 1 as the rows increase,
+#|   and at 3200 rows every point is within 0.1 of it.
+
+set.seed(202)
+basis <- qr.Q(qr(cbind(1, carat, price)))
+row_counts <- 100 * 2^(0:5)
+draws <- expand.grid(draw = 1:100, rows = row_counts)
+extremes <- vapply(draws$rows, function(m) {
+  gram <- crossprod(sparse_embed(basis, m))
+  range(eigen(gram, symmetric = TRUE)$values)
+}, numeric(2))
+points <- tibble::tibble(
+  rows = rep(draws$rows, 2),
+  ratio = c(extremes[1, ], extremes[2, ]),
+  end = rep(c("smallest", "largest"), each = nrow(draws))
+)
+widest <- range(points$ratio[points$rows == 100])
+narrowest <- points$ratio[points$rows == 3200]
+stopifnot(
+  abs(widest - c(0.55, 1.6)) < 0.02,
+  abs(narrowest - 1) < 0.1
+)
+half_embedding <- extremes[1, ] >= 0.5 & extremes[2, ] <= 1.5
+
+ggplot2::ggplot(points, ggplot2::aes(rows, ratio, colour = end)) +
+  ggplot2::geom_hline(yintercept = 1) +
+  ggplot2::geom_point(alpha = 0.3, size = 0.8) +
+  # one tick for each simulated number of rows
+  ggplot2::scale_x_log10(
+    breaks = row_counts # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_colour_manual(
+    values = c(smallest = "#0072B2", largest = "#D55E00")
+  ) +
+  ggplot2::labs(
+    x = "number of rows m",
+    y = "ratio of squared lengths",
+    colour = "ratio"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+For $\eps = 1/2$, the bound of @thm-sparse-embedding on the [probability](@pds:def-probability) of failure is $2 \cdot 3^2 / (m / 4) = 72 / m$.
+It says that $m = 720$ rows fail with probability at most $1/10$.
+In the simulation, far fewer rows are enough:
+with $m = 100$, `r sum(half_embedding[draws$rows == 100])` of the 100 matrices are already $1/2$-embeddings of $V$.
+The bound has to hold for every subspace of dimension $3$,
+so it need not be close for this one.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the example introduces each letter or takes it from the result it cites -->

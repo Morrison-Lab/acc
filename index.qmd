@@ -101,6 +101,9 @@ The pages written so far are:
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,
   and [a random algorithm](streaming.qmd#def-kmv) that estimates it with little
+- [Sketched least squares](sketched-least-squares.qmd): <!-- check-title-references: allow -->
+  how a [sparse embedding matrix](sketched-least-squares.qmd#def-sparse-embedding) compresses the rows of a large regression,
+  and why [the solution of the small problem](sketched-least-squares.qmd#cor-sketched-least-squares) fits the full data well
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,
