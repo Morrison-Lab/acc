@@ -1,5 +1,6 @@
 # Keep the files this site shares with the lab's other sites the same as their
-# originals in Morrison-Lab/qwt and Morrison-Lab/qwx.
+# originals in Morrison-Lab/qwt, Morrison-Lab/qwx and Morrison-Lab/gha
+# (the dependency graph).
 # The weekly run (or a manual dispatch) vendors each file at its pinned
 # upstream commit, records the commits and sha256 hashes in the manifest,
 # and opens a PR only when something changed.
@@ -24,6 +25,7 @@ jobs:
     with:
       bundles: |
         notes-site
+        dependency-graph
       source-repo: Morrison-Lab/qwt
       dest-files: |
         fit-slide-math.html=fit-slide-math.html
