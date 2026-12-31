@@ -1,6 +1,128 @@
 {
  "site": "acc",
+ "pages": "",
+ "base": "https://morrison-lab.github.io/acc/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "Measuring cost",
+   "pages": [
+    {
+     "page": "asymptotic-notation",
+     "title": "Asymptotic notation"
+    },
+    {
+     "page": "matrix-operations",
+     "title": "The cost of matrix operations"
+    },
+    {
+     "page": "nearest-neighbors",
+     "title": "Searching for nearest neighbors"
+    }
+   ]
+  },
+  {
+   "title": "Hardness",
+   "pages": [
+    {
+     "page": "p-and-np",
+     "title": "P and NP"
+    },
+    {
+     "page": "reductions",
+     "title": "Reductions and NP-completeness"
+    },
+    {
+     "page": "hard-fitting-problems",
+     "title": "Hard fitting problems"
+    },
+    {
+     "page": "approximation-algorithms",
+     "title": "Approximation algorithms"
+    }
+   ]
+  },
+  {
+   "title": "Computability",
+   "pages": [
+    {
+     "page": "models-of-computation",
+     "title": "Models of computation"
+    },
+    {
+     "page": "computability",
+     "title": "Computability"
+    }
+   ]
+  },
+  {
+   "title": "Circuits",
+   "pages": [
+    {
+     "page": "circuits",
+     "title": "Boolean circuits"
+    }
+   ]
+  },
+  {
+   "title": "Space",
+   "pages": [
+    {
+     "page": "space-complexity",
+     "title": "Space complexity"
+    }
+   ]
+  },
+  {
+   "title": "Randomness",
+   "pages": [
+    {
+     "page": "randomized-computation",
+     "title": "Randomized computation"
+    },
+    {
+     "page": "pseudorandom-generators",
+     "title": "Pseudorandom generators"
+    }
+   ]
+  },
+  {
+   "title": "Streaming",
+   "pages": [
+    {
+     "page": "streaming",
+     "title": "Streaming algorithms"
+    }
+   ]
+  },
+  {
+   "title": "Compression",
+   "pages": [
+    {
+     "page": "kolmogorov-complexity",
+     "title": "Kolmogorov complexity"
+    }
+   ]
+  },
+  {
+   "title": "Communication",
+   "pages": [
+    {
+     "page": "communication-complexity",
+     "title": "Communication complexity"
+    }
+   ]
+  },
+  {
+   "title": "Information",
+   "pages": [
+    {
+     "page": "information-complexity",
+     "title": "Information complexity"
+    }
+   ]
+  }
+ ],
  "nodes": [
   {
    "id": "acc/approximation-algorithms#def-approximation-algorithm",
@@ -9,7 +131,8 @@
    "div": "def-approximation-algorithm",
    "kind": "def",
    "title": "Approximation algorithm",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/approximation-algorithms#def-greedy-degree-search",
@@ -18,7 +141,8 @@
    "div": "def-greedy-degree-search",
    "kind": "def",
    "title": "Greedy degree search",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/approximation-algorithms#def-maximal-matching",
@@ -27,7 +151,8 @@
    "div": "def-maximal-matching",
    "kind": "def",
    "title": "Maximal matching",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/approximation-algorithms#def-vertex-cover-number",
@@ -36,7 +161,8 @@
    "div": "def-vertex-cover-number",
    "kind": "def",
    "title": "Vertex cover number",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/approximation-algorithms#def-vertex-cover-relaxation",
@@ -45,7 +171,8 @@
    "div": "def-vertex-cover-relaxation",
    "kind": "def",
    "title": "Linear relaxation of vertex cover",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
@@ -54,7 +181,8 @@
    "div": "thm-greedy-no-constant-ratio",
    "kind": "thm",
    "title": "Greedy degree search has no constant approximation ratio",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/approximation-algorithms#thm-matching-cover",
@@ -63,7 +191,8 @@
    "div": "thm-matching-cover",
    "kind": "thm",
    "title": "The ends of a maximal matching form a cover at most twice the smallest",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/approximation-algorithms#thm-matching-lower-bound",
@@ -72,7 +201,8 @@
    "div": "thm-matching-lower-bound",
    "kind": "thm",
    "title": "A matching is no larger than a cover",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/approximation-algorithms#thm-relaxation-lower-bound",
@@ -81,7 +211,8 @@
    "div": "thm-relaxation-lower-bound",
    "kind": "thm",
    "title": "The linear relaxation gives a lower bound",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/approximation-algorithms#thm-rounding-cover",
@@ -90,7 +221,8 @@
    "div": "thm-rounding-cover",
    "kind": "thm",
    "title": "Rounding the linear relaxation gives a cover at most twice the smallest",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/circuits#def-boolean-circuit",
@@ -99,7 +231,8 @@
    "div": "def-boolean-circuit",
    "kind": "def",
    "title": "Boolean circuit",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/circuits#def-circuit-computes",
@@ -108,7 +241,8 @@
    "div": "def-circuit-computes",
    "kind": "def",
    "title": "Computing a Boolean function",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/circuits#def-circuit-family",
@@ -117,7 +251,8 @@
    "div": "def-circuit-family",
    "kind": "def",
    "title": "Circuit family",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/circuits#def-circuit-family-decides",
@@ -126,7 +261,8 @@
    "div": "def-circuit-family-decides",
    "kind": "def",
    "title": "Deciding a problem with a circuit family",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/circuits#def-circuit-size",
@@ -135,7 +271,8 @@
    "div": "def-circuit-size",
    "kind": "def",
    "title": "Circuit size",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/circuits#def-nonuniform",
@@ -144,7 +281,8 @@
    "div": "def-nonuniform",
    "kind": "def",
    "title": "Nonuniform model of computation",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "acc/circuits#def-p-poly",
@@ -153,7 +291,8 @@
    "div": "def-p-poly",
    "kind": "def",
    "title": "The class P/poly",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/circuits#def-size-class",
@@ -162,7 +301,8 @@
    "div": "def-size-class",
    "kind": "def",
    "title": "Circuit size class",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/circuits#thm-every-function-has-circuit",
@@ -171,7 +311,8 @@
    "div": "thm-every-function-has-circuit",
    "kind": "thm",
    "title": "Every Boolean function has a circuit",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/circuits#thm-p-in-p-poly",
@@ -180,7 +321,8 @@
    "div": "thm-p-in-p-poly",
    "kind": "thm",
    "title": "Polynomial-time problems have polynomial-size circuits",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/circuits#thm-p-poly-undecidable",
@@ -189,7 +331,8 @@
    "div": "thm-p-poly-undecidable",
    "kind": "thm",
    "title": "P/poly contains an undecidable problem",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/circuits#thm-shannon-counting",
@@ -198,7 +341,8 @@
    "div": "thm-shannon-counting",
    "kind": "thm",
    "title": "Some Boolean function has no small circuit",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "acc/communication-complexity#def-communication-complexity",
@@ -207,7 +351,8 @@
    "div": "def-communication-complexity",
    "kind": "def",
    "title": "Communication complexity",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/communication-complexity#def-communication-protocol",
@@ -216,7 +361,8 @@
    "div": "def-communication-protocol",
    "kind": "def",
    "title": "Communication protocol",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/communication-complexity#def-equality-function",
@@ -225,7 +371,8 @@
    "div": "def-equality-function",
    "kind": "def",
    "title": "Equality function",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/communication-complexity#def-fooling-set",
@@ -234,7 +381,8 @@
    "div": "def-fooling-set",
    "kind": "def",
    "title": "Fooling set",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "acc/communication-complexity#def-monochromatic-rectangle",
@@ -243,7 +391,8 @@
    "div": "def-monochromatic-rectangle",
    "kind": "def",
    "title": "Monochromatic rectangle",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/communication-complexity#def-protocol-computes",
@@ -252,7 +401,8 @@
    "div": "def-protocol-computes",
    "kind": "def",
    "title": "Computing a function by a protocol",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/communication-complexity#def-protocol-cost",
@@ -261,7 +411,8 @@
    "div": "def-protocol-cost",
    "kind": "def",
    "title": "Protocol cost",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/communication-complexity#def-public-coin-error",
@@ -270,7 +421,8 @@
    "div": "def-public-coin-error",
    "kind": "def",
    "title": "Computing a function with bounded error",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "acc/communication-complexity#def-public-coin-protocol",
@@ -279,7 +431,8 @@
    "div": "def-public-coin-protocol",
    "kind": "def",
    "title": "Public-coin protocol",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "acc/communication-complexity#def-rectangle",
@@ -288,7 +441,8 @@
    "div": "def-rectangle",
    "kind": "def",
    "title": "Rectangle",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/communication-complexity#def-transcript",
@@ -297,7 +451,8 @@
    "div": "def-transcript",
    "kind": "def",
    "title": "Transcript",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/communication-complexity#thm-communication-upper-bound",
@@ -306,7 +461,8 @@
    "div": "thm-communication-upper-bound",
    "kind": "thm",
    "title": "The communication complexity of a function is at most one plus the length of each input",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/communication-complexity#thm-distinct-count-memory",
@@ -315,7 +471,8 @@
    "div": "thm-distinct-count-memory",
    "kind": "thm",
    "title": "Counting distinct items exactly in one pass requires at least one bit of memory for every two items",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "acc/communication-complexity#thm-equality-communication",
@@ -324,7 +481,8 @@
    "div": "thm-equality-communication",
    "kind": "thm",
    "title": "The communication complexity of equality is one plus the length of each input",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "acc/communication-complexity#thm-equality-public-coin",
@@ -333,7 +491,8 @@
    "div": "thm-equality-public-coin",
    "kind": "thm",
    "title": "Shared random bits reduce the cost of equality to a number that does not depend on the length of the inputs",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "acc/communication-complexity#thm-fooling-set",
@@ -342,7 +501,8 @@
    "div": "thm-fooling-set",
    "kind": "thm",
    "title": "The communication complexity is at least the logarithm of one plus the size of a fooling set",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "acc/communication-complexity#thm-protocol-rectangles",
@@ -351,7 +511,8 @@
    "div": "thm-protocol-rectangles",
    "kind": "thm",
    "title": "The input pairs with the same transcript are a monochromatic rectangle",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/computability#def-decidable",
@@ -360,7 +521,8 @@
    "div": "def-decidable",
    "kind": "def",
    "title": "Decidable problem",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/computability#def-diagonal-problem",
@@ -369,7 +531,8 @@
    "div": "def-diagonal-problem",
    "kind": "def",
    "title": "The diagonal problem",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/computability#def-dtime",
@@ -378,7 +541,8 @@
    "div": "def-dtime",
    "kind": "def",
    "title": "Time complexity class",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/computability#def-halting-problem",
@@ -387,7 +551,8 @@
    "div": "def-halting-problem",
    "kind": "def",
    "title": "The halting problem",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/computability#thm-halting-undecidable",
@@ -396,7 +561,8 @@
    "div": "thm-halting-undecidable",
    "kind": "thm",
    "title": "The halting problem is undecidable",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/computability#thm-time-hierarchy",
@@ -405,7 +571,8 @@
    "div": "thm-time-hierarchy",
    "kind": "thm",
    "title": "More time decides more problems",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/computability#thm-time-hierarchy-general",
@@ -414,7 +581,8 @@
    "div": "thm-time-hierarchy-general",
    "kind": "thm",
    "title": "The time hierarchy theorem",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/computability#thm-uc-undecidable",
@@ -423,7 +591,8 @@
    "div": "thm-uc-undecidable",
    "kind": "thm",
    "title": "The diagonal problem is undecidable",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/hard-fitting-problems#def-exact-cover",
@@ -432,7 +601,8 @@
    "div": "def-exact-cover",
    "kind": "def",
    "title": "Exact cover by 3-sets, EXACT-COVER",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/hard-fitting-problems#def-linear-threshold-function",
@@ -441,7 +611,8 @@
    "div": "def-linear-threshold-function",
    "kind": "def",
    "title": "Linear threshold function",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/hard-fitting-problems#def-sparse-regression",
@@ -450,7 +621,8 @@
    "div": "def-sparse-regression",
    "kind": "def",
    "title": "The sparse regression problem SPARSE-REGRESSION",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/hard-fitting-problems#def-three-node-network",
@@ -459,7 +631,8 @@
    "div": "def-three-node-network",
    "kind": "def",
    "title": "Three-node network",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/hard-fitting-problems#thm-exact-cover-np-complete",
@@ -468,7 +641,8 @@
    "div": "thm-exact-cover-np-complete",
    "kind": "thm",
    "title": "Exact cover by 3-sets is NP-complete",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/hard-fitting-problems#thm-fixed-size-subsets",
@@ -477,7 +651,8 @@
    "div": "thm-fixed-size-subsets",
    "kind": "thm",
    "title": "Searching every subset of a fixed size takes polynomially many operations",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/hard-fitting-problems#thm-sparse-regression-hard",
@@ -486,7 +661,8 @@
    "div": "thm-sparse-regression-hard",
    "kind": "thm",
    "title": "Sparse regression is NP-hard",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/hard-fitting-problems#thm-xor-threshold",
@@ -495,7 +671,8 @@
    "div": "thm-xor-threshold",
    "kind": "thm",
    "title": "No linear threshold function equals the exclusive or",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/information-complexity#cor-communication-copies",
@@ -504,7 +681,8 @@
    "div": "cor-communication-copies",
    "kind": "cor",
    "title": "The number of bits sent for the k-fold version is at least k times the information complexity",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/information-complexity#def-external-information-cost",
@@ -513,7 +691,8 @@
    "div": "def-external-information-cost",
    "kind": "def",
    "title": "External information cost",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/information-complexity#def-information-complexity",
@@ -522,7 +701,8 @@
    "div": "def-information-complexity",
    "kind": "def",
    "title": "Information complexity",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/information-complexity#def-internal-information-cost",
@@ -531,7 +711,8 @@
    "div": "def-internal-information-cost",
    "kind": "def",
    "title": "Internal information cost",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/information-complexity#def-k-fold-version",
@@ -540,7 +721,8 @@
    "div": "def-k-fold-version",
    "kind": "def",
    "title": "The k-fold version of a function",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/information-complexity#def-private-coin-protocol",
@@ -549,7 +731,8 @@
    "div": "def-private-coin-protocol",
    "kind": "def",
    "title": "Private-coin protocol",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/information-complexity#lem-sender-learns-nothing",
@@ -558,7 +741,8 @@
    "div": "lem-sender-learns-nothing",
    "kind": "lem",
    "title": "Given the sender's input and the earlier bits, each bit is independent of the receiver's input",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/information-complexity#thm-external-information-communication",
@@ -567,7 +751,8 @@
    "div": "thm-external-information-communication",
    "kind": "thm",
    "title": "The external information cost is at most the number of bits sent",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/information-complexity#thm-information-copies",
@@ -576,7 +761,8 @@
    "div": "thm-information-copies",
    "kind": "thm",
    "title": "The information complexity of the k-fold version is k times the information complexity",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/information-complexity#thm-internal-external-information",
@@ -585,7 +771,8 @@
    "div": "thm-internal-external-information",
    "kind": "thm",
    "title": "The internal information cost is at most the external information cost",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
@@ -594,7 +781,8 @@
    "div": "def-conditional-kolmogorov-complexity",
    "kind": "def",
    "title": "Conditional Kolmogorov complexity",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/kolmogorov-complexity#def-kolmogorov-complexity",
@@ -603,7 +791,8 @@
    "div": "def-kolmogorov-complexity",
    "kind": "def",
    "title": "Kolmogorov complexity",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/kolmogorov-complexity#thm-incompressible-strings",
@@ -612,7 +801,8 @@
    "div": "thm-incompressible-strings",
    "kind": "thm",
    "title": "Most strings are incompressible",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
@@ -621,7 +811,8 @@
    "div": "thm-kolmogorov-entropy",
    "kind": "thm",
    "title": "Expected Kolmogorov complexity per symbol approaches the entropy",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/kolmogorov-complexity#thm-kolmogorov-invariance",
@@ -630,7 +821,8 @@
    "div": "thm-kolmogorov-invariance",
    "kind": "thm",
    "title": "The choice of computer changes $\\kolm$ by at most a constant",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/kolmogorov-complexity#thm-kolmogorov-uncomputable",
@@ -639,7 +831,8 @@
    "div": "thm-kolmogorov-uncomputable",
    "kind": "thm",
    "title": "Kolmogorov complexity cannot be computed",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/kolmogorov-complexity#thm-kolmogorov-upper-bound",
@@ -648,7 +841,8 @@
    "div": "thm-kolmogorov-upper-bound",
    "kind": "thm",
    "title": "A string is never much more complex than its length",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/matrix-operations#def-power-iteration",
@@ -657,7 +851,8 @@
    "div": "def-power-iteration",
    "kind": "def",
    "title": "Power iteration",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/matrix-operations#thm-cholesky-cost",
@@ -666,7 +861,8 @@
    "div": "thm-cholesky-cost",
    "kind": "thm",
    "title": "Computing a Cholesky factor takes about $D^3/3$ operations",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/matrix-operations#thm-gradient-descent-steps",
@@ -675,7 +871,8 @@
    "div": "thm-gradient-descent-steps",
    "kind": "thm",
    "title": "Gradient descent takes fewer operations than the Gram matrix only before step $D/2$",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/matrix-operations#thm-linear-system-cost",
@@ -684,7 +881,8 @@
    "div": "thm-linear-system-cost",
    "kind": "thm",
    "title": "Solving a linear system takes cubic time",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/matrix-operations#thm-power-iteration-rate",
@@ -693,7 +891,8 @@
    "div": "thm-power-iteration-rate",
    "kind": "thm",
    "title": "If the largest eigenvalue is unique, the error of power iteration shrinks by a constant factor at every step",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/matrix-operations#thm-power-step-cost",
@@ -702,7 +901,8 @@
    "div": "thm-power-step-cost",
    "kind": "thm",
    "title": "Each step of power iteration takes about $4nD$ operations",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/models-of-computation#def-pair-encoding",
@@ -711,7 +911,8 @@
    "div": "def-pair-encoding",
    "kind": "def",
    "title": "Pair encoding",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/models-of-computation#def-time-constructible",
@@ -720,7 +921,8 @@
    "div": "def-time-constructible",
    "kind": "def",
    "title": "Time-constructible function",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/models-of-computation#def-tm-computes",
@@ -729,7 +931,8 @@
    "div": "def-tm-computes",
    "kind": "def",
    "title": "Computing a function",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/models-of-computation#def-tm-description",
@@ -738,7 +941,8 @@
    "div": "def-tm-description",
    "kind": "def",
    "title": "Machines as strings",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/models-of-computation#def-turing-machine",
@@ -747,7 +951,8 @@
    "div": "def-turing-machine",
    "kind": "def",
    "title": "Turing machine",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/models-of-computation#thm-tm-robustness",
@@ -756,7 +961,8 @@
    "div": "thm-tm-robustness",
    "kind": "thm",
    "title": "The details of the model change running time only polynomially",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/models-of-computation#thm-universal-tm",
@@ -765,7 +971,8 @@
    "div": "thm-universal-tm",
    "kind": "thm",
    "title": "A universal Turing machine",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/nearest-neighbors#def-nearest-neighbor",
@@ -774,7 +981,8 @@
    "div": "def-nearest-neighbor",
    "kind": "def",
    "title": "Nearest neighbor",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/nearest-neighbors#thm-exhaustive-neighbor-search",
@@ -783,7 +991,8 @@
    "div": "thm-exhaustive-neighbor-search",
    "kind": "thm",
    "title": "Exhaustive search takes one operation per coordinate, up to a constant factor",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/nearest-neighbors#thm-neighbor-search-lower-bound",
@@ -792,7 +1001,8 @@
    "div": "thm-neighbor-search-lower-bound",
    "kind": "thm",
    "title": "A search of unprepared data takes at least one read per data point",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/nearest-neighbors#thm-sorted-neighbor-search",
@@ -801,7 +1011,8 @@
    "div": "thm-sorted-neighbor-search",
    "kind": "thm",
    "title": "Binary search of sorted data takes logarithmically many operations",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/p-and-np#def-class-np",
@@ -810,7 +1021,8 @@
    "div": "def-class-np",
    "kind": "def",
    "title": "The class NP",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/p-and-np#def-class-p",
@@ -819,7 +1031,8 @@
    "div": "def-class-p",
    "kind": "def",
    "title": "The class P",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/p-and-np#def-decision-problem",
@@ -828,7 +1041,8 @@
    "div": "def-decision-problem",
    "kind": "def",
    "title": "Decision problem",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/p-and-np#def-indset",
@@ -837,7 +1051,8 @@
    "div": "def-indset",
    "kind": "def",
    "title": "The independent set problem INDSET",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/p-and-np#def-path",
@@ -846,7 +1061,8 @@
    "div": "def-path",
    "kind": "def",
    "title": "The reachability problem PATH",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/p-and-np#def-runs-in-time",
@@ -855,7 +1071,8 @@
    "div": "def-runs-in-time",
    "kind": "def",
    "title": "Runs in time $T(n)$, polynomial time",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/p-and-np#thm-p-subset-np",
@@ -864,7 +1081,8 @@
    "div": "thm-p-subset-np",
    "kind": "thm",
    "title": "P is contained in NP",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
@@ -873,7 +1091,8 @@
    "div": "cor-strong-generator-bpp-is-p",
    "kind": "cor",
    "title": "A generator with exponential stretch makes BPP equal P",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/pseudorandom-generators#def-average-case-hardness",
@@ -882,7 +1101,8 @@
    "div": "def-average-case-hardness",
    "kind": "def",
    "title": "Average-case hardness",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/pseudorandom-generators#def-pseudorandom-distribution",
@@ -891,7 +1111,8 @@
    "div": "def-pseudorandom-distribution",
    "kind": "def",
    "title": "Pseudorandom string",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/pseudorandom-generators#def-pseudorandom-generator",
@@ -900,7 +1121,8 @@
    "div": "def-pseudorandom-generator",
    "kind": "def",
    "title": "Pseudorandom generator",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/pseudorandom-generators#prp-short-seed-distinguished",
@@ -909,7 +1131,8 @@
    "div": "prp-short-seed-distinguished",
    "kind": "prp",
    "title": "An exponentially large circuit can tell a stretched seed from coins",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/pseudorandom-generators#thm-generator-derandomizes",
@@ -918,7 +1141,8 @@
    "div": "thm-generator-derandomizes",
    "kind": "thm",
    "title": "An algorithm's coins can be replaced by trying every seed",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/pseudorandom-generators#thm-hardness-derandomizes",
@@ -927,7 +1151,8 @@
    "div": "thm-hardness-derandomizes",
    "kind": "thm",
    "title": "Hard problems make coins unnecessary",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/pseudorandom-generators#thm-one-hard-bit",
@@ -936,7 +1161,8 @@
    "div": "thm-one-hard-bit",
    "kind": "thm",
    "title": "Adding one hard bit to a uniform seed gives a pseudorandom string",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
@@ -945,7 +1171,8 @@
    "div": "thm-pseudorandom-strings-exist",
    "kind": "thm",
    "title": "Some function of a short seed is pseudorandom",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/randomized-computation#cor-bpp-tiny-error",
@@ -954,7 +1181,8 @@
    "div": "cor-bpp-tiny-error",
    "kind": "cor",
    "title": "BPP machines can have exponentially small error",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "acc/randomized-computation#def-bounded-error",
@@ -963,7 +1191,8 @@
    "div": "def-bounded-error",
    "kind": "def",
    "title": "Deciding a problem with bounded error",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/randomized-computation#def-class-bpp",
@@ -972,7 +1201,8 @@
    "div": "def-class-bpp",
    "kind": "def",
    "title": "The class BPP",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/randomized-computation#def-class-corp",
@@ -981,7 +1211,8 @@
    "div": "def-class-corp",
    "kind": "def",
    "title": "The class coRP",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/randomized-computation#def-class-rp",
@@ -990,7 +1221,8 @@
    "div": "def-class-rp",
    "kind": "def",
    "title": "The class RP",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/randomized-computation#def-coin-string",
@@ -999,7 +1231,8 @@
    "div": "def-coin-string",
    "kind": "def",
    "title": "Coin string",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/randomized-computation#def-majority-machine",
@@ -1008,7 +1241,8 @@
    "div": "def-majority-machine",
    "kind": "def",
    "title": "Majority-vote machine",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "acc/randomized-computation#def-probabilistic-running-time",
@@ -1017,7 +1251,8 @@
    "div": "def-probabilistic-running-time",
    "kind": "def",
    "title": "Running time of a probabilistic Turing machine",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/randomized-computation#def-probabilistic-turing-machine",
@@ -1026,7 +1261,8 @@
    "div": "def-probabilistic-turing-machine",
    "kind": "def",
    "title": "Probabilistic Turing machine",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/randomized-computation#thm-bpp-between-p-and-exp",
@@ -1035,7 +1271,8 @@
    "div": "thm-bpp-between-p-and-exp",
    "kind": "thm",
    "title": "Coins can be replaced by exponential time",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/randomized-computation#thm-bpp-error-reduction",
@@ -1044,7 +1281,8 @@
    "div": "thm-bpp-error-reduction",
    "kind": "thm",
    "title": "The error of a majority vote is exponentially small in the number of runs",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "acc/randomized-computation#thm-bpp-in-p-poly",
@@ -1053,7 +1291,8 @@
    "div": "thm-bpp-in-p-poly",
    "kind": "thm",
    "title": "Every problem in BPP has polynomial-size circuits",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "acc/randomized-computation#thm-coin-string-probability",
@@ -1062,7 +1301,8 @@
    "div": "thm-coin-string-probability",
    "kind": "thm",
    "title": "The probability of an output is the share of coin strings that give it",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/randomized-computation#thm-freivalds",
@@ -1071,7 +1311,8 @@
    "div": "thm-freivalds",
    "kind": "thm",
    "title": "Freivalds's test: a wrong matrix product is caught at least half the time",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/randomized-computation#thm-rp-in-bpp-and-np",
@@ -1080,7 +1321,8 @@
    "div": "thm-rp-in-bpp-and-np",
    "kind": "thm",
    "title": "RP lies inside both BPP and NP",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "acc/reductions#def-clique",
@@ -1089,7 +1331,8 @@
    "div": "def-clique",
    "kind": "def",
    "title": "The clique problem CLIQUE",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/reductions#def-complement-graph",
@@ -1098,7 +1341,8 @@
    "div": "def-complement-graph",
    "kind": "def",
    "title": "Complement of a graph",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "acc/reductions#def-np-complete",
@@ -1107,7 +1351,8 @@
    "div": "def-np-complete",
    "kind": "def",
    "title": "NP-hard and NP-complete",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/reductions#def-reduction",
@@ -1116,7 +1361,8 @@
    "div": "def-reduction",
    "kind": "def",
    "title": "Polynomial-time reduction",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/reductions#def-sat",
@@ -1125,7 +1371,8 @@
    "div": "def-sat",
    "kind": "def",
    "title": "The satisfiability problem SAT",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/reductions#def-vertex-cover",
@@ -1134,7 +1381,8 @@
    "div": "def-vertex-cover",
    "kind": "def",
    "title": "The vertex cover problem VERTEX-COVER",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "acc/reductions#thm-clique-np-complete",
@@ -1143,7 +1391,8 @@
    "div": "thm-clique-np-complete",
    "kind": "thm",
    "title": "Clique is NP-complete",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "acc/reductions#thm-cook-levin",
@@ -1152,7 +1401,8 @@
    "div": "thm-cook-levin",
    "kind": "thm",
    "title": "Cook--Levin theorem",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/reductions#thm-indset-np-complete",
@@ -1161,7 +1411,8 @@
    "div": "thm-indset-np-complete",
    "kind": "thm",
    "title": "Independent set is NP-complete",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/reductions#thm-np-complete-by-reduction",
@@ -1170,7 +1421,8 @@
    "div": "thm-np-complete-by-reduction",
    "kind": "thm",
    "title": "New NP-complete problems from old",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/reductions#thm-np-complete-in-p",
@@ -1179,7 +1431,8 @@
    "div": "thm-np-complete-in-p",
    "kind": "thm",
    "title": "One NP-hard problem in P puts all of NP in P",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/reductions#thm-reduction-preserves-p",
@@ -1188,7 +1441,8 @@
    "div": "thm-reduction-preserves-p",
    "kind": "thm",
    "title": "Reductions carry polynomial-time algorithms back",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/reductions#thm-reduction-transitive",
@@ -1197,7 +1451,8 @@
    "div": "thm-reduction-transitive",
    "kind": "thm",
    "title": "Reductions compose",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/space-complexity#cor-l-p-pspace",
@@ -1206,7 +1461,8 @@
    "div": "cor-l-p-pspace",
    "kind": "cor",
    "title": "L is contained in P, and P in PSPACE",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/space-complexity#def-class-l",
@@ -1215,7 +1471,8 @@
    "div": "def-class-l",
    "kind": "def",
    "title": "The class L",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/space-complexity#def-class-pspace",
@@ -1224,7 +1481,8 @@
    "div": "def-class-pspace",
    "kind": "def",
    "title": "The class PSPACE",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/space-complexity#def-configuration",
@@ -1233,7 +1491,8 @@
    "div": "def-configuration",
    "kind": "def",
    "title": "Configuration",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/space-complexity#def-dspace",
@@ -1242,7 +1501,8 @@
    "div": "def-dspace",
    "kind": "def",
    "title": "Space complexity class",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/space-complexity#def-runs-in-space",
@@ -1251,7 +1511,8 @@
    "div": "def-runs-in-space",
    "kind": "def",
    "title": "Runs in space $S(n)$",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/space-complexity#def-space-used",
@@ -1260,7 +1521,8 @@
    "div": "def-space-used",
    "kind": "def",
    "title": "Space used by a Turing machine",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/space-complexity#thm-np-in-pspace",
@@ -1269,7 +1531,8 @@
    "div": "thm-np-in-pspace",
    "kind": "thm",
    "title": "NP is contained in PSPACE",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/space-complexity#thm-path-log-squared-space",
@@ -1278,7 +1541,8 @@
    "div": "thm-path-log-squared-space",
    "kind": "thm",
    "title": "Savitch's algorithm: PATH is in squared logarithmic space",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/space-complexity#thm-time-vs-space",
@@ -1287,7 +1551,8 @@
    "div": "thm-time-vs-space",
    "kind": "thm",
    "title": "Time $T$ gives space $T$, and space $S$ takes time at most exponential in $S$",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/streaming#def-count-min",
@@ -1296,7 +1561,8 @@
    "div": "def-count-min",
    "kind": "def",
    "title": "The Count-Min sketch",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/streaming#def-distinct-count",
@@ -1305,7 +1571,8 @@
    "div": "def-distinct-count",
    "kind": "def",
    "title": "Number of distinct items",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "acc/streaming#def-kmv",
@@ -1314,7 +1581,8 @@
    "div": "def-kmv",
    "kind": "def",
    "title": "The k-minimum-values sketch",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "acc/streaming#def-random-line-hash",
@@ -1323,7 +1591,8 @@
    "div": "def-random-line-hash",
    "kind": "def",
    "title": "Random line hash function",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "acc/streaming#def-stream",
@@ -1332,7 +1601,8 @@
    "div": "def-stream",
    "kind": "def",
    "title": "Stream",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "acc/streaming#def-streaming-algorithm",
@@ -1341,7 +1611,8 @@
    "div": "def-streaming-algorithm",
    "kind": "def",
    "title": "One-pass streaming algorithm",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "acc/streaming#lem-random-line-hash",
@@ -1350,7 +1621,8 @@
    "div": "lem-random-line-hash",
    "kind": "lem",
    "title": "A random line modulo a prime is equally likely to give each pair of different values",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "acc/streaming#thm-count-min",
@@ -1359,7 +1631,8 @@
    "div": "thm-count-min",
    "kind": "thm",
    "title": "Count-Min estimates are never too small and rarely much too large",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/streaming#thm-exact-distinct",
@@ -1368,7 +1641,8 @@
    "div": "thm-exact-distinct",
    "kind": "thm",
    "title": "Exact counting needs one bit for each possible item",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "acc/streaming#thm-kmv",
@@ -1377,7 +1651,48 @@
    "div": "thm-kmv",
    "kind": "thm",
    "title": "The k-minimum-values estimate is probably close to the number of distinct items",
-   "external": false
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "itds/entropy#thm-entropy-chain-rule",
+   "site": "itds",
+   "page": "entropy",
+   "div": "thm-entropy-chain-rule",
+   "kind": "thm",
+   "title": "entropy chain rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/entropy.html#thm-entropy-chain-rule"
+  },
+  {
+   "id": "itds/source-coding#def-expected-length",
+   "site": "itds",
+   "page": "source-coding",
+   "div": "def-expected-length",
+   "kind": "def",
+   "title": "expected length",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/source-coding.html#def-expected-length"
+  },
+  {
+   "id": "itds/source-coding#def-uniquely-decodable",
+   "site": "itds",
+   "page": "source-coding",
+   "div": "def-uniquely-decodable",
+   "kind": "def",
+   "title": "uniquely decodable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/source-coding.html#def-uniquely-decodable"
+  },
+  {
+   "id": "itds/source-coding#thm-source-coding",
+   "site": "itds",
+   "page": "source-coding",
+   "div": "thm-source-coding",
+   "kind": "thm",
+   "title": "source coding",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/source-coding.html#thm-source-coding"
   },
   {
    "id": "lads/linear-algebra-least-squares#def-lu",
@@ -1438,6 +1753,10 @@
   [
    "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
    "acc/approximation-algorithms#def-vertex-cover-number"
+  ],
+  [
+   "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
+   "acc/reductions#def-vertex-cover"
   ],
   [
    "acc/approximation-algorithms#thm-matching-cover",
@@ -1544,8 +1863,40 @@
    "acc/circuits#def-circuit-computes"
   ],
   [
+   "acc/circuits#thm-every-function-has-circuit",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
    "acc/circuits#thm-p-in-p-poly",
    "acc/circuits#def-p-poly"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/circuits#def-size-class"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/circuits#thm-every-function-has-circuit"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/models-of-computation#def-time-constructible"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/models-of-computation#thm-tm-robustness"
   ],
   [
    "acc/circuits#thm-p-in-p-poly",
@@ -1556,8 +1907,24 @@
    "acc/p-and-np#def-decision-problem"
   ],
   [
+   "acc/circuits#thm-p-in-p-poly",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/circuits#def-circuit-family"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/circuits#def-circuit-family-decides"
+  ],
+  [
    "acc/circuits#thm-p-poly-undecidable",
    "acc/circuits#def-p-poly"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/circuits#def-size-class"
   ],
   [
    "acc/circuits#thm-p-poly-undecidable",
@@ -1566,6 +1933,14 @@
   [
    "acc/circuits#thm-p-poly-undecidable",
    "acc/computability#def-halting-problem"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/computability#thm-halting-undecidable"
+  ],
+  [
+   "acc/circuits#thm-p-poly-undecidable",
+   "acc/models-of-computation#def-turing-machine"
   ],
   [
    "acc/circuits#thm-p-poly-undecidable",
@@ -1578,6 +1953,10 @@
   [
    "acc/circuits#thm-shannon-counting",
    "acc/circuits#def-circuit-computes"
+  ],
+  [
+   "acc/circuits#thm-shannon-counting",
+   "acc/circuits#def-circuit-size"
   ],
   [
    "acc/communication-complexity#def-communication-complexity",
@@ -1632,6 +2011,34 @@
    "acc/communication-complexity#def-communication-complexity"
   ],
   [
+   "acc/communication-complexity#thm-communication-upper-bound",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#thm-distinct-count-memory",
+   "acc/communication-complexity#thm-equality-communication"
+  ],
+  [
    "acc/communication-complexity#thm-distinct-count-memory",
    "acc/streaming#def-distinct-count"
   ],
@@ -1650,6 +2057,18 @@
   [
    "acc/communication-complexity#thm-equality-communication",
    "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#def-fooling-set"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#thm-communication-upper-bound"
+  ],
+  [
+   "acc/communication-complexity#thm-equality-communication",
+   "acc/communication-complexity#thm-fooling-set"
   ],
   [
    "acc/communication-complexity#thm-equality-public-coin",
@@ -1673,7 +2092,31 @@
   ],
   [
    "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
    "acc/communication-complexity#def-fooling-set"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-monochromatic-rectangle"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/communication-complexity#thm-fooling-set",
+   "acc/communication-complexity#thm-protocol-rectangles"
   ],
   [
    "acc/communication-complexity#thm-protocol-rectangles",
@@ -1690,6 +2133,10 @@
   [
    "acc/communication-complexity#thm-protocol-rectangles",
    "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#thm-protocol-rectangles",
+   "acc/communication-complexity#def-rectangle"
   ],
   [
    "acc/communication-complexity#thm-protocol-rectangles",
@@ -1753,11 +2200,55 @@
   ],
   [
    "acc/computability#thm-halting-undecidable",
+   "acc/computability#def-diagonal-problem"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
    "acc/computability#def-halting-problem"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/computability#thm-uc-undecidable"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/computability#thm-halting-undecidable",
+   "acc/models-of-computation#thm-universal-tm"
   ],
   [
    "acc/computability#thm-time-hierarchy",
    "acc/computability#def-dtime"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy",
+   "acc/models-of-computation#def-pair-encoding"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/computability#thm-time-hierarchy",
+   "acc/models-of-computation#thm-universal-tm"
   ],
   [
    "acc/computability#thm-time-hierarchy-general",
@@ -1774,6 +2265,18 @@
   [
    "acc/computability#thm-uc-undecidable",
    "acc/computability#def-diagonal-problem"
+  ],
+  [
+   "acc/computability#thm-uc-undecidable",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/computability#thm-uc-undecidable",
+   "acc/models-of-computation#def-tm-description"
+  ],
+  [
+   "acc/computability#thm-uc-undecidable",
+   "acc/models-of-computation#def-turing-machine"
   ],
   [
    "acc/hard-fitting-problems#def-exact-cover",
@@ -1813,11 +2316,27 @@
   ],
   [
    "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/hard-fitting-problems#thm-exact-cover-np-complete"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
    "acc/reductions#def-np-complete"
   ],
   [
    "acc/hard-fitting-problems#thm-sparse-regression-hard",
    "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-sparse-regression-hard",
+   "acc/reductions#thm-reduction-transitive"
   ],
   [
    "acc/hard-fitting-problems#thm-xor-threshold",
@@ -1834,6 +2353,18 @@
   [
    "acc/information-complexity#cor-communication-copies",
    "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#thm-external-information-communication"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#thm-information-copies"
+  ],
+  [
+   "acc/information-complexity#cor-communication-copies",
+   "acc/information-complexity#thm-internal-external-information"
   ],
   [
    "acc/information-complexity#def-external-information-cost",
@@ -1869,6 +2400,14 @@
   ],
   [
    "acc/information-complexity#thm-external-information-communication",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
+   "acc/communication-complexity#thm-protocol-rectangles"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
    "acc/information-complexity#def-external-information-cost"
   ],
   [
@@ -1877,11 +2416,27 @@
   ],
   [
    "acc/information-complexity#thm-information-copies",
+   "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
    "acc/information-complexity#def-information-complexity"
   ],
   [
    "acc/information-complexity#thm-information-copies",
+   "acc/information-complexity#def-internal-information-cost"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
    "acc/information-complexity#def-k-fold-version"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
+   "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/communication-complexity#def-transcript"
   ],
   [
    "acc/information-complexity#thm-internal-external-information",
@@ -1894,6 +2449,10 @@
   [
    "acc/information-complexity#thm-internal-external-information",
    "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "acc/information-complexity#lem-sender-learns-nothing"
   ],
   [
    "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
@@ -1909,6 +2468,22 @@
   ],
   [
    "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "itds/entropy#thm-entropy-chain-rule"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "itds/source-coding#def-expected-length"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "itds/source-coding#def-uniquely-decodable"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "itds/source-coding#thm-source-coding"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-entropy",
    "pds/entropy#def-entropy"
   ],
   [
@@ -1918,6 +2493,14 @@
   [
    "acc/kolmogorov-complexity#thm-kolmogorov-invariance",
    "acc/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-uncomputable",
+   "acc/kolmogorov-complexity#thm-kolmogorov-upper-bound"
+  ],
+  [
+   "acc/kolmogorov-complexity#thm-kolmogorov-uncomputable",
+   "acc/models-of-computation#def-turing-machine"
   ],
   [
    "acc/matrix-operations#thm-linear-system-cost",
@@ -2040,8 +2623,16 @@
    "acc/p-and-np#def-decision-problem"
   ],
   [
+   "acc/p-and-np#thm-p-subset-np",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
    "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
    "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "acc/p-and-np#def-decision-problem"
   ],
   [
    "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
@@ -2049,7 +2640,15 @@
   ],
   [
    "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "acc/pseudorandom-generators#thm-generator-derandomizes"
+  ],
+  [
+   "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
    "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
+   "acc/randomized-computation#thm-bpp-between-p-and-exp"
   ],
   [
    "acc/pseudorandom-generators#def-average-case-hardness",
@@ -2093,6 +2692,22 @@
   ],
   [
    "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/circuits#def-circuit-family"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/circuits#def-circuit-family-decides"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
    "acc/computability#def-dtime"
   ],
   [
@@ -2101,11 +2716,43 @@
   ],
   [
    "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
    "acc/pseudorandom-generators#def-pseudorandom-generator"
   ],
   [
    "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
    "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#def-coin-string"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#thm-bpp-in-p-poly"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-generator-derandomizes",
+   "acc/randomized-computation#thm-coin-string-probability"
   ],
   [
    "acc/pseudorandom-generators#thm-hardness-derandomizes",
@@ -2137,6 +2784,14 @@
   ],
   [
    "acc/pseudorandom-generators#thm-one-hard-bit",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-one-hard-bit",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-one-hard-bit",
    "acc/pseudorandom-generators#def-average-case-hardness"
   ],
   [
@@ -2145,11 +2800,27 @@
   ],
   [
    "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "acc/circuits#def-boolean-circuit"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
    "acc/pseudorandom-generators#def-pseudorandom-distribution"
   ],
   [
    "acc/randomized-computation#cor-bpp-tiny-error",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/randomized-computation#cor-bpp-tiny-error",
    "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#cor-bpp-tiny-error",
+   "acc/randomized-computation#def-majority-machine"
   ],
   [
    "acc/randomized-computation#cor-bpp-tiny-error",
@@ -2158,6 +2829,10 @@
   [
    "acc/randomized-computation#cor-bpp-tiny-error",
    "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#cor-bpp-tiny-error",
+   "acc/randomized-computation#thm-bpp-error-reduction"
   ],
   [
    "acc/randomized-computation#def-bounded-error",
@@ -2241,6 +2916,10 @@
   ],
   [
    "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
    "acc/p-and-np#def-class-p"
   ],
   [
@@ -2249,7 +2928,31 @@
   ],
   [
    "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
    "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/randomized-computation#def-coin-string"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-between-p-and-exp",
+   "acc/randomized-computation#thm-coin-string-probability"
   ],
   [
    "acc/randomized-computation#thm-bpp-error-reduction",
@@ -2261,7 +2964,31 @@
   ],
   [
    "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/circuits#def-circuit-family"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/circuits#def-circuit-family-decides"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
    "acc/circuits#def-p-poly"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/circuits#thm-p-in-p-poly"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/p-and-np#def-class-p"
   ],
   [
    "acc/randomized-computation#thm-bpp-in-p-poly",
@@ -2269,7 +2996,31 @@
   ],
   [
    "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/randomized-computation#cor-bpp-tiny-error"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
    "acc/randomized-computation#def-class-bpp"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/randomized-computation#def-coin-string"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-in-p-poly",
+   "acc/randomized-computation#thm-coin-string-probability"
   ],
   [
    "acc/randomized-computation#thm-coin-string-probability",
@@ -2293,11 +3044,35 @@
   ],
   [
    "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
    "acc/randomized-computation#def-class-bpp"
   ],
   [
    "acc/randomized-computation#thm-rp-in-bpp-and-np",
    "acc/randomized-computation#def-class-rp"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#def-coin-string"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-rp-in-bpp-and-np",
+   "acc/randomized-computation#thm-coin-string-probability"
   ],
   [
    "acc/reductions#def-clique",
@@ -2333,11 +3108,35 @@
   ],
   [
    "acc/reductions#thm-clique-np-complete",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "acc/p-and-np#def-indset"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
    "acc/reductions#def-clique"
   ],
   [
    "acc/reductions#thm-clique-np-complete",
+   "acc/reductions#def-complement-graph"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
    "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "acc/reductions#thm-indset-np-complete"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "acc/reductions#thm-np-complete-by-reduction"
   ],
   [
    "acc/reductions#thm-cook-levin",
@@ -2368,12 +3167,24 @@
    "acc/reductions#def-reduction"
   ],
   [
+   "acc/reductions#thm-np-complete-by-reduction",
+   "acc/reductions#thm-reduction-transitive"
+  ],
+  [
    "acc/reductions#thm-np-complete-in-p",
    "acc/p-and-np#def-class-p"
   ],
   [
    "acc/reductions#thm-np-complete-in-p",
    "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/reductions#thm-np-complete-in-p",
+   "acc/reductions#thm-reduction-preserves-p"
+  ],
+  [
+   "acc/reductions#thm-reduction-preserves-p",
+   "acc/models-of-computation#def-tm-computes"
   ],
   [
    "acc/reductions#thm-reduction-preserves-p",
@@ -2385,11 +3196,27 @@
   ],
   [
    "acc/reductions#thm-reduction-transitive",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/reductions#thm-reduction-transitive",
    "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/reductions#thm-reduction-transitive",
+   "acc/reductions#thm-reduction-preserves-p"
+  ],
+  [
+   "acc/space-complexity#cor-l-p-pspace",
+   "acc/models-of-computation#def-tm-computes"
   ],
   [
    "acc/space-complexity#cor-l-p-pspace",
    "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/space-complexity#cor-l-p-pspace",
+   "acc/p-and-np#def-decision-problem"
   ],
   [
    "acc/space-complexity#cor-l-p-pspace",
@@ -2398,6 +3225,10 @@
   [
    "acc/space-complexity#cor-l-p-pspace",
    "acc/space-complexity#def-class-pspace"
+  ],
+  [
+   "acc/space-complexity#cor-l-p-pspace",
+   "acc/space-complexity#thm-time-vs-space"
   ],
   [
    "acc/space-complexity#def-class-l",
@@ -2465,7 +3296,15 @@
   ],
   [
    "acc/space-complexity#thm-np-in-pspace",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#thm-np-in-pspace",
    "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/space-complexity#thm-np-in-pspace",
+   "acc/p-and-np#def-runs-in-time"
   ],
   [
    "acc/space-complexity#thm-np-in-pspace",
@@ -2489,7 +3328,31 @@
   ],
   [
    "acc/space-complexity#thm-time-vs-space",
+   "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/space-complexity#def-configuration"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
    "acc/space-complexity#def-dspace"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/space-complexity#def-runs-in-space"
+  ],
+  [
+   "acc/space-complexity#thm-time-vs-space",
+   "acc/space-complexity#def-space-used"
   ],
   [
    "acc/streaming#def-count-min",
@@ -2540,6 +3403,10 @@
    "acc/streaming#def-stream"
   ],
   [
+   "acc/streaming#thm-count-min",
+   "acc/streaming#lem-random-line-hash"
+  ],
+  [
    "acc/streaming#thm-exact-distinct",
    "acc/streaming#def-distinct-count"
   ],
@@ -2566,6 +3433,10 @@
   [
    "acc/streaming#thm-kmv",
    "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "acc/streaming#lem-random-line-hash"
   ]
  ],
  "cycles": [],

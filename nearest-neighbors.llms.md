@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 16:53:54 (PST)
+Last modified: 2026-12-30 18:48:13 (PST)
 
 Some methods predict the outcome of a new observation from the observations most like it. Fitting such a method takes no work, since it only stores the data. Each prediction is a search through the stored data. This page counts the operations that the search takes, and shows how many of them sorting the data first removes.
 
