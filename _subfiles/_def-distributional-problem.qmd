@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#def-distributional-problem}
+#### Distributional problem
+
+Let $m$ be a polynomial with [positive integer](@mcs:def-positive-integer) values.
+A **distributional problem** is a pair $(L, D)$
+of a [decision problem](p-and-np.qmd#def-decision-problem) $L$ and a sequence $D = (D_1, D_2, \dots)$.
+Each $D_n$ is a [distribution](@pds:def-distribution) on the [strings](@mcs:def-string) of length $m(n)$,
+and $X_n$ denotes an input drawn from it
+[@wikipedia_average-case_complexity; adapted from @bogdanov2006average, section 2.1].
+
+<!-- def-prose-ok: a pair of two parts, with no formula of its own -->
+
+:::

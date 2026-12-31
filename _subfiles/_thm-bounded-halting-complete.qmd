@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#thm-bounded-halting-complete}
+#### Bounded halting is complete for distNP
+
+<!-- check-example-placement: allow: the theorem is about one problem, shown in the example above -->
+
+The [bounded halting problem](#def-bounded-halting) with the inputs $T_N$ is in [distNP](#def-dist-np),
+and every problem $(L, D)$ in distNP [reduces on average](#def-average-reduction) to it.
+For some fixed [string](@mcs:def-string) $w$ and polynomial $N(n)$, such a function $f$ satisfies
+
+$$
+\Prf{X_n = x} \le 2^{\strlen{w} + 1} N(n)^2 \cd \Prf{T_{N(n)} = f(x)}
+$$ {#eq-bounded-halting-complete}
+
+[@levin1986average; adapted from @bogdanov2006average, section 3.2].
+
+:::
+
+::: {.proof}
+*[Bounded halting](#def-bounded-halting) is in [distNP](#def-dist-np).*
+A [universal machine](models-of-computation.qmd#thm-universal-tm) checks the [certificate](p-and-np.qmd#def-class-np) $u$ by running $M_w$ for $N$ steps.
+Encode a triple as a [string](@mcs:def-string) of length $2 N + 2$:
+$w$, then a $1$, then zeros up to length $N + 1$,
+and the same for $z$.
+Counting the pairs $(w, z)$ that come before a given one takes [polynomial time](p-and-np.qmd#def-runs-in-time),
+so the [distributions](@pds:def-distribution) are [computable](#def-computable-distribution).
+
+*Every problem in distNP [reduces on average](#def-average-reduction) to bounded halting.*
+Let $V$ check the certificates for $L$,
+and let $C$ be the code from @prp-likely-strings-short.
+Some [Turing machine](models-of-computation.qmd#def-turing-machine) $M_w$ takes $z$ and a pair $u = (x, v)$,
+and accepts if $C(x) = z$ and $V(x, v) = 1$.
+Its [description](models-of-computation.qmd#def-tm-description) $w$ depends only on $(L, D)$.
+Let $N(n)$ be a polynomial that is at least $\strlen{w}$, $m(n) + 1$, the length of $u$, and the number of steps of $M_w$.
+Let
+
+$$
+f(x) = \paren{w, C(x), 1^{N(n)}}.
+$$ {#eq-bounded-halting-reduction}
+
+The code gives different strings different codewords,
+so $M_w$ accepts $(C(x), u)$ for some $u$
+if and only if $x \in L$.
+For domination, use @eq-likely-strings-short and then @eq-bounded-halting:
+
+$$
+\begin{aligned}
+&\Prf{X_n = x} \\
+&\quad\le 2 \cd 2^{-\strlen{C(x)}} && \text{(code)} \\
+&\quad= 2 \cd 2^{\strlen{w}} N(n)^2 \cd \Prf{T_{N(n)} = f(x)}. && \text{(solve)}
+\end{aligned}
+$$ {#eq-bounded-halting-domination}
+
+The factor is a polynomial in $n$,
+because $w$ is fixed.
+:::

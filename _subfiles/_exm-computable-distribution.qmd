@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#exm-computable-distribution}
+#### Bits from a biased coin
+
+Let $D_n$ be the [distribution](@pds:def-distribution) of $n$ [independent](@pds:def-indpt) [bits](@itds:def-bit) that are $1$ with [probability](@pds:def-probability) $3/4$.
+A [string](@mcs:def-string) $y < x$ first differs from $x$ at a place
+where $x$ has a $1$.
+So $F_n(x)$ is a sum with one term per $1$ in $x$,
+plus the probability of $x$ itself.
+For $x = 101$, the strings below it start with $0$ or with $100$:
+
+$$
+\begin{aligned}
+F_3(101) &= \frac{1}{4} + \frac{3}{4} \cd \frac{1}{4} \cd \frac{1}{4}
++ \frac{3}{4} \cd \frac{1}{4} \cd \frac{3}{4} \\
+&= \frac{28}{64}.
+\end{aligned}
+$$ {#eq-computable-distribution-example}
+
+The sum has at most $n + 1$ terms,
+so $D$ is [computable in polynomial time](#def-computable-distribution)
+although it covers $2^n$ strings.
+@fig-computable-distribution shows all eight values for $n = 3$.
+
+```{r}
+#| label: fig-computable-distribution
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   Probability of drawing a string at most $x$,
+#|   for three bits from a biased coin.
+#| fig-alt: >-
+#|   Eight bars that rise from left to right,
+#|   labeled 1, 4, 7, 16, 19, 28, 37 and 64 sixty-fourths,
+#|   for the strings 000 to 111.
+#|   The last bar rises the most, from 37 to 64.
+
+toss_strings <- c("000", "001", "010", "011", "100", "101", "110", "111")
+ones <- c(0, 1, 1, 2, 1, 2, 2, 3)
+toss_values <- tibble::tibble(
+  string = toss_strings,
+  total = cumsum(3^ones)
+)
+
+ggplot2::ggplot(toss_values, ggplot2::aes(string, total / 64)) +
+  ggplot2::geom_col(fill = "lightblue", color = "gray40") +
+  ggplot2::geom_text(
+    ggplot2::aes(label = paste0(total, "/64")),
+    vjust = -0.4,
+    size = 3
+  ) +
+  ggplot2::ylim(0, 1.1) +
+  ggplot2::labs(x = "string, x", y = "probability") +
+  ggplot2::theme_minimal()
+```
+
+:::

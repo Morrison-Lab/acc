@@ -1,0 +1,58 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#exm-random-graph-colors}
+#### Three colors are rarely enough for a random graph
+
+Let $L$ be the set of [graphs](@dsc:def-simple-graph) whose vertices have a [coloring](@dsc:def-coloring) with three colors.
+Let $D_n$ be the [distribution](@pds:def-distribution) of a random graph on $n$ vertices.
+It has a fair coin for each pair of vertices,
+and an edge joins the pair if the coin shows heads.
+Then $(L, D)$ is a [distributional problem](#def-distributional-problem).
+
+Four vertices that are all joined to each other need four colors.
+@fig-random-graph-colors shows how often a random graph has such a group.
+
+```{r}
+#| label: fig-random-graph-colors
+#| fig-height: 3
+#| fig-cap: >-
+#|   Share of 400 random graphs
+#|   that have four vertices all joined to each other.
+#| fig-alt: >-
+#|   Points for graphs with 4 to 20 vertices.
+#|   The share is close to 0 for 4 vertices,
+#|   passes one half between 8 and 10 vertices,
+#|   and is close to 1 from 14 vertices on.
+
+set.seed(1)
+
+has_joined_group <- function(vertices) {
+  joined <- matrix(FALSE, vertices, vertices)
+  coins <- stats::runif(vertices * (vertices - 1) / 2)
+  joined[upper.tri(joined)] <- coins < 0.5
+  groups <- t(utils::combn(vertices, 4))
+  pairs <- utils::combn(4, 2)
+  all_joined <- rep(TRUE, nrow(groups))
+  for (k in seq_len(ncol(pairs))) {
+    all_joined <- all_joined & joined[groups[, pairs[, k]]]
+  }
+  any(all_joined)
+}
+
+group_shares <- tibble::tibble(vertices = seq(4, 20, by = 2))
+group_shares$share <- vapply(
+  group_shares$vertices,
+  function(n) mean(replicate(400, has_joined_group(n))),
+  numeric(1)
+)
+
+ggplot2::ggplot(group_shares, ggplot2::aes(vertices, share)) +
+  ggplot2::geom_line(color = "gray60") +
+  ggplot2::geom_point() +
+  ggplot2::ylim(0, 1) +
+  ggplot2::labs(x = "number of vertices", y = "share of graphs") +
+  ggplot2::theme_minimal()
+```
+
+So a search through all groups of four settles nearly every large random graph.
+
+:::

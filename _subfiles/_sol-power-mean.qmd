@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#sol-power-mean}
+
+For the variable $Z$ in @exr-power-mean,
+$Z \ge u$ if and only if $t_A(X_n) \ge u^{2 / \eps}$.
+@def-average-polynomial-time bounds the [probability](@pds:def-probability):
+
+$$
+\begin{aligned}
+\Prf{Z \ge u} &\le \frac{p(n)}{\paren{u^{2 / \eps}}^\eps} \\
+&= \frac{p(n)}{u^2}.
+\end{aligned}
+$$ {#eq-sol-power-mean-tail}
+
+Split the integral in @eq-tail-integral at $u = 1$.
+Up to $1$ the probability is at most $1$,
+and after $1$ the bound applies:
+
+$$
+\begin{aligned}
+\E{Z} &\le \int_0^1 1 \, du + \int_1^\infty \frac{p(n)}{u^2} \, du \\
+&= 1 + p(n).
+\end{aligned}
+$$ {#eq-sol-power-mean}
+
+:::

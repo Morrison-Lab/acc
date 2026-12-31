@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#rem-dist-np-question}
+#### P versus NP, on average
+
+If P equals NP,
+then every problem in [distNP](#def-dist-np) has an [algorithm](@mcs:def-algorithm) that takes [polynomial time on average](#def-average-polynomial-time).
+Nobody knows whether the converse holds:
+P might differ from NP
+even though every problem in distNP is fast on average.
+@bogdanov2006average discuss in chapter 7 why the two questions are hard to connect.
+
+:::

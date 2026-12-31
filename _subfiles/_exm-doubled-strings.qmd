@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#exm-doubled-strings}
+#### Repeating the input breaks domination
+
+Let $f(x) = x x$ write a [string](@mcs:def-string) twice,
+and let $L'$ be the set of strings $x x$ with $x \in L$.
+The answers are correct.
+Now draw $X_n$ [uniformly](@pds:def-random-choice) from the strings of $n$ [bits](@itds:def-bit),
+and $X'_{2n}$ uniformly from those of $2 n$ bits:
+
+$$
+\begin{aligned}
+\Prf{f(X_n) = x x} &= 2^{-n}, \\
+\Prf{X'_{2n} = x x} &= 2^{-2n}.
+\end{aligned}
+$$ {#eq-doubled-strings}
+
+The first [probability](@pds:def-probability) is $2^n$ times the second,
+which no polynomial $q(n)$ covers.
+So $f$ does not show that $(L, D)$ [reduces on average](#def-average-reduction) to $(L', D')$.
+An [algorithm](@mcs:def-algorithm) for $L'$ may be slow on exactly the repeated strings.
+They are rare under $D'$,
+but $f$ produces nothing else, as @fig-doubled-strings shows.
+
+```{r}
+#| label: fig-doubled-strings
+#| fig-height: 2.8
+#| fig-cap: >-
+#|   Probability of each string of four bits
+#|   for a repeated random pair of bits,
+#|   and for a uniform string.
+#| fig-alt: >-
+#|   Two rows of bars over the sixteen strings of four bits.
+#|   In the upper row, only 0000, 0101, 1010 and 1111 have bars,
+#|   each of height one quarter.
+#|   In the lower row, all sixteen bars have height one sixteenth.
+
+two_bits <- c("00", "01", "10", "11")
+four_bits <- paste0(rep(two_bits, each = 4), rep(two_bits, times = 4))
+doubled <- four_bits %in% paste0(two_bits, two_bits)
+repeated_bars <- tibble::tibble(
+  string = rep(four_bits, times = 2),
+  source = rep(c("repeated pair", "uniform string"), each = 16),
+  probability = c(doubled / 4, rep(1 / 16, times = 16))
+)
+
+ggplot2::ggplot(repeated_bars, ggplot2::aes(string, probability)) +
+  ggplot2::geom_col(fill = "lightblue", color = "gray40") +
+  ggplot2::facet_wrap(ggplot2::vars(source), ncol = 1) +
+  ggplot2::labs(x = "string", y = "probability") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90))
+```
+
+:::

@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#rem-natural-complete-problems}
+#### Few natural problems are known to be complete
+
+By @thm-average-reduction and @thm-bounded-halting-complete,
+one [algorithm](@mcs:def-algorithm) for [bounded halting](#def-bounded-halting) that is fast on average
+would make every problem in [distNP](#def-dist-np) fast on average.
+Thousands of natural problems are [NP-complete](reductions.qmd#def-np-complete).
+In contrast, @bogdanov2006average report only a few complete problems for distNP,
+and most of them look artificial.
+An ordinary [reduction](reductions.qmd#def-reduction) turns ordinary inputs into very special ones,
+which domination does not allow.
+
+:::

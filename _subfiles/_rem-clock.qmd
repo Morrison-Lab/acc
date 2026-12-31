@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#rem-clock}
+#### An algorithm with a clock rarely fails
+
+Let the [algorithm](@mcs:def-algorithm) $A$ take [polynomial time on average](#def-average-polynomial-time),
+and stop it after $(p(n) / \delta)^{1 / \eps}$ steps.
+By @eq-average-polynomial-time, it is unfinished with [probability](@pds:def-probability) at most $\delta$.
+The number of steps is a polynomial in $n / \delta$.
+So in [polynomial time](p-and-np.qmd#def-runs-in-time) the algorithm settles all inputs but a share of $1 / n^{10}$,
+and it knows which ones it left open.
+@bogdanov2006average show in section 2.2.1 that such a clock gives an equivalent definition.
+
+:::

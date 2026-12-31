@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [chapter 18]: [distributional problems](average-case-complexity.qmd#def-distributional-problem), the [class distNP](average-case-complexity.qmd#def-dist-np), and [Impagliazzo's five worlds](average-case-complexity.qmd#rem-five-worlds).
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+- @bogdanov2006average: a survey with the definitions on this page, [randomized algorithms](randomized-computation.qmd#def-probabilistic-turing-machine) that are fast on average, and the links to [one-way functions](cryptography.qmd#def-one-way-function) and [hardness amplification](hardness-amplification.qmd#thm-yao-xor).
+:::

@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#rem-levin-definition}
+#### Levin's definition
+
+@levin1986average introduced this theory.
+The original definition asks that the [expectation](@pds:def-expectation) of $t_A(X_n)^\eps$ is at most a constant times $n$ for some $\eps > 0$.
+@prp-mean-of-power and @cor-power-mean show that it agrees with @def-average-polynomial-time,
+because a smaller $\eps$ turns a polynomial bound into a linear one.
+
+:::

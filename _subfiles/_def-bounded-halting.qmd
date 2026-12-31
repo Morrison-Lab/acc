@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#def-bounded-halting}
+#### Bounded halting problem
+
+An input of the **bounded halting problem** BH is a triple $(w, z, 1^N)$.
+Here $w$ and $z$ are [strings](@mcs:def-string) of $1$ to $N$ [bits](@itds:def-bit),
+and $1^N$ is a string of $N$ ones.
+The triple is in BH if the [Turing machine](models-of-computation.qmd#def-turing-machine) $M_w$ [described by](models-of-computation.qmd#def-tm-description) $w$
+accepts $(z, u)$ within $N$ steps for some string $u$ of at most $N$ bits.
+
+To draw the input $T_N$, draw two lengths [uniformly](@pds:def-random-choice) from $1$ to $N$,
+and then uniform strings $w$ and $z$ of these lengths:
+
+$$
+\Prf{T_N = (w, z, 1^N)} = \frac{1}{N^2} \cd 2^{-\strlen{w}} \cd 2^{-\strlen{z}}
+$$ {#eq-bounded-halting}
+
+[adapted from @bogdanov2006average, section 3.2].
+
+:::

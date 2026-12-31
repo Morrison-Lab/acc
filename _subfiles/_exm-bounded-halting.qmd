@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#exm-bounded-halting}
+#### The probability of one triple
+
+<!-- no-figure: a single product of three numbers -->
+
+Take the triple $(01, 110, 1111)$,
+which has $N = 4$.
+Each of the two lengths has [probability](@pds:def-probability) $1/4$.
+Then $01$ is one of $4$ [strings](@mcs:def-string),
+and $110$ is one of $8$.
+By @eq-bounded-halting, the triple has probability
+
+$$
+\begin{aligned}
+\Prf{T_4 = (01, 110, 1111)} &= \frac{1}{16} \cd \frac{1}{4} \cd \frac{1}{8} \\
+&= \frac{1}{512}.
+\end{aligned}
+$$ {#eq-bounded-halting-example}
+
+:::

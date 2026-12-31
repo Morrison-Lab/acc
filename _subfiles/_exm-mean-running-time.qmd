@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#exm-mean-running-time}
+#### One slow input can dominate the mean
+
+An [algorithm](@mcs:def-algorithm) $A$ gets a [uniform](@pds:def-random-choice) [string](@mcs:def-string) of $n$ [bits](@itds:def-bit).
+It takes $2^n$ steps on the string of $n$ zeros,
+and $n$ steps on every other string.
+Its [expected](@pds:def-expectation) number of steps is small:
+
+$$
+\begin{aligned}
+\E{t_A(X_n)} &= 2^{-n} \cd 2^n + (1 - 2^{-n}) \cd n \\
+&\le n + 1.
+\end{aligned}
+$$ {#eq-mean-running-time}
+
+A slower machine $B$ takes $k^2$ steps
+where $A$ takes $k$.
+The string of zeros now adds $2^{-n} \cd 2^{2 n}$ to the mean,
+which is $2^n$.
+@fig-mean-running-time shows both means.
+
+```{r}
+#| label: fig-mean-running-time
+#| fig-height: 3
+#| fig-cap: >-
+#|   Expected number of steps on a uniform string.
+#|   The vertical axis is logarithmic.
+#| fig-alt: >-
+#|   Two curves for inputs of 2 to 30 bits.
+#|   The curve for A stays below 32 steps.
+#|   The curve for B, which squares every number of steps,
+#|   becomes a straight rising line and ends near one billion.
+
+mean_steps <- tibble::tibble(
+  bits = rep(2:30, times = 2),
+  power = rep(c(1, 2), each = 29),
+  algorithm = ifelse(power == 1, "A", "B"),
+  steps = 2^((power - 1) * bits) + (1 - 2^-bits) * bits^power
+)
+
+ggplot2::ggplot(
+  mean_steps,
+  ggplot2::aes(bits, steps, color = algorithm, linetype = algorithm)
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(x = "bits of input", y = "expected steps") +
+  ggplot2::theme_minimal()
+```
+
+So "the mean is at most a polynomial" is not a good definition:
+a small change of the machine changes the answer.
+
+:::

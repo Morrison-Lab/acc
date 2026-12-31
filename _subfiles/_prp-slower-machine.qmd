@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#prp-slower-machine}
+#### A polynomially slower machine keeps polynomial time on average
+
+<!-- check-example-placement: allow: the two machines in the example above are its use -->
+
+Suppose that $A$ takes [polynomial time on average](#def-average-polynomial-time)
+with the polynomial $p$ and the constant $\eps$.
+Let $B$ be a polynomially slower machine with the same answers:
+for some [positive integer](@mcs:def-positive-integer) $k$,
+it takes at most $t_A(x)^k$ steps on every input $x$.
+Then $B$ also takes polynomial time on average:
+
+$$
+\Prf{t_B(X_n) \ge s} \le \frac{p(n)}{s^{\eps / k}}.
+$$ {#eq-slower-machine}
+
+:::
+
+::: {.proof}
+An input with $t_B(x) \ge s$ has $t_A(x) \ge s^{1/k}$.
+By @def-average-polynomial-time, the [probability](@pds:def-probability) of such an input is at most $p(n) / \paren{s^{1/k}}^\eps$,
+which is the right side of @eq-slower-machine.
+:::

@@ -1,0 +1,69 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#exm-average-polynomial-time}
+#### Both machines pass the definition
+
+Take $A$ and $B$ from @exm-mean-running-time.
+The [probability](@pds:def-probability) that $A$ takes at least $s$ steps is $1$ for $s \le n$.
+It is $2^{-n}$ for larger $s$ up to $2^n$,
+and $0$ for $s$ above $2^n$.
+So it never exceeds $n / s$,
+and $A$ takes [polynomial time on average](#def-average-polynomial-time) with exponent $1$.
+
+The machine $B$ takes at least $s$ steps exactly
+when $A$ takes at least $\sqrt{s}$.
+So $B$ passes with exponent $1/2$ and the same polynomial.
+@fig-average-polynomial-time shows both bounds for $n = 10$.
+
+```{r}
+#| label: fig-average-polynomial-time
+#| fig-height: 3
+#| fig-cap: >-
+#|   Probability of at least $s$ steps for inputs of 10 bits,
+#|   and the bound in the definition.
+#|   Both axes are logarithmic.
+#| fig-alt: >-
+#|   Two panels, one per machine.
+#|   In each, a solid step line starts at 1,
+#|   falls to about one in a thousand and stays there,
+#|   and a dashed straight line falls from the upper left.
+#|   The dashed line never goes below the solid line
+#|   and touches it at the corner where that line falls,
+#|   at 10 steps for A and at 100 steps for B.
+#|   For B the dashed line is half as steep.
+
+input_bits <- 10
+slow_inputs <- tidyr::expand_grid(
+  machine = c("A", "B"),
+  log_steps = seq(0, 20, by = 0.02)
+) |>
+  dplyr::mutate(
+    power = ifelse(machine == "A", 1, 2),
+    base_steps = 2^(log_steps / power),
+    exact = dplyr::case_when(
+      base_steps <= input_bits ~ 1,
+      base_steps <= 2^input_bits ~ 2^-input_bits
+    ),
+    bound = input_bits / base_steps
+  ) |>
+  dplyr::filter(bound >= 2^-12)
+
+ggplot2::ggplot(slow_inputs, ggplot2::aes(x = 2^log_steps)) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = exact, linetype = "probability"),
+    na.rm = TRUE
+  ) +
+  ggplot2::geom_line(ggplot2::aes(y = bound, linetype = "bound")) +
+  ggplot2::facet_wrap(ggplot2::vars(machine)) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_linetype_manual(
+    values = c(probability = "solid", bound = "dashed")
+  ) +
+  ggplot2::labs(
+    x = "number of steps, s", y = "probability", linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

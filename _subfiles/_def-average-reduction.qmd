@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#def-average-reduction}
+#### Reduction between distributional problems
+
+Let $(L, D)$ and $(L', D')$ be [distributional problems](#def-distributional-problem),
+with inputs $X_n$ and $X'_n$.
+The first one **reduces on average** to the second
+if there are polynomials $q$ and $r$ with [positive integer](@mcs:def-positive-integer) values,
+and a function $f$, which some [algorithm](@mcs:def-algorithm) computes in [polynomial time](p-and-np.qmd#def-runs-in-time),
+with these properties:
+
+- *Correct answers.*
+  For every input $x$ of $D_n$, $x \in L$ if and only if $f(x) \in L'$.
+- *Domination.*
+  No output of $f$ is much more likely than it is under $D'$:
+
+$$
+\Prf{f(X_n) = y} \le q(n) \cd \Prf{X'_{r(n)} = y}
+\quad \text{for every } n \text{ and every } y
+$$ {#eq-average-reduction}
+
+[adapted from @bogdanov2006average, section 3.1].
+
+:::

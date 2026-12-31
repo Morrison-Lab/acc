@@ -1,0 +1,58 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, problems, distributions, machines, and counts of steps -->
+:::{#thm-random-three-coloring}
+#### Three-coloring a random graph takes polynomial time on average
+
+<!-- check-example-placement: allow: the example of random graphs above is its example -->
+
+Take the [distributional problem](#def-distributional-problem) $(L, D)$ in @exm-random-graph-colors.
+Some [algorithm](@mcs:def-algorithm) $A$ [decides](models-of-computation.qmd#def-tm-computes) whether a random [graph](@dsc:def-simple-graph) has a [coloring](@dsc:def-coloring) with three colors,
+and its [expected](@pds:def-expectation) number of steps is at most a polynomial $p$:
+
+$$
+\E{t_A(X_n)} \le p(n).
+$$ {#eq-random-three-coloring}
+
+:::
+
+::: {.proof}
+The [algorithm](@mcs:def-algorithm) first tests every group of four vertices.
+If the four are all joined to each other,
+it rejects the [graph](@dsc:def-simple-graph).
+Otherwise it tries all $3^n$ ways to give each vertex one of three colors.
+For some polynomial $q$, the first part takes at most $q(n)$ steps,
+and the second part takes at most $3^n q(n)$ steps.
+
+Let $K$ be the event that no group of four is all joined.
+Let $n \ge 4$,
+and let $m$ be the largest [odd](@mcs:def-even-odd) number with $4 m \le n$.
+Put $4 m$ of the vertices in four rows,
+with positions $0, \dots, m - 1$ in each row.
+For each $a$ and $b$ from $0$ to $m - 1$, form a group with one vertex per row.
+Its positions are the [remainders](@mcs:def-remainder) of $a$, $b$, $a + b$, and $a + 2 b$ after division by $m$.
+
+The positions in any two rows determine $a$ and $b$,
+because $m$ is odd.
+So two of these $m^2$ groups never share two vertices,
+and they use different coins.
+Each group is all joined with [probability](@pds:def-probability) $2^{-6} = 1/64$,
+[independently](@pds:def-indpt) of the others:
+
+$$
+\Prf{K} \le \paren{\frac{63}{64}}^{m^2}.
+$$ {#eq-random-three-coloring-rare}
+
+The second part runs only if $K$ happens:
+
+$$
+\begin{aligned}
+\E{t_A(X_n)} &\le q(n) + \Prf{K} \cd 3^n q(n) \\
+&\le q(n) \paren{1 + 3^n \paren{\frac{63}{64}}^{m^2}}.
+\end{aligned}
+$$ {#eq-random-three-coloring-mean}
+
+Here $m$ is larger than $n / 4 - 2$,
+so the exponent $m^2$ grows like $n^2 / 16$,
+and the product in the last row tends to $0$.
+It is therefore below some constant for every $n$,
+which gives a polynomial bound.
+:::
