@@ -1,7 +1,7 @@
 <!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 
 :::{#exm-mean-median-communication}
-#### Comparing the mean or the median price with a threshold needs a few bytes
+#### Comparing the mean or a middle price with a threshold needs a few bytes
 <!-- no-figure: the example computes two numbers from a formula, which leaves nothing to plot -->
 
 ```{r}
@@ -33,7 +33,8 @@ Take the [diamond prices](#exm-split-diamonds), with half of them on each machin
   Then 31 [bits](@itds:def-bit) are enough,
   as @thm-sum-communication shows.
 - *Do at least half of the diamonds have a price of 2,500 dollars or more?*
-  This question compares the [median](@sds:def-sample-median) with a threshold.
+  The [median](@sds:def-sample-median) of an even number of prices is the average of the two middle ones,
+  and this question compares the larger of those two with 2,500 dollars.
   Let $g$ be $1$ for a price of at least 2,500 dollars and $0$ for any other price,
   so $M = 1$ and $t = 26{,}970$.
   Then 16 bits are enough.

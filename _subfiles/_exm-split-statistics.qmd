@@ -58,6 +58,9 @@ ggplot2::ggplot(
   ggplot2::aes(visits, exchanged, linetype = task)
 ) +
   ggplot2::geom_line() +
+  ggplot2::scale_linetype_manual(
+    values = c("solid", "dotted", "dashed")
+  ) +
   ggplot2::scale_x_log10(labels = scales::label_comma()) +
   ggplot2::scale_y_log10(labels = scales::label_comma()) +
   ggplot2::labs(
