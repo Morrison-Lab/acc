@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:23:54 (PST)
+Last modified: 2026-12-31 02:10:12 (PST)
 
 ## Welcome
 
@@ -31,6 +31,7 @@ These notes collect the computability and complexity that computer science and d
 - [The PCP theorem](pcp-theorem.llms.md): proofs that a [verifier](pcp-theorem.llms.md#def-pcp-verifier) checks by reading a few [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and [a test for linear functions](pcp-theorem.llms.md#thm-linearity-test)
 - [Hardness of approximation](hardness-of-approximation.llms.md): how the [PCP theorem](pcp-theorem.llms.md#thm-pcp) shows that [some best answers cannot be approached](hardness-of-approximation.llms.md#prp-gap-rules-out-approximation) unless P equals NP
 - [Average-case complexity](average-case-complexity.llms.md): what it means to be [fast on random inputs](average-case-complexity.llms.md#def-average-polynomial-time), and [a problem that is as hard on average as any other](average-case-complexity.llms.md#thm-bounded-halting-complete) in [distNP](average-case-complexity.llms.md#def-dist-np)
+- [Random constraint satisfaction problems](random-csps.llms.md): [random formulas](random-csps.llms.md#def-random-three-cnf) and the [satisfiability threshold](random-csps.llms.md#def-satisfiability-threshold), where their [solutions](random-csps.llms.md#def-formula-solution) disappear
 - [Streaming algorithms](streaming.llms.md): what a program can compute about [data that it reads once](streaming.llms.md#def-streaming-algorithm), why an exact [count of distinct items](streaming.llms.md#def-distinct-count) needs a lot of memory, and [a random algorithm](streaming.llms.md#def-kmv) that estimates it with little
 - [Kolmogorov complexity](kolmogorov-complexity.llms.md): the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 - [Communication complexity](communication-complexity.llms.md): the number of bits that two parties must send each other to compute a function of both their inputs, why testing two inputs for [equality](communication-complexity.llms.md#def-equality-function) costs so many, and what that says about the memory of an algorithm that reads its data once

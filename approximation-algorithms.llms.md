@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:23:54 (PST)
+Last modified: 2026-12-31 02:10:12 (PST)
 
 Many of the best answers that data analysis asks for, such as the [sparsest regression that fits](#rem-best-subset-hard), belong to [NP-hard](reductions.llms.md#def-np-complete) problems. No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm is known for any of them. There are three ways to get a good answer anyway:
 

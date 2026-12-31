@@ -107,6 +107,10 @@
     {
      "page": "average-case-complexity",
      "title": "Average-case complexity"
+    },
+    {
+     "page": "random-csps",
+     "title": "Random constraint satisfaction problems"
     }
    ]
   },
@@ -1827,6 +1831,136 @@
    "title": "Some function of a short seed is pseudorandom",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "acc/random-csps#cor-long-clauses",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "cor-long-clauses",
+   "kind": "cor",
+   "title": "Formulas with k literals per clause have no solution above some ratio",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "acc/random-csps#def-feige-hypothesis",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "def-feige-hypothesis",
+   "kind": "def",
+   "title": "Feige's hypothesis",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "acc/random-csps#def-formula-solution",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "def-formula-solution",
+   "kind": "def",
+   "title": "Solution of a formula",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/random-csps#def-random-linear-system",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "def-random-linear-system",
+   "kind": "def",
+   "title": "Random linear system of bits",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/random-csps#def-random-three-cnf",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "def-random-three-cnf",
+   "kind": "def",
+   "title": "Random 3-CNF formula",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/random-csps#def-refutation-algorithm",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "def-refutation-algorithm",
+   "kind": "def",
+   "title": "Refutation algorithm",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/random-csps#def-satisfiability-threshold",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "def-satisfiability-threshold",
+   "kind": "def",
+   "title": "Satisfiability threshold",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/random-csps#prp-random-value",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "prp-random-value",
+   "kind": "prp",
+   "title": "Many random clauses keep the value near seven eighths",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "acc/random-csps#thm-feige-approximation",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "thm-feige-approximation",
+   "kind": "thm",
+   "title": "Feige's hypothesis makes seven eighths the limit of approximation",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "acc/random-csps#thm-first-moment",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "thm-first-moment",
+   "kind": "thm",
+   "title": "A random formula with many clauses has no solution",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/random-csps#thm-linear-threshold",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "thm-linear-threshold",
+   "kind": "thm",
+   "title": "Random linear systems have a threshold at one equation per unknown",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/random-csps#thm-refute-quadratic",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "thm-refute-quadratic",
+   "kind": "thm",
+   "title": "Random formulas with quadratically many clauses can be refuted",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "acc/random-csps#thm-two-literals",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "thm-two-literals",
+   "kind": "thm",
+   "title": "Formulas with two literals per clause are solved in polynomial time",
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/randomized-computation#cor-bpp-tiny-error",
@@ -4159,6 +4293,150 @@
   [
    "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
    "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/random-csps#cor-long-clauses",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#cor-long-clauses",
+   "acc/random-csps#thm-first-moment"
+  ],
+  [
+   "acc/random-csps#cor-long-clauses",
+   "acc/reductions#def-sat"
+  ],
+  [
+   "acc/random-csps#def-feige-hypothesis",
+   "acc/random-csps#def-refutation-algorithm"
+  ],
+  [
+   "acc/random-csps#def-formula-solution",
+   "acc/reductions#def-sat"
+  ],
+  [
+   "acc/random-csps#def-refutation-algorithm",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/random-csps#def-refutation-algorithm",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/random-csps#def-refutation-algorithm",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#def-refutation-algorithm",
+   "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#def-satisfiability-threshold",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#def-satisfiability-threshold",
+   "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#prp-random-value",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/random-csps#prp-random-value",
+   "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/random-csps#def-feige-hypothesis"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/random-csps#def-refutation-algorithm"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "acc/random-csps#prp-random-value"
+  ],
+  [
+   "acc/random-csps#thm-first-moment",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#thm-first-moment",
+   "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "acc/random-csps#def-random-linear-system"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/random-csps#def-refutation-algorithm"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/random-csps#thm-first-moment"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/random-csps#thm-two-literals"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "acc/reductions#def-sat"
+  ],
+  [
+   "acc/random-csps#thm-two-literals",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/random-csps#thm-two-literals",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/random-csps#thm-two-literals",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/random-csps#thm-two-literals",
+   "acc/random-csps#def-formula-solution"
+  ],
+  [
+   "acc/random-csps#thm-two-literals",
+   "acc/reductions#def-sat"
   ],
   [
    "acc/randomized-computation#cor-bpp-tiny-error",
