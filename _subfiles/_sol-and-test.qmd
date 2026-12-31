@@ -15,7 +15,8 @@ $$
 $$ {#eq-sol-and-test-expand}
 
 The test compares this product with $x_1 x_2 \oplus y_1 y_2$.
-So it fails if the two middle products, $x_1 y_2$ and $y_1 x_2$, differ.
+So it fails
+if the two middle products, $x_1 y_2$ and $y_1 x_2$, differ.
 They use different [bits](@itds:def-bit),
 so they are [independent](@pds:def-indpt),
 and each is $1$ with [probability](@pds:def-probability) $1/4$.

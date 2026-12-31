@@ -2,12 +2,14 @@
 :::{#sol-repeat-verifier}
 
 Run the [verifier](#def-pcp-verifier) $k$ times on the same proof $\pi$, with [independent](@pds:def-indpt) draws,
-and accept if every run accepts.
+and accept
+if every run accepts.
 
 - If $x \in L$,
   some proof is accepted by every run.
 - If $x \notin L$,
-  each run accepts with [probability](@pds:def-probability) at most $1/2$, whatever $\pi$ is.
+  each run accepts with [probability](@pds:def-probability) at most $1/2$,
+  whatever $\pi$ is.
 
 The runs are independent,
 so in the second case the probabilities multiply:
