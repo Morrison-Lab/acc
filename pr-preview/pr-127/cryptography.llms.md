@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:32:25 (PST)
+Last modified: 2026-12-30 22:47:59 (PST)
 
 When all messages of one length are equally likely, a cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy) needs [a key as long as the message](https://morrison-lab.github.io/itds/perfect-secrecy.html#thm-perfect-secrecy-key-entropy). Ciphers in daily use have short keys, so they are safe only from an attacker whose computing time is limited. [One-way functions](#def-one-way-function) are fast to compute and hard to invert. Nobody has proved that they exist, because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np). If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
 
@@ -173,7 +173,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 
 > **NOTE:**
 >
-> **Definition 3 (Discrete logarithm)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime), and let $g$ be a *primitive root* of $p$: an integer whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder) after division by $p$, none of them $0$. The **discrete logarithm** of $y \in {\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}$ is the exponent $x \in {\mathopen{}\left\{0, \dots, p - 2\right\}\mathclose{}}$ whose power is [congruent](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-congruence) to $y$:
+> **Definition 3 (Discrete logarithm)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime), and let $g$ be a *primitive root* of $p$: an integer that $p$ does not divide, and whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder) after division by $p$. The **discrete logarithm** of $y \in {\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}$ is the exponent $x \in {\mathopen{}\left\{0, \dots, p - 2\right\}\mathclose{}}$ whose power is [congruent](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-congruence) to $y$:
 >
 > $$x = \log_g y
 > \quad \text{if and only if} \quad
@@ -381,7 +381,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 >   )
 > ```
 >
-> [![Five small square pictures. The first shows a ring and the second a diagonal cross. The two ciphertexts look like random dots. Their exclusive or shows the ring and the cross on top of each other.](cryptography_files/figure-html/fig-key-used-twice-1.png)](cryptography_files/figure-html/fig-key-used-twice-1.png "Figure 5: Two pictures, their ciphertexts under the same key, and the exclusive or of the two ciphertexts.")
+> [![Five small square pictures. The first shows a ring and the second a diagonal cross. The two ciphertexts look like random dots. Their exclusive or shows the ring and the cross together, with white gaps where they overlap.](cryptography_files/figure-html/fig-key-used-twice-1.png)](cryptography_files/figure-html/fig-key-used-twice-1.png "Figure 5: Two pictures, their ciphertexts under the same key, and the exclusive or of the two ciphertexts.")
 >
 > Figure 5: Two pictures, their ciphertexts under the same key, and the exclusive or of the two ciphertexts.
 
@@ -408,7 +408,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 >
 > **Example 10 (A short key for a long message)** A film of one gigabyte has $8 \cdot 10^9$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). A [one-time pad](https://morrison-lab.github.io/itds/perfect-secrecy.html#exm-perfect-secrecy) needs a key of that length, and so does [every cipher with perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#thm-perfect-secrecy-key-entropy), if all films of that length are equally likely. A [stream cipher](#def-stream-cipher) can use a key of $128$ bits.
 >
-> The stream cipher lacks [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy): an attacker can try all $2^{128}$ keys. At $10^{12}$ keys a second, that takes about $1 \cdot 10^{19}$ years. [Theorem 4](#thm-stream-cipher-hides) is about attackers with less time than such a search takes.
+> For such films the stream cipher lacks [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy), because its key is shorter than the film. An attacker with enough time can also try all $2^{128}$ keys, and keep those that give a film that plays. At $10^{12}$ keys a second, that takes about $1 \cdot 10^{19}$ years. [Theorem 4](#thm-stream-cipher-hides) is about attackers with less time than such a search takes.
 
 # 6 Exercises
 
