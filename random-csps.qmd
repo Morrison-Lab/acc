@@ -154,6 +154,22 @@ and [that hardness limits how well problems can be approximated](#thm-feige-appr
 
 {{< include acc/_subfiles/_exm-long-clauses.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-square-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-square-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-square-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-square-system.qmd >}}
+
 # Further reading {.unnumbered}
 
 {{< include acc/_subfiles/_read-random-csps.qmd >}}

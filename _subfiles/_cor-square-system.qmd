@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#cor-square-system}
+#### One assignment solves a random square system with probability near 0.29
+
+Let $N$ be the number of assignments that solve a [random linear system](#def-random-linear-system) with $n$ equations in $n$ unknowns.
+Exactly one assignment solves it with a [probability](@pds:def-probability) $\Prf{N = 1}$ near $0.29$ for large $n$:
+
+$$
+\Prf{N = 1} = \prodto{j}{n} \paren{1 - 2^{-j}}.
+$$ {#eq-square-system}
+
+:::
+
+::: {.proof}
+This result is the solution to @exr-square-system.
+It sharpens @thm-linear-threshold,
+whose bounds are both $1$ for $m = n$.
+:::
