@@ -20,8 +20,6 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 
 # Random inputs {#sec-random-inputs}
 
-<!-- No slidebreak here: the heading shares its slide with the def-distributional-problem div. -->
-
 {{< include acc/_subfiles/_def-distributional-problem.qmd >}}
 
 {{< slidebreak >}}
@@ -29,8 +27,6 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 {{< include acc/_subfiles/_exm-random-graph-colors.qmd >}}
 
 # Fast on average {#sec-fast-on-average}
-
-<!-- No slidebreak here: the heading shares its slide with the exm-mean-running-time div. -->
 
 {{< include acc/_subfiles/_exm-mean-running-time.qmd >}}
 
@@ -72,8 +68,6 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 
 # The class distNP {#sec-dist-np}
 
-<!-- No slidebreak here: the heading shares its slide with the def-computable-distribution div. -->
-
 {{< include acc/_subfiles/_def-computable-distribution.qmd >}}
 
 {{< slidebreak >}}
@@ -94,8 +88,6 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 
 # Reductions that respect the inputs {#sec-average-reductions}
 
-<!-- No slidebreak here: the heading shares its slide with the def-average-reduction div. -->
-
 {{< include acc/_subfiles/_def-average-reduction.qmd >}}
 
 {{< slidebreak >}}
@@ -111,8 +103,6 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 {{< include acc/_subfiles/_exm-average-reduction.qmd >}}
 
 # A complete problem {#sec-average-complete}
-
-<!-- No slidebreak here: the heading shares its slide with the prp-likely-strings-short div. -->
 
 {{< include acc/_subfiles/_prp-likely-strings-short.qmd >}}
 
@@ -141,8 +131,6 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 {{< include acc/_subfiles/_rem-natural-complete-problems.qmd >}}
 
 # Possible worlds {#sec-possible-worlds}
-
-<!-- No slidebreak here: the heading shares its slide with the rem-five-worlds div. -->
 
 {{< include acc/_subfiles/_rem-five-worlds.qmd >}}
 
