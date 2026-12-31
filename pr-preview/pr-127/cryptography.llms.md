@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:27:29 (PST)
+Last modified: 2026-12-30 21:56:41 (PST)
 
 A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy) needs [a key as long as the message](https://morrison-lab.github.io/itds/perfect-secrecy.html#thm-perfect-secrecy-key-entropy). Ciphers in daily use have short keys, so they are safe only from an attacker whose computing time is limited. [One-way functions](#def-one-way-function) are fast to compute and hard to invert. Nobody has proved that they exist, because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np). If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
 
@@ -223,7 +223,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(B \text{ fails}\right)\mathclose{}} &\le \mathopen{}\left(1 - \delta\right)\mathclose{}^t && \text{(independent)} \\
-> &\le {\operatorname{exp}\mathopen{}\left\{- \delta t\right\}\mathclose{}} && \text{(line below curve)} \\
+> &\le {\operatorname{exp}\mathopen{}\left\{- \delta t\right\}\mathclose{}} && \text{(} 1 - \delta \le \text{e}^{-\delta} \text{)} \\
 > &\le \varepsilon. && \text{(choice of the count)}
 > \end{aligned}
 > \tag{8}$$
@@ -269,7 +269,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> **Definition 4 (Cryptographic pseudorandom generator)** Let $m$ be a function from the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) to the positive integers with $m(n) > n$ for every $n$. Let $G$ be a function that maps each [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) to a string of $m(n)$ bits, and that some [Turing machine](models-of-computation.llms.md#def-turing-machine) computes in time polynomial in $n$. Let $U_n$ and $U_{m(n)}$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ and ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{m(n)}$. The function $G$ is a **cryptographic pseudorandom generator** if every [probabilistic Turing machine](randomized-computation.llms.md#def-probabilistic-turing-machine) $D$ that [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time) has a [negligible](#def-negligible) *advantage* in telling the output of $G$ from uniform bits:
+> **Definition 4 (Cryptographic pseudorandom generator)** Let $m$ be a function from the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) to the positive integers with $m(n) > n$ and $m(n + 1) > m(n)$ for every $n$. Let $G$ be a function that maps each [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) to a string of $m(n)$ bits, and that some [Turing machine](models-of-computation.llms.md#def-turing-machine) computes in time polynomial in $n$. Let $U_n$ and $U_{m(n)}$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ and ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{m(n)}$. The function $G$ is a **cryptographic pseudorandom generator** if every [probabilistic Turing machine](randomized-computation.llms.md#def-probabilistic-turing-machine) $D$ that [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time) has a [negligible](#def-negligible) *advantage* in telling the output of $G$ from uniform bits:
 >
 > $$\varepsilon_D(n) = \mathopen{}\left|{\Pr\mathopen{}\left(D(G(U_n)) = 1\right)\mathclose{}} - {\Pr\mathopen{}\left(D(U_{m(n)}) = 1\right)\mathclose{}}\right|\mathclose{}
 > \quad \text{is negligible}
@@ -279,9 +279,9 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> **Example 7 (A generator that a short test sees through)** Read a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) as a number $s$ between $0$ and $2^n - 1$. Let $G(s)$ be $s$ followed by the [remainder](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder) of $5 s + 3$ after division by $2^n$. So $G$ doubles the length, and its output for $s = 100$ with $n = 8$ is $100$ followed by $247$.
+> **Example 7 (A generator that a short test sees through)** Read a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) as a number $s$ between $0$ and $2^n - 1$. Let $G(s)$ be $s$ followed by the [remainder](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder) of $5 s + 3$ after division by $2^n$. So $G$ doubles the length. For $n = 8$ and $s = 100$, the first half of the output is 01100100, the number $100$, and the second half is 11110111, the number $247$.
 >
-> Let $D$ output $1$ if the second half of its input is the remainder of five times the first half plus $3$. On an output of $G$ it always answers $1$. On $2 n$ uniform bits it answers $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-n}$. Its advantage is therefore $1 - 2^{-n}$, which is not [negligible](#def-negligible), and $G$ is not a [cryptographic pseudorandom generator](#def-cryptographic-generator). [Figure 4](#fig-weak-generator) shows what $D$ tests.
+> Let $D$ read the two halves of its input as numbers $s$ and $s'$, and output $1$ if $s'$ is the remainder of $5 s + 3$ after division by $2^n$. On an output of $G$ it always answers $1$. On $2 n$ uniform bits it answers $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-n}$. Its advantage is therefore $1 - 2^{-n}$, which is not [negligible](#def-negligible), and $G$ is not a [cryptographic pseudorandom generator](#def-cryptographic-generator). [Figure 4](#fig-weak-generator) shows what $D$ tests.
 >
 > Show code
 >
@@ -313,10 +313,10 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 >
 > **Theorem 3 (Doubling a seed gives a one-way function)** Let $G$ be a [cryptographic pseudorandom generator](#def-cryptographic-generator) with $m(n) = 2 n$. Then $G$ is a [one-way function](#def-one-way-function): for every [probabilistic Turing machine](randomized-computation.llms.md#def-probabilistic-turing-machine) $A$ that [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time), some such machine $D$ has
 >
-> $$\varepsilon_A(n) \le \varepsilon_D(n) + 2^{-n},
+> $$\varepsilon_A(n) \le \varepsilon_D(n) + 2^{-n}.
 > \tag{10}$$
 >
-> which is [negligible](#def-negligible) (adapted from [Arora and Barak 2009, chap. 9](#ref-arora2009computational)).
+> The right side is [negligible](#def-negligible). This theorem is adapted from Arora and Barak ([2009, chap. 9](#ref-arora2009computational)).
 
 > **NOTE:**
 >
@@ -397,7 +397,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> *Proof*. Let $U$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{m(n)}$. The machine that maps $w$ to $D(w \oplus x_n)$ [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time), so by [Equation 9](#eq-cryptographic-generator) its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
+> *Proof*. Let $U$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{m(n)}$. Consider the machine that maps $w$ to $D(w \oplus x_n)$. It finds $n$ from the length of $w$ by computing $m(1), m(2), \dots$ until one equals that length, because $m$ takes no value twice. Computing $m(i)$ takes one run of $G$ on $i$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), so all of this [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time). By [Equation 9](#eq-cryptographic-generator) its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
 >
 > $$\varepsilon(n) = \mathopen{}\left|{\Pr\mathopen{}\left(D(G(K) \oplus x_n) = 1\right)\mathclose{}} - {\Pr\mathopen{}\left(D(U \oplus x_n) = 1\right)\mathclose{}}\right|\mathclose{}.
 > \tag{14}$$
@@ -414,7 +414,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 
 > **NOTE:**
 >
-> **Exercise 1 (A one-way function that shows half of its input)** Let $f$ be a [one-way function](#def-one-way-function). For [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $x$ and $z$ of the same length, let $h(xz) = f(x) z$: the value of $f$ on the first half, followed by the second half.
+> **Exercise 1 (A one-way function that shows half of its input)** Let $f$ be a [one-way function](#def-one-way-function) whose values are as long as its inputs. For [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $x$ and $z$ of the same length, let $h(xz) = f(x) z$: the value of $f$ on the first half, followed by the second half.
 >
 > Show that $h$ is a [one-way function](#def-one-way-function) on inputs of even length.
 
@@ -426,7 +426,7 @@ A cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secr
 > - Run $A$ on $(1^{2 n}, y Z)$.
 > - Output the first half of the answer.
 >
-> If $y = f(X_n)$ for a uniform $X_n$, then $y Z$ is $h$ of a uniform [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $2 n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). If the answer $x' z'$ of $A$ is a [preimage](https://morrison-lab.github.io/mcs/chapters/functions.html#def-preimage) of $y Z$ under $h$, then $f(x') z' = y Z$. The last $n$ bits agree, so $z' = Z$ and $f(x') = y$. So $B$ succeeds whenever $A$ does:
+> If $y = f(X_n)$ for a uniform $X_n$, then $y Z$ is $h$ of a uniform [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $2 n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). If the answer $x' z'$ of $A$ is a [preimage](https://morrison-lab.github.io/mcs/chapters/functions.html#def-preimage) of $y Z$ under $h$, then $f(x') z' = y Z$. The values of $f$ are as long as its inputs, so $x' z'$ has $2 n$ bits, and each of $x'$ and $z'$ has $n$. The last $n$ bits agree, so $z' = Z$ and $f(x') = y$. So $B$ succeeds whenever $A$ does:
 >
 > $$\varepsilon_A(2 n) \le \varepsilon_B(n).
 > \tag{15}$$
