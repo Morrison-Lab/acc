@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:10:12 (PST)
+Last modified: 2026-12-31 02:46:28 (PST)
 
 An [NP-complete problem](reductions.llms.md#def-np-complete) may have hard inputs that nobody ever meets. A [distributional problem](#def-distributional-problem) draws its inputs at random. The theory of such problems needs [its own notion of a fast algorithm](#def-average-polynomial-time) and [its own reductions](#def-average-reduction). With them, [bounded halting is as hard on average as a whole class of problems](#thm-bounded-halting-complete).
 
@@ -572,6 +572,127 @@ An [NP-complete problem](reductions.llms.md#def-np-complete) may have hard input
 > Table 2: Impagliazzo’s five worlds.
 >
 > In Pessiland, some problems in [distNP](#def-dist-np) are slow on average, but that hardness gives no [one-way function](cryptography.llms.md#def-one-way-function) from which to build a cipher.
+
+# 7 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (An algorithm that is slow after many zeros)** An [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) $A$ takes $2^k$ steps on an input that starts with exactly $k$ zeros. Its input $X_n$ is a [uniform](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit).
+>
+> Show that $A$ takes [polynomial time on average](#def-average-polynomial-time).
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Let $s > 1$, and let $j$ be the smallest [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) with $2^j \ge s$. The [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) takes at least $s$ steps if and only if the input starts with at least $j$ zeros. For $j \le n$, that has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-j}$, and for larger $j$ it is impossible. In both cases,
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(t_A(X_n) \ge s\right)\mathclose{}} &\le 2^{-j} \\
+> &\le \frac{1}{s}.
+> \end{aligned}
+> \tag{25}$$
+>
+> For $s \le 1$, the right side is at least $1$. So [Definition 2](#def-average-polynomial-time) holds with $p(n) = 1$ and $\varepsilon= 1$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Bounding the mean of a small power)** Let $A$ take [polynomial time on average](#def-average-polynomial-time) with the polynomial $p$ and the constant $\varepsilon$, and let $Z = t_A(X_n)^{\varepsilon/ 2}$. The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a variable that is never negative is the integral of its tail [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+>
+> $${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = \int_0^\infty {\Pr\mathopen{}\left(Z \ge u\right)\mathclose{}} \, du.
+> \tag{26}$$
+>
+> Show that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most $1 + p(n)$.
+
+> **NOTE:**
+>
+> *Solution 2*. For the variable $Z$ in [Exercise 2](#exr-power-mean), $Z \ge u$ if and only if $t_A(X_n) \ge u^{2 / \varepsilon}$. [Definition 2](#def-average-polynomial-time) bounds the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(Z \ge u\right)\mathclose{}} &\le \frac{p(n)}{\mathopen{}\left(u^{2 / \varepsilon}\right)\mathclose{}^\varepsilon} \\
+> &= \frac{p(n)}{u^2}.
+> \end{aligned}
+> \tag{27}$$
+>
+> Split the integral in [Equation 26](#eq-tail-integral) at $u = 1$. Up to $1$ the probability is at most $1$, and after $1$ the bound applies:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &\le \int_0^1 1 \, du + \int_1^\infty \frac{p(n)}{u^2} \, du \\
+> &= 1 + p(n).
+> \end{aligned}
+> \tag{28}$$
+
+> **NOTE:**
+>
+> **Corollary 1 (Polynomial time on average keeps the mean of a small power small)** If $A$ takes [polynomial time on average](#def-average-polynomial-time) with the polynomial $p$ and the constant $\varepsilon$, then the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) value of $t_A(X_n)^{\varepsilon/ 2}$ is at most a polynomial:
+>
+> $${\mathbb{E}\mathopen{}\left[t_A(X_n)^{\varepsilon/ 2}\right]\mathclose{}} \le 1 + p(n)
+> \tag{29}$$
+>
+> (adapted from [Bogdanov and Trevisan 2006, sec. 2.2.1](#ref-bogdanov2006average)).
+
+> **NOTE:**
+>
+> *Proof*. This result is the solution to [Exercise 2](#exr-power-mean), which starts from the bound in [Definition 2](#def-average-polynomial-time). It is a converse of [Proposition 2](#prp-mean-of-power).
+
+> **NOTE:**
+>
+> **Example 14 (The mean of a square root stays bounded while the mean grows)** The [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) $A$ of [Exercise 1](#exr-leading-zeros) takes $2^k$ steps on an input that starts with exactly $k$ zeros, and [Solution 1](#sol-leading-zeros) gives $p(n) = 1$ and $\varepsilon= 1$ for it. So the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) value of the square root of its number of steps is at most $2$, by [Equation 29](#eq-power-mean). [Table 3](#tbl-power-mean) compares it with the expected number of steps.
+>
+> | input length $n$ | 1 | 4 | 16 | 64 |
+> |:---|---:|---:|---:|---:|
+> | ${\mathbb{E}\mathopen{}\left[t_A(X_n)\right]\mathclose{}}$ | 1.50 | 3.00 | 9.00 | 33.00 |
+> | ${\mathbb{E}\mathopen{}\left[\sqrt{t_A(X_n)}\right]\mathclose{}}$ | 1.21 | 1.53 | 1.70 | 1.71 |
+>
+> Table 3: Mean number of steps and mean of its square root, rounded to two decimals.
+>
+> The first row is $1 + n / 2$, which has no constant bound.
+
+> **NOTE:**
+>
+> **Proposition 4 (Polynomial time on average is equivalent to a linear mean of some power)** Let $A$ [decide](models-of-computation.llms.md#def-tm-computes) $L$ for the [distributional problem](#def-distributional-problem) $(L, D)$. Let $t_A(X_n)$ be its number of steps on the random input $X_n$. Then $A$ takes [polynomial time on average](#def-average-polynomial-time) if and only if some power of $t_A(X_n)$ grows at most linearly on average. In symbols, for some constants $\gamma > 0$ and $C$,
+>
+> $${\mathbb{E}\mathopen{}\left[t_A(X_n)^\gamma\right]\mathclose{}} \le C n \quad \text{for every } n.
+> \tag{30}$$
+>
+> This condition is the definition of Levin ([1986](#ref-levin1986average)) for a sequence of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) (adapted from [Bogdanov and Trevisan 2006, sec. 2.2.1](#ref-bogdanov2006average)).
+
+> **NOTE:**
+>
+> *Proof*. **From the linear mean.** If [Equation 30](#eq-levin-definition) holds, then [Proposition 2](#prp-mean-of-power) applies with the exponent $\gamma$ and the polynomial $p(n) = C n$.
+>
+> **To the linear mean.** Let [Definition 2](#def-average-polynomial-time) hold with the constant $\varepsilon$ and a polynomial that is at most $C n^k$, where $k \ge 1$. Let $\gamma = \varepsilon/ (2 k)$. For $u > 0$, the definition bounds the tail of $t_A(X_n)^\gamma$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(t_A(X_n)^\gamma \ge u\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(t_A(X_n) \ge u^{1 / \gamma}\right)\mathclose{}} \\
+> &\le \frac{C n^k}{u^{2 k}}.
+> \end{aligned}
+> \tag{31}$$
+>
+> Split the integral in [Equation 26](#eq-tail-integral) at $u = n$. Up to $n$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at most $1$, and after $n$ the bound applies:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[t_A(X_n)^\gamma\right]\mathclose{}}
+> &\le n + \int_n^\infty \frac{C n^k}{u^{2 k}} \, du &&\text{(split)} \\
+> &= n + \frac{C n^{1 - k}}{2 k - 1} &&\text{(integrate)} \\
+> &\le n + C. &&\text{(bound)}
+> \end{aligned}
+> \tag{32}$$
+>
+> The last step uses $k \ge 1$ and $n \ge 1$. For the same reason, $n + C$ is at most $(1 + C) n$.
+
+> **NOTE:**
+>
+> **Example 15 (Cubic time has a linear mean of its cube root)** Suppose that an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) $A$ takes $n^3$ steps on every input of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Its [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of steps is $n^3$, which no constant multiple of $n$ bounds. With $\gamma = 1/3$, the mean of the power is linear:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[t_A(X_n)^{1/3}\right]\mathclose{}} &= \mathopen{}\left(n^3\right)\mathclose{}^{1/3} \\
+> &= n.
+> \end{aligned}
+> \tag{33}$$
+>
+> So [Equation 30](#eq-levin-definition) holds with $C = 1$.
 
 # Further reading
 

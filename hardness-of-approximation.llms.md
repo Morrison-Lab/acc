@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:10:12 (PST)
+Last modified: 2026-12-31 02:46:28 (PST)
 
 [An approximation algorithm](approximation-algorithms.llms.md#def-approximation-algorithm) gets close to the best answer of an [NP-hard](reductions.llms.md#def-np-complete) problem. For some problems it can come as close as we like, and for others there is a limit. Such limits come from the [PCP theorem](pcp-theorem.llms.md#thm-pcp). It is equivalent to [a gap between the values of constraint systems](#thm-pcp-constraints), and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent sets](#cor-independent-set-hard).
 

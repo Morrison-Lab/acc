@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:10:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 02:46:28 (PST)</p>
 </section><section class="slide level2"><p>Draw the clauses of a <a href="./reductions.html#def-sat">formula</a> at random. With few clauses it almost surely has a solution, and with many it almost surely has none. The change happens near <a href="#/def-satisfiability-threshold">the satisfiability threshold</a>. Not far above it, <a href="#/def-refutation-algorithm">proving that a formula has no solution</a> seems to be hard, and <a href="#/thm-feige-approximation">that hardness limits how well problems can be approximated</a>.</p>
 </section><section><section id="sec-random-formulas" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Random formulas</h1>
@@ -917,6 +917,33 @@ Figure&nbsp;4: Numbers of clauses that matter for refutation. In the shaded regi
 \tag{27}\]</span></span></p>
 <p>so a solution exists with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at most <span class="math inline">\(\text{e}^{-56.9}\)</span>, which is about <span class="math inline">\(10^{-25}\)</span>. With three literals per clause, the corollary starts at <span class="math inline">\(2^3 {\ln\mathopen{}\left(2\right)\mathclose{}}\)</span>, which is about <span class="math inline">\(5.5\)</span> clauses per variable.</p>
 <!-- no-figure: the example is one exponent -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-square-system" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (As many equations as unknowns)</strong></span> Take a <a href="#/def-random-linear-system">random linear system</a> with <span class="math inline">\(n\)</span> equations in <span class="math inline">\(n\)</span> unknowns. Exactly one assignment solves it if and only if the <span class="math inline">\(n\)</span> rows of its coefficients are <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a>, where sums are <a href="./circuits.html#exm-xor-circuit">exclusive ors</a>.</p>
+<p>Find the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that exactly one assignment solves the system.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="sol-square-system" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>Let <span class="math inline">\(N\)</span> be the number of assignments that solve the system in <a href="#/exr-square-system" class="quarto-xref">Exercise&nbsp;2</a>. Draw its rows one at a time. Suppose that <span class="math inline">\(n - j\)</span> rows are drawn and are <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a>, for some <span class="math inline">\(j\)</span> from <span class="math inline">\(1\)</span> to <span class="math inline">\(n\)</span>. Their <a href="./circuits.html#exm-xor-circuit">exclusive ors</a> are <span class="math inline">\(2^{n - j}\)</span> of the <span class="math inline">\(2^n\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string" class="cross-site-xref">strings</a> of length <span class="math inline">\(n\)</span>. The next row keeps the rows linearly independent if and only if it is none of these strings, which has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(1 - 2^{-j}\)</span>. Multiply these probabilities for every <span class="math inline">\(j\)</span>:</p>
+<p><span id="eq-square-system-product"><span class="math display">\[
+{\Pr\mathopen{}\left(N = 1\right)\mathclose{}} = \prod_{j=1}^{n} \mathopen{}\left(1 - 2^{-j}\right)\mathclose{}.
+\tag{28}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="cor-square-system" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (One assignment solves a random square system with probability near 0.29)</strong></span> Let <span class="math inline">\(N\)</span> be the number of assignments that solve a <a href="#/def-random-linear-system">random linear system</a> with <span class="math inline">\(n\)</span> equations in <span class="math inline">\(n\)</span> unknowns. Exactly one assignment solves it with a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(N = 1\right)\mathclose{}}\)</span> near <span class="math inline">\(0.29\)</span> for large <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-square-system"><span class="math display">\[
+{\Pr\mathopen{}\left(N = 1\right)\mathclose{}} = \prod_{j=1}^{n} \mathopen{}\left(1 - 2^{-j}\right)\mathclose{}.
+\tag{29}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>This result is the solution to <a href="#/exr-square-system" class="quarto-xref">Exercise&nbsp;2</a>. It sharpens <a href="#/thm-linear-threshold" class="quarto-xref">Theorem&nbsp;2</a>, whose bounds are both <span class="math inline">\(1\)</span> for <span class="math inline">\(m = n\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-square-system" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Two equations in two unknowns)</strong></span> For <span class="math inline">\(n = 2\)</span>, <a href="#/cor-square-system" class="quarto-xref">Corollary&nbsp;2</a> gives</p>
+<p><span id="eq-exm-square-system"><span class="math display">\[
+{\Pr\mathopen{}\left(N = 1\right)\mathclose{}} = \frac{1}{2} \cdot\frac{3}{4}.
+\tag{30}\]</span></span></p>
+<p>This number is <span class="math inline">\(3/8\)</span>, or <span class="math inline">\(6/16\)</span>. A count agrees: the first row can be any of the three rows other than <span class="math inline">\(00\)</span>, and the second row any of the two that are neither <span class="math inline">\(00\)</span> nor the first row. So <span class="math inline">\(6\)</span> of the <span class="math inline">\(16\)</span> equally likely choices of the coefficients leave exactly one assignment that solves the system.</p>
+<!-- no-figure: the example counts sixteen cases in words -->
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 

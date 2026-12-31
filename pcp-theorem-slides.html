@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:10:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 02:46:28 (PST)</p>
 </section><section class="slide level2"><p>A reader usually checks a proof line by line, because one wrong line can hide anywhere. The <a href="#/thm-pcp">PCP theorem</a> says that proofs of <a href="./p-and-np.html#def-class-np">NP</a> statements can be written in another way: a <a href="#/def-pcp-verifier">verifier</a> that tosses a few coins and reads a constant number of <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a> finds a false proof at least half the time. This page states the theorem, and proves <a href="#/thm-np-long-proofs">a version with very long proofs</a> from <a href="#/thm-linearity-test">a test for linear functions</a>.</p>
 </section><section><section id="sec-pcp-verifiers" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Checking a proof in a few places</h1>
@@ -821,6 +821,66 @@ L \text{ has an } (r, 168)\text{-verifier}
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="rem-long-proof-length" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (The proof is far longer than the statement). </span>The proof has <span class="math inline">\(2^n + 2^{n^2}\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>. Already for <span class="math inline">\(n = 10\)</span> unknown bits, that is more than <span class="math inline">\(10^{30}\)</span>. The <a href="#/def-pcp-verifier">verifier</a> never reads it all, because it needs only <span class="math inline">\(n^2\)</span> bits to name a position. <a href="#/thm-pcp" class="quarto-xref">Theorem&nbsp;2</a> is much stronger: its proofs have polynomial length. Its proof uses the verifier of <a href="#/thm-np-long-proofs" class="quarto-xref">Theorem&nbsp;5</a> on small pieces of the statement, where a proof of exponential length is still short. <span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#/references" role="doc-biblioref" onclick="">2009, chap. 22</a>)</span> and <span class="citation" data-cites="dinur2007pcp">Dinur (<a href="#/references" role="doc-biblioref" onclick="">2007</a>)</span> give the whole proof.</p>
+</div>
+</section></section><section><section id="sec-pcp-exercises" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Exercises</h1>
+
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-repeat-verifier" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Repeating a check makes errors rare)</strong></span> Let <span class="math inline">\(L\)</span> have an <span class="math inline">\((r, q)\)</span>-<a href="#/def-pcp-verifier">verifier</a>, and let <span class="math inline">\(k\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a>.</p>
+<p>Find a verifier for <span class="math inline">\(L\)</span> that accepts every proof of an input outside <span class="math inline">\(L\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at most <span class="math inline">\(2^{-k}\)</span>, and count the <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a> that it draws and reads.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="sol-repeat-verifier" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Run the <a href="#/def-pcp-verifier">verifier</a> <span class="math inline">\(k\)</span> times on the same proof <span class="math inline">\(\pi\)</span>, with <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> draws, and accept if every run accepts.</p>
+<ul>
+<li>If <span class="math inline">\(x \in L\)</span>, some proof is accepted by every run.</li>
+<li>If <span class="math inline">\(x \notin L\)</span>, each run accepts with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at most <span class="math inline">\(1/2\)</span>, whatever <span class="math inline">\(\pi\)</span> is.</li>
+</ul>
+<p>The runs are independent, so in the second case the probabilities multiply:</p>
+<p><span id="eq-sol-repeat-verifier"><span class="math display">\[
+{\Pr\mathopen{}\left(\text{every run accepts}\right)\mathclose{}} \le 2^{-k}.
+\tag{26}\]</span></span></p>
+<p>The repeated verifier draws at most <span class="math inline">\(k \cdot r(n)\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a> and reads at most <span class="math inline">\(k \cdot q(n)\)</span> bits. Its <a href="./randomized-computation.html#def-probabilistic-running-time">running time</a> is about <span class="math inline">\(k\)</span> times that of the given verifier.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="cor-repeat-verifier" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A constant number of reads makes the error as small as wanted)</strong></span> Let <span class="math inline">\(L\)</span> be a problem in <a href="./p-and-np.html#def-class-np">NP</a>, and let <span class="math inline">\(k\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a>. Then <span class="math inline">\(L\)</span> has a <a href="#/def-pcp-verifier">verifier</a> that draws <span class="math inline">\({O\mathopen{}\left(\log n\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a> and reads a constant number of bits, and for an input <span class="math inline">\(x\)</span> outside <span class="math inline">\(L\)</span> it accepts each proof <span class="math inline">\(\pi\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at most <span class="math inline">\(2^{-k}\)</span>:</p>
+<p><span id="eq-cor-repeat-verifier"><span class="math display">\[
+{\Pr\mathopen{}\left(V^{\pi}(x) = 1\right)\mathclose{}} \le 2^{-k}
+\quad \text{for every } \pi, \text{ if } x \notin L.
+\tag{27}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-pcp" class="quarto-xref">Theorem&nbsp;2</a> gives a <a href="#/def-pcp-verifier">verifier</a> for <span class="math inline">\(L\)</span> that draws <span class="math inline">\({O\mathopen{}\left(\log n\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a> and reads a constant number of bits. Run it <span class="math inline">\(k\)</span> times with <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> draws, and accept if every run accepts. The bound in <a href="#/eq-cor-repeat-verifier" class="quarto-xref">Equation&nbsp;27</a> is the solution to <a href="#/exr-repeat-verifier" class="quarto-xref">Exercise&nbsp;1</a>. Since <span class="math inline">\(k\)</span> does not depend on <span class="math inline">\(n\)</span>, <span class="math inline">\(k\)</span> times as many draws are still <span class="math inline">\({O\mathopen{}\left(\log n\right)\mathclose{}}\)</span>, and <span class="math inline">\(k\)</span> times as many reads are still a constant number.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-repeat-verifier" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Ten rounds let a wrong formula pass less than once in a thousand times)</strong></span> Let <span class="math inline">\(V\)</span> be the <a href="#/def-pcp-verifier">verifier</a> that <a href="#/thm-pcp" class="quarto-xref">Theorem&nbsp;2</a> gives for <a href="./reductions.html#def-sat">SAT</a>, and let <span class="math inline">\(q\)</span> be its number of reads. With <span class="math inline">\(k = 10\)</span> rounds, it reads <span class="math inline">\(10 q\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>. A <a href="./reductions.html#def-sat">formula</a> that no values make true then passes with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at most</p>
+<p><span id="eq-exm-repeat-verifier"><span class="math display">\[
+\begin{aligned}
+2^{-10} &amp;= \frac{1}{1024} \\
+&amp;&lt; 0.001.
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The number <span class="math inline">\(10 q\)</span> is the same for every formula, however long the formula is.</p>
+<!-- no-figure: the example computes one number -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-and-test" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Testing the AND of two bits)</strong></span> Let <span class="math inline">\(f(x) = x_1\)</span> AND <span class="math inline">\(x_2\)</span> for <span class="math inline">\(x \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^2\)</span>, as in <a href="#/exm-linear-bit-function" class="quarto-xref">Example&nbsp;5</a>. Let <span class="math inline">\(\delta\)</span> be the smallest share of the four inputs on which <span class="math inline">\(f\)</span> differs from a <a href="#/def-linear-bit-function">linear function</a>.</p>
+<p>Compare the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that <span class="math inline">\(f\)</span> fails the test in <a href="#/thm-linearity-test" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(\delta\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="sol-and-test" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span><strong>The bound.</strong> By <a href="#/tbl-linear-bit-function" class="quarto-xref">Table&nbsp;1</a>, <span class="math inline">\(f\)</span> differs from the zero function at one of the four inputs, and from each other <a href="#/def-linear-bit-function">linear function</a> at one or three of them. So <span class="math inline">\(\delta = 1/4\)</span>.</p>
+<p><strong>The test.</strong> Expand the product:</p>
+<p><span id="eq-sol-and-test-expand"><span class="math display">\[
+(x_1 \oplus y_1)(x_2 \oplus y_2)
+= x_1 x_2 \oplus x_1 y_2 \oplus y_1 x_2 \oplus y_1 y_2.
+\tag{29}\]</span></span></p>
+<p>The test compares this product with <span class="math inline">\(x_1 x_2 \oplus y_1 y_2\)</span>. So it fails if the two middle products, <span class="math inline">\(x_1 y_2\)</span> and <span class="math inline">\(y_1 x_2\)</span>, differ. They use different <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, so they are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, and each is <span class="math inline">\(1\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(1/4\)</span>. Hence</p>
+<p><span id="eq-sol-and-test"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(\text{fails}\right)\mathclose{}} &amp;= 2 \cdot\frac{1}{4} \cdot\frac{3}{4} \\
+&amp;= \frac{3}{8}.
+\end{aligned}
+\tag{30}\]</span></span></p>
+<p>This probability is more than the bound <span class="math inline">\(\delta = 1/4\)</span>.</p>
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 

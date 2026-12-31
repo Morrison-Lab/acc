@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:10:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 02:46:28 (PST)</p>
 </section><section class="slide level2"><p>An <a href="./reductions.html#def-np-complete">NP-complete problem</a> may have hard inputs that nobody ever meets. A <a href="#/def-distributional-problem">distributional problem</a> draws its inputs at random. The theory of such problems needs <a href="#/def-average-polynomial-time">its own notion of a fast algorithm</a> and <a href="#/def-average-reduction">its own reductions</a>. With them, <a href="#/thm-bounded-halting-complete">bounded halting is as hard on average as a whole class of problems</a>.</p>
 </section><section><section id="sec-random-inputs" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Random inputs</h1>
@@ -916,6 +916,135 @@ Table&nbsp;2: Impagliazzo’s five worlds.
 </figure>
 </div>
 <p>In Pessiland, some problems in <a href="#/def-dist-np">distNP</a> are slow on average, but that hardness gives no <a href="./cryptography.html#def-one-way-function">one-way function</a> from which to build a cipher.</p>
+</div>
+</section></section><section><section id="sec-average-case-exercises" class="title-slide slide level1 center" data-number="7"><h1>
+<span class="header-section-number">7</span> Exercises</h1>
+
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-leading-zeros" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (An algorithm that is slow after many zeros)</strong></span> An <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithm</a> <span class="math inline">\(A\)</span> takes <span class="math inline">\(2^k\)</span> steps on an input that starts with exactly <span class="math inline">\(k\)</span> zeros. Its input <span class="math inline">\(X_n\)</span> is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice" class="cross-site-xref">uniform</a> <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string" class="cross-site-xref">string</a> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>.</p>
+<p>Show that <span class="math inline">\(A\)</span> takes <a href="#/def-average-polynomial-time">polynomial time on average</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="sol-leading-zeros" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- restated-ok: a check of one algorithm against the definition -->
+<p>Let <span class="math inline">\(s &gt; 1\)</span>, and let <span class="math inline">\(j\)</span> be the smallest <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a> with <span class="math inline">\(2^j \ge s\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithm</a> takes at least <span class="math inline">\(s\)</span> steps if and only if the input starts with at least <span class="math inline">\(j\)</span> zeros. For <span class="math inline">\(j \le n\)</span>, that has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(2^{-j}\)</span>, and for larger <span class="math inline">\(j\)</span> it is impossible. In both cases,</p>
+<p><span id="eq-sol-leading-zeros"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(t_A(X_n) \ge s\right)\mathclose{}} &amp;\le 2^{-j} \\
+&amp;\le \frac{1}{s}.
+\end{aligned}
+\tag{25}\]</span></span></p>
+<p>For <span class="math inline">\(s \le 1\)</span>, the right side is at least <span class="math inline">\(1\)</span>. So <a href="#/def-average-polynomial-time" class="quarto-xref">Definition&nbsp;2</a> holds with <span class="math inline">\(p(n) = 1\)</span> and <span class="math inline">\(\varepsilon= 1\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-power-mean" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Bounding the mean of a small power)</strong></span> Let <span class="math inline">\(A\)</span> take <a href="#/def-average-polynomial-time">polynomial time on average</a> with the polynomial <span class="math inline">\(p\)</span> and the constant <span class="math inline">\(\varepsilon\)</span>, and let <span class="math inline">\(Z = t_A(X_n)^{\varepsilon/ 2}\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> of a variable that is never negative is the integral of its tail <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a>:</p>
+<p><span id="eq-tail-integral"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = \int_0^\infty {\Pr\mathopen{}\left(Z \ge u\right)\mathclose{}} \, du.
+\tag{26}\]</span></span></p>
+<p>Show that <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\)</span> is at most <span class="math inline">\(1 + p(n)\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="sol-power-mean" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>For the variable <span class="math inline">\(Z\)</span> in <a href="#/exr-power-mean" class="quarto-xref">Exercise&nbsp;2</a>, <span class="math inline">\(Z \ge u\)</span> if and only if <span class="math inline">\(t_A(X_n) \ge u^{2 / \varepsilon}\)</span>. <a href="#/def-average-polynomial-time" class="quarto-xref">Definition&nbsp;2</a> bounds the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>:</p>
+<p><span id="eq-sol-power-mean-tail"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(Z \ge u\right)\mathclose{}} &amp;\le \frac{p(n)}{\mathopen{}\left(u^{2 / \varepsilon}\right)\mathclose{}^\varepsilon} \\
+&amp;= \frac{p(n)}{u^2}.
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>Split the integral in <a href="#/eq-tail-integral" class="quarto-xref">Equation&nbsp;26</a> at <span class="math inline">\(u = 1\)</span>. Up to <span class="math inline">\(1\)</span> the probability is at most <span class="math inline">\(1\)</span>, and after <span class="math inline">\(1\)</span> the bound applies:</p>
+<p><span id="eq-sol-power-mean"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &amp;\le \int_0^1 1 \, du + \int_1^\infty \frac{p(n)}{u^2} \, du \\
+&amp;= 1 + p(n).
+\end{aligned}
+\tag{28}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="cor-power-mean" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (Polynomial time on average keeps the mean of a small power small)</strong></span> If <span class="math inline">\(A\)</span> takes <a href="#/def-average-polynomial-time">polynomial time on average</a> with the polynomial <span class="math inline">\(p\)</span> and the constant <span class="math inline">\(\varepsilon\)</span>, then the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> value of <span class="math inline">\(t_A(X_n)^{\varepsilon/ 2}\)</span> is at most a polynomial:</p>
+<p><span id="eq-power-mean"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[t_A(X_n)^{\varepsilon/ 2}\right]\mathclose{}} \le 1 + p(n)
+\tag{29}\]</span></span></p>
+<p><span class="citation" data-cites="bogdanov2006average">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Bogdanov and Trevisan 2006, sec. 2.2.1</a>)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>This result is the solution to <a href="#/exr-power-mean" class="quarto-xref">Exercise&nbsp;2</a>, which starts from the bound in <a href="#/def-average-polynomial-time" class="quarto-xref">Definition&nbsp;2</a>. It is a converse of <a href="#/prp-mean-of-power" class="quarto-xref">Proposition&nbsp;2</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-power-mean" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (The mean of a square root stays bounded while the mean grows)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithm</a> <span class="math inline">\(A\)</span> of <a href="#/exr-leading-zeros" class="quarto-xref">Exercise&nbsp;1</a> takes <span class="math inline">\(2^k\)</span> steps on an input that starts with exactly <span class="math inline">\(k\)</span> zeros, and <a href="#/sol-leading-zeros" class="quarto-xref">Solution&nbsp;1</a> gives <span class="math inline">\(p(n) = 1\)</span> and <span class="math inline">\(\varepsilon= 1\)</span> for it. So the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> value of the square root of its number of steps is at most <span class="math inline">\(2\)</span>, by <a href="#/eq-power-mean" class="quarto-xref">Equation&nbsp;29</a>. <a href="#/tbl-power-mean" class="quarto-xref">Table&nbsp;3</a> compares it with the expected number of steps.</p>
+<div id="tbl-power-mean" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-power-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Mean number of steps and mean of its square root, rounded to two decimals.
+</figcaption><div aria-describedby="tbl-power-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">input length <span class="math inline">\(n\)</span>
+</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">64</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\({\mathbb{E}\mathopen{}\left[t_A(X_n)\right]\mathclose{}}\)</span></td>
+<td style="text-align: right;">1.50</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">9.00</td>
+<td style="text-align: right;">33.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\({\mathbb{E}\mathopen{}\left[\sqrt{t_A(X_n)}\right]\mathclose{}}\)</span></td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">1.53</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">1.71</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The first row is <span class="math inline">\(1 + n / 2\)</span>, which has no constant bound.</p>
+<!-- no-figure: the table lists the numbers that the corollary compares -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="prp-levin-definition" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4 (Polynomial time on average is equivalent to a linear mean of some power)</strong></span> Let <span class="math inline">\(A\)</span> <a href="./models-of-computation.html#def-tm-computes">decide</a> <span class="math inline">\(L\)</span> for the <a href="#/def-distributional-problem">distributional problem</a> <span class="math inline">\((L, D)\)</span>. Let <span class="math inline">\(t_A(X_n)\)</span> be its number of steps on the random input <span class="math inline">\(X_n\)</span>. Then <span class="math inline">\(A\)</span> takes <a href="#/def-average-polynomial-time">polynomial time on average</a> if and only if some power of <span class="math inline">\(t_A(X_n)\)</span> grows at most linearly on average. In symbols, for some constants <span class="math inline">\(\gamma &gt; 0\)</span> and <span class="math inline">\(C\)</span>,</p>
+<p><span id="eq-levin-definition"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[t_A(X_n)^\gamma\right]\mathclose{}} \le C n \quad \text{for every } n.
+\tag{30}\]</span></span></p>
+<p>This condition is the definition of <span class="citation" data-cites="levin1986average">Levin (<a href="#/references" role="doc-biblioref" onclick="">1986</a>)</span> for a sequence of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> <span class="citation" data-cites="bogdanov2006average">(adapted from <a href="#/references" role="doc-biblioref" onclick="">Bogdanov and Trevisan 2006, sec. 2.2.1</a>)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><strong>From the linear mean.</strong> If <a href="#/eq-levin-definition" class="quarto-xref">Equation&nbsp;30</a> holds, then <a href="#/prp-mean-of-power" class="quarto-xref">Proposition&nbsp;2</a> applies with the exponent <span class="math inline">\(\gamma\)</span> and the polynomial <span class="math inline">\(p(n) = C n\)</span>.</p>
+<p><strong>To the linear mean.</strong> Let <a href="#/def-average-polynomial-time" class="quarto-xref">Definition&nbsp;2</a> hold with the constant <span class="math inline">\(\varepsilon\)</span> and a polynomial that is at most <span class="math inline">\(C n^k\)</span>, where <span class="math inline">\(k \ge 1\)</span>. Let <span class="math inline">\(\gamma = \varepsilon/ (2 k)\)</span>. For <span class="math inline">\(u &gt; 0\)</span>, the definition bounds the tail of <span class="math inline">\(t_A(X_n)^\gamma\)</span>:</p>
+<p><span id="eq-levin-definition-tail"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(t_A(X_n)^\gamma \ge u\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(t_A(X_n) \ge u^{1 / \gamma}\right)\mathclose{}} \\
+&amp;\le \frac{C n^k}{u^{2 k}}.
+\end{aligned}
+\tag{31}\]</span></span></p>
+<p>Split the integral in <a href="#/eq-tail-integral" class="quarto-xref">Equation&nbsp;26</a> at <span class="math inline">\(u = n\)</span>. Up to <span class="math inline">\(n\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> is at most <span class="math inline">\(1\)</span>, and after <span class="math inline">\(n\)</span> the bound applies:</p>
+<p><span id="eq-levin-definition-mean"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[t_A(X_n)^\gamma\right]\mathclose{}}
+&amp;\le n + \int_n^\infty \frac{C n^k}{u^{2 k}} \, du &amp;&amp;\text{(split)} \\
+&amp;= n + \frac{C n^{1 - k}}{2 k - 1} &amp;&amp;\text{(integrate)} \\
+&amp;\le n + C. &amp;&amp;\text{(bound)}
+\end{aligned}
+\tag{32}\]</span></span></p>
+<p>The last step uses <span class="math inline">\(k \ge 1\)</span> and <span class="math inline">\(n \ge 1\)</span>. For the same reason, <span class="math inline">\(n + C\)</span> is at most <span class="math inline">\((1 + C) n\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-levin-definition" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Cubic time has a linear mean of its cube root)</strong></span> Suppose that an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithm</a> <span class="math inline">\(A\)</span> takes <span class="math inline">\(n^3\)</span> steps on every input of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>. Its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> number of steps is <span class="math inline">\(n^3\)</span>, which no constant multiple of <span class="math inline">\(n\)</span> bounds. With <span class="math inline">\(\gamma = 1/3\)</span>, the mean of the power is linear:</p>
+<p><span id="eq-exm-levin-definition"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[t_A(X_n)^{1/3}\right]\mathclose{}} &amp;= \mathopen{}\left(n^3\right)\mathclose{}^{1/3} \\
+&amp;= n.
+\end{aligned}
+\tag{33}\]</span></span></p>
+<p>So <a href="#/eq-levin-definition" class="quarto-xref">Equation&nbsp;30</a> holds with <span class="math inline">\(C = 1\)</span>.</p>
+<!-- no-figure: the example computes one power -->
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 

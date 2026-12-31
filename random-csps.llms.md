@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:10:12 (PST)
+Last modified: 2026-12-31 02:46:28 (PST)
 
 Draw the clauses of a [formula](reductions.llms.md#def-sat) at random. With few clauses it almost surely has a solution, and with many it almost surely has none. The change happens near [the satisfiability threshold](#def-satisfiability-threshold). Not far above it, [proving that a formula has no solution](#def-refutation-algorithm) seems to be hard, and [that hardness limits how well problems can be approximated](#thm-feige-approximation).
 
@@ -544,6 +544,39 @@ Draw the clauses of a [formula](reductions.llms.md#def-sat) at random. With few 
 > \tag{27}$$
 >
 > so a solution exists with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $\text{e}^{-56.9}$, which is about $10^{-25}$. With three literals per clause, the corollary starts at $2^3 {\ln\mathopen{}\left(2\right)\mathclose{}}$, which is about $5.5$ clauses per variable.
+
+> **NOTE:**
+>
+> **Exercise 2 (As many equations as unknowns)** Take a [random linear system](#def-random-linear-system) with $n$ equations in $n$ unknowns. Exactly one assignment solves it if and only if the $n$ rows of its coefficients are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), where sums are [exclusive ors](circuits.llms.md#exm-xor-circuit).
+>
+> Find the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that exactly one assignment solves the system.
+
+> **NOTE:**
+>
+> *Solution 2*. Let $N$ be the number of assignments that solve the system in [Exercise 2](#exr-square-system). Draw its rows one at a time. Suppose that $n - j$ rows are drawn and are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), for some $j$ from $1$ to $n$. Their [exclusive ors](circuits.llms.md#exm-xor-circuit) are $2^{n - j}$ of the $2^n$ [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of length $n$. The next row keeps the rows linearly independent if and only if it is none of these strings, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - 2^{-j}$. Multiply these probabilities for every $j$:
+>
+> $${\Pr\mathopen{}\left(N = 1\right)\mathclose{}} = \prod_{j=1}^{n} \mathopen{}\left(1 - 2^{-j}\right)\mathclose{}.
+> \tag{28}$$
+
+> **NOTE:**
+>
+> **Corollary 2 (One assignment solves a random square system with probability near 0.29)** Let $N$ be the number of assignments that solve a [random linear system](#def-random-linear-system) with $n$ equations in $n$ unknowns. Exactly one assignment solves it with a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(N = 1\right)\mathclose{}}$ near $0.29$ for large $n$:
+>
+> $${\Pr\mathopen{}\left(N = 1\right)\mathclose{}} = \prod_{j=1}^{n} \mathopen{}\left(1 - 2^{-j}\right)\mathclose{}.
+> \tag{29}$$
+
+> **NOTE:**
+>
+> *Proof*. This result is the solution to [Exercise 2](#exr-square-system). It sharpens [Theorem 2](#thm-linear-threshold), whose bounds are both $1$ for $m = n$.
+
+> **NOTE:**
+>
+> **Example 13 (Two equations in two unknowns)** For $n = 2$, [Corollary 2](#cor-square-system) gives
+>
+> $${\Pr\mathopen{}\left(N = 1\right)\mathclose{}} = \frac{1}{2} \cdot\frac{3}{4}.
+> \tag{30}$$
+>
+> This number is $3/8$, or $6/16$. A count agrees: the first row can be any of the three rows other than $00$, and the second row any of the two that are neither $00$ nor the first row. So $6$ of the $16$ equally likely choices of the coefficients leave exactly one assignment that solves the system.
 
 # Further reading
 

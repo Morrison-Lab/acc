@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:10:12 (PST)
+Last modified: 2026-12-31 02:46:28 (PST)
 
 A reader usually checks a proof line by line, because one wrong line can hide anywhere. The [PCP theorem](#thm-pcp) says that proofs of [NP](p-and-np.llms.md#def-class-np) statements can be written in another way: a [verifier](#def-pcp-verifier) that tosses a few coins and reads a constant number of [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) finds a false proof at least half the time. This page states the theorem, and proves [a version with very long proofs](#thm-np-long-proofs) from [a test for linear functions](#thm-linearity-test).
 
@@ -494,6 +494,78 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > **NOTE:**
 >
 > *Remark 4* (The proof is far longer than the statement). The proof has $2^n + 2^{n^2}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Already for $n = 10$ unknown bits, that is more than $10^{30}$. The [verifier](#def-pcp-verifier) never reads it all, because it needs only $n^2$ bits to name a position. [Theorem 2](#thm-pcp) is much stronger: its proofs have polynomial length. Its proof uses the verifier of [Theorem 5](#thm-np-long-proofs) on small pieces of the statement, where a proof of exponential length is still short. Arora and Barak ([2009, chap. 22](#ref-arora2009computational)) and Dinur ([2007](#ref-dinur2007pcp)) give the whole proof.
+
+# 4 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Repeating a check makes errors rare)** Let $L$ have an $(r, q)$-[verifier](#def-pcp-verifier), and let $k$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer).
+>
+> Find a verifier for $L$ that accepts every proof of an input outside $L$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2^{-k}$, and count the [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) that it draws and reads.
+
+> **NOTE:**
+>
+> *Solution 1*. Run the [verifier](#def-pcp-verifier) $k$ times on the same proof $\pi$, with [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws, and accept if every run accepts.
+>
+> - If $x \in L$, some proof is accepted by every run.
+> - If $x \notin L$, each run accepts with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $1/2$, whatever $\pi$ is.
+>
+> The runs are independent, so in the second case the probabilities multiply:
+>
+> $${\Pr\mathopen{}\left(\text{every run accepts}\right)\mathclose{}} \le 2^{-k}.
+> \tag{26}$$
+>
+> The repeated verifier draws at most $k \cdot r(n)$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and reads at most $k \cdot q(n)$ bits. Its [running time](randomized-computation.llms.md#def-probabilistic-running-time) is about $k$ times that of the given verifier.
+
+> **NOTE:**
+>
+> **Corollary 1 (A constant number of reads makes the error as small as wanted)** Let $L$ be a problem in [NP](p-and-np.llms.md#def-class-np), and let $k$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer). Then $L$ has a [verifier](#def-pcp-verifier) that draws ${O\mathopen{}\left(\log n\right)\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and reads a constant number of bits, and for an input $x$ outside $L$ it accepts each proof $\pi$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2^{-k}$:
+>
+> $${\Pr\mathopen{}\left(V^{\pi}(x) = 1\right)\mathclose{}} \le 2^{-k}
+> \quad \text{for every } \pi, \text{ if } x \notin L.
+> \tag{27}$$
+
+> **NOTE:**
+>
+> *Proof*. [Theorem 2](#thm-pcp) gives a [verifier](#def-pcp-verifier) for $L$ that draws ${O\mathopen{}\left(\log n\right)\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and reads a constant number of bits. Run it $k$ times with [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws, and accept if every run accepts. The bound in [Equation 27](#eq-cor-repeat-verifier) is the solution to [Exercise 1](#exr-repeat-verifier). Since $k$ does not depend on $n$, $k$ times as many draws are still ${O\mathopen{}\left(\log n\right)\mathclose{}}$, and $k$ times as many reads are still a constant number.
+
+> **NOTE:**
+>
+> **Example 13 (Ten rounds let a wrong formula pass less than once in a thousand times)** Let $V$ be the [verifier](#def-pcp-verifier) that [Theorem 2](#thm-pcp) gives for [SAT](reductions.llms.md#def-sat), and let $q$ be its number of reads. With $k = 10$ rounds, it reads $10 q$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). A [formula](reductions.llms.md#def-sat) that no values make true then passes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most
+>
+> $$\begin{aligned}
+> 2^{-10} &= \frac{1}{1024} \\
+> &< 0.001.
+> \end{aligned}
+> \tag{28}$$
+>
+> The number $10 q$ is the same for every formula, however long the formula is.
+
+> **NOTE:**
+>
+> **Exercise 2 (Testing the AND of two bits)** Let $f(x) = x_1$ AND $x_2$ for $x \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^2$, as in [Example 5](#exm-linear-bit-function). Let $\delta$ be the smallest share of the four inputs on which $f$ differs from a [linear function](#def-linear-bit-function).
+>
+> Compare the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $f$ fails the test in [Theorem 3](#thm-linearity-test) with $\delta$.
+
+> **NOTE:**
+>
+> *Solution 2*. **The bound.** By [Table 1](#tbl-linear-bit-function), $f$ differs from the zero function at one of the four inputs, and from each other [linear function](#def-linear-bit-function) at one or three of them. So $\delta = 1/4$.
+>
+> **The test.** Expand the product:
+>
+> $$(x_1 \oplus y_1)(x_2 \oplus y_2)
+> = x_1 x_2 \oplus x_1 y_2 \oplus y_1 x_2 \oplus y_1 y_2.
+> \tag{29}$$
+>
+> The test compares this product with $x_1 x_2 \oplus y_1 y_2$. So it fails if the two middle products, $x_1 y_2$ and $y_1 x_2$, differ. They use different [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), so they are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and each is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$. Hence
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(\text{fails}\right)\mathclose{}} &= 2 \cdot\frac{1}{4} \cdot\frac{3}{4} \\
+> &= \frac{3}{8}.
+> \end{aligned}
+> \tag{30}$$
+>
+> This probability is more than the bound $\delta = 1/4$.
 
 # Further reading
 

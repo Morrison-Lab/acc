@@ -253,6 +253,16 @@
    "position": 7
   },
   {
+   "id": "acc/average-case-complexity#cor-power-mean",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "cor-power-mean",
+   "kind": "cor",
+   "title": "Polynomial time on average keeps the mean of a small power small",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "acc/average-case-complexity#def-average-polynomial-time",
    "site": "acc",
    "page": "average-case-complexity",
@@ -311,6 +321,16 @@
    "title": "Distributional problem",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "acc/average-case-complexity#prp-levin-definition",
+   "site": "acc",
+   "page": "average-case-complexity",
+   "div": "prp-levin-definition",
+   "kind": "prp",
+   "title": "Polynomial time on average is equivalent to a linear mean of some power",
+   "external": false,
+   "position": 13
   },
   {
    "id": "acc/average-case-complexity#prp-likely-strings-short",
@@ -1623,6 +1643,16 @@
    "position": 6
   },
   {
+   "id": "acc/pcp-theorem#cor-repeat-verifier",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "cor-repeat-verifier",
+   "kind": "cor",
+   "title": "A constant number of reads makes the error as small as wanted",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "acc/pcp-theorem#def-class-pcp",
    "site": "acc",
    "page": "pcp-theorem",
@@ -1841,6 +1871,16 @@
    "title": "Formulas with k literals per clause have no solution above some ratio",
    "external": false,
    "position": 12
+  },
+  {
+   "id": "acc/random-csps#cor-square-system",
+   "site": "acc",
+   "page": "random-csps",
+   "div": "cor-square-system",
+   "kind": "cor",
+   "title": "One assignment solves a random square system with probability near 0.29",
+   "external": false,
+   "position": 13
   },
   {
    "id": "acc/random-csps#def-feige-hypothesis",
@@ -2587,6 +2627,14 @@
    "acc/reductions#def-vertex-cover"
   ],
   [
+   "acc/average-case-complexity#cor-power-mean",
+   "acc/average-case-complexity#def-average-polynomial-time"
+  ],
+  [
+   "acc/average-case-complexity#cor-power-mean",
+   "acc/average-case-complexity#prp-mean-of-power"
+  ],
+  [
    "acc/average-case-complexity#def-average-polynomial-time",
    "acc/average-case-complexity#def-distributional-problem"
   ],
@@ -2633,6 +2681,22 @@
   [
    "acc/average-case-complexity#def-distributional-problem",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/average-case-complexity#prp-levin-definition",
+   "acc/average-case-complexity#def-average-polynomial-time"
+  ],
+  [
+   "acc/average-case-complexity#prp-levin-definition",
+   "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#prp-levin-definition",
+   "acc/average-case-complexity#prp-mean-of-power"
+  ],
+  [
+   "acc/average-case-complexity#prp-levin-definition",
+   "acc/models-of-computation#def-tm-computes"
   ],
   [
    "acc/average-case-complexity#prp-likely-strings-short",
@@ -3971,6 +4035,18 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "acc/pcp-theorem#thm-pcp"
+  ],
+  [
    "acc/pcp-theorem#def-class-pcp",
    "acc/p-and-np#def-decision-problem"
   ],
@@ -4305,6 +4381,14 @@
   [
    "acc/random-csps#cor-long-clauses",
    "acc/reductions#def-sat"
+  ],
+  [
+   "acc/random-csps#cor-square-system",
+   "acc/random-csps#def-random-linear-system"
+  ],
+  [
+   "acc/random-csps#cor-square-system",
+   "acc/random-csps#thm-linear-threshold"
   ],
   [
    "acc/random-csps#def-feige-hypothesis",
