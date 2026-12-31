@@ -14,7 +14,7 @@ each divided by the smallest residual sum of squares.
 #|   as a multiple of the smallest possible one,
 #|   for 200 random matrices with 500 rows (points),
 #|   and the bound $(1 + \varepsilon) / (1 - \varepsilon)$ (line).
-#|   The vertical axis starts at 1.
+#|   The vertical axis does not start at 0.
 #| fig-alt: >-
 #|   Points with embedding error from about 0.03 to about 0.25
 #|   lie in a flat band just above 1, and all of them are below 1.05.
@@ -27,7 +27,8 @@ set.seed(204)
 residual_sum <- function(b) sum((full_data %*% c(b, -1))^2)
 # nolint end
 smallest_sum <- residual_sum(full_fit)
-to_basis <- solve(qr.R(qr(full_data)))
+# full_data times this matrix has orthonormal columns
+to_basis <- solve(chol(crossprod(full_data)))
 trials <- replicate(200, {
   sketch <- sparse_embed(full_data, 500)
   gram <- crossprod(sketch %*% to_basis)

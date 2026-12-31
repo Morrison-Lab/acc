@@ -37,7 +37,7 @@ ggplot2::ggplot(
   ggplot2::geom_point(alpha = 0.15, size = 0.6) +
   ggplot2::geom_abline(
     ggplot2::aes(intercept = intercept, slope = slope),
-    data = sketched_lines, colour = "#D55E00", alpha = 0.5
+    data = sketched_lines, color = "#D55E00", alpha = 0.5
   ) +
   ggplot2::geom_abline(intercept = full_fit[1], slope = full_fit[2]) +
   ggplot2::labs(

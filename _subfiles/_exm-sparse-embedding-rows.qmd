@@ -45,20 +45,20 @@ stopifnot(
 )
 half_embedding <- extremes[1, ] >= 0.5 & extremes[2, ] <= 1.5
 
-ggplot2::ggplot(points, ggplot2::aes(rows, ratio, colour = end)) +
+ggplot2::ggplot(points, ggplot2::aes(rows, ratio, color = end)) +
   ggplot2::geom_hline(yintercept = 1) +
   ggplot2::geom_point(alpha = 0.3, size = 0.8) +
   # one tick for each simulated number of rows
   ggplot2::scale_x_log10(
     breaks = row_counts # check-unexplained-choices: allow
   ) +
-  ggplot2::scale_colour_manual(
+  ggplot2::scale_color_manual(
     values = c(smallest = "#0072B2", largest = "#D55E00")
   ) +
   ggplot2::labs(
     x = "number of rows m",
     y = "ratio of squared lengths",
-    colour = "ratio"
+    color = "ratio"
   ) +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
