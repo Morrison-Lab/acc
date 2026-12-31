@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#sol-square-system}
+
+Let $N$ be the number of assignments that solve the system in @exr-square-system.
+Draw its rows one at a time.
+Suppose that $n - j$ rows are drawn and are [linearly independent](@lads:def-linearly-independent),
+for some $j$ from $1$ to $n$.
+Their [exclusive ors](circuits.qmd#exm-xor-circuit) are $2^{n - j}$ of the $2^n$ [strings](@mcs:def-string) of length $n$.
+The next row keeps the rows linearly independent
+if and only if it is none of these strings,
+which has [probability](@pds:def-probability) $1 - 2^{-j}$.
+Multiply these probabilities for every $j$:
+
+$$
+\Prf{N = 1} = \prodto{j}{n} \paren{1 - 2^{-j}}.
+$$ {#eq-square-system-product}
+
+:::

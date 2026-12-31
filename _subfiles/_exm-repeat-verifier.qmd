@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-repeat-verifier}
+#### Ten rounds let a wrong formula pass less than once in a thousand times
+
+Let $V$ be the [verifier](#def-pcp-verifier) that @thm-pcp gives for [SAT](reductions.qmd#def-sat),
+and let $q$ be its number of reads.
+With $k = 10$ rounds, it reads $10 q$ [bits](@itds:def-bit).
+A [formula](reductions.qmd#def-sat) that no values make true then passes with [probability](@pds:def-probability) at most
+
+$$
+\begin{aligned}
+2^{-10} &= \frac{1}{1024} \\
+&< 0.001.
+\end{aligned}
+$$ {#eq-exm-repeat-verifier}
+
+The number $10 q$ is the same for every formula,
+however long the formula is.
+
+<!-- no-figure: the example computes one number -->
+
+:::

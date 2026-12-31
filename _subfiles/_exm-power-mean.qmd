@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-power-mean}
+#### The mean of a square root stays bounded while the mean grows
+
+The [algorithm](@mcs:def-algorithm) $A$ of @exr-leading-zeros takes $2^k$ steps on an input that starts with exactly $k$ zeros,
+and @sol-leading-zeros gives $p(n) = 1$ and $\eps = 1$ for it.
+So the [expected](@pds:def-expectation) value of the square root of its number of steps is at most $2$, by @eq-power-mean.
+@tbl-power-mean compares it with the expected number of steps.
+
+::: {#tbl-power-mean}
+
+| input length $n$ | 1 | 4 | 16 | 64 |
+|:--|--:|--:|--:|--:|
+| $\E{t_A(X_n)}$ | 1.50 | 3.00 | 9.00 | 33.00 |
+| $\E{\sqrt{t_A(X_n)}}$ | 1.21 | 1.53 | 1.70 | 1.71 |
+
+Mean number of steps and mean of its square root, rounded to two decimals.
+
+:::
+
+The first row is $1 + n / 2$,
+which has no constant bound.
+
+<!-- no-figure: the table lists the numbers that the corollary compares -->
+
+:::

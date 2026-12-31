@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#sol-and-test}
+
+**The bound.**
+By @tbl-linear-bit-function, $f$ differs from the zero function at one of the four inputs,
+and from each other [linear function](#def-linear-bit-function) at one or three of them.
+So $\delta = 1/4$.
+
+**The test.**
+Expand the product:
+
+$$
+(x_1 \oplus y_1)(x_2 \oplus y_2)
+= x_1 x_2 \oplus x_1 y_2 \oplus y_1 x_2 \oplus y_1 y_2.
+$$ {#eq-sol-and-test-expand}
+
+The test compares this product with $x_1 x_2 \oplus y_1 y_2$.
+So it fails
+if the two middle products, $x_1 y_2$ and $y_1 x_2$, differ.
+They use different [bits](@itds:def-bit),
+so they are [independent](@pds:def-indpt),
+and each is $1$ with [probability](@pds:def-probability) $1/4$.
+Hence
+
+$$
+\begin{aligned}
+\Prf{\text{fails}} &= 2 \cd \frac{1}{4} \cd \frac{3}{4} \\
+&= \frac{3}{8}.
+\end{aligned}
+$$ {#eq-sol-and-test}
+
+This probability is more than the bound $\delta = 1/4$.
+
+:::

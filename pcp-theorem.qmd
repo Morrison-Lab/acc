@@ -139,6 +139,30 @@ and proves [a version with very long proofs](#thm-np-long-proofs) from
 
 {{< include acc/_subfiles/_rem-long-proof-length.qmd >}}
 
+# Exercises {#sec-pcp-exercises}
+
+{{< include acc/_subfiles/_exr-repeat-verifier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-repeat-verifier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-repeat-verifier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-repeat-verifier.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-and-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-and-test.qmd >}}
+
 # Further reading {.unnumbered}
 
 {{< include acc/_subfiles/_read-pcp-theorem.qmd >}}

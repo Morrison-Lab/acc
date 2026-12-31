@@ -134,6 +134,38 @@ With them, [bounded halting is as hard on average as a whole class of problems](
 
 {{< include acc/_subfiles/_rem-five-worlds.qmd >}}
 
+# Exercises {#sec-average-case-exercises}
+
+{{< include acc/_subfiles/_exr-leading-zeros.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-leading-zeros.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-power-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-power-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-power-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-power-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_prp-levin-definition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-levin-definition.qmd >}}
+
 # Further reading {.unnumbered}
 
 {{< include acc/_subfiles/_read-average-case-complexity.qmd >}}
