@@ -43,7 +43,11 @@ bits <- tibble::tibble(
     ceiling(log2(records * (2^32 - 1) + 1)) + 1
   ),
   task = rep(
-    c("send all addresses", "count distinct visitors", "compare the mean"),
+    c(
+      "send all addresses",
+      "count distinct visitors",
+      "compare the mean"
+    ),
     each = 200
   )
 )
