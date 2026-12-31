@@ -352,7 +352,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 04:40:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 05:01:09 (PST)</p>
 </section><section class="slide level2"><p><a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares" class="cross-site-xref">Solving a least squares problem</a> by the <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations" class="cross-site-xref">normal equations</a> takes <a href="./matrix-operations.html#exm-least-squares-cost">time proportional to the number of observations</a> and to the square of the number of coefficients. When there are many observations, a <a href="#/def-sparse-embedding">sparse embedding matrix</a> can first compress them at random to a much smaller number of rows. With a high <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>, the <a href="#/def-sketched-least-squares">solution of the compressed problem</a> <a href="#/cor-sketched-least-squares">fits the full data almost as well as the best coefficients do</a>.</p>
 </section><section><section id="sec-sparse-embedding" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Compressing rows at random</h1>
@@ -385,7 +385,7 @@ v_3
 <span id="cb1-6"><a aria-label="6"></a>)</span>
 <span id="cb1-7"><a aria-label="7"></a></span>
 <span id="cb1-8"><a aria-label="8"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(cells, ggplot2<span class="sc">::</span><span class="fu">aes</span>(column, row, <span class="at">fill =</span> <span class="fu">factor</span>(entry))) <span class="sc">+</span></span>
-<span id="cb1-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb1-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
 <span id="cb1-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> entry)) <span class="sc">+</span></span>
 <span id="cb1-11"><a aria-label="11"></a>  <span class="co"># one tick for each column and each row</span></span>
 <span id="cb1-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
@@ -578,20 +578,20 @@ Figure&nbsp;2: Ratio of the squared length after compression to the squared leng
 <span id="cb4-19"><a aria-label="19"></a>)</span>
 <span id="cb4-20"><a aria-label="20"></a>half_embedding <span class="ot">&lt;-</span> extremes[<span class="dv">1</span>, ] <span class="sc">&gt;=</span> <span class="fl">0.5</span> <span class="sc">&amp;</span> extremes[<span class="dv">2</span>, ] <span class="sc">&lt;=</span> <span class="fl">1.5</span></span>
 <span id="cb4-21"><a aria-label="21"></a></span>
-<span id="cb4-22"><a aria-label="22"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(points, ggplot2<span class="sc">::</span><span class="fu">aes</span>(rows, ratio, <span class="at">colour =</span> end)) <span class="sc">+</span></span>
+<span id="cb4-22"><a aria-label="22"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(points, ggplot2<span class="sc">::</span><span class="fu">aes</span>(rows, ratio, <span class="at">color =</span> end)) <span class="sc">+</span></span>
 <span id="cb4-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb4-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
 <span id="cb4-25"><a aria-label="25"></a>  <span class="co"># one tick for each simulated number of rows</span></span>
 <span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>(</span>
 <span id="cb4-27"><a aria-label="27"></a>    <span class="at">breaks =</span> row_counts <span class="co"># check-unexplained-choices: allow</span></span>
 <span id="cb4-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(</span>
+<span id="cb4-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
 <span id="cb4-30"><a aria-label="30"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">smallest =</span> <span class="st">"#0072B2"</span>, <span class="at">largest =</span> <span class="st">"#D55E00"</span>)</span>
 <span id="cb4-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
 <span id="cb4-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb4-33"><a aria-label="33"></a>    <span class="at">x =</span> <span class="st">"number of rows m"</span>,</span>
 <span id="cb4-34"><a aria-label="34"></a>    <span class="at">y =</span> <span class="st">"ratio of squared lengths"</span>,</span>
-<span id="cb4-35"><a aria-label="35"></a>    <span class="at">colour =</span> <span class="st">"ratio"</span></span>
+<span id="cb4-35"><a aria-label="35"></a>    <span class="at">color =</span> <span class="st">"ratio"</span></span>
 <span id="cb4-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
 <span id="cb4-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
 <span id="cb4-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -645,7 +645,7 @@ Figure&nbsp;3: Smallest ratio (blue) and largest ratio (orange) of squared lengt
 <span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
 <span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(</span>
 <span id="cb5-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">intercept =</span> intercept, <span class="at">slope =</span> slope),</span>
-<span id="cb5-19"><a aria-label="19"></a>    <span class="at">data =</span> sketched_lines, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span></span>
+<span id="cb5-19"><a aria-label="19"></a>    <span class="at">data =</span> sketched_lines, <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span></span>
 <span id="cb5-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
 <span id="cb5-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(<span class="at">intercept =</span> full_fit[<span class="dv">1</span>], <span class="at">slope =</span> full_fit[<span class="dv">2</span>]) <span class="sc">+</span></span>
 <span id="cb5-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
@@ -696,34 +696,35 @@ Figure&nbsp;4: Log price against log weight for 2,000 of the diamonds, with the 
 <span id="cb6-4"><a aria-label="4"></a>residual_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(b) <span class="fu">sum</span>((full_data <span class="sc">%*%</span> <span class="fu">c</span>(b, <span class="sc">-</span><span class="dv">1</span>))<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb6-5"><a aria-label="5"></a><span class="co"># nolint end</span></span>
 <span id="cb6-6"><a aria-label="6"></a>smallest_sum <span class="ot">&lt;-</span> <span class="fu">residual_sum</span>(full_fit)</span>
-<span id="cb6-7"><a aria-label="7"></a>to_basis <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">qr.R</span>(<span class="fu">qr</span>(full_data)))</span>
-<span id="cb6-8"><a aria-label="8"></a>trials <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, {</span>
-<span id="cb6-9"><a aria-label="9"></a>  sketch <span class="ot">&lt;-</span> <span class="fu">sparse_embed</span>(full_data, <span class="dv">500</span>)</span>
-<span id="cb6-10"><a aria-label="10"></a>  gram <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(sketch <span class="sc">%*%</span> to_basis)</span>
-<span id="cb6-11"><a aria-label="11"></a>  lengths <span class="ot">&lt;-</span> <span class="fu">eigen</span>(gram, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values</span>
-<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">c</span>(<span class="fu">max</span>(<span class="fu">abs</span>(lengths <span class="sc">-</span> <span class="dv">1</span>)), <span class="fu">residual_sum</span>(<span class="fu">fit_rows</span>(sketch)) <span class="sc">/</span> smallest_sum)</span>
-<span id="cb6-13"><a aria-label="13"></a>})</span>
-<span id="cb6-14"><a aria-label="14"></a>residuals <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">error =</span> trials[<span class="dv">1</span>, ], <span class="at">multiple =</span> trials[<span class="dv">2</span>, ])</span>
-<span id="cb6-15"><a aria-label="15"></a><span class="fu">stopifnot</span>(</span>
-<span id="cb6-16"><a aria-label="16"></a>  residuals<span class="sc">$</span>multiple <span class="sc">&lt;</span> <span class="fl">1.05</span>,</span>
-<span id="cb6-17"><a aria-label="17"></a>  <span class="fu">round</span>(<span class="fu">range</span>(residuals<span class="sc">$</span>error), <span class="dv">2</span>) <span class="sc">==</span> <span class="fu">c</span>(<span class="fl">0.03</span>, <span class="fl">0.25</span>),</span>
-<span id="cb6-18"><a aria-label="18"></a>  residuals<span class="sc">$</span>multiple <span class="sc">&lt;=</span> (<span class="dv">1</span> <span class="sc">+</span> residuals<span class="sc">$</span>error) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> residuals<span class="sc">$</span>error)</span>
-<span id="cb6-19"><a aria-label="19"></a>)</span>
-<span id="cb6-20"><a aria-label="20"></a></span>
-<span id="cb6-21"><a aria-label="21"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(residuals, ggplot2<span class="sc">::</span><span class="fu">aes</span>(error, multiple)) <span class="sc">+</span></span>
-<span id="cb6-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> <span class="cf">function</span>(e) (<span class="dv">1</span> <span class="sc">+</span> e) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> e)) <span class="sc">+</span></span>
-<span id="cb6-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb6-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb6-25"><a aria-label="25"></a>    <span class="at">x =</span> <span class="st">"embedding error"</span>,</span>
-<span id="cb6-26"><a aria-label="26"></a>    <span class="at">y =</span> <span class="st">"multiple of the smallest sum"</span></span>
-<span id="cb6-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-7"><a aria-label="7"></a><span class="co"># full_data times this matrix has orthonormal columns</span></span>
+<span id="cb6-8"><a aria-label="8"></a>to_basis <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">chol</span>(<span class="fu">crossprod</span>(full_data)))</span>
+<span id="cb6-9"><a aria-label="9"></a>trials <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, {</span>
+<span id="cb6-10"><a aria-label="10"></a>  sketch <span class="ot">&lt;-</span> <span class="fu">sparse_embed</span>(full_data, <span class="dv">500</span>)</span>
+<span id="cb6-11"><a aria-label="11"></a>  gram <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(sketch <span class="sc">%*%</span> to_basis)</span>
+<span id="cb6-12"><a aria-label="12"></a>  lengths <span class="ot">&lt;-</span> <span class="fu">eigen</span>(gram, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values</span>
+<span id="cb6-13"><a aria-label="13"></a>  <span class="fu">c</span>(<span class="fu">max</span>(<span class="fu">abs</span>(lengths <span class="sc">-</span> <span class="dv">1</span>)), <span class="fu">residual_sum</span>(<span class="fu">fit_rows</span>(sketch)) <span class="sc">/</span> smallest_sum)</span>
+<span id="cb6-14"><a aria-label="14"></a>})</span>
+<span id="cb6-15"><a aria-label="15"></a>residuals <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">error =</span> trials[<span class="dv">1</span>, ], <span class="at">multiple =</span> trials[<span class="dv">2</span>, ])</span>
+<span id="cb6-16"><a aria-label="16"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb6-17"><a aria-label="17"></a>  residuals<span class="sc">$</span>multiple <span class="sc">&lt;</span> <span class="fl">1.05</span>,</span>
+<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">round</span>(<span class="fu">range</span>(residuals<span class="sc">$</span>error), <span class="dv">2</span>) <span class="sc">==</span> <span class="fu">c</span>(<span class="fl">0.03</span>, <span class="fl">0.25</span>),</span>
+<span id="cb6-19"><a aria-label="19"></a>  residuals<span class="sc">$</span>multiple <span class="sc">&lt;=</span> (<span class="dv">1</span> <span class="sc">+</span> residuals<span class="sc">$</span>error) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> residuals<span class="sc">$</span>error)</span>
+<span id="cb6-20"><a aria-label="20"></a>)</span>
+<span id="cb6-21"><a aria-label="21"></a></span>
+<span id="cb6-22"><a aria-label="22"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(residuals, ggplot2<span class="sc">::</span><span class="fu">aes</span>(error, multiple)) <span class="sc">+</span></span>
+<span id="cb6-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> <span class="cf">function</span>(e) (<span class="dv">1</span> <span class="sc">+</span> e) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> e)) <span class="sc">+</span></span>
+<span id="cb6-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb6-26"><a aria-label="26"></a>    <span class="at">x =</span> <span class="st">"embedding error"</span>,</span>
+<span id="cb6-27"><a aria-label="27"></a>    <span class="at">y =</span> <span class="st">"multiple of the smallest sum"</span></span>
+<span id="cb6-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-sketched-residuals" class="quarto-float quarto-figure quarto-figure-center" alt="Points with embedding error from about 0.03 to about 0.25 lie in a flat band just above 1, and all of them are below 1.05. A curve above them rises from less than 1.1 on the left to more than 1.6 on the right.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sketched-residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound <span class="math inline">\((1 + \varepsilon) / (1 - \varepsilon)\)</span> (line). The vertical axis starts at 1.
+Figure&nbsp;5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound <span class="math inline">\((1 + \varepsilon) / (1 - \varepsilon)\)</span> (line). The vertical axis does not start at 0.
 </figcaption><div aria-describedby="fig-sketched-residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound (1 + \varepsilon) / (1 - \varepsilon) (line). The vertical axis starts at 1."><img data-src="sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png" alt="Points with embedding error from about 0.03 to about 0.25 lie in a flat band just above 1, and all of them are below 1.05. A curve above them rises from less than 1.1 on the left to more than 1.6 on the right." width="672"></a>
+<a href="sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound (1 + \varepsilon) / (1 - \varepsilon) (line). The vertical axis does not start at 0."><img data-src="sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png" alt="Points with embedding error from about 0.03 to about 0.25 lie in a flat band just above 1, and all of them are below 1.05. A curve above them rises from less than 1.1 on the left to more than 1.6 on the right." width="672"></a>
 </div>
 </figure>
 </div>

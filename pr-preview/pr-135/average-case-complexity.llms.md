@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:40:38 (PST)
+Last modified: 2026-12-31 05:01:09 (PST)
 
 An [NP-complete problem](reductions.llms.md#def-np-complete) may have hard inputs that nobody ever meets. A [distributional problem](#def-distributional-problem) draws its inputs at random. The theory of such problems needs [its own notion of a fast algorithm](#def-average-polynomial-time) and [its own reductions](#def-average-reduction). With them, [bounded halting is as hard on average as a whole class of problems](#thm-bounded-halting-complete).
 

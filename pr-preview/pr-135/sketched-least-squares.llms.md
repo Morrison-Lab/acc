@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:40:38 (PST)
+Last modified: 2026-12-31 05:01:09 (PST)
 
 [Solving a least squares problem](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) by the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) takes [time proportional to the number of observations](matrix-operations.llms.md#exm-least-squares-cost) and to the square of the number of coefficients. When there are many observations, a [sparse embedding matrix](#def-sparse-embedding) can first compress them at random to a much smaller number of rows. With a high [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the [solution of the compressed problem](#def-sketched-least-squares) [fits the full data almost as well as the best coefficients do](#cor-sketched-least-squares).
 
@@ -54,7 +54,7 @@ Last modified: 2026-12-31 04:40:38 (PST)
 > )
 >
 > ggplot2::ggplot(cells, ggplot2::aes(column, row, fill = factor(entry))) +
->   ggplot2::geom_tile(colour = "grey50") +
+>   ggplot2::geom_tile(color = "grey50") +
 >   ggplot2::geom_text(ggplot2::aes(label = entry)) +
 >   # one tick for each column and each row
 >   ggplot2::scale_x_continuous(
@@ -255,20 +255,20 @@ Last modified: 2026-12-31 04:40:38 (PST)
 > )
 > half_embedding <- extremes[1, ] >= 0.5 & extremes[2, ] <= 1.5
 >
-> ggplot2::ggplot(points, ggplot2::aes(rows, ratio, colour = end)) +
+> ggplot2::ggplot(points, ggplot2::aes(rows, ratio, color = end)) +
 >   ggplot2::geom_hline(yintercept = 1) +
 >   ggplot2::geom_point(alpha = 0.3, size = 0.8) +
 >   # one tick for each simulated number of rows
 >   ggplot2::scale_x_log10(
 >     breaks = row_counts # check-unexplained-choices: allow
 >   ) +
->   ggplot2::scale_colour_manual(
+>   ggplot2::scale_color_manual(
 >     values = c(smallest = "#0072B2", largest = "#D55E00")
 >   ) +
 >   ggplot2::labs(
 >     x = "number of rows m",
 >     y = "ratio of squared lengths",
->     colour = "ratio"
+>     color = "ratio"
 >   ) +
 >   ggplot2::theme_minimal() +
 >   ggplot2::theme(legend.position = "bottom")
@@ -320,7 +320,7 @@ Last modified: 2026-12-31 04:40:38 (PST)
 >   ggplot2::geom_point(alpha = 0.15, size = 0.6) +
 >   ggplot2::geom_abline(
 >     ggplot2::aes(intercept = intercept, slope = slope),
->     data = sketched_lines, colour = "#D55E00", alpha = 0.5
+>     data = sketched_lines, color = "#D55E00", alpha = 0.5
 >   ) +
 >   ggplot2::geom_abline(intercept = full_fit[1], slope = full_fit[2]) +
 >   ggplot2::labs(
@@ -372,7 +372,8 @@ Last modified: 2026-12-31 04:40:38 (PST)
 > residual_sum <- function(b) sum((full_data %*% c(b, -1))^2)
 > # nolint end
 > smallest_sum <- residual_sum(full_fit)
-> to_basis <- solve(qr.R(qr(full_data)))
+> # full_data times this matrix has orthonormal columns
+> to_basis <- solve(chol(crossprod(full_data)))
 > trials <- replicate(200, {
 >   sketch <- sparse_embed(full_data, 500)
 >   gram <- crossprod(sketch %*% to_basis)
@@ -396,9 +397,9 @@ Last modified: 2026-12-31 04:40:38 (PST)
 >   ggplot2::theme_minimal()
 > ```
 >
-> [![Points with embedding error from about 0.03 to about 0.25 lie in a flat band just above 1, and all of them are below 1.05. A curve above them rises from less than 1.1 on the left to more than 1.6 on the right.](sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png)](sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png "Figure 5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound (1 + \varepsilon) / (1 - \varepsilon) (line). The vertical axis starts at 1.")
+> [![Points with embedding error from about 0.03 to about 0.25 lie in a flat band just above 1, and all of them are below 1.05. A curve above them rises from less than 1.1 on the left to more than 1.6 on the right.](sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png)](sketched-least-squares_files/figure-html/fig-sketched-residuals-1.png "Figure 5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound (1 + \varepsilon) / (1 - \varepsilon) (line). The vertical axis does not start at 0.")
 >
-> Figure 5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound $(1 + \varepsilon) / (1 - \varepsilon)$ (line). The vertical axis starts at 1.
+> Figure 5: Residual sum of squares of the sketched line, as a multiple of the smallest possible one, for 200 random matrices with 500 rows (points), and the bound $(1 + \varepsilon) / (1 - \varepsilon)$ (line). The vertical axis does not start at 0.
 >
 > The largest multiple in [Figure 5](#fig-sketched-residuals) is 1.02, well below the bound for every matrix.
 
