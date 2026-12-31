@@ -4,7 +4,7 @@
 
 Let $n = 8$,
 let the codeword $C(x)$ have $3$ [bits](@itds:def-bit),
-and let $w$ have $100$.
+and let $w$ have $100$ bits.
 In binary $n$ is $1000$,
 so $\bar{n}$ is $1100000001$,
 and $\bar{n} C(x)$ has $13$ bits.

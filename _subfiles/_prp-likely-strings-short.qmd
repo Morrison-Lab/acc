@@ -4,7 +4,8 @@
 
 Let $X_n$ have [distributions](@pds:def-distribution) that are [computable in polynomial time](#def-computable-distribution).
 Some function $C$, computable in polynomial time,
-gives different [strings](@mcs:def-string) different codewords of at most $m(n) + 1$ [bits](@itds:def-bit).
+gives different [strings](@mcs:def-string) of length $m(n)$ different codewords.
+Each codeword has at most $m(n) + 1$ [bits](@itds:def-bit).
 If a string $x$ has a large [probability](@pds:def-probability) $\Prf{X_n = x}$,
 then its codeword $C(x)$ is short:
 
@@ -45,5 +46,5 @@ so some [algorithm](@mcs:def-algorithm) finds $z$ in [polynomial time](p-and-np.
 Codewords of the first kind start with $0$ and contain $x$.
 Codewords of the second kind start with $1$,
 and their fractions $0.z1$ lie in intervals that do not overlap.
-So different strings have different codewords.
+So different strings of length $m(n)$ have different codewords.
 :::
