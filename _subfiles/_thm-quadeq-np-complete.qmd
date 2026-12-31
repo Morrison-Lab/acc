@@ -34,7 +34,8 @@ z \oplus x &= 1 &&\text{for NOT}.
 \end{aligned}
 $$ {#eq-quadeq-gates}
 
-Add one more equation: the bit of the whole formula is $1$.
+Add one more equation:
+the bit of the whole formula is $1$.
 An assignment that makes the formula true gives a solution,
 and a solution gives such an assignment.
 

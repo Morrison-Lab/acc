@@ -53,6 +53,10 @@ and proves [a version with very long proofs](#thm-np-long-proofs) from
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-pcp-theorem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_exr-repeat-verifier.qmd >}}
 
 {{< slidebreak >}}
@@ -122,6 +126,10 @@ and proves [a version with very long proofs](#thm-np-long-proofs) from
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_thm-quadeq-np-complete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-quadeq-gates.qmd >}}
 
 {{< slidebreak >}}
 

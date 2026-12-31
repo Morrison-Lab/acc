@@ -6,7 +6,8 @@ The proof has $2^n + 2^{n^2}$ [bits](@itds:def-bit).
 Already for $n = 10$ unknown bits, that is more than $10^{30}$.
 The [verifier](#def-pcp-verifier) never reads it all,
 because it needs only $n^2$ bits to name a position.
-@thm-pcp is much stronger: its proofs have polynomial length.
+@thm-pcp is much stronger:
+its proofs have polynomial length.
 Its proof uses the verifier of @thm-np-long-proofs on small pieces of the statement,
 where a proof of exponential length is still short.
 @arora2009computational [chapter 22] and @dinur2007pcp give the whole proof.

@@ -36,8 +36,9 @@ so it is enough to find a verifier for QUADEQ.
 It has two parts:
 a list of values of a function $f$ on $\set{0, 1}^n$,
 and a list of values of a function $g$ on $\set{0, 1}^{n^2}$.
-For a solution $u$, let $f(x) = \dprod{u}{x}$ and $g(z) = \dprod{(u \otimes u)}{z}$,
-where $u \otimes u$ is the [string](@mcs:def-string) of all products $u_i u_j$.
+For a solution $u$, let $f(x) = \dprod{u}{x}$.
+Let $u \otimes u$ be the [string](@mcs:def-string) of all products $u_i u_j$,
+and let $g(z) = \dprod{(u \otimes u)}{z}$.
 
 **One round.**
 All draws are [uniform](@pds:def-random-choice) and [independent](@pds:def-indpt):
@@ -47,13 +48,16 @@ All draws are [uniform](@pds:def-random-choice) and [independent](@pds:def-indpt
    This takes $6$ reads.
 2. *Does $g$ hold the products?*
    Draw $R$ and $R'$ from $\set{0, 1}^n$.
-   Read $f(R)$ and $f(R')$, and recover the value of $g$ at $R \otimes R'$ with [two reads](#prp-self-correction).
+   Read $f(R)$ and $f(R')$,
+   and recover the value of $g$ at $R \otimes R'$ with [two reads](#prp-self-correction).
    Reject if $f(R) f(R')$ is not that value.
    This takes $4$ reads.
 3. *Are the equations true?*
-   Draw a [bit](@itds:def-bit) $S_k$ for each equation, and add up the equations with $S_k = 1$.
+   Draw a [bit](@itds:def-bit) $S_k$ for each equation,
+   and add up the equations with $S_k = 1$.
    Their sum is one equation, with coefficients $z_{ij}$ and right side $b$.
-   Recover the value of $g$ at $z$ with two reads, and reject if it is not $b$.
+   Recover the value of $g$ at $z$ with two reads,
+   and reject if it is not $b$.
 
 The round reads $6 + 4 + 2 = 12$ bits.
 Its number of draws is polynomial in $n$ and $m$.
@@ -67,14 +71,15 @@ $$
 $$ {#eq-np-long-proofs-products}
 
 **A false statement.**
-Suppose that no $u$ solves the system, and take any $f$ and $g$.
-Two functions are *close* here
-if they differ on less than $1/20$ of the inputs.
+Suppose that no $u$ solves the system,
+and take any $f$ and $g$.
 Each round rejects with [probability](@pds:def-probability) at least $1/20$, in one of three ways.
 
 - *$f$ or $g$ differs from every [linear function](#def-linear-bit-function) on at least $1/20$ of its inputs.*
   Then check 1 rejects with probability at least $1/20$, by @thm-linearity-test.
-- *$f$ is close to $\dprod{u}{x}$ for some $u$, and $g$ is close to $\dprod{w}{z}$ for a $w$ that is not $u \otimes u$.*
+- *$f$ differs from $\dprod{u}{x}$ on less than $1/20$ of its inputs,
+  and $g$ differs from $\dprod{w}{z}$ on less than $1/20$ of its inputs,
+  for some $u$ and some $w$ other than $u \otimes u$.*
   Let $D$ be the table of the bits $w_{ij} \oplus u_i u_j$.
   Some row of $D$ is not zero.
   Its dot product with $R'$ is $1$ [with probability $1/2$](#prp-half-the-strings).
@@ -84,7 +89,9 @@ Each round rejects with [probability](@pds:def-probability) at least $1/20$, in 
   with probability at least $1/4$.
   Each of the $4$ reads is wrong with probability at most $1/20$,
   so check 2 rejects with probability at least $1/4 - 4/20 = 1/20$.
-- *$f$ is close to $\dprod{u}{x}$ for some $u$, and $g$ is close to $\dprod{(u \otimes u)}{z}$.*
+- *$f$ differs from $\dprod{u}{x}$ on less than $1/20$ of its inputs,
+  and $g$ differs from $\dprod{(u \otimes u)}{z}$ on less than $1/20$ of its inputs,
+  for some $u$.*
   Some equation is false for $u$.
   The random sum of equations is then false [with probability $1/2$](#prp-half-the-strings).
   Each of the $2$ reads is wrong with probability at most $1/20$,

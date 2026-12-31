@@ -5,8 +5,8 @@
 One direction of @thm-pcp is @thm-pcp-log-in-np.
 The other direction says that every [certificate](p-and-np.qmd#def-class-np) can be rewritten as a proof of polynomial length,
 in which [reading one clause at a time](#exm-read-one-clause) is no longer the best check.
-A false statement then leaves a mistake wherever the [verifier](#def-pcp-verifier) looks,
-however the proof is written.
+However someone writes a proof of a false statement,
+at least half of the [verifier](#def-pcp-verifier)'s draws then find a mistake.
 @dinur2007pcp gives a short proof of this direction,
 which this page leaves out.
 [A later section](#sec-long-proofs) proves a weaker result with a very long proof.
