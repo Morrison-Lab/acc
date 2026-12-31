@@ -3,7 +3,8 @@
 #### An algorithm with a clock rarely fails
 
 Let the [algorithm](@mcs:def-algorithm) $A$ take [polynomial time on average](#def-average-polynomial-time),
-and stop it after $(p(n) / \delta)^{1 / \eps}$ steps.
+and stop it after $(p(n) / \delta)^{1 / \eps}$ steps,
+for some positive number $\delta < 1$.
 By @eq-average-polynomial-time, it is unfinished with [probability](@pds:def-probability) at most $\delta$.
 The number of steps is at most a polynomial in $n / \delta$.
 So in [polynomial time](p-and-np.qmd#def-runs-in-time) the algorithm settles all inputs but a share of $1 / n^{10}$,
