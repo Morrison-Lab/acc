@@ -115,11 +115,15 @@
    ]
   },
   {
-   "title": "Streaming",
+   "title": "Sketching",
    "pages": [
     {
      "page": "streaming",
      "title": "Streaming algorithms"
+    },
+    {
+     "page": "sketched-least-squares",
+     "title": "Sketched least squares"
     }
    ]
   },
@@ -2279,6 +2283,66 @@
    "div": "thm-reduction-transitive",
    "kind": "thm",
    "title": "Reductions compose",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/sketched-least-squares#cor-sketched-least-squares",
+   "site": "acc",
+   "page": "sketched-least-squares",
+   "div": "cor-sketched-least-squares",
+   "kind": "cor",
+   "title": "Sketching to enough rows gives nearly the smallest residual sum of squares",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/sketched-least-squares#def-sketched-least-squares",
+   "site": "acc",
+   "page": "sketched-least-squares",
+   "div": "def-sketched-least-squares",
+   "kind": "def",
+   "title": "Sketched least squares solution",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/sketched-least-squares#def-sparse-embedding",
+   "site": "acc",
+   "page": "sketched-least-squares",
+   "div": "def-sparse-embedding",
+   "kind": "def",
+   "title": "Sparse embedding matrix",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/sketched-least-squares#def-subspace-embedding",
+   "site": "acc",
+   "page": "sketched-least-squares",
+   "div": "def-subspace-embedding",
+   "kind": "def",
+   "title": "Subspace embedding",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/sketched-least-squares#thm-sketched-least-squares",
+   "site": "acc",
+   "page": "sketched-least-squares",
+   "div": "thm-sketched-least-squares",
+   "kind": "thm",
+   "title": "An embedding makes the sketched solution fit almost as well as the best one",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/sketched-least-squares#thm-sparse-embedding",
+   "site": "acc",
+   "page": "sketched-least-squares",
+   "div": "thm-sparse-embedding",
+   "kind": "thm",
+   "title": "A sparse embedding matrix with enough rows keeps the lengths in a subspace",
    "external": false,
    "position": 2
   },
@@ -4917,6 +4981,42 @@
   [
    "acc/reductions#thm-reduction-transitive",
    "acc/reductions#thm-reduction-preserves-p"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "acc/sketched-least-squares#def-sketched-least-squares"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "acc/sketched-least-squares#def-sparse-embedding"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "acc/sketched-least-squares#def-subspace-embedding"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "acc/sketched-least-squares#thm-sketched-least-squares"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "acc/sketched-least-squares#thm-sparse-embedding"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sketched-least-squares",
+   "acc/sketched-least-squares#def-sketched-least-squares"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sketched-least-squares",
+   "acc/sketched-least-squares#def-subspace-embedding"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "acc/sketched-least-squares#def-sparse-embedding"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "acc/sketched-least-squares#def-subspace-embedding"
   ],
   [
    "acc/space-complexity#cor-l-p-pspace",
