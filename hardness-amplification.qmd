@@ -1,0 +1,126 @@
+---
+title: "Hardness amplification"
+format:
+  html: default
+  revealjs:
+    output-file: hardness-amplification-slides.html
+  pdf:
+    output-file: hardness-amplification-handout.pdf
+  docx:
+    output-file: hardness-amplification.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A [pseudorandom generator](pseudorandom-generators.qmd#def-pseudorandom-generator) needs a function
+that small [circuits](circuits.qmd#def-boolean-circuit) compute hardly better than a coin toss does.
+An argument that a function is hard may say much less:
+that every small circuit [is wrong on some of its inputs](#def-hard-on-share), and maybe on only a few.
+Hardness amplification turns the weaker property into the stronger one.
+The main tool is the [exclusive or of many copies](#def-xor-power) of the function.
+[Yao's XOR lemma](#thm-yao-xor) shows that it works,
+and the proof finds [a part of the inputs](#lem-hardcore)
+on which the original function already looks like a coin toss.
+
+# Functions that are hard on part of their inputs {#sec-hard-on-share}
+
+<!-- No slidebreak here: the heading shares its slide with the def-hard-on-share div. -->
+
+{{< include acc/_subfiles/_def-hard-on-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-xor-hard-on-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-levels-of-hardness.qmd >}}
+
+# Guessing an exclusive or {#sec-guessing-xor}
+
+<!-- No slidebreak here: the heading shares its slide with the prp-xor-of-guesses div. -->
+
+{{< include acc/_subfiles/_prp-xor-of-guesses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-xor-of-guesses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-xor-power.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-xor-power.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-circuits-see-everything.qmd >}}
+
+# The hard part of the inputs {#sec-hardcore}
+
+<!-- No slidebreak here: the heading shares its slide with the def-distribution-density div. -->
+
+{{< include acc/_subfiles/_def-distribution-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-distribution-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-minimax.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-minimax.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_lem-hardcore.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-hardcore.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-boosting.qmd >}}
+
+# Amplifying mild hardness {#sec-mild-to-strong}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-yao-xor div. -->
+
+{{< include acc/_subfiles/_thm-yao-xor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-yao-xor.qmd >}}
+
+# Exercises {#sec-hardness-amplification-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-and-of-copies div. -->
+
+{{< include acc/_subfiles/_exr-and-of-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-and-of-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-enough-guesses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-enough-guesses.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-hardness-amplification.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-distribution-density}
+#### Three distributions on strings of three bits
+
+A [string](@mcs:def-string) chosen [uniformly](@pds:def-random-choice) from a set of $m$ strings
+takes each of them with [probability](@pds:def-probability) $1/m$,
+so its [distribution](@pds:def-distribution) has [density at least](#def-distribution-density) $m / 2^n$.
+@fig-distribution-density shows three sets of strings of $n = 3$ bits:
+
+- all $8$ strings, with density at least $1$
+- $4$ strings, with density at least $1/2$
+- $1$ string, with density at least $1/8$
+
+A distribution of low density may put all its weight on a few strings.
+
+```{r}
+#| label: fig-distribution-density
+#| fig-height: 3
+#| fig-cap: >-
+#|   Uniform distributions on sets of 8, 4, and 1 strings of three bits.
+#|   The dashed line in each panel is the largest probability
+#|   that the density in its title allows.
+#| fig-alt: >-
+#|   Three bar charts over the eight strings of three bits.
+#|   In the first, all bars have height one eighth.
+#|   In the second, four bars have height one quarter.
+#|   In the third, one bar has height one.
+#|   Each dashed line touches the tops of the bars.
+
+all_strings <- c("000", "001", "010", "011", "100", "101", "110", "111")
+set_sizes <- c(8, 4, 1)
+density_labels <- c("density 1", "density 1/2", "density 1/8")
+density_grid <- tidyr::expand_grid(
+  set_size = set_sizes,
+  rank = seq_along(all_strings)
+)
+density_bars <- dplyr::mutate(
+  density_grid,
+  string = all_strings[rank],
+  probability = ifelse(rank > 8 - set_size, 1 / set_size, 0),
+  panel = factor(set_size, levels = set_sizes, labels = density_labels)
+)
+
+ggplot2::ggplot(density_bars, ggplot2::aes(x = string, y = probability)) +
+  ggplot2::geom_col(fill = "gray60") +
+  ggplot2::geom_hline(
+    ggplot2::aes(yintercept = 1 / set_size),
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::labs(x = "string", y = "probability") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90))
+```
+
+:::

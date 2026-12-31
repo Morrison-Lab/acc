@@ -5,13 +5,17 @@ Barak
 Boaz
 Cholesky
 CLI
+contrapositive
 disjointness
 DOCX
+Hoeffding's
+Impagliazzo's
 kd
 logarithmically
 Maunga
 MNIST
 Motwani
+Neumann's
 Omer
 Rajeev
 Reingold
@@ -22,6 +26,7 @@ Sipser's
 TinyTeX
 UCD
 Ullman's
+von
 Whau
 Wigderson's
 automata
@@ -71,3 +76,5 @@ Pseudorandom
 HyperLogLog
 MJRTY
 matchings
+Yao
+Yao's

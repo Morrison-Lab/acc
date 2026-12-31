@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+::: {#rem-circuits-see-everything}
+#### A circuit does not have to guess one bit at a time
+
+@prp-xor-of-guesses suggests that $f^{\oplus k}$ is much harder than $f$,
+but it does not prove it.
+A [circuit](circuits.qmd#def-boolean-circuit) for $f^{\oplus k}$ reads all $k$ [strings](@mcs:def-string) at once.
+It need not form a guess of each $f(x_i)$,
+and nothing makes its errors on different strings [independent](@pds:def-indpt).
+
+@lem-hardcore, later on this page, gets around this problem.
+It finds a part of the inputs
+on which every small circuit does little better than a coin toss.
+
+:::

@@ -71,6 +71,7 @@ website:
         menu:
           - randomized-computation.qmd
           - pseudorandom-generators.qmd
+          - hardness-amplification.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"
@@ -113,6 +114,7 @@ website:
         contents:
           - randomized-computation.qmd
           - pseudorandom-generators.qmd
+          - hardness-amplification.qmd
       - text: "Streaming"
         href: streaming.qmd
       - text: "Compression"

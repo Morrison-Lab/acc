@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#def-hard-on-share}
+#### Hard on a share of the inputs
+
+Let $n$ and $S$ be positive integers,
+let $\delta$ be a number in $[0, 1]$,
+let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$,
+and let $U_n$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$.
+The function $f$ is **$\delta$-hard for size $S$** if
+
+$$
+\Prf{C(U_n) \ne f(U_n)} \ge \delta
+$$ {#eq-hard-on-share}
+
+for every [Boolean circuit](circuits.qmd#def-boolean-circuit) $C$ with $n$ inputs
+and [size](circuits.qmd#def-circuit-size) at most $S$
+[adapted from @arora2009computational, section 19.1].
+
+:::

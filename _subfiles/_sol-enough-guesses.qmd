@@ -1,0 +1,61 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+::: {#sol-enough-guesses}
+
+```{r}
+#| label: enough-guesses-numbers
+#| include: false
+
+enough_ratio <- log(50) / -log(0.9)
+enough_copies <- ceiling(enough_ratio)
+```
+
+By @prp-xor-of-guesses with $\delta = 0.05$,
+the [exclusive or](circuits.qmd#exm-xor-circuit) is right with [probability](@pds:def-probability) $1/2 + 0.9^k / 2$.
+This probability is at most $0.51$
+exactly
+when $0.9^k$ is at most $0.02$.
+Taking logarithms of both sides gives
+
+$$
+k \ge \frac{\lnf{0.02}}{\lnf{0.9}} \approx `r round(enough_ratio, 2)`,
+$$ {#eq-enough-guesses}
+
+so the smallest such $k$ is `r enough_copies`.
+@fig-enough-guesses shows the crossing.
+
+```{r}
+#| label: fig-enough-guesses
+#| fig-cap: >-
+#|   Probability that the exclusive or of $k$ guesses is right,
+#|   when each guess is wrong with probability $0.05$.
+#|   The dashed line is $0.51$,
+#|   and the filled points are at most $0.51$.
+#| fig-alt: >-
+#|   Points fall against k from 20 to 50.
+#|   They cross the dashed line at 0.51 between k equal to 37 and 38.
+#|   The points from 38 on are filled.
+
+enough_points <- tibble::tibble(
+  copies = 20:50,
+  right = 1 / 2 + 0.9^copies / 2,
+  enough = right <= 0.51
+)
+
+ggplot2::ggplot(
+  enough_points,
+  ggplot2::aes(x = copies, y = right, shape = enough)
+) +
+  ggplot2::geom_hline(yintercept = 0.51, linetype = "dashed") +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_shape_manual(values = c(1, 16)) +
+  ggplot2::labs(
+    x = "number of guesses k",
+    y = "probability of a right exclusive or"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "none")
+```
+
+<!-- restated-ok: the answer is one number, and no later page uses it -->
+
+:::

@@ -1,0 +1,82 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-hardcore}
+#### Extra weight on the input that breaks the best circuit
+
+```{r}
+#| label: hardcore-numbers
+#| include: false
+
+# the outputs on the inputs 00, 01, 10 and 11
+bit_one <- c(0, 0, 1, 1)
+bit_two <- c(0, 1, 0, 1)
+outputs <- list(
+  "0" = c(0, 0, 0, 0),
+  "1" = c(1, 1, 1, 1),
+  "x1" = bit_one,
+  "x2" = bit_two,
+  "NOT x1" = 1 - bit_one,
+  "NOT x2" = 1 - bit_two,
+  "x1 AND x2" = pmin(bit_one, bit_two),
+  "x1 OR x2" = pmax(bit_one, bit_two)
+)
+right_on <- lapply(outputs, function(x) x == (bit_one != bit_two))
+even_weights <- rep(1 / 4, 4)
+hard_weights <- c(1, 1, 1, 2) / 5
+right_even <- vapply(right_on, function(x) sum(x * even_weights), numeric(1))
+right_hard <- vapply(right_on, function(x) sum(x * hard_weights), numeric(1))
+```
+
+@lem-hardcore does not apply to a function of two bits,
+because the [circuits](circuits.qmd#def-boolean-circuit) it needs are large enough to compute every such function.
+Two bits still show the idea.
+Let $f$ be the [exclusive or](circuits.qmd#exm-xor-circuit) of $x_1$ and $x_2$,
+and take only the circuits of [size](circuits.qmd#def-circuit-size) at most $3$.
+They compute the eight functions in @fig-hardcore.
+
+- On a uniform input, OR is right with [probability](@pds:def-probability) `r max(right_even)`.
+  It is wrong only on the input $11$.
+- Let $X$ be $11$ with probability $2/5$,
+  and each other input with probability $1/5$.
+  No circuit is then right with probability above `r max(right_hard)`.
+
+No [string](@mcs:def-string) has probability above $2/5$,
+so the [distribution](@pds:def-distribution) of $X$ has [density at least](#def-distribution-density) $5/8$.
+
+```{r}
+#| label: fig-hardcore
+#| fig-cap: >-
+#|   Probability that each function that a circuit of size at most $3$ computes
+#|   is right about the exclusive or of two bits,
+#|   on a uniform input and on the input $X$ with extra weight on $11$.
+#|   The dotted line is the $1/2$ of a coin toss.
+#| fig-alt: >-
+#|   Two points for each of eight functions.
+#|   On a uniform input, six functions are at 0.5,
+#|   AND is at 0.25, and OR is at 0.75.
+#|   With extra weight on 11, no point is above 0.6.
+#|   OR, the constant 0, NOT x1 and NOT x2 are at 0.6,
+#|   the constant 1, x1 and x2 are at 0.4, and AND is at 0.2.
+
+hardcore_points <- tibble::tibble(
+  circuit = rep(names(right_on), times = 2),
+  right = c(right_even, right_hard),
+  input = rep(c("uniform", "extra weight on 11"), each = 8)
+)
+
+ggplot2::ggplot(
+  hardcore_points,
+  ggplot2::aes(x = right, y = circuit, color = input, shape = input)
+) +
+  ggplot2::geom_vline(xintercept = 1 / 2, linetype = "dotted") +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::labs(
+    x = "probability of a right answer",
+    y = "function computed",
+    color = NULL,
+    shape = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

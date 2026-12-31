@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#def-distribution-density}
+#### Density of a distribution on strings
+
+Let $n$ be a positive integer,
+let $\gamma$ be a number in $(0, 1]$,
+and let $X$ be a random [string](@mcs:def-string) in $\set{0, 1}^n$.
+The [distribution](@pds:def-distribution) of $X$ has **density at least $\gamma$** if
+
+$$
+\Prf{X = x} \le \frac{1}{\gamma 2^n}
+\quad \text{for every } x \in \set{0, 1}^n
+$$ {#eq-distribution-density}
+
+[adapted from @arora2009computational, section 19.1].
+
+:::

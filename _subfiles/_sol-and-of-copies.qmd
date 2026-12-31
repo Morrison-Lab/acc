@@ -1,0 +1,72 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+::: {#sol-and-of-copies}
+
+Let $C$ be the [Boolean circuit](circuits.qmd#def-boolean-circuit) with $nk$ input vertices
+and one constant vertex that holds $0$,
+which is its output.
+Its [size](circuits.qmd#def-circuit-size) is $nk + 1$.
+
+The [circuit](circuits.qmd#def-boolean-circuit) always outputs $0$,
+so it is wrong exactly
+when $g = 1$,
+which means that all $k$ bits $f(x_i)$ are $1$.
+On a uniform input, the $k$ [strings](@mcs:def-string) are [independent](@pds:def-indpt),
+and each bit is $1$ with [probability](@pds:def-probability) $1/2$.
+So
+
+$$
+\begin{aligned}
+\Prf{C(U_{nk}) \ne g(U_{nk})} &= \paren{\frac{1}{2}}^k \\
+&= 2^{-k}.
+\end{aligned}
+$$ {#eq-and-of-copies}
+
+This share is less than $\delta$,
+so $g$ is not $\delta$-hard for size $nk + 1$.
+@fig-and-of-copies shows the contrast with [exclusive or](circuits.qmd#exm-xor-circuit):
+more copies make the AND easier on average.
+
+```{r}
+#| label: fig-and-of-copies
+#| fig-cap: >-
+#|   Share of inputs on which an answer of $0$ is wrong,
+#|   for the AND and for the exclusive or of $k$ bits
+#|   that are each $1$ with probability $1/2$.
+#| fig-alt: >-
+#|   Two sets of points against k from 1 to 10, both starting at one half.
+#|   The points for AND fall to near zero.
+#|   The points for exclusive or stay at one half.
+
+copy_counts <- tibble::tibble(copies = 1:10)
+combined_grid <- tidyr::expand_grid(
+  copy_counts,
+  combination = c("AND", "exclusive or")
+)
+combined_wrong <- dplyr::mutate(
+  combined_grid,
+  wrong = ifelse(combination == "AND", 2^(-copies), 1 / 2)
+)
+
+ggplot2::ggplot(
+  combined_wrong,
+  ggplot2::aes(
+    x = factor(copies),
+    y = wrong,
+    color = combination,
+    shape = combination
+  )
+) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::labs(
+    x = "number of copies k",
+    y = "share of wrong answers",
+    color = NULL,
+    shape = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::
