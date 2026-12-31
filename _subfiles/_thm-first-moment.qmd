@@ -2,7 +2,7 @@
 :::{#thm-first-moment}
 #### A random formula with many clauses has no solution
 
-Let $N$ be the number of [solutions](#exm-random-three-cnf) of the [random 3-CNF formula](#def-random-three-cnf) $F_{n, m}$,
+Let $N$ be the number of [solutions](#def-formula-solution) of the [random 3-CNF formula](#def-random-three-cnf) $F_{n, m}$,
 and let $\alpha = m / n$ be its ratio of clauses to variables.
 The [probability](@pds:def-probability) $\Prf{N \ge 1}$ of a solution is at most the [expected](@pds:def-expectation) number of solutions:
 

@@ -3,7 +3,7 @@
 #### Formulas with two literals per clause are solved in polynomial time
 
 Let 2SAT be the set of [formulas](reductions.qmd#def-sat) that are an AND of clauses with at most two [literals](hardness-of-approximation.qmd#def-three-cnf-formula)
-and that have a [solution](#exm-random-three-cnf).
+and that have a [solution](#def-formula-solution).
 The problem 2SAT is in [the class P](p-and-np.qmd#def-class-p):
 
 $$
@@ -14,16 +14,20 @@ $$ {#eq-two-literals}
 
 ::: {.proof}
 A *trial* of a [literal](hardness-of-approximation.qmd#def-three-cnf-formula) sets it to true.
-Then it removes each clause that is true, and removes each literal that is false.
+Then it removes each clause that is true,
+and removes each literal that is false.
 If a clause has one literal left,
 the trial sets that literal to true as well,
 and goes on.
-The trial fails if a clause has no literal left.
+The trial fails
+if a clause has no literal left.
 
-The [algorithm](@mcs:def-algorithm) picks a literal, and tries it and its negation.
+The [algorithm](@mcs:def-algorithm) picks a literal,
+and tries it and its negation.
 If both trials fail,
 it rejects.
-Otherwise it keeps the values of a trial that did not fail, and goes on with the clauses that remain.
+Otherwise it keeps the values of a trial that did not fail,
+and goes on with the clauses that remain.
 It accepts
 when no clause remains.
 A clause that has one literal from the start is handled first.
@@ -35,7 +39,8 @@ if some clause has no literal from the start.
 
 *Correct.*
 The values that a trial sets after the first one are forced.
-So if both trials fail, there is no [solution](#exm-random-three-cnf).
+So if both trials fail,
+there is no [solution](#def-formula-solution).
 If a trial does not fail,
 then no clause that remains has lost a literal,
 because a clause that loses one of two literals is made true at once.

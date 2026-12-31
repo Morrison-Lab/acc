@@ -4,7 +4,8 @@
 
 Suppose that some [polynomial-time](p-and-np.qmd#def-runs-in-time) [algorithm](@mcs:def-algorithm) found, for every [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) $\phi$,
 an assignment whose share of true clauses is at least nine tenths of the [value](hardness-of-approximation.qmd#def-constraint-system-value) $\text{val}(\phi)$.
-Accept $\phi$ if this share is at least $0.9$:
+Accept $\phi$
+if this share is at least $0.9$:
 
 - If $\text{val}(\phi) = 1$,
   the share is at least $0.9$,

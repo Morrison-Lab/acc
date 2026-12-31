@@ -2,7 +2,7 @@
 :::{#cor-long-clauses}
 #### Formulas with k literals per clause have no solution above some ratio
 
-Let $N$ be the number of [solutions](#exm-random-three-cnf) of a random [formula](reductions.qmd#def-sat)
+Let $N$ be the number of [solutions](#def-formula-solution) of a random [formula](reductions.qmd#def-sat)
 with $\alpha n$ [independent](@pds:def-indpt) clauses,
 each [uniform](@pds:def-random-choice) on the clauses with $k$ different variables out of $n$.
 For a constant ratio $\alpha$ above $2^k \lnf{2}$, a solution is exponentially unlikely:

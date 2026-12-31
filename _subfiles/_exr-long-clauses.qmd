@@ -5,7 +5,7 @@
 Let $k$ be a [positive integer](@mcs:def-positive-integer), and let $n \ge k$.
 A random [formula](reductions.qmd#def-sat) has $m = \alpha n$ [independent](@pds:def-indpt) clauses,
 each [uniform](@pds:def-random-choice) on the clauses with $k$ different variables out of $n$.
-Let $N$ be the number of its solutions.
+Let $N$ be the number of its [solutions](#def-formula-solution).
 
 Show that $\Prf{N \ge 1}$ is at most $\e{-\paren{\alpha 2^{-k} - \lnf{2}} n}$.
 

@@ -3,7 +3,7 @@
 #### Satisfiability threshold
 
 A number $r$ is the **satisfiability threshold** of [random 3-CNF formulas](#def-random-three-cnf)
-if a ratio below it almost surely leaves a [solution](#exm-random-three-cnf),
+if a ratio below it almost surely leaves a [solution](#def-formula-solution),
 and a ratio above it almost surely leaves none.
 In symbols, for every positive $\eps$ below $r$:
 

@@ -2,7 +2,7 @@
 :::{#exm-satisfiability-threshold}
 #### The drop gets steeper as formulas grow
 
-@fig-satisfiability-threshold shows the share of [random 3-CNF formulas](#def-random-three-cnf) that have a [solution](#exm-random-three-cnf).
+@fig-satisfiability-threshold shows the share of [random 3-CNF formulas](#def-random-three-cnf) that have a [solution](#def-formula-solution).
 Each curve falls from $1$ to $0$,
 and the curve for more variables falls faster.
 A [satisfiability threshold](#def-satisfiability-threshold) would turn the limit of the curves into a single step.

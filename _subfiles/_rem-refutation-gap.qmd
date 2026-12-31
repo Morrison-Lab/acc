@@ -2,7 +2,7 @@
 :::{#rem-refutation-gap}
 #### Refutation seems to need many more clauses than the threshold
 
-Almost no [random 3-CNF formula](#def-random-three-cnf) with more than $4.49 n$ clauses has a [solution](#exm-random-three-cnf).
+Almost no [random 3-CNF formula](#def-random-three-cnf) with more than $4.49 n$ clauses has a [solution](#def-formula-solution).
 But a [refutation algorithm](#def-refutation-algorithm) must be sure,
 and the best ones known need somewhat more than $n^{3/2}$ clauses
 [@bogdanov2006average, section 8.1.1].

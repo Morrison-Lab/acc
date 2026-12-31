@@ -2,10 +2,10 @@
 :::{#rem-mean-misleads}
 #### The mean overstates the number of solutions
 
-At a ratio of $5$, the [expected](@pds:def-expectation) number of [solutions](#exm-random-three-cnf) grows without bound, by @eq-first-moment.
+At a ratio of $5$, the [expected](@pds:def-expectation) number of [solutions](#def-formula-solution) grows without bound, by @eq-first-moment.
 Yet @tbl-satisfiability-threshold says that almost every [random 3-CNF formula](#def-random-three-cnf) has none.
-A few rare ones have so many solutions that they carry the whole mean.
-Two assignments that differ in few places make mostly the same clauses true,
-so solutions come in large groups.
+A [formula](reductions.qmd#def-sat) without a solution adds nothing to the mean.
+So the whole mean comes from the rare ones that have solutions,
+and a formula of this kind has more solutions on average than the mean says.
 
 :::

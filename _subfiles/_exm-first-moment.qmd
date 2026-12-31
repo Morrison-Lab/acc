@@ -5,7 +5,7 @@
 <!-- no-figure: two numbers from a formula that the theorem shows -->
 
 Let $n = 100$.
-A [random 3-CNF formula](#def-random-three-cnf) with $600$ clauses rarely has a [solution](#exm-random-three-cnf):
+A [random 3-CNF formula](#def-random-three-cnf) with $600$ clauses rarely has a [solution](#def-formula-solution):
 
 $$
 \Prf{N \ge 1} \le 2^{100} \paren{\frac{7}{8}}^{600}.

@@ -16,11 +16,13 @@ $$ {#eq-refute-quadratic}
 ::: {.proof}
 *The method.*
 Set $x_1$ to true.
-Take the clauses that contain "not $x_1$", and remove this [literal](hardness-of-approximation.qmd#def-three-cnf-formula) from them.
+Take the clauses that contain "not $x_1$",
+and remove this [literal](hardness-of-approximation.qmd#def-three-cnf-formula) from them.
 What is left is a [formula](reductions.qmd#def-sat) $G$ with two literals per clause.
 Setting $x_1$ to false gives a formula $G'$ in the same way.
-Every [solution](#exm-random-three-cnf) of the given formula solves $G$ or $G'$.
-So $R$ answers "no solution" if the [algorithm](@mcs:def-algorithm) of @thm-two-literals rejects both.
+Every [solution](#def-formula-solution) of the given formula solves $G$ or $G'$.
+So $R$ answers "no solution"
+if the [algorithm](@mcs:def-algorithm) of @thm-two-literals rejects both.
 
 *Enough clauses.*
 Let $G$ have $M$ clauses.

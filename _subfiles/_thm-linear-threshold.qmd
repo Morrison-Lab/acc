@@ -2,8 +2,8 @@
 :::{#thm-linear-threshold}
 #### Random linear systems have a threshold at one equation per unknown
 
-Let $N$ be the number of solutions of a [random linear system](#def-random-linear-system) with $m$ equations in $n$ unknowns.
-The [probability](@pds:def-probability) $\Prf{N \ge 1}$ of a solution is small
+Let $N$ be the number of assignments that solve a [random linear system](#def-random-linear-system) with $m$ equations in $n$ unknowns.
+The [probability](@pds:def-probability) $\Prf{N \ge 1}$ that some assignment solves it is small
 when there are more equations than unknowns,
 and close to $1$
 when there are fewer:
@@ -19,7 +19,8 @@ $$ {#eq-linear-threshold}
 
 ::: {.proof}
 *The mean.*
-A fixed assignment solves an equation if and only if $b_i$ is the value of the left side.
+A fixed assignment solves an equation
+if and only if $b_i$ is the value of the left side.
 This event has [probability](@pds:def-probability) $1/2$,
 so it solves all $m$ equations with probability $2^{-m}$.
 There are $2^n$ assignments:
@@ -31,10 +32,13 @@ $$ {#eq-linear-mean}
 [Markov's inequality](@pds:thm-markov) gives the first row of @eq-linear-threshold.
 
 *Two assignments.*
-Let $x$ and $y$ be different assignments, and let $x$ solve equation $i$.
-Then $y$ solves it as well if and only if the left side has the value $0$ at $x \oplus y$.
-Some [bit](@itds:def-bit) $j$ of $x \oplus y$ is $1$,
-so the coin $\genent{i}{j}$ gives this event the probability $1/2$, whatever the other coins show.
+Let $u$ and $v$ be different assignments in $\set{0, 1}^n$,
+and let $u$ solve equation $i$.
+Then $v$ solves it as well
+if and only if the left side has the value $0$ at $u \oplus v$.
+Some [bit](@itds:def-bit) $j$ of $u \oplus v$ is $1$,
+so the coin $\genent{i}{j}$ gives this event the probability $1/2$,
+whatever the other coins show.
 Therefore both solve all $m$ equations with probability $4^{-m}$,
 the product of the two single probabilities.
 The indicators of two assignments are [independent](@pds:def-indpt).

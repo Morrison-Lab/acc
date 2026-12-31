@@ -2,7 +2,7 @@
 :::{#exm-random-three-cnf}
 #### Each clause removes about one eighth of the solutions
 
-A *solution* of a [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) is an assignment that makes every clause true.
+A [solution](#def-formula-solution) of a [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) makes every clause true.
 A clause such as "$x_1$ or not $x_4$ or $x_7$" is false for one of the eight choices of its three values.
 So it removes the assignments with that choice.
 @fig-random-three-cnf adds the clauses of a [random 3-CNF formula](#def-random-three-cnf) one at a time.
