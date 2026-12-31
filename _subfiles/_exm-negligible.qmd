@@ -4,8 +4,7 @@
 
 Express a function as $\eps(n) = n^{-\kappa(n)}$.
 Then $\eps$ is [negligible](#def-negligible)
-exactly
-when the exponent $\kappa(n)$ grows beyond every number.
+exactly when the exponent $\kappa(n)$ grows beyond every number.
 @fig-negligible shows the exponent for three functions:
 
 - For $2^{-n}$ it is $n / \log_2 n$,

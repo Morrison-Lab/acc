@@ -12,7 +12,8 @@ year_power <- floor(log10(search_years))
 
 A film of one gigabyte has $8 \cd 10^9$ [bits](@itds:def-bit).
 A [one-time pad](@itds:exm-perfect-secrecy) needs a key of that length,
-and so does [every cipher with perfect secrecy](@itds:thm-perfect-secrecy-key-entropy), if all films of that length are equally likely.
+and so does [every cipher with perfect secrecy](@itds:thm-perfect-secrecy-key-entropy),
+if all films of that length are equally likely.
 A [stream cipher](#def-stream-cipher) can use a key of $128$ bits.
 
 The stream cipher lacks [perfect secrecy](@itds:def-perfect-secrecy):

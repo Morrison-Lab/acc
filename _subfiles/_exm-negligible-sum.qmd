@@ -2,7 +2,8 @@
 :::{#exm-negligible-sum}
 #### Two small chances of a break
 
-An attack succeeds if it guesses the key, with [probability](@pds:def-probability) $2^{-n}$,
+An attack succeeds
+if it guesses the key, with [probability](@pds:def-probability) $2^{-n}$,
 or if it finds a flaw, with probability $n^{-\log_2 n}$.
 Its probability of success is at most the sum of the two,
 which is [negligible](#def-negligible) by @prp-negligible-sum.

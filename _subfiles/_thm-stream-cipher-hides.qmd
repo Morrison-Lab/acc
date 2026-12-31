@@ -20,8 +20,12 @@ $$ {#eq-stream-cipher-hides}
 
 ::: {.proof}
 Let $U$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^{m(n)}$.
-The machine that maps $w$ to $D(w \oplus x_n)$ [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time),
-so by @eq-cryptographic-generator its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
+Consider the machine that maps $w$ to $D(w \oplus x_n)$.
+It finds $n$ from the length of $w$ by computing $m(1), m(2), \dots$ until one equals that length,
+because $m$ takes no value twice.
+Computing $m(i)$ takes one run of $G$ on $i$ [bits](@itds:def-bit),
+so all of this [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time).
+By @eq-cryptographic-generator its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
 
 $$
 \eps(n) = \abs{\Prf{D(G(K) \oplus x_n) = 1} - \Prf{D(U \oplus x_n) = 1}}.

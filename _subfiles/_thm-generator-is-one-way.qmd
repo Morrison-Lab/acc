@@ -9,10 +9,10 @@ that [runs in polynomial time](randomized-computation.qmd#def-probabilistic-runn
 some such machine $D$ has
 
 $$
-\eps_A(n) \le \eps_D(n) + 2^{-n},
+\eps_A(n) \le \eps_D(n) + 2^{-n}.
 $$ {#eq-generator-is-one-way}
 
-which is [negligible](#def-negligible)
+The right side is [negligible](#def-negligible)
 [adapted from @arora2009computational, chapter 9].
 
 :::
@@ -21,12 +21,10 @@ which is [negligible](#def-negligible)
 Let $D$ be the machine that reads a [string](@mcs:def-string) $w$ of $2 n$ [bits](@itds:def-bit),
 computes $z = A(1^n, w)$,
 and outputs $1$
-exactly
-when $G(z) = w$.
+exactly when $G(z) = w$.
 
 - On $w = G(U_n)$, it outputs $1$
-  exactly
-  when $A$ finds a [preimage](@mcs:def-preimage),
+  exactly when $A$ finds a [preimage](@mcs:def-preimage),
   which has [probability](@pds:def-probability) $\eps_A(n)$.
 - On $w = U_{2 n}$, it outputs $1$ only if $w$ is a value of $G$.
   There are at most $2^n$ values among the $2^{2 n}$ strings,

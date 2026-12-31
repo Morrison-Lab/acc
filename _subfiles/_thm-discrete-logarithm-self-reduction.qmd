@@ -24,7 +24,8 @@ $$ {#eq-discrete-logarithm-self-reduction}
 **One try.**
 Draw $R$ [uniformly](@pds:def-random-choice) from $\set{0, \dots, p - 2}$,
 and let $Z$ be the [remainder](@mcs:def-remainder) of $y g^R$ after division by $p$.
-Run $A$ on $Z$, and call its answer $a$.
+Run $A$ on $Z$,
+and call its answer $a$.
 If $g^a \equiv Z \pmod{p}$,
 output the remainder of $a - R$ after division by $p - 1$.
 
@@ -61,7 +62,7 @@ It fails only if all of them fail:
 $$
 \begin{aligned}
 \Prf{B \text{ fails}} &\le \paren{1 - \delta}^t && \text{(independent)} \\
-&\le \expf{- \delta t} && \text{(line below curve)} \\
+&\le \expf{- \delta t} && \text{(} 1 - \delta \le \e{-\delta} \text{)} \\
 &\le \eps. && \text{(choice of the count)}
 \end{aligned}
 $$ {#eq-discrete-logarithm-tries}

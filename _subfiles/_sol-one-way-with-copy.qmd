@@ -15,6 +15,9 @@ If $y = f(X_n)$ for a uniform $X_n$,
 then $y Z$ is $h$ of a uniform [string](@mcs:def-string) of $2 n$ [bits](@itds:def-bit).
 If the answer $x' z'$ of $A$ is a [preimage](@mcs:def-preimage) of $y Z$ under $h$,
 then $f(x') z' = y Z$.
+The values of $f$ are as long as its inputs,
+so $x' z'$ has $2 n$ bits,
+and each of $x'$ and $z'$ has $n$.
 The last $n$ bits agree,
 so $z' = Z$ and $f(x') = y$.
 So $B$ succeeds

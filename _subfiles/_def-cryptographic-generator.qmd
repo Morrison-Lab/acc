@@ -2,7 +2,8 @@
 :::{#def-cryptographic-generator}
 #### Cryptographic pseudorandom generator
 
-Let $m$ be a function from the [positive integers](@mcs:def-positive-integer) to the positive integers with $m(n) > n$ for every $n$.
+Let $m$ be a function from the [positive integers](@mcs:def-positive-integer) to the positive integers
+with $m(n) > n$ and $m(n + 1) > m(n)$ for every $n$.
 Let $G$ be a function that maps each [string](@mcs:def-string) of $n$ [bits](@itds:def-bit) to a string of $m(n)$ bits,
 and that some [Turing machine](models-of-computation.qmd#def-turing-machine) computes in time polynomial in $n$.
 Let $U_n$ and $U_{m(n)}$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$ and $\set{0, 1}^{m(n)}$.

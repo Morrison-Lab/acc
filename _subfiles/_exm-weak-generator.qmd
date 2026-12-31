@@ -7,15 +7,22 @@
 #| include: false
 
 next_block <- function(seed) (5 * seed + 3) %% 256
+in_bits <- function(number) {
+  digits <- number %/% 2^(7:0) %% 2
+  paste(digits, collapse = "")
+}
 ```
 
 Read a [string](@mcs:def-string) of $n$ [bits](@itds:def-bit) as a number $s$ between $0$ and $2^n - 1$.
 Let $G(s)$ be $s$ followed by the [remainder](@mcs:def-remainder) of $5 s + 3$ after division by $2^n$.
-So $G$ doubles the length,
-and its output for $s = 100$ with $n = 8$ is $100$ followed by $`r next_block(100)`$.
+So $G$ doubles the length.
+For $n = 8$ and $s = 100$,
+the first half of the output is `r in_bits(100)`, the number $100$,
+and the second half is `r in_bits(next_block(100))`, the number $`r next_block(100)`$.
 
-Let $D$ output $1$
-if the second half of its input is the remainder of five times the first half plus $3$.
+Let $D$ read the two halves of its input as numbers $s$ and $s'$,
+and output $1$
+if $s'$ is the remainder of $5 s + 3$ after division by $2^n$.
 On an output of $G$ it always answers $1$.
 On $2 n$ uniform bits it answers $1$ with [probability](@pds:def-probability) $2^{-n}$.
 Its advantage is therefore $1 - 2^{-n}$,
