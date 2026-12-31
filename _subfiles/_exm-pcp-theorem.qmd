@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-pcp-theorem}
+#### A formula a thousand times longer needs no more reads
+
+[SAT](reductions.qmd#def-sat) is in [NP](p-and-np.qmd#def-class-np),
+so @thm-pcp gives it a [verifier](#def-pcp-verifier).
+For some constants $c$ and $q$,
+it draws at most $c \log_2 n$ [bits](@itds:def-bit) and reads at most $q$ bits,
+where $n$ is the length of the [formula](reductions.qmd#def-sat).
+Compare a formula of length $10^3$ with one of length $10^6$:
+
+- The bound on the reads is $q$ for both.
+- The bound on the draws only doubles,
+  because $\log_2 10^6 = 2 \log_2 10^3$.
+- The usual [certificate](p-and-np.qmd#def-class-np) is a value for every variable.
+  A checker of that certificate reads all the values,
+  and a longer formula can have a thousand times as many.
+
+<!-- no-figure: the example compares two bounds at two lengths -->
+
+:::
