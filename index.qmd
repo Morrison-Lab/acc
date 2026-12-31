@@ -85,6 +85,10 @@ The pages written so far are:
 - [The PCP theorem](pcp-theorem.qmd): <!-- check-title-references: allow -->
   proofs that a [verifier](pcp-theorem.qmd#def-pcp-verifier) checks by reading a few [bits](@itds:def-bit),
   and [a test for linear functions](pcp-theorem.qmd#thm-linearity-test)
+- [Hardness of approximation](hardness-of-approximation.qmd): <!-- check-title-references: allow -->
+  how the [PCP theorem](pcp-theorem.qmd#thm-pcp) shows
+  that [some best answers cannot be approached](hardness-of-approximation.qmd#prp-gap-rules-out-approximation)
+  unless P equals NP
 - [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,

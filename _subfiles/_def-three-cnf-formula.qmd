@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#def-three-cnf-formula}
+#### Conjunctive normal form with short clauses
+
+A *literal* is a variable or its negation,
+and a *clause* is an OR of literals.
+A [formula](reductions.qmd#def-sat) is a **3-CNF formula**
+if it is an AND of clauses with at most three literals each
+[@wikipedia_conjunctive_normal_form].
+It is also a [$3$-constraint system](#def-constraint-system),
+whose constraints are the clauses.
+So it has a [value](#def-constraint-system-value),
+which is $1$ if some assignment makes the formula true.
+
+<!-- def-prose-ok: the form is described in words, with no formula of its own -->
+
+:::

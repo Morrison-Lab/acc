@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#prp-split-clause}
+#### A long clause is equivalent to several short ones with new variables
+
+Let $C$ be an OR of $k$ [literals](#def-three-cnf-formula) $a_1, \dots, a_k$,
+where the number $k$ is more than three: $k > 3$.
+There is a [3-CNF formula](#def-three-cnf-formula) of $k - 2$ clauses, with $k - 3$ new variables $y_1, \dots, y_{k-3}$:
+
+$$
+\begin{aligned}
+&(a_1 \OR a_2 \OR y_1) \\
+&(\text{NOT } y_1 \OR a_3 \OR y_2) \\
+&\quad \vdots \\
+&(\text{NOT } y_{k-3} \OR a_{k-1} \OR a_k)
+\end{aligned}
+$$ {#eq-split-clause}
+
+Some values of the new variables make all its clauses true if and only if $C$ is true
+[adapted from @arora2009computational, chapter 2].
+
+:::
+
+::: {.proof}
+*If $C$ is true,* some [literal](#def-three-cnf-formula) $a_i$ is true.
+Set the new variables of the clauses before the one with $a_i$ to true, and all others to false.
+Each clause before it holds through its last new variable,
+and each clause after it through its negated one.
+
+*If $C$ is false,* every $a_i$ is false.
+Then the first clause needs $y_1$ to be true,
+the second one then needs $y_2$ to be true,
+and so on.
+The last clause needs $y_{k-3}$ to be false,
+so one of the clauses is false.
+:::

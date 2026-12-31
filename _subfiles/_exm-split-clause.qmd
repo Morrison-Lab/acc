@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#exm-split-clause}
+#### A clause with five literals
+
+By the rule in @prp-split-clause, the clause ($a$ OR $b$ OR $c$ OR $d$ OR $e$) becomes three clauses:
+
+$$
+\begin{aligned}
+&(a \OR b \OR y_1) \\
+&(\text{NOT } y_1 \OR c \OR y_2) \\
+&(\text{NOT } y_2 \OR d \OR e)
+\end{aligned}
+$$ {#eq-exm-split-clause}
+
+Suppose that only $d$ is true.
+Then setting $y_1$ and $y_2$ to true makes all three clauses true.
+Suppose instead that only $a$ is true.
+Then setting both to false makes all three clauses true.
+
+<!-- no-figure: the example lists three short clauses -->
+
+:::

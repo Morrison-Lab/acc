@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#prp-gap-rules-out-approximation}
+#### No algorithm approximates a value past an NP-hard gap, unless P equals NP
+
+<!-- check-example-placement: allow: the 3-CNF formulas and independent sets below are its uses -->
+
+Suppose that a kind of [constraint system](#def-constraint-system)
+has an [NP-hard gap](#def-np-hard-gap) below $\rho$.
+If an [algorithm](@mcs:def-algorithm) [$\rho$-approximates its value](#def-maximization-approximation),
+then every problem in [NP](p-and-np.qmd#def-class-np) can be solved in [polynomial time](p-and-np.qmd#def-runs-in-time):
+
+$$
+\classP = \classNP
+$$ {#eq-gap-rules-out-approximation}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+Let $L$ be a problem in [NP](p-and-np.qmd#def-class-np).
+@def-np-hard-gap gives a function $f$ for it.
+On input $x$, first compute the system $f(x)$ and run the [approximation algorithm](#def-maximization-approximation) on it.
+Accept if the [string](@mcs:def-string) it returns makes a share of at least $\rho$ of the constraints true.
+
+- If $x \in L$,
+  the [value](#def-constraint-system-value) of the system is $1$,
+  so the string reaches the share $\rho$.
+- If $x \notin L$,
+  the value is below $\rho$,
+  so no string reaches that share.
+
+Every step takes [polynomial time](p-and-np.qmd#def-runs-in-time),
+so $L$ is in [the class P](p-and-np.qmd#def-class-p).
+:::

@@ -1,0 +1,51 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#exm-five-cycle}
+#### Neighbors that must differ around a cycle
+
+Put five [bits](@itds:def-bit) around a circle,
+with one constraint for each pair of neighbors:
+the two bits differ.
+This [$2$-constraint system](#def-constraint-system) has five constraints.
+@fig-five-cycle shows a [string](@mcs:def-string) that makes four of them true.
+No string makes all five true,
+because the bits would alternate around the circle,
+and five is [odd](@mcs:def-even-odd).
+So the [value](#def-constraint-system-value) of the system is $4/5$.
+
+```{r}
+#| label: fig-five-cycle
+#| fig-cap: >-
+#|   Five bits in a cycle.
+#|   A solid line joins two neighbors that differ,
+#|   and the dashed line joins two that are equal.
+#| fig-alt: >-
+#|   A pentagon with a bit at each corner.
+#|   Clockwise from the top the bits are 0, 1, 0, 1, and 0.
+#|   Four sides are solid,
+#|   and the side between the last 0 and the first 0 is dashed.
+#| fig-height: 3
+
+angle <- 2 * pi * (0:4) / 5
+corners <- tibble::tibble(
+  x = sin(angle), y = cos(angle), bit = c(0, 1, 0, 1, 0)
+)
+following <- corners[c(2:5, 1), ]
+sides <- tibble::tibble(
+  x = corners$x, y = corners$y,
+  x_end = following$x, y_end = following$y,
+  equal = corners$bit == following$bit
+)
+
+ggplot2::ggplot(corners, ggplot2::aes(x, y)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = x_end, yend = y_end, linetype = equal),
+    data = sides
+  ) +
+  ggplot2::geom_point(size = 9, shape = 21, fill = "white") +
+  ggplot2::geom_text(ggplot2::aes(label = bit)) +
+  ggplot2::coord_equal(clip = "off") +
+  ggplot2::theme_void() +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::

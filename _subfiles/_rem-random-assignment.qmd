@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#rem-random-assignment}
+#### No such formula has a value below seven eighths
+
+Some assignment does at least as well as the average in @prp-random-assignment.
+So every [3-CNF formula](#def-three-cnf-formula) whose clauses have three different variables
+has a [value](#def-constraint-system-value) of at least $7/8$.
+The formula in @exm-eight-clauses shows
+that this bound cannot be raised.
+
+:::

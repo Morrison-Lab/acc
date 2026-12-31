@@ -1,0 +1,153 @@
+---
+title: "Hardness of approximation"
+format:
+  html: default
+  revealjs:
+    output-file: hardness-of-approximation-slides.html
+  pdf:
+    output-file: hardness-of-approximation-handout.pdf
+  docx:
+    output-file: hardness-of-approximation.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[An approximation algorithm](approximation-algorithms.qmd#def-approximation-algorithm) gets close to the best answer of an [NP-hard](reductions.qmd#def-np-complete) problem.
+For some problems it can come as close as we like,
+and for others there is a limit.
+Such limits come from the [PCP theorem](pcp-theorem.qmd#thm-pcp).
+It is equivalent to [a gap between the values of constraint systems](#thm-pcp-constraints),
+and that gap carries over to [formulas](#thm-gap-three-cnf) and [independent sets](#cor-independent-set-hard).
+
+# Systems of constraints {#sec-constraint-systems}
+
+<!-- No slidebreak here: the heading shares its slide with the def-constraint-system div. -->
+
+{{< include acc/_subfiles/_def-constraint-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-constraint-system-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-five-cycle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-three-cnf-formula.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-eight-clauses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_prp-random-assignment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-random-assignment.qmd >}}
+
+# Gaps between values {#sec-value-gaps}
+
+<!-- No slidebreak here: the heading shares its slide with the def-maximization-approximation div. -->
+
+{{< include acc/_subfiles/_def-maximization-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-maximization-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-np-hard-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-np-hard-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_prp-gap-rules-out-approximation.qmd >}}
+
+# Verifiers as constraint systems {#sec-verifiers-as-constraints}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-pcp-constraints div. -->
+
+{{< include acc/_subfiles/_thm-pcp-constraints.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-pcp-constraints.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-long-proof-constraints.qmd >}}
+
+# Formulas with short clauses {#sec-gap-short-clauses}
+
+<!-- No slidebreak here: the heading shares its slide with the prp-split-clause div. -->
+
+{{< include acc/_subfiles/_prp-split-clause.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-split-clause.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-gap-three-cnf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-seven-eighths-threshold.qmd >}}
+
+# Independent sets {#sec-gap-independent-sets}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-clauses-to-independent-set div. -->
+
+{{< include acc/_subfiles/_thm-clauses-to-independent-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-clauses-to-independent-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-independent-set-hard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-independent-set-no-constant.qmd >}}
+
+# Exercises {#sec-hardness-of-approximation-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-fix-variables div. -->
+
+{{< include acc/_subfiles/_exr-fix-variables.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-fix-variables.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-fix-variables.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-value-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-value-lower-bound.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-hardness-of-approximation.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

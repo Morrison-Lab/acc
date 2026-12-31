@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#prp-random-assignment}
+#### A random assignment makes seven eighths of the clauses true on average
+
+<!-- check-example-placement: allow: the formula with eight clauses before it is the example -->
+
+Let $\phi$ be a [3-CNF formula](#def-three-cnf-formula) with $m$ clauses,
+each on three different variables,
+and draw an assignment $U$ [uniformly](@pds:def-random-choice).
+The [expected](@pds:def-expectation) share of true clauses is seven eighths:
+
+$$
+\E{\frac{N_\phi(U)}{m}} = \frac{7}{8}
+$$ {#eq-random-assignment}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+A clause on three different variables is false for only one of the eight choices of their values.
+So it is true with [probability](@pds:def-probability) $7/8$.
+The number of true clauses is a sum of $m$ indicators, one per clause.
+The [expectation](@pds:def-expectation) of a sum is the sum of the expectations,
+which is $7m/8$.
+:::

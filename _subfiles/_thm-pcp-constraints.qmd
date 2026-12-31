@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#thm-pcp-constraints}
+#### The PCP theorem is equivalent to an NP-hard gap for constraint systems
+
+Two statements are equivalent:
+
+- Every problem in [NP](p-and-np.qmd#def-class-np) has a [verifier](pcp-theorem.qmd#def-pcp-verifier)
+  that draws $O(\log n)$ [bits](@itds:def-bit) and reads a constant number of bits,
+  as the [PCP theorem](pcp-theorem.qmd#thm-pcp) says.
+- For some constant number $q$ of bits and some constant ratio $\rho$ less than one, $\rho < 1$,
+  the [$q$-constraint systems](#def-constraint-system) have an [NP-hard gap](#def-np-hard-gap) below $\rho$.
+
+In symbols, the first statement is
+
+$$
+\classNP = \text{PCP}(\log_2 n, 1),
+$$ {#eq-pcp-constraints}
+
+and it holds if and only if such a gap exists
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+**From checks to constraints.**
+Let $V$ be such a [verifier](pcp-theorem.qmd#def-pcp-verifier) for $L$,
+which reads at most $q$ [bits](@itds:def-bit).
+Fix an input $x$ of $n$ bits.
+Each draw $r$ of the verifier gives one constraint on the proof:
+the verifier accepts if it draws $r$.
+That constraint depends on at most $q$ bits of the proof.
+The number of draws is $2^{O(\log n)}$,
+which is polynomial,
+so the whole list can be computed in [polynomial time](p-and-np.qmd#def-runs-in-time).
+The share of true constraints is the [probability](@pds:def-probability) that $V$ accepts the proof.
+
+- If $x \in L$,
+  some proof is always accepted,
+  so the [value](#def-constraint-system-value) is $1$.
+- If $x \notin L$,
+  no proof is accepted with probability above $1/2$,
+  so the value is below $3/4$, for example.
+
+**From constraints to checks.**
+Let $f$ be the function for a problem $L$ from @def-np-hard-gap.
+On input $x$, the new verifier computes the system $f(x)$ and treats its proof as the [string](@mcs:def-string) $u$.
+Let $m$ be the number of constraints,
+and let $2^k$ be the smallest power of two with $m \le 2^k$.
+The verifier draws $k$ bits,
+which give a number from $1$ to $2^k$.
+Call that number $j$.
+If $j \le m$,
+the verifier checks constraint $j$,
+which takes at most $q$ reads.
+Otherwise it accepts.
+
+- If $x \in L$,
+  some $u$ makes every constraint true,
+  and it is always accepted.
+- If $x \notin L$,
+  every $u$ makes more than $(1 - \rho) m$ constraints false.
+  Since $2^k < 2m$,
+  the verifier rejects with probability above $(1 - \rho)/2$.
+
+A [constant number of rounds](pcp-theorem.qmd#exr-repeat-verifier) brings the probability of accepting down to $1/2$.
+All rounds together draw $O(\log m)$ bits,
+which is $O(\log n)$, and read a constant number of bits.
+:::

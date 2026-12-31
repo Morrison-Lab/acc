@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#rem-seven-eighths-threshold}
+#### Seven eighths is the exact limit
+
+The proof of @thm-gap-three-cnf gives a constant $\rho$ very close to $1$.
+@hastad2001optimal proved the [NP-hard gap](#def-np-hard-gap) below every $\rho > 7/8$,
+even for clauses with three different variables.
+For those [formulas](reductions.qmd#def-sat), [a greedy choice of the variables](#cor-fix-variables) reaches seven eighths.
+So unless P equals NP,
+no [polynomial-time](p-and-np.qmd#def-runs-in-time) [algorithm](@mcs:def-algorithm) has a better guarantee
+than the average of a random assignment.
+
+:::

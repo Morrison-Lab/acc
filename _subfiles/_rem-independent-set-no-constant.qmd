@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#rem-independent-set-no-constant}
+#### No constant factor is possible for independent sets
+
+@cor-independent-set-hard rules out only ratios close to $1$.
+For [independent sets](p-and-np.qmd#def-indset) much more is true:
+unless P equals NP, no constant ratio can be reached in [polynomial time](p-and-np.qmd#def-runs-in-time) at all
+[@arora1998proof].
+The [vertex cover problem](approximation-algorithms.qmd#def-vertex-cover-number) looks similar,
+because the vertices outside a cover form an independent set.
+But it has [an algorithm with ratio $2$](approximation-algorithms.qmd#rem-approximation-hardness).
+
+:::

@@ -1,0 +1,84 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#exm-clauses-to-independent-set}
+#### Four clauses that cannot all be true
+
+@fig-clauses-to-independent-set shows the [graph](@dsc:def-simple-graph) from @thm-clauses-to-independent-set for the [formula](reductions.qmd#def-sat)
+
+$$
+\begin{aligned}
+&(x \OR y) \text{ AND } (x \OR \text{NOT } y) \\
+&\text{AND } (\text{NOT } x \OR y) \text{ AND } (\text{NOT } x \OR \text{NOT } y).
+\end{aligned}
+$$ {#eq-exm-clauses-to-independent-set}
+
+Each assignment makes three of the four clauses true,
+and no [independent set](p-and-np.qmd#def-indset) has more than three vertices.
+
+```{r}
+#| label: clause-graph-numbers
+#| include: false
+
+spots <- tibble::tibble(
+  clause = rep(1:4, each = 2),
+  variable = rep(c("x", "y"), times = 4),
+  positive = c(TRUE, TRUE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE),
+  x = c(0, 1, 4, 5, 0, 1, 4, 5),
+  y = c(3, 3, 3, 3, 0, 0, 0, 0)
+)
+spots$label <- ifelse(
+  spots$positive, spots$variable, paste("not", spots$variable)
+)
+joined <- function(i, j) {
+  same_clause <- spots$clause[i] == spots$clause[j]
+  opposite <- spots$variable[i] == spots$variable[j] &
+    spots$positive[i] != spots$positive[j]
+  i != j & (same_clause | opposite)
+}
+links <- outer(1:8, 1:8, joined)
+is_independent <- function(set) !any(links[set, set])
+largest <- function(k) any(utils::combn(8, k, is_independent))
+chosen <- c(1, 3, 6)
+stopifnot(is_independent(chosen), !largest(4))
+spots$picked <- seq_len(8) %in% chosen
+ends <- which(links & upper.tri(links), arr.ind = TRUE)
+clause_edges <- tibble::tibble(
+  x = spots$x[ends[, 1]], y = spots$y[ends[, 1]],
+  x_end = spots$x[ends[, 2]], y_end = spots$y[ends[, 2]],
+  joins = ifelse(
+    spots$clause[ends[, 1]] == spots$clause[ends[, 2]],
+    "same clause", "negation"
+  )
+)
+```
+
+```{r}
+#| label: fig-clauses-to-independent-set
+#| fig-cap: >-
+#|   The graph of a formula with four clauses.
+#|   The filled vertices are an independent set,
+#|   and make three clauses true with $x$ and $y$ both true.
+#| fig-alt: >-
+#|   Eight vertices in four pairs, one pair per clause.
+#|   A solid line joins the two vertices of each pair.
+#|   Dashed lines join every x to every not x, and every y to every not y.
+#|   Three vertices are filled:
+#|   x in the first clause, x in the second, and y in the third.
+#| fig-height: 4
+
+ggplot2::ggplot(spots, ggplot2::aes(x, y)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = x_end, yend = y_end, linetype = joins),
+    data = clause_edges, color = "gray40"
+  ) +
+  ggplot2::geom_label(
+    ggplot2::aes(label = label, fill = picked), show.legend = FALSE
+  ) +
+  ggplot2::scale_fill_manual(values = c("white", "gold")) +
+  ggplot2::scale_linetype_manual(values = c("dashed", "solid")) +
+  ggplot2::expand_limits(x = c(-0.5, 5.5), y = c(-0.5, 3.5)) +
+  ggplot2::labs(linetype = "vertices joined by") +
+  ggplot2::theme_void() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

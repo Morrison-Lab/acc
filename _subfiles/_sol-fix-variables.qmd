@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+:::{#sol-fix-variables}
+
+Let $E_i$ be the [expected](@pds:def-expectation) number of true clauses after $i$ of the $n$ variables are fixed.
+@prp-random-assignment gives the start:
+
+$$
+E_0 = \frac{7}{8} m.
+$$ {#eq-sol-fix-variables-start}
+
+Before variable $i + 1$ is fixed,
+it is true or false with [probability](@pds:def-probability) $1/2$ each.
+So $E_i$ is the average of the two expected numbers after fixing it.
+The larger of the two is at least the average:
+
+$$
+E_{i + 1} \ge E_i.
+$$ {#eq-sol-fix-variables-step}
+
+At the end nothing is random,
+so $E_n$ is the number of true clauses.
+It is at least $E_0$,
+which is seven eighths of $m$.
+
+Each expected number is a sum over the clauses,
+so the whole procedure takes [polynomial time](p-and-np.qmd#def-runs-in-time).
+
+:::
