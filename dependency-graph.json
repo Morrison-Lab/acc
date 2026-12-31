@@ -155,6 +155,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "acc/approximation-algorithms#def-approximation-algorithm",
