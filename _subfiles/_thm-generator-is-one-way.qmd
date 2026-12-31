@@ -12,8 +12,8 @@ $$
 \eps_A(n) \le \eps_D(n) + 2^{-n}.
 $$ {#eq-generator-is-one-way}
 
-The right side is [negligible](#def-negligible)
-[adapted from @arora2009computational, chapter 9].
+The right side is [negligible](#def-negligible).
+This theorem is adapted from @arora2009computational [chapter 9].
 
 :::
 
