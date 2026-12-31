@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#cor-repeat-verifier}
+#### A constant number of reads makes the error as small as wanted
+
+Let $L$ be a problem in [NP](p-and-np.qmd#def-class-np),
+and let $k$ be a [positive integer](@mcs:def-positive-integer).
+Then $L$ has a [verifier](#def-pcp-verifier)
+that draws $\asymub{\log n}$ [bits](@itds:def-bit) and reads a constant number of bits,
+and for an input $x$ outside $L$ it accepts each proof $\pi$ with [probability](@pds:def-probability) at most $2^{-k}$:
+
+$$
+\Prf{V^{\pi}(x) = 1} \le 2^{-k}
+\quad \text{for every } \pi, \text{ if } x \notin L.
+$$ {#eq-cor-repeat-verifier}
+
+:::
+
+::: {.proof}
+@thm-pcp gives a [verifier](#def-pcp-verifier) for $L$ that draws $\asymub{\log n}$ [bits](@itds:def-bit) and reads a constant number of bits.
+Run it $k$ times with [independent](@pds:def-indpt) draws,
+and accept if every run accepts.
+The bound in @eq-cor-repeat-verifier is the solution to @exr-repeat-verifier.
+Since $k$ does not depend on $n$,
+$k$ times as many draws are still $\asymub{\log n}$,
+and $k$ times as many reads are still a constant number.
+:::

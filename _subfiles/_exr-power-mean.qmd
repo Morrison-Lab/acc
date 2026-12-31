@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exr-power-mean}
+#### Bounding the mean of a small power
+
+Let $A$ take [polynomial time on average](#def-average-polynomial-time) with the polynomial $p$ and the constant $\eps$,
+and let $Z = t_A(X_n)^{\eps / 2}$.
+The [expectation](@pds:def-expectation) of a variable that is never negative is the integral of its tail [probabilities](@pds:def-probability):
+
+$$
+\E{Z} = \int_0^\infty \Prf{Z \ge u} \, du.
+$$ {#eq-tail-integral}
+
+Show that $\E{Z}$ is at most $1 + p(n)$.
+
+:::

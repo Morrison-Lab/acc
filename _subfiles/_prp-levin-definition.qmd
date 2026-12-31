@@ -1,0 +1,54 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#prp-levin-definition}
+#### Polynomial time on average is equivalent to a linear mean of some power
+
+Let $A$ [decide](models-of-computation.qmd#def-tm-computes) $L$ for the [distributional problem](#def-distributional-problem) $(L, D)$.
+Let $t_A(X_n)$ be its number of steps on the random input $X_n$.
+Then $A$ takes [polynomial time on average](#def-average-polynomial-time)
+if and only if some power of $t_A(X_n)$ grows at most linearly on average.
+In symbols, for some constants $\gamma > 0$ and $C$,
+
+$$
+\E{t_A(X_n)^\gamma} \le C n \quad \text{for every } n.
+$$ {#eq-levin-definition}
+
+This condition is the definition of @levin1986average for a sequence of [distributions](@pds:def-distribution)
+[adapted from @bogdanov2006average, section 2.2.1].
+
+:::
+
+::: {.proof}
+**From the linear mean.**
+If @eq-levin-definition holds,
+then @prp-mean-of-power applies with the exponent $\gamma$ and the polynomial $p(n) = C n$.
+
+**To the linear mean.**
+Let @def-average-polynomial-time hold with the constant $\eps$ and a polynomial that is at most $C n^k$,
+where $k \ge 1$.
+Let $\gamma = \eps / (2 k)$.
+For $u > 0$, the definition bounds the tail of $t_A(X_n)^\gamma$:
+
+$$
+\begin{aligned}
+\Prf{t_A(X_n)^\gamma \ge u}
+&= \Prf{t_A(X_n) \ge u^{1 / \gamma}} \\
+&\le \frac{C n^k}{u^{2 k}}.
+\end{aligned}
+$$ {#eq-levin-definition-tail}
+
+Split the integral in @eq-tail-integral at $u = n$.
+Up to $n$, the [probability](@pds:def-probability) is at most $1$,
+and after $n$ the bound applies:
+
+$$
+\begin{aligned}
+\E{t_A(X_n)^\gamma}
+&\le n + \int_n^\infty \frac{C n^k}{u^{2 k}} \, du &&\text{(split)} \\
+&= n + \frac{C n^{1 - k}}{2 k - 1} &&\text{(integrate)} \\
+&\le n + C. &&\text{(bound)}
+\end{aligned}
+$$ {#eq-levin-definition-mean}
+
+The last step uses $k \ge 1$ and $n \ge 1$.
+For the same reason, $n + C$ is at most $(1 + C) n$.
+:::
