@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+::: {#rem-boosting}
+#### The contrapositive of the hardcore lemma is boosting
+
+The contrapositive of @lem-hardcore is about learning.
+Its hypothesis is that on every [distribution](@pds:def-distribution) with [density at least](#def-distribution-density) $\delta / 2$,
+some small [circuit](circuits.qmd#def-boolean-circuit) predicts $f$ a little better than a coin toss.
+Its conclusion is that the majority vote of some of those circuits predicts $f$
+on more than a share $1 - \delta$ of the inputs.
+Machine learning uses this idea under the name [boosting](@lds:boosting):
+it turns a weak learner,
+which does a little better than guessing on any reweighted data set,
+into a strong one
+[@arora2009computational, section 19.1].
+
+:::

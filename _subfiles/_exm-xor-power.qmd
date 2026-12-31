@@ -1,0 +1,54 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-xor-power}
+#### Two copies of AND
+
+Let $f(x)$ be the AND of the two bits of $x$.
+A [circuit](circuits.qmd#def-boolean-circuit) that always outputs $0$ is wrong about $f$ on one input of the four, $11$,
+so on a share $1/4$ of the inputs.
+
+The [$2$-fold exclusive or](#def-xor-power) $f^{\oplus 2}(x_1, x_2)$ is $1$
+when exactly one of $x_1$ and $x_2$ is $11$.
+@fig-xor-power shows its 16 values.
+Six of them are $1$,
+so always answering $0$ is wrong on a share $6/16 = 3/8$ of the inputs.
+@prp-xor-of-guesses with $\delta = 1/4$ and $k = 2$ gives the same share:
+
+$$
+1 - \paren{\frac{1}{2} + \frac{1}{2} \cd \paren{1 - \frac{2}{4}}^2} = \frac{3}{8}
+$$ {#eq-xor-power-and}
+
+```{r}
+#| label: fig-xor-power
+#| fig-cap: >-
+#|   The $2$-fold exclusive or of the AND of two bits,
+#|   for each pair of two-bit strings $x_1$ and $x_2$.
+#| fig-alt: >-
+#|   A 4 by 4 grid of zeros and ones.
+#|   The ones fill the row and the column of the string 11,
+#|   except the corner where both strings are 11,
+#|   which holds a zero.
+
+strings <- c("00", "01", "10", "11")
+xor_grid <- tidyr::expand_grid(first = strings, second = strings)
+xor_values <- dplyr::mutate(
+  xor_grid,
+  value = factor(as.integer(xor(first == "11", second == "11")))
+)
+
+ggplot2::ggplot(
+  xor_values,
+  ggplot2::aes(x = first, y = second, fill = value)
+) +
+  ggplot2::geom_tile(color = "gray50") +
+  ggplot2::geom_text(ggplot2::aes(label = value)) +
+  ggplot2::scale_fill_manual(values = c("white", "lightblue")) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = expression("first string," ~ x[1]),
+    y = expression("second string," ~ x[2])
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "none")
+```
+
+:::

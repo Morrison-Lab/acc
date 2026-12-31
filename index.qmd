@@ -73,6 +73,9 @@ The pages written so far are:
   strings that [no small circuit can tell from coin tosses](pseudorandom-generators.qmd#def-pseudorandom-distribution),
   how they would [replace the coins of an algorithm](pseudorandom-generators.qmd#thm-generator-derandomizes),
   and how hard functions give them
+- [Hardness amplification](hardness-amplification.qmd): <!-- check-title-references: allow -->
+  how to turn a function that is [hard on a few inputs](hardness-amplification.qmd#def-hard-on-share)
+  into one that small circuits [barely compute better than a coin toss does](hardness-amplification.qmd#thm-yao-xor)
 - [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,

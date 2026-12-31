@@ -1,0 +1,45 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-xor-hard-on-share}
+#### Exclusive or is hard on a quarter of its inputs, for small circuits
+
+Let $f(x_1, x_2)$ be the [exclusive or](circuits.qmd#exm-xor-circuit) of two bits.
+The [pseudorandom generators page](pseudorandom-generators.qmd#exm-xor-hardness) finds the best [circuits](circuits.qmd#def-boolean-circuit) of each [size](circuits.qmd#def-circuit-size):
+
+- The best circuits of size $2$ are wrong on half of the inputs.
+- The best circuits of sizes $3$, $4$, and $5$ are wrong on a quarter of the inputs.
+- Some circuit of size $6$ is never wrong.
+
+So $f$ is [$1/2$-hard](#def-hard-on-share) for size $2$
+and [$1/4$-hard](#def-hard-on-share) for size $5$.
+It is not [$\delta$-hard](#def-hard-on-share) for size $6$ for any positive $\delta$.
+@fig-xor-hard-on-share shows the three levels.
+
+```{r}
+#| label: fig-xor-hard-on-share
+#| fig-cap: >-
+#|   Smallest share of the four inputs
+#|   on which a circuit of size at most $S$
+#|   is wrong about the exclusive or of two bits.
+#|   The function is $\delta$-hard for size $S$
+#|   when $\delta$ is at most the height of the point at $S$.
+#| fig-alt: >-
+#|   Points against the largest size allowed, from 2 to 8.
+#|   The height is one half at size 2,
+#|   one quarter at sizes 3, 4 and 5,
+#|   and zero from size 6 on.
+
+fewest_wrong <- tibble::tibble(
+  size = 2:8,
+  wrong = c(1 / 2, 1 / 4, 1 / 4, 1 / 4, 0, 0, 0)
+)
+
+ggplot2::ggplot(fewest_wrong, ggplot2::aes(x = size, y = wrong)) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::labs(
+    x = "largest circuit size allowed, S",
+    y = "smallest share of wrong answers"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

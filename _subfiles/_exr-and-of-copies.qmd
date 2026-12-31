@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+::: {#exr-and-of-copies}
+#### AND in place of exclusive or
+
+@thm-yao-xor combines copies of a function with [exclusive or](circuits.qmd#exm-xor-circuit).
+This exercise combines them with AND.
+Let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$
+that equals $1$ on exactly half of its inputs,
+let $k$ be a positive integer,
+and let $g(x_1, \dots, x_k)$ be the AND of the $k$ bits $f(x_1), \dots, f(x_k)$.
+
+Show that $g$ is not [$\delta$-hard](#def-hard-on-share) for size $nk + 1$ for any $\delta > 2^{-k}$.
+
+:::

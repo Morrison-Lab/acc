@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#def-xor-power}
+#### Exclusive or of k copies
+
+Let $k$ and $n$ be positive integers,
+let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$,
+and let $\oplus$ denote the [exclusive or](circuits.qmd#exm-xor-circuit) of two bits.
+The **$k$-fold exclusive or** $f^{\oplus k}$ of $f$
+is the function from $\set{0, 1}^{n k}$ to $\set{0, 1}$
+that applies $f$ to $k$ separate [strings](@mcs:def-string) of $n$ bits:
+
+$$
+f^{\oplus k}(x_1, \dots, x_k) = f(x_1) \oplus \cdots \oplus f(x_k)
+$$ {#eq-xor-power}
+
+[adapted from @arora2009computational, section 19.1].
+
+:::

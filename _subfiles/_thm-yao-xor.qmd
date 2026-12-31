@@ -1,0 +1,106 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#thm-yao-xor}
+#### Exclusive or turns mild hardness into strong hardness
+
+Let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$
+that is [$\delta$-hard](#def-hard-on-share) for size $S$,
+for a number $\delta$ in $(0, 1/2]$,
+and let $\eps$ be a number in $(0, 1)$.
+Let $k$ be a positive integer that is large enough:
+
+$$
+\paren{1 - \frac{\delta}{2}}^k \le \frac{\eps}{2},
+$$ {#eq-yao-copies}
+
+let $t$ be an [odd](@mcs:def-even-odd) integer that is at least $(2 / \eps^2) \lnf{2 / \delta}$,
+let $M_t$ denote the [size](circuits.qmd#def-circuit-size) of the smallest [Boolean circuit](circuits.qmd#def-boolean-circuit)
+that outputs the majority of its $t$ input bits,
+and let $S'$ be an integer that is at least $n$ and for which $t S' + M_t$ is at most $S$.
+Then small [circuits](circuits.qmd#def-boolean-circuit) compute the [$k$-fold exclusive or](#def-xor-power) $f^{\oplus k}$ little better than a coin toss does:
+
+$$
+\Prf{C(U_{nk}) = f^{\oplus k}(U_{nk})} < \frac{1}{2} + \eps
+$$ {#eq-yao-xor}
+
+for every Boolean circuit $C$ with $nk$ inputs and size at most $S' - 1$,
+where $U_{nk}$ is chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^{nk}$
+[Yao's XOR lemma, @goldreich2011yao;
+adapted from @arora2009computational, section 19.1].
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+Suppose that a [circuit](circuits.qmd#def-boolean-circuit) $C$ of size at most $S' - 1$ breaks @eq-yao-xor.
+We turn it into a circuit that contradicts @lem-hardcore.
+
+**Two sources for each [string](@mcs:def-string).**
+@lem-hardcore with $\eps / 2$ in place of $\eps$
+gives a random string $X$ whose [distribution](@pds:def-distribution) has [density at least](#def-distribution-density) $\delta / 2$,
+on which no circuit of size at most $S'$ equals $f$ with [probability](@pds:def-probability) above $1/2 + \eps / 2$.
+Let $Y$ be a random string with
+
+$$
+\Prf{Y = x} = \frac{2^{-n} - \frac{\delta}{2} \Prf{X = x}}{1 - \frac{\delta}{2}}
+\quad \text{for every } x \in \set{0, 1}^n.
+$$ {#eq-yao-rest}
+
+These numbers sum to $1$,
+and none is negative, by @eq-distribution-density.
+Toss a coin that shows heads with probability $\delta / 2$,
+and take $X$ on heads and $Y$ on tails.
+By @eq-yao-rest, each string then has probability $2^{-n}$.
+So a uniform string can be drawn in this way.
+
+**At least one string comes from the hard part.**
+Draw the $k$ strings of $U_{nk}$ [independently](@pds:def-indpt) in this way,
+let $B$ be the event that at least one of the $k$ coins shows heads,
+and let $R$ be the event that $C(U_{nk}) = f^{\oplus k}(U_{nk})$.
+By @eq-yao-copies, all $k$ coins show tails with probability at most $\eps / 2$.
+So
+
+$$
+\begin{aligned}
+\Prf{R \cap B}
+&\ge \Prf{R} - \frac{\eps}{2} \\
+&\ge \frac{1}{2} + \frac{\eps}{2}.
+\end{aligned}
+$$ {#eq-yao-both}
+
+All $k$ coins show tails with positive probability.
+So $B$ is not certain,
+and the [conditional probability](@pds:def-conditional-prob) of $R$ given $B$ is larger still:
+
+$$
+\begin{aligned}
+\condPr{R}{B} &= \frac{\Prf{R \cap B}}{\Prf{B}} \\
+&> \frac{1}{2} + \frac{\eps}{2}.
+\end{aligned}
+$$ {#eq-yao-given-heads}
+
+**Fixing the other strings.**
+Given $B$, let $J$ be the position of the first coin that shows heads.
+The $k$ draws are [independent](@pds:def-indpt).
+So once $J$ and the values of the other $k - 1$ strings are known,
+the string at position $J$ still has the distribution of $X$.
+The probability in @eq-yao-given-heads is an average over these cases.
+So for some position $j$ and some fixed values $x_i$ of the other strings,
+
+$$
+\Prf{C(x_1, \dots, x_{j-1}, X, x_{j+1}, \dots, x_k) = f(X) \oplus b} > \frac{1}{2} + \frac{\eps}{2},
+$$ {#eq-yao-fixed}
+
+where $b$ is the [exclusive or](circuits.qmd#exm-xor-circuit) of the $k - 1$ fixed bits $f(x_i)$.
+
+**The contradiction.**
+Replace the input vertices of $C$ for the fixed strings by constant vertices,
+which keeps the size.
+If $b$ is $1$, add a NOT gate after the output,
+which adds $1$ to the size.
+The new circuit has $n$ inputs and size at most $S'$,
+and it equals $f(X)$ with probability above $1/2 + \eps / 2$.
+This contradicts @eq-hardcore,
+so no such $C$ exists.
+
+:::

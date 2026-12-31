@@ -1,0 +1,72 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-xor-of-guesses}
+#### Guesses that are wrong one time in ten
+
+```{r}
+#| label: xor-of-guesses-numbers
+#| include: false
+
+# probability that the exclusive or of k independent guesses is right
+xor_right <- function(k, delta) {
+  1 / 2 + (1 - 2 * delta)^k / 2
+}
+right_two <- xor_right(2, delta = 0.1)
+right_ten <- xor_right(10, delta = 0.1)
+right_thirty <- xor_right(30, delta = 0.1)
+```
+
+Let each guess be wrong with [probability](@pds:def-probability) $\delta = 0.1$.
+For $k = 2$, the [exclusive or](circuits.qmd#exm-xor-circuit) is right
+when both guesses are right or both are wrong,
+which has probability
+
+$$
+0.9^2 + 0.1^2 = 0.82.
+$$ {#eq-xor-two-guesses}
+
+@prp-xor-of-guesses gives the same number,
+$1/2 + 0.8^2 / 2 = `r right_two`$.
+For $k = 10$ the probability is `r round(right_ten, 3)`,
+and for $k = 30$ it is `r round(right_thirty, 4)`,
+which is almost the $0.5$ of a coin toss.
+@fig-xor-of-guesses shows three values of $\delta$.
+
+```{r}
+#| label: fig-xor-of-guesses
+#| fig-cap: >-
+#|   Probability that the exclusive or of $k$ independent guesses is right,
+#|   when each guess is wrong with probability $\delta$.
+#|   The dotted line is the $1/2$ of a coin toss.
+#| fig-alt: >-
+#|   Three falling sets of points against k from 1 to 60.
+#|   All stay above one half.
+#|   For delta 0.25 the points reach one half by about k equal to 8,
+#|   for delta 0.1 by about k equal to 25,
+#|   and for delta 0.02 they are still near 0.54 at k equal to 60.
+
+guess_grid <- tidyr::expand_grid(
+  copies = 1:60,
+  delta = c(0.02, 0.1, 0.25)
+)
+guess_curves <- dplyr::mutate(
+  guess_grid,
+  right = xor_right(copies, delta = delta),
+  delta = factor(delta)
+)
+
+ggplot2::ggplot(
+  guess_curves,
+  ggplot2::aes(x = copies, y = right, color = delta, shape = delta)
+) +
+  ggplot2::geom_hline(yintercept = 1 / 2, linetype = "dotted") +
+  ggplot2::geom_point() +
+  ggplot2::labs(
+    x = "number of guesses k",
+    y = "probability of a right exclusive or",
+    color = "delta",
+    shape = "delta"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

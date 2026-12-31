@@ -1,0 +1,120 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#lem-hardcore}
+#### A hard function is almost random on some large part of its inputs
+
+Let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$
+that is [$\delta$-hard](#def-hard-on-share) for size $S$,
+for a number $\delta$ in $(0, 1/2]$,
+and let $\eps$ be a number in $(0, 1/2)$.
+Let $t$ be an [odd](@mcs:def-even-odd) integer with
+
+$$
+t \ge \frac{1}{2 \eps^2} \lnf{\frac{2}{\delta}},
+$$ {#eq-hardcore-votes}
+
+let $M_t$ denote the [size](circuits.qmd#def-circuit-size) of the smallest [Boolean circuit](circuits.qmd#def-boolean-circuit)
+that outputs the majority of its $t$ input bits,
+and let $S'$ be an integer that is at least $n$ and for which $t S' + M_t$ is at most $S$.
+Then some random [string](@mcs:def-string) $X$ in $\set{0, 1}^n$,
+whose [distribution](@pds:def-distribution) has [density at least](#def-distribution-density) $\delta / 2$,
+makes $f$ look almost random to small [circuits](circuits.qmd#def-boolean-circuit):
+
+$$
+\Prf{C(X) = f(X)} \le \frac{1}{2} + \eps
+$$ {#eq-hardcore}
+
+for every Boolean circuit $C$ with $n$ inputs and size at most $S'$
+[Impagliazzo's hardcore lemma, @impagliazzo1995hardcore;
+adapted from @arora2009computational, section 19.1].
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+**A game.**
+Finitely many functions from $\set{0, 1}^n$ to $\set{0, 1}$ are computed by a [circuit](circuits.qmd#def-boolean-circuit) of size at most $S'$.
+Let $g_1, \dots, g_r$ denote them.
+Let $m$ be the smallest integer that is at least $\delta 2^n / 2$,
+and let $T_1, \dots, T_c$ be the sets of $m$ [strings](@mcs:def-string) in $\set{0, 1}^n$.
+Let $\genent{i}{j}$ denote the share of the strings $x$ in $T_j$
+with $g_i(x) = f(x)$.
+
+For a list $q$ as in @thm-minimax,
+draw a set $T_j$ with [probability](@pds:def-probability) $q_j$,
+and then draw $X$ [uniformly](@pds:def-random-choice) from that set.
+Each string has probability at most $1/m$,
+which is at most $2 / (\delta 2^n)$,
+so the [distribution](@pds:def-distribution) of $X$ has [density at least](#def-distribution-density) $\delta / 2$.
+By the [law of total probability](@pds:thm-total-prob),
+
+$$
+\Prf{g_i(X) = f(X)} = \sumto{j}{c} \genent{i}{j} q_j.
+$$ {#eq-hardcore-payoff}
+
+So @eq-hardcore holds for some such $X$
+if the left side of @eq-minimax is at most $1/2 + \eps$.
+The two sides are equal, as @thm-minimax says.
+So we bound the right side instead:
+for each list $p$, we need a set $T_j$ with
+
+$$
+\sumto{i}{r} p_i \genent{i}{j} \le \frac{1}{2} + \eps.
+$$ {#eq-hardcore-goal}
+
+**Strings that a random circuit gets wrong.**
+Fix a list $p$,
+and let $G$ be a random function that equals $g_i$ with probability $p_i$.
+Call a string $x$ *good*
+if $\Prf{G(x) = f(x)} > 1/2 + \eps$,
+and *bad* otherwise.
+If at least $m$ strings are bad,
+then let $T_j$ be a set of $m$ bad strings.
+The left side of @eq-hardcore-goal is the average of $\Prf{G(x) = f(x)}$ over the strings $x$ in $T_j$,
+so @eq-hardcore-goal holds.
+
+**A majority vote.**
+Suppose instead that fewer than $m$ strings are bad.
+Since $m$ is the smallest integer that is at least $\delta 2^n / 2$,
+the bad strings are fewer than a share $\delta / 2$ of all strings.
+Draw $G_1, \dots, G_t$ [independently](@pds:def-indpt), each with the distribution of $G$,
+and let $V(x)$ be the majority of $G_1(x), \dots, G_t(x)$.
+
+Let $x$ be good.
+Each vote $G_s(x)$ is wrong with the same probability,
+which is less than $1/2 - \eps$.
+If $V(x)$ is wrong, more than half of the votes are wrong,
+so the share of wrong votes is above its mean by at least $\eps$.
+By [Hoeffding's inequality](@pds:thm-hoeffding) and @eq-hardcore-votes,
+
+$$
+\begin{aligned}
+\Prf{V(x) \ne f(x)} &\le \e{-2 t \eps^2} \\
+&\le \frac{\delta}{2}.
+\end{aligned}
+$$ {#eq-hardcore-vote-error}
+
+Let $Q$ denote the share of all strings on which $V$ is wrong.
+The bad strings add less than $\delta / 2$ to its mean,
+and the good strings add at most $\delta / 2$, so
+
+$$
+\Expf{Q} < \delta.
+$$ {#eq-hardcore-share}
+
+A random share cannot always be at least $\delta$
+when its mean is less than $\delta$.
+So for some fixed choice of the $t$ functions,
+their majority is wrong on a share less than $\delta$ of the strings.
+
+**The contradiction.**
+Take a circuit of size at most $S'$ for each of those $t$ functions.
+Let them share the $n$ input vertices,
+and use their outputs as the inputs of the smallest majority circuit.
+The result has size at most $t S' + M_t$,
+which is at most $S$.
+It is wrong on a share less than $\delta$ of the strings,
+which contradicts @eq-hard-on-share.
+So at least $m$ strings are bad for every list $p$.
+
+:::

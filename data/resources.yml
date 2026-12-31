@@ -62,6 +62,11 @@ resources:
           [pseudorandom generators](pseudorandom-generators.qmd#def-pseudorandom-generator),
           [replacing coins with seeds](pseudorandom-generators.qmd#thm-generator-derandomizes),
           and [functions that are hard on average](pseudorandom-generators.qmd#def-average-case-hardness).
+      hardness-amplification:
+        locator: section 19.1
+        covers: >-
+          [Yao's XOR lemma](hardness-amplification.qmd#thm-yao-xor)
+          and [Impagliazzo's hardcore lemma](hardness-amplification.qmd#lem-hardcore).
       communication-complexity:
         locator: chapter 13
         covers: >-

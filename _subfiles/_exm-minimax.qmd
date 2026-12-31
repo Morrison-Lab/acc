@@ -1,0 +1,61 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-minimax}
+#### Guessing which hand holds the coin
+
+One player hides a coin in hand $1$ or hand $2$,
+and the other player names a hand.
+Let $\genent{i}{j}$ be $1$
+if the guess $i$ is the hand $j$ that holds the coin,
+and $0$ otherwise.
+
+- The hider picks hand $1$ with [probability](@pds:def-probability) $q_1$.
+  The best guess then wins with probability $\max\set{q_1, 1 - q_1}$.
+- The guesser names hand $1$ with probability $p_1$.
+  The best hiding place then lets the guess win with probability $\min\set{p_1, 1 - p_1}$.
+
+Both sides of @eq-minimax are $1/2$,
+as @fig-minimax shows.
+
+```{r}
+#| label: fig-minimax
+#| fig-cap: >-
+#|   Probability that the guess is right,
+#|   when the other player answers in the best way.
+#|   The lowest point of the upper curve
+#|   and the highest point of the lower curve
+#|   are the two sides of the minimax theorem.
+#| fig-alt: >-
+#|   Two bent lines against the probability of hand 1.
+#|   The upper line falls from 1 to one half and rises back to 1.
+#|   The lower line rises from 0 to one half and falls back to 0.
+#|   They touch at one half.
+
+hand_grid <- tidyr::expand_grid(
+  hand_one = c(0, 0.5, 1),
+  player = c("hider goes first", "guesser goes first")
+)
+hand_values <- dplyr::mutate(
+  hand_grid,
+  win = ifelse(
+    player == "hider goes first",
+    pmax(hand_one, 1 - hand_one),
+    pmin(hand_one, 1 - hand_one)
+  )
+)
+
+ggplot2::ggplot(
+  hand_values,
+  ggplot2::aes(x = hand_one, y = win, color = player, linetype = player)
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "probability of hand 1 for the player who goes first",
+    y = "probability of a right guess",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

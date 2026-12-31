@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#thm-minimax}
+#### The order of play does not matter in a zero-sum game
+
+Let $r$ and $c$ be positive integers,
+and let $\genent{i}{j}$ be a real number for each $i = 1, \dots, r$ and $j = 1, \dots, c$.
+In a zero-sum game, player A picks $i$ and player B picks $j$,
+and then B pays A the amount $\genent{i}{j}$.
+Suppose that the player who goes first may pick at random,
+with [probabilities](@pds:def-probability) that the other player knows.
+Then A does equally well by going first and by going second:
+
+$$
+\min_{q} \max_{i} \sumto{j}{c} \genent{i}{j} q_j
+= \max_{p} \min_{j} \sumto{i}{r} p_i \genent{i}{j}
+$$ {#eq-minimax}
+
+Here $q = (q_1, \dots, q_c)$ and $p = (p_1, \dots, p_r)$ range over the lists of nonnegative numbers that sum to $1$.
+On the left side B goes first,
+and on the right side A does
+[von Neumann's minimax theorem, @arora2009computational, section 19.1.2].
+
+:::

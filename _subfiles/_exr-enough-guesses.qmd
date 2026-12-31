@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+::: {#exr-enough-guesses}
+#### Counting the guesses that hide the answer
+
+Let each of $k$ guesses be wrong with [probability](@pds:def-probability) $0.05$,
+with [independent](@pds:def-indpt) errors.
+
+Find the smallest $k$ for which the [exclusive or](circuits.qmd#exm-xor-circuit) of the guesses is right with probability at most $0.51$.
+
+:::

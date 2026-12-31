@@ -1,0 +1,56 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#prp-xor-of-guesses}
+#### The exclusive or of many unsure guesses is almost a coin toss
+
+Let $k$ be a positive integer,
+and let $\delta$ be a number in $[0, 1/2]$.
+Suppose that $k$ unknown bits are guessed,
+that each guess is wrong with [probability](@pds:def-probability) $\delta$,
+and that the $k$ events that a guess is wrong are [independent](@pds:def-indpt).
+Then the [exclusive or](circuits.qmd#exm-xor-circuit) of the $k$ guesses equals the exclusive or of the $k$ bits with probability
+
+$$
+\frac{1}{2} + \frac{(1 - 2 \delta)^k}{2}
+$$ {#eq-xor-of-guesses}
+
+[adapted from @arora2009computational, section 19.1].
+
+:::
+
+::: {.proof}
+Each wrong guess changes the [exclusive or](circuits.qmd#exm-xor-circuit) of the guesses once.
+So the exclusive or is right
+exactly when the number of wrong guesses is [even](@mcs:def-even-odd).
+Let $p$ denote the [probability](@pds:def-probability) of that event.
+
+For $i = 1, \dots, k$, let $W_i$ be $-1$
+if guess $i$ is wrong,
+and $1$
+if it is right.
+Its mean is
+
+$$
+\begin{aligned}
+\Expf{W_i} &= (1 - \delta) - \delta \\
+&= 1 - 2 \delta.
+\end{aligned}
+$$ {#eq-guess-sign-mean}
+
+The product $W_1 \cdots W_k$ is $1$
+if the number of wrong guesses is even,
+and $-1$
+if it is [odd](@mcs:def-even-odd),
+so its mean is $p - (1 - p) = 2p - 1$.
+The mean of a product of [independent](@pds:def-indpt) variables is the product of their means.
+So
+
+$$
+\begin{aligned}
+2p - 1 &= \Expf{W_1 \cdots W_k} \\
+&= (1 - 2 \delta)^k.
+\end{aligned}
+$$ {#eq-guess-sign-product}
+
+Solving for $p$ gives @eq-xor-of-guesses.
+
+:::

@@ -1,0 +1,79 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities -->
+:::{#exm-yao-xor}
+#### One error in a hundred becomes almost a coin toss
+
+```{r}
+#| label: yao-xor-numbers
+#| include: false
+
+mild_delta <- 0.01
+small_eps <- 0.01
+# copies needed by Yao's lemma, and by independent guesses
+copies_yao <- ceiling(log(small_eps / 2) / log(1 - mild_delta / 2))
+copies_guess <- ceiling(log(2 * small_eps) / log(1 - 2 * mild_delta))
+votes_least <- 2 * log(2 / mild_delta) / small_eps^2
+votes_odd <- 2 * floor(votes_least / 2) + 1
+```
+
+Suppose that $f$ is [$0.01$-hard](#def-hard-on-share) for size $S$,
+and that we want a function that no [circuit](circuits.qmd#def-boolean-circuit) gets right with [probability](@pds:def-probability) $0.51$ or more.
+So $\delta = 0.01$ and $\eps = 0.01$.
+
+- **Copies.**
+  @eq-yao-copies holds from $k = `r copies_yao`$ on.
+- **Size.**
+  @thm-yao-xor takes $t = `r format(votes_odd, big.mark = ",")`$.
+  The circuits that it covers are smaller than $S$ by about that factor.
+
+If the $k$ copies were guessed one at a time, with [independent](@pds:def-indpt) errors,
+then @prp-xor-of-guesses would give the same $0.51$ from $k = `r copies_guess`$ on.
+The proof needs about five times as many copies as this ideal case.
+@fig-yao-xor compares the two.
+
+```{r}
+#| label: fig-yao-xor
+#| fig-cap: >-
+#|   Probability of a right exclusive or against the number of copies $k$,
+#|   for $\delta = 0.01$:
+#|   the largest value that Yao's lemma allows,
+#|   $1/2 + 2 (1 - \delta / 2)^k$ (dashed),
+#|   and the value for independent guesses (solid).
+#|   The dotted line is $0.51$.
+#| fig-alt: >-
+#|   Two falling curves against k from 0 to 1500.
+#|   The solid curve starts at 1
+#|   and is below 0.51 before k reaches 200.
+#|   The dashed curve comes down from above 1 near k equal to 280
+#|   and crosses 0.51 just after k equal to 1050.
+
+copy_grid <- tidyr::expand_grid(
+  copies = 0:1500,
+  source = c("independent guesses", "Yao's lemma")
+)
+copy_curves <- dplyr::mutate(
+  copy_grid,
+  right = ifelse(
+    source == "independent guesses",
+    1 / 2 + (1 - 2 * mild_delta)^copies / 2,
+    1 / 2 + 2 * (1 - mild_delta / 2)^copies
+  )
+)
+copy_shown <- dplyr::filter(copy_curves, right <= 1)
+
+ggplot2::ggplot(
+  copy_shown,
+  ggplot2::aes(x = copies, y = right, color = source, linetype = source)
+) +
+  ggplot2::geom_hline(yintercept = 0.51, linetype = "dotted") +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "number of copies k",
+    y = "probability of a right exclusive or",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
