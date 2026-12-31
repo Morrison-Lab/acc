@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:04:32 (PST)
+Last modified: 2026-12-30 20:28:52 (PST)
 
 A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-turing-machine) assumes fair and [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) coin flips, but physical sources of randomness are biased, and their [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) depend on each other. [Min-entropy](#def-weak-source) measures how much randomness such a source holds. [No fixed function](#thm-no-seedless-extractor) turns every weak source into even one fair bit. An [extractor](#def-extractor) succeeds with the help of a seed of uniform bits, and [hashing](#thm-leftover-hash) is one way to build it. When the seed is short, [a vote over all seeds](#thm-weak-source-majority) removes the need for uniform bits.
 
@@ -94,7 +94,7 @@ A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-tur
 
 > **NOTE:**
 >
-> *Proof*. The flips differ in two ways, and both have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+> *Proof*. There are two ways for the flips to differ, and both have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(B_1 = 1, B_2 = 0\right)\mathclose{}} &= \rho \mathopen{}\left(1 - \rho\right)\mathclose{} \\
@@ -106,7 +106,7 @@ A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-tur
 
 > **NOTE:**
 >
-> **Example 2 (Fair bits from a coin that shows heads three times in four)** Flip the coin in pairs, write down the first flip of each pair that differs, and drop the other pairs. With $\rho = 3/4$, a pair differs with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2 \cdot(3/4) \cdot(1/4)$, which is $3/8$. So one fair bit takes $8/3$ pairs on average, or 5.3 flips. [Figure 2](#fig-von-neumann-coin) shows the cost for other coins.
+> **Example 2 (Fair bits from a coin that shows heads three times in four)** Flip the coin in pairs, write down the first flip of each pair that differs, and drop the other pairs. With $\rho = 3/4$, a pair differs with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2 \cdot(3/4) \cdot(1/4)$, which is $3/8$. So one fair bit takes $8/3$ pairs on average, or 5.3 flips. [Figure 2](#fig-von-neumann-coin) shows the average number of flips for other coins.
 >
 > Show code
 >
@@ -316,14 +316,14 @@ A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-tur
 
 > **NOTE:**
 >
-> **Corollary 1 (A hash value slightly shorter than the min-entropy is nearly uniform)** Let $h_s$ for $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^d$ be a [universal hash family](#def-universal-hash) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^m$, let $k$ be a number in $[0, n]$, and let $\varepsilon$ be a number in $(0, 1/2]$. Then $E(x, s) = (s, h_s(x))$ is a $(k, \varepsilon)$-[extractor](#def-extractor) if the hash values are short enough:
+> **Corollary 1 (A hash value slightly shorter than the min-entropy is nearly uniform)** Let $h_s$ for $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^d$ be a [universal hash family](#def-universal-hash) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^m$, let $k$ be a number in $[0, n]$, and let $\varepsilon$ be a number in $(0, 1/2]$. Then $E(x, s) = (s, h_s(x))$, whose output has $d + m$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), is a $(k, \varepsilon)$-[extractor](#def-extractor) if the hash values are short enough:
 >
 > $$m \le k - 2 \log_2 \frac{1}{2 \varepsilon}.
 > \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 14](#eq-hash-extractor) says that $2^{m - k}$ is at most $(2 \varepsilon)^2$. The right side of [Equation 9](#eq-leftover-hash) is then at most $\varepsilon$, so [Theorem 2](#thm-leftover-hash) gives [Equation 5](#eq-extractor).
+> *Proof*. [Equation 14](#eq-hash-extractor) says that $2^{m - k}$ is at most $(2 \varepsilon)^2$. The right side of [Equation 9](#eq-leftover-hash) is then at most $\varepsilon$, so [Theorem 2](#thm-leftover-hash) gives [Equation 5](#eq-extractor), with $d + m$ as the output length.
 
 > **NOTE:**
 >
@@ -363,7 +363,7 @@ A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-tur
 >   ggplot2::theme(legend.position = "bottom")
 > ```
 >
-> [![Three parallel lines below the dotted line, each rising by one bit for each bit of min-entropy. The line for distance 0.01 is about 11 bits below the dotted line, the line for 1e-06 about 38 bits below, and the line for 1e-12 about 78 bits below.](extractors_files/figure-html/fig-hash-extractor-1.png)](extractors_files/figure-html/fig-hash-extractor-1.png "Figure 5: Longest hash value that the corollary allows against the min-entropy k of the source, for three statistical distances \varepsilon. The dotted line is m = k.")
+> [![Three parallel lines below the dotted line, each rising by one bit for each bit of min-entropy. The line for distance 0.01 is 12 bits below the dotted line, the line for 1e-06 about 38 bits below, and the line for 1e-12 about 78 bits below.](extractors_files/figure-html/fig-hash-extractor-1.png)](extractors_files/figure-html/fig-hash-extractor-1.png "Figure 5: Longest hash value that the corollary allows against the min-entropy k of the source, for three statistical distances \varepsilon. The dotted line is m = k.")
 >
 > Figure 5: Longest hash value that the corollary allows against the min-entropy $k$ of the source, for three statistical distances $\varepsilon$. The dotted line is $m = k$.
 
@@ -403,7 +403,7 @@ A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-tur
 
 > **NOTE:**
 >
-> **Exercise 1 (An extractor cannot create randomness)** Let $k$ be a positive integer, and let $E$ be a $(k, \varepsilon)$-[extractor](#def-extractor) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^d$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^m$, for a number $\varepsilon$ in $[0, 1)$.
+> **Exercise 1 (An extractor cannot create randomness)** Let $k$ be one of the integers from $1$ to $n$, and let $E$ be a $(k, \varepsilon)$-[extractor](#def-extractor) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n \times {\mathopen{}\left\{0, 1\right\}\mathclose{}}^d$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^m$, for a number $\varepsilon$ in $[0, 1)$.
 >
 > Show that $m \le k + d + \log_2 \frac{1}{1 - \varepsilon}$.
 
