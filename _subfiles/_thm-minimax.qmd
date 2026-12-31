@@ -18,6 +18,6 @@ $$ {#eq-minimax}
 Here $q = (q_1, \dots, q_c)$ and $p = (p_1, \dots, p_r)$ range over the lists of nonnegative numbers that sum to $1$.
 On the left side B goes first,
 and on the right side A does
-[von Neumann's minimax theorem, @arora2009computational, section 19.1.2].
+[von Neumann's minimax theorem, @arora2009computational, section 19.1].
 
 :::

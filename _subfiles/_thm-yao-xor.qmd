@@ -96,7 +96,8 @@ where $b$ is the [exclusive or](circuits.qmd#exm-xor-circuit) of the $k - 1$ fix
 **The contradiction.**
 Replace the input vertices of $C$ for the fixed strings by constant vertices,
 which keeps the size.
-If $b$ is $1$, add a NOT gate after the output,
+If $b$ is $1$,
+add a NOT gate after the output,
 which adds $1$ to the size.
 The new circuit has $n$ inputs and size at most $S'$,
 and it equals $f(X)$ with probability above $1/2 + \eps / 2$.

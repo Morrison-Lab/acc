@@ -54,7 +54,7 @@ $$ {#eq-hardcore-payoff}
 
 So @eq-hardcore holds for some such $X$
 if the left side of @eq-minimax is at most $1/2 + \eps$.
-The two sides are equal, as @thm-minimax says.
+@thm-minimax says that the two sides are equal.
 So we bound the right side instead:
 for each list $p$, we need a set $T_j$ with
 
@@ -83,7 +83,8 @@ and let $V(x)$ be the majority of $G_1(x), \dots, G_t(x)$.
 Let $x$ be good.
 Each vote $G_s(x)$ is wrong with the same probability,
 which is less than $1/2 - \eps$.
-If $V(x)$ is wrong, more than half of the votes are wrong,
+If $V(x)$ is wrong,
+more than half of the votes are wrong,
 so the share of wrong votes is above its mean by at least $\eps$.
 By [Hoeffding's inequality](@pds:thm-hoeffding) and @eq-hardcore-votes,
 

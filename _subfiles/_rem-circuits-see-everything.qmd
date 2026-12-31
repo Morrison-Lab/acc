@@ -8,7 +8,7 @@ A [circuit](circuits.qmd#def-boolean-circuit) for $f^{\oplus k}$ reads all $k$ [
 It need not form a guess of each $f(x_i)$,
 and nothing makes its errors on different strings [independent](@pds:def-indpt).
 
-@lem-hardcore gets around this problem.
+@lem-hardcore, later on this page, gets around this problem.
 It finds a part of the inputs
 on which every small circuit does little better than a coin toss.
 

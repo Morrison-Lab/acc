@@ -14,7 +14,7 @@ format:
 
 A [pseudorandom generator](pseudorandom-generators.qmd#def-pseudorandom-generator) needs a function
 that small [circuits](circuits.qmd#def-boolean-circuit) compute hardly better than a coin toss does.
-Most known ways to argue that a function is hard say much less:
+An argument that a function is hard may say much less:
 that every small circuit [is wrong on some of its inputs](#def-hard-on-share), and maybe on only a few.
 Hardness amplification turns the weaker property into the stronger one.
 The main tool is the [exclusive or of many copies](#def-xor-power) of the function.
