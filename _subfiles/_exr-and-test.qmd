@@ -4,7 +4,8 @@
 
 Let $f(x) = x_1$ AND $x_2$ for $x \in \set{0, 1}^2$,
 as in @exm-linear-bit-function.
+Let $\delta$ be the smallest share of the four inputs on which $f$ differs from a [linear function](#def-linear-bit-function).
 
-Compare the [probability](@pds:def-probability) that $f$ fails the test in @thm-linearity-test with the bound $\delta$.
+Compare the [probability](@pds:def-probability) that $f$ fails the test in @thm-linearity-test with $\delta$.
 
 :::

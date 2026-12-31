@@ -18,7 +18,7 @@ $$
 \Prf{\text{every run accepts}} \le 2^{-k}.
 $$ {#eq-sol-repeat-verifier}
 
-It draws at most $k \cd r(n)$ [bits](@itds:def-bit) and reads at most $k \cd q(n)$ bits.
+The repeated verifier draws at most $k \cd r(n)$ [bits](@itds:def-bit) and reads at most $k \cd q(n)$ bits.
 Its [running time](randomized-computation.qmd#def-probabilistic-running-time) is about $k$ times that of the given verifier.
 
 :::
