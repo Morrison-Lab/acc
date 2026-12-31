@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:49:02 (PST)
+Last modified: 2026-12-31 00:41:07 (PST)
 
 ## Welcome
 
@@ -29,6 +29,7 @@ These notes collect the computability and complexity that computer science and d
 - [Randomness extractors](extractors.llms.md): how to turn [biased and dependent bits](extractors.llms.md#def-weak-source) into nearly uniform ones with the help of [a short seed](extractors.llms.md#def-extractor)
 - [One-way functions and cryptography](cryptography.llms.md): functions that are [fast to compute and hard to invert](cryptography.llms.md#def-one-way-function), and how they give [a cipher with a short key](cryptography.llms.md#thm-stream-cipher-hides)
 - [The PCP theorem](pcp-theorem.llms.md): proofs that a [verifier](pcp-theorem.llms.md#def-pcp-verifier) checks by reading a few [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and [a test for linear functions](pcp-theorem.llms.md#thm-linearity-test)
+- [Hardness of approximation](hardness-of-approximation.llms.md): how the [PCP theorem](pcp-theorem.llms.md#thm-pcp) shows that [some best answers cannot be approached](hardness-of-approximation.llms.md#prp-gap-rules-out-approximation) unless P equals NP
 - [Streaming algorithms](streaming.llms.md): what a program can compute about [data that it reads once](streaming.llms.md#def-streaming-algorithm), why an exact [count of distinct items](streaming.llms.md#def-distinct-count) needs a lot of memory, and [a random algorithm](streaming.llms.md#def-kmv) that estimates it with little
 - [Kolmogorov complexity](kolmogorov-complexity.llms.md): the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 - [Communication complexity](communication-complexity.llms.md): the number of bits that two parties must send each other to compute a function of both their inputs, why testing two inputs for [equality](communication-complexity.llms.md#def-equality-function) costs so many, and what that says about the memory of an algorithm that reads its data once

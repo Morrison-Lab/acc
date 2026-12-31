@@ -99,6 +99,10 @@
     {
      "page": "pcp-theorem",
      "title": "The PCP theorem"
+    },
+    {
+     "page": "hardness-of-approximation",
+     "title": "Hardness of approximation"
     }
    ]
   },
@@ -949,6 +953,136 @@
    "title": "Exclusive or turns mild hardness into strong hardness",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "acc/hardness-of-approximation#cor-fix-variables",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "cor-fix-variables",
+   "kind": "cor",
+   "title": "An algorithm without random bits can make seven eighths of the clauses true",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "acc/hardness-of-approximation#cor-independent-set-hard",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "cor-independent-set-hard",
+   "kind": "cor",
+   "title": "Nearly largest independent sets are NP-hard to find",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "acc/hardness-of-approximation#def-constraint-system",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "def-constraint-system",
+   "kind": "def",
+   "title": "System of constraints",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/hardness-of-approximation#def-constraint-system-value",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "def-constraint-system-value",
+   "kind": "def",
+   "title": "Value of a system of constraints",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/hardness-of-approximation#def-maximization-approximation",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "def-maximization-approximation",
+   "kind": "def",
+   "title": "Approximating the value of a system",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/hardness-of-approximation#def-np-hard-gap",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "def-np-hard-gap",
+   "kind": "def",
+   "title": "NP-hard gap",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/hardness-of-approximation#def-three-cnf-formula",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "def-three-cnf-formula",
+   "kind": "def",
+   "title": "Conjunctive normal form with short clauses",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "prp-gap-rules-out-approximation",
+   "kind": "prp",
+   "title": "No algorithm approximates a value past an NP-hard gap, unless P equals NP",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/hardness-of-approximation#prp-random-assignment",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "prp-random-assignment",
+   "kind": "prp",
+   "title": "A random assignment makes seven eighths of the clauses true on average",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/hardness-of-approximation#prp-split-clause",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "prp-split-clause",
+   "kind": "prp",
+   "title": "A long clause is equivalent to several short ones with new variables",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "acc/hardness-of-approximation#thm-clauses-to-independent-set",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "thm-clauses-to-independent-set",
+   "kind": "thm",
+   "title": "The largest independent set counts the clauses that can be true together",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "thm-gap-three-cnf",
+   "kind": "thm",
+   "title": "Formulas with three literals per clause have an NP-hard gap",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "acc/hardness-of-approximation#thm-pcp-constraints",
+   "site": "acc",
+   "page": "hardness-of-approximation",
+   "div": "thm-pcp-constraints",
+   "kind": "thm",
+   "title": "The PCP theorem is equivalent to an NP-hard gap for constraint systems",
+   "external": false,
+   "position": 7
   },
   {
    "id": "acc/information-complexity#cor-communication-copies",
@@ -2945,6 +3079,222 @@
   [
    "acc/hardness-amplification#thm-yao-xor",
    "acc/hardness-amplification#def-xor-power"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-fix-variables",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-fix-variables",
+   "acc/hardness-of-approximation#prp-random-assignment"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-fix-variables",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/hardness-of-approximation#def-maximization-approximation"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/hardness-of-approximation#thm-clauses-to-independent-set"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/hardness-of-approximation#thm-gap-three-cnf"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/p-and-np#def-indset"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#def-constraint-system-value",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#def-maximization-approximation",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#def-maximization-approximation",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#def-maximization-approximation",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#def-np-hard-gap",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#def-np-hard-gap",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#def-np-hard-gap",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/hardness-of-approximation#def-np-hard-gap",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#def-three-cnf-formula",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#def-three-cnf-formula",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#def-three-cnf-formula",
+   "acc/reductions#def-sat"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/hardness-of-approximation#def-maximization-approximation"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/hardness-of-approximation#def-np-hard-gap"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-random-assignment",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-split-clause",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-clauses-to-independent-set",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-clauses-to-independent-set",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-clauses-to-independent-set",
+   "acc/p-and-np#def-indset"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-clauses-to-independent-set",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/hardness-of-approximation#def-np-hard-gap"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/hardness-of-approximation#prp-split-clause"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/hardness-of-approximation#thm-pcp-constraints"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "acc/pcp-theorem#thm-pcp"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/hardness-of-approximation#def-constraint-system-value"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/hardness-of-approximation#def-np-hard-gap"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/pcp-theorem#thm-pcp"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/pcp-theorem#thm-pcp-log-in-np"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "acc/reductions#thm-cook-levin"
   ],
   [
    "acc/information-complexity#cor-communication-copies",
