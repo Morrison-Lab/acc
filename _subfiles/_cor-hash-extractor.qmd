@@ -6,7 +6,9 @@ Let $h_s$ for $s \in \set{0, 1}^d$ be a [universal hash family](#def-universal-h
 from $\set{0, 1}^n$ to $\set{0, 1}^m$,
 let $k$ be a number in $[0, n]$,
 and let $\eps$ be a number in $(0, 1/2]$.
-Then $E(x, s) = (s, h_s(x))$, whose output has $d + m$ [bits](@itds:def-bit), is a $(k, \eps)$-[extractor](#def-extractor)
+Then $E(x, s) = (s, h_s(x))$,
+whose output has $d + m$ [bits](@itds:def-bit),
+is a $(k, \eps)$-[extractor](#def-extractor)
 if the hash values are short enough:
 
 $$

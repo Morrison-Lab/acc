@@ -13,7 +13,8 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 A [probabilistic algorithm](randomized-computation.qmd#def-probabilistic-turing-machine) assumes fair and [independent](@pds:def-indpt) coin flips,
-but physical sources of randomness are biased, and their [bits](@itds:def-bit) depend on each other.
+but physical sources of randomness are biased,
+and their [bits](@itds:def-bit) depend on each other.
 [Min-entropy](#def-weak-source) measures how much randomness such a source holds.
 [No fixed function](#thm-no-seedless-extractor) turns every weak source into even one fair bit.
 An [extractor](#def-extractor) succeeds with the help of a seed of uniform bits,
