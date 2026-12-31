@@ -31,7 +31,8 @@ start with the empty [string](@mcs:def-string) $u$ and repeat this step $n$ time
 - Append $1$ to $u$ otherwise.
 
 After every step, some $x \in \set{0, 1}^n$ with $f(x) = y$ still starts with $u$.
-After $n$ steps, $u$ has $n$ [bits](@itds:def-bit),
+After $n$ steps,
+$u$ has $n$ [bits](@itds:def-bit),
 so it is $x$ or another [preimage](@mcs:def-preimage) of $y$.
 The $n$ tests take polynomial time in total,
 and they find a preimage with [probability](@pds:def-probability) $1$,

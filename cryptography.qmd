@@ -18,7 +18,8 @@ so they are safe only from an attacker whose computing time is limited.
 [One-way functions](#def-one-way-function) are fast to compute and hard to invert.
 Nobody has proved that they exist,
 because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np).
-If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
+If they do exist,
+then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
 
 # Negligible probabilities {#sec-negligible}
 
