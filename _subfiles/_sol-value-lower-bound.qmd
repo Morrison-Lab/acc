@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, constraint systems, graphs, sets of vertices, problems, functions, variables, and counts, and rho is a ratio -->
 :::{#sol-value-lower-bound}
 
 Draw all [bits](@itds:def-bit) [uniformly](@pds:def-random-choice).

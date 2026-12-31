@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, constraint systems, graphs, sets of vertices, problems, functions, variables, and counts, and rho is a ratio -->
 :::{#thm-pcp-constraints}
 #### The PCP theorem is equivalent to an NP-hard gap for constraint systems
 
@@ -16,8 +16,8 @@ $$
 \classNP = \text{PCP}(\log_2 n, 1),
 $$ {#eq-pcp-constraints}
 
-and it holds if and only if such a gap exists
-[adapted from @arora2009computational, chapter 11].
+and it holds if and only if such a gap exists.
+This theorem is adapted from @arora2009computational [chapter 11].
 
 :::
 

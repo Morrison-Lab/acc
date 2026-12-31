@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, constraint systems, graphs, sets of vertices, problems, functions, variables, and counts, and rho is a ratio -->
 :::{#cor-independent-set-hard}
 #### Nearly largest independent sets are NP-hard to find
 
@@ -14,8 +14,8 @@ $$
 \card{S} \ge \rho \cd \alpha(G).
 $$ {#eq-independent-set-hard}
 
-Then P equals NP
-[adapted from @arora2009computational, chapter 11].
+Then P equals NP.
+This result is adapted from @arora2009computational [chapter 11].
 
 :::
 

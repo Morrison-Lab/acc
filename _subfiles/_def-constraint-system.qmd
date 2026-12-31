@@ -1,12 +1,12 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, constraint systems, graphs, sets of vertices, problems, functions, variables, and counts, and rho is a ratio -->
 :::{#def-constraint-system}
 #### System of constraints
 
 Let $q$, $m$, and $n$ be [positive integers](@mcs:def-positive-integer).
 A **$q$-constraint system** on $n$ [bits](@itds:def-bit) $u_1, \dots, u_n$ is a list of $m$ *constraints*.
 Each constraint is true or false,
-and depends on at most $q$ of the bits
-[adapted from @arora2009computational, chapter 11].
+and depends on at most $q$ of the bits.
+This definition is adapted from @arora2009computational [chapter 11].
 
 <!-- def-prose-ok: a list of conditions, with no formula of its own -->
 

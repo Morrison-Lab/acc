@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, constraint systems, graphs, sets of vertices, problems, functions, variables, and counts, and rho is a ratio -->
 :::{#prp-split-clause}
 #### A long clause is equivalent to several short ones with new variables
 
@@ -15,8 +15,8 @@ $$
 \end{aligned}
 $$ {#eq-split-clause}
 
-Some values of the new variables make all its clauses true if and only if $C$ is true
-[adapted from @arora2009computational, chapter 2].
+Some values of the new variables make all its clauses true if and only if $C$ is true.
+This result is adapted from @arora2009computational [chapter 2].
 
 :::
 

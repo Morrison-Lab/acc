@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, graphs, problems, and counts, and rho is a ratio -->
+<!-- check-literal-math-letters: ignore-file: letters name strings, formulas, constraint systems, graphs, sets of vertices, problems, functions, variables, and counts, and rho is a ratio -->
 :::{#thm-gap-three-cnf}
 #### Formulas with three literals per clause have an NP-hard gap
 
@@ -15,8 +15,9 @@ $$
 $$ {#eq-gap-three-cnf}
 
 for every problem $L$ in [NP](p-and-np.qmd#def-class-np) and some function $f$
-that is computable in [polynomial time](p-and-np.qmd#def-runs-in-time)
-[@arora1998proof; adapted from @arora2009computational, chapter 11].
+that is computable in [polynomial time](p-and-np.qmd#def-runs-in-time).
+@arora1998proof proved this theorem,
+and the proof here is adapted from @arora2009computational [chapter 11].
 
 :::
 
@@ -32,6 +33,9 @@ Turn each constraint of such a system into short clauses, in two steps:
 2. Split each clause that has more than three [literals](#def-three-cnf-formula), [with new variables](#prp-split-clause).
    It becomes fewer than $q$ clauses.
 
+If no constraint can be false,
+the two steps give no clause,
+and we take one clause that can be made true instead.
 So $m$ constraints become $M$ clauses, and that number is bounded:
 
 $$
