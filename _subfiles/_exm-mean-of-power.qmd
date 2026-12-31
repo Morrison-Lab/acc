@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-mean-of-power}
+#### A small mean of the square root
+
+The machine $B$ in @exm-mean-running-time takes the square of the number of steps of $A$.
+So the square root of $t_B(X_n)$ is $t_A(X_n)$,
+whose mean is small:
+
+$$
+\E{t_B(X_n)^{1/2}} \le n + 1
+$$ {#eq-exm-mean-of-power}
+
+By @prp-mean-of-power with $\eps = 1/2$, $B$ takes [polynomial time on average](#def-average-polynomial-time).
+Its own mean number of steps is above $2^n$ all the same.
+
+<!-- no-figure: the example is one inequality for a mean -->
+
+:::

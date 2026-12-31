@@ -2,8 +2,6 @@
 :::{#thm-average-reduction}
 #### A fast algorithm on average carries over through a reduction
 
-<!-- check-example-placement: allow: the complete problem below is its use -->
-
 Suppose that $(L, D)$ [reduces on average](#def-average-reduction) to $(L', D')$ through $f$,
 and that $A'$ [decides](models-of-computation.qmd#def-tm-computes) $L'$ in [polynomial time on average](#def-average-polynomial-time).
 Then the first problem also has a fast [algorithm](@mcs:def-algorithm) on average.
@@ -50,5 +48,6 @@ then $c(n) \ge s / 2$ or $t_{A'}(f(x)) \ge s / 2$.
   By @eq-average-reduction-bound, that has probability at most $2 q(n) \, p'(r(n)) / s^\eps$.
 
 So @eq-average-reduction-result holds with $p(n) = 2 c(n) + 2 q(n) \, p'(r(n))$.
-For $s < 1$, it holds because $p(n) \ge 1$.
+For $s < 1$, it holds
+because $p(n) \ge 1$.
 :::

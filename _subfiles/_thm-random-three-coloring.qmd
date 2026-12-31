@@ -2,8 +2,6 @@
 :::{#thm-random-three-coloring}
 #### Three-coloring a random graph takes polynomial time on average
 
-<!-- check-example-placement: allow: the example of random graphs above is its example -->
-
 Take the [distributional problem](#def-distributional-problem) $(L, D)$ in @exm-random-graph-colors.
 Some [algorithm](@mcs:def-algorithm) $A$ [decides](models-of-computation.qmd#def-tm-computes) whether a random [graph](@dsc:def-simple-graph) has a [coloring](@dsc:def-coloring) with three colors,
 and its [expected](@pds:def-expectation) number of steps is at most a polynomial $p$:

@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-bounded-halting-reduction}
+#### The factor for one input
+
+Let $n = 8$,
+let the codeword $C(x)$ have $3$ [bits](@itds:def-bit),
+and let $w$ have $100$.
+In binary $n$ is $1000$,
+so $\bar{n}$ is $1100000001$,
+and $\bar{n} C(x)$ has $13$ bits.
+With $N = N(8)$, the two sides of the comparison are
+
+$$
+\begin{aligned}
+\Prf{X_8 = x} &\le 2 \cd 2^{-3}, \\
+\Prf{T_N = f(x)} &= \frac{1}{N^2} \cd 2^{-100} \cd 2^{-13}.
+\end{aligned}
+$$ {#eq-exm-bounded-halting-reduction}
+
+Their ratio is at most $2^{111} N^2$,
+which is the factor in @thm-bounded-halting-complete:
+$2^{100 + 5} \cd 8^2 \cd N^2$.
+Most of it comes from the $100$ bits of $w$,
+which are the same for every $n$.
+
+<!-- no-figure: the example is one product of powers of two -->
+
+:::

@@ -2,8 +2,6 @@
 :::{#prp-slower-machine}
 #### A polynomially slower machine keeps polynomial time on average
 
-<!-- check-example-placement: allow: the two machines in the example above are its use -->
-
 Suppose that $A$ takes [polynomial time on average](#def-average-polynomial-time)
 with the polynomial $p$ and the constant $\eps$.
 Let $B$ be a polynomially slower machine with the same answers:

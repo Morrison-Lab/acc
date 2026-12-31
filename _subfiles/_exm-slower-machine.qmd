@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-slower-machine}
+#### Cubing every number of steps
+
+The machine $A$ in @exm-mean-running-time takes [polynomial time on average](#def-average-polynomial-time) with $p(n) = n$ and $\eps = 1$.
+Let $B$ take $k^3$ steps
+where $A$ takes $k$.
+Then @prp-slower-machine gives the bound $n / s^{1/3}$ for $B$.
+For $n = 10$ and $s = 10^6$, the bound is
+
+$$
+\frac{10}{\paren{10^6}^{1/3}} = \frac{1}{10}.
+$$ {#eq-exm-slower-machine}
+
+The true [probability](@pds:def-probability) is smaller:
+only the [string](@mcs:def-string) of ten zeros takes $B$ that long,
+and it has probability $2^{-10}$.
+
+<!-- no-figure: the example is one division -->
+
+:::

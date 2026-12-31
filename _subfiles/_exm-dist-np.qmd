@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-dist-np}
+#### Three-coloring a random graph is in distNP
+
+Take the [distributional problem](#def-distributional-problem) $(L, D)$ in @exm-random-graph-colors.
+A [coloring](@dsc:def-coloring) with three colors is a short [certificate](p-and-np.qmd#def-class-np),
+so $L$ is in [NP](p-and-np.qmd#def-class-np).
+
+To compute $F_n(x)$, look at the first place
+where a smaller [string](@mcs:def-string) differs from $x$.
+There $x$ has a $1$ and the smaller string has a $0$.
+For each such place, the [bits](@itds:def-bit) up to it fix the results of some number $c$ of coins,
+or contradict each other.
+So $F_n(x)$ is a sum of at most $n^2 + 1$ [probabilities](@pds:def-probability),
+each of them $2^{-c}$ or $0$,
+and $D$ is [computable in polynomial time](#def-computable-distribution).
+
+<!-- no-figure: the example checks two conditions in words -->
+
+:::

@@ -6,7 +6,7 @@ Let $(L, D)$ and $(L', D')$ be [distributional problems](#def-distributional-pro
 with inputs $X_n$ and $X'_n$.
 The first one **reduces on average** to the second
 if there are polynomials $q$ and $r$ with [positive integer](@mcs:def-positive-integer) values,
-and a function $f$, which some [algorithm](@mcs:def-algorithm) computes in [polynomial time](p-and-np.qmd#def-runs-in-time),
+and a function $f$ that some [algorithm](@mcs:def-algorithm) computes in [polynomial time](p-and-np.qmd#def-runs-in-time),
 with these properties:
 
 - *Correct answers.*

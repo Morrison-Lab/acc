@@ -2,7 +2,7 @@
 :::{#exm-doubled-strings}
 #### Repeating the input breaks domination
 
-Let $f(x) = x x$ write a [string](@mcs:def-string) twice,
+Let $f(x) = x x$ repeat a [string](@mcs:def-string),
 and let $L'$ be the set of strings $x x$ with $x \in L$.
 The answers are correct.
 Now draw $X_n$ [uniformly](@pds:def-random-choice) from the strings of $n$ [bits](@itds:def-bit),
@@ -20,7 +20,8 @@ which no polynomial $q(n)$ covers.
 So $f$ does not show that $(L, D)$ [reduces on average](#def-average-reduction) to $(L', D')$.
 An [algorithm](@mcs:def-algorithm) for $L'$ may be slow on exactly the repeated strings.
 They are rare under $D'$,
-but $f$ produces nothing else, as @fig-doubled-strings shows.
+but $f$ produces nothing else,
+as @fig-doubled-strings shows.
 
 ```{r}
 #| label: fig-doubled-strings

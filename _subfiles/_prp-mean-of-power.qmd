@@ -2,8 +2,6 @@
 :::{#prp-mean-of-power}
 #### A polynomial mean of a power is enough
 
-<!-- check-example-placement: allow: the coloring theorem below is its use -->
-
 Let $A$ [decide](models-of-computation.qmd#def-tm-computes) $L$ for the [distributional problem](#def-distributional-problem) $(L, D)$.
 Suppose that $\E{t_A(X_n)^\eps} \le p(n)$ for a polynomial $p$, a constant $\eps > 0$, and every $n$.
 Then $A$ takes [polynomial time on average](#def-average-polynomial-time):

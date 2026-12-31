@@ -4,7 +4,7 @@
 
 Let $D$ be the sequence of [distributions](@pds:def-distribution) of a [distributional problem](#def-distributional-problem).
 For two [strings](@mcs:def-string) $x$ and $y$ of length $m(n)$, let $x \le y$ compare them as binary numbers.
-The sequence $D$ is **computable in polynomial time**
+The sequence $D$ is **polynomial-time computable**
 if some [algorithm](@mcs:def-algorithm) computes the exact value of
 
 $$
