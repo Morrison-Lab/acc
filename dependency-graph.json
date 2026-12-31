@@ -87,6 +87,10 @@
     {
      "page": "hardness-amplification",
      "title": "Hardness amplification"
+    },
+    {
+     "page": "extractors",
+     "title": "Randomness extractors"
     }
    ]
   },
@@ -597,6 +601,96 @@
    "title": "The diagonal problem is undecidable",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "acc/extractors#cor-hash-extractor",
+   "site": "acc",
+   "page": "extractors",
+   "div": "cor-hash-extractor",
+   "kind": "cor",
+   "title": "A hash value slightly shorter than the min-entropy is nearly uniform",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "acc/extractors#def-extractor",
+   "site": "acc",
+   "page": "extractors",
+   "div": "def-extractor",
+   "kind": "def",
+   "title": "Randomness extractor",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/extractors#def-universal-hash",
+   "site": "acc",
+   "page": "extractors",
+   "div": "def-universal-hash",
+   "kind": "def",
+   "title": "Universal hash family",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/extractors#def-weak-source",
+   "site": "acc",
+   "page": "extractors",
+   "div": "def-weak-source",
+   "kind": "def",
+   "title": "Weak random source",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/extractors#prp-matrix-hash",
+   "site": "acc",
+   "page": "extractors",
+   "div": "prp-matrix-hash",
+   "kind": "prp",
+   "title": "Products with a random matrix of bits form a universal hash family",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/extractors#prp-von-neumann-coin",
+   "site": "acc",
+   "page": "extractors",
+   "div": "prp-von-neumann-coin",
+   "kind": "prp",
+   "title": "Two flips of a biased coin that differ give a fair bit",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/extractors#thm-leftover-hash",
+   "site": "acc",
+   "page": "extractors",
+   "div": "thm-leftover-hash",
+   "kind": "thm",
+   "title": "A universal hash family turns a weak source into nearly uniform bits",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/extractors#thm-no-seedless-extractor",
+   "site": "acc",
+   "page": "extractors",
+   "div": "thm-no-seedless-extractor",
+   "kind": "thm",
+   "title": "No fixed function makes a fair bit from every weak source",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/extractors#thm-weak-source-majority",
+   "site": "acc",
+   "page": "extractors",
+   "div": "thm-weak-source-majority",
+   "kind": "thm",
+   "title": "The majority over all seeds is rarely wrong on a weak source",
+   "external": false,
+   "position": 8
   },
   {
    "id": "acc/hard-fitting-problems#def-exact-cover",
@@ -2351,6 +2445,58 @@
   [
    "acc/computability#thm-uc-undecidable",
    "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/extractors#cor-hash-extractor",
+   "acc/extractors#def-extractor"
+  ],
+  [
+   "acc/extractors#cor-hash-extractor",
+   "acc/extractors#def-universal-hash"
+  ],
+  [
+   "acc/extractors#cor-hash-extractor",
+   "acc/extractors#thm-leftover-hash"
+  ],
+  [
+   "acc/extractors#def-extractor",
+   "acc/extractors#def-weak-source"
+  ],
+  [
+   "acc/extractors#prp-matrix-hash",
+   "acc/extractors#def-universal-hash"
+  ],
+  [
+   "acc/extractors#thm-leftover-hash",
+   "acc/extractors#def-universal-hash"
+  ],
+  [
+   "acc/extractors#thm-leftover-hash",
+   "acc/extractors#def-weak-source"
+  ],
+  [
+   "acc/extractors#thm-no-seedless-extractor",
+   "acc/extractors#def-weak-source"
+  ],
+  [
+   "acc/extractors#thm-weak-source-majority",
+   "acc/extractors#def-extractor"
+  ],
+  [
+   "acc/extractors#thm-weak-source-majority",
+   "acc/extractors#def-weak-source"
+  ],
+  [
+   "acc/extractors#thm-weak-source-majority",
+   "acc/randomized-computation#def-bounded-error"
+  ],
+  [
+   "acc/extractors#thm-weak-source-majority",
+   "acc/randomized-computation#def-coin-string"
+  ],
+  [
+   "acc/extractors#thm-weak-source-majority",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
    "acc/hard-fitting-problems#def-exact-cover",
