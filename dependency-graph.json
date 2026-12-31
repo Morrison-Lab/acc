@@ -91,6 +91,10 @@
     {
      "page": "extractors",
      "title": "Randomness extractors"
+    },
+    {
+     "page": "cryptography",
+     "title": "One-way functions and cryptography"
     }
    ]
   },
@@ -601,6 +605,106 @@
    "title": "The diagonal problem is undecidable",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "acc/cryptography#def-cryptographic-generator",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "def-cryptographic-generator",
+   "kind": "def",
+   "title": "Cryptographic pseudorandom generator",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/cryptography#def-discrete-logarithm",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "def-discrete-logarithm",
+   "kind": "def",
+   "title": "Discrete logarithm",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/cryptography#def-negligible",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "def-negligible",
+   "kind": "def",
+   "title": "Negligible function",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/cryptography#def-one-way-function",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "def-one-way-function",
+   "kind": "def",
+   "title": "One-way function",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/cryptography#def-stream-cipher",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "def-stream-cipher",
+   "kind": "def",
+   "title": "Stream cipher",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "acc/cryptography#prp-negligible-sum",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "prp-negligible-sum",
+   "kind": "prp",
+   "title": "The sum of two negligible functions is negligible",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/cryptography#thm-discrete-logarithm-self-reduction",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "thm-discrete-logarithm-self-reduction",
+   "kind": "thm",
+   "title": "An algorithm for some discrete logarithms gives one for all of them",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/cryptography#thm-generator-is-one-way",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "thm-generator-is-one-way",
+   "kind": "thm",
+   "title": "Doubling a seed gives a one-way function",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "thm-one-way-implies-p-is-not-np",
+   "kind": "thm",
+   "title": "A one-way function exists only if P is not NP",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/cryptography#thm-stream-cipher-hides",
+   "site": "acc",
+   "page": "cryptography",
+   "div": "thm-stream-cipher-hides",
+   "kind": "thm",
+   "title": "An efficient attacker cannot tell two messages apart",
+   "external": false,
+   "position": 9
   },
   {
    "id": "acc/extractors#cor-hash-extractor",
@@ -2445,6 +2549,122 @@
   [
    "acc/computability#thm-uc-undecidable",
    "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "acc/cryptography#def-negligible"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "acc/cryptography#def-negligible"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/cryptography#def-stream-cipher",
+   "acc/cryptography#def-cryptographic-generator"
+  ],
+  [
+   "acc/cryptography#prp-negligible-sum",
+   "acc/cryptography#def-negligible"
+  ],
+  [
+   "acc/cryptography#thm-discrete-logarithm-self-reduction",
+   "acc/cryptography#def-discrete-logarithm"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "acc/cryptography#def-cryptographic-generator"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "acc/cryptography#def-negligible"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "acc/cryptography#def-one-way-function"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "acc/cryptography#prp-negligible-sum"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "acc/cryptography#def-one-way-function"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "acc/p-and-np#def-class-p"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/cryptography#def-cryptographic-generator"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/cryptography#def-negligible"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/cryptography#prp-negligible-sum"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
    "acc/extractors#cor-hash-extractor",
