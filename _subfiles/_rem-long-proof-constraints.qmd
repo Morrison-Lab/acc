@@ -4,7 +4,7 @@
 
 The [verifier that reads 168 bits of a long proof](pcp-theorem.qmd#thm-np-long-proofs) also gives a [constraint system](#def-constraint-system),
 with $q = 168$ and a gap.
-But it draws polynomially many [bits](@itds:def-bit), not $O(\log n)$,
+But it draws polynomially many [bits](@itds:def-bit), not logarithmically many,
 so the system has exponentially many constraints.
 No [algorithm](@mcs:def-algorithm) can list them in [polynomial time](p-and-np.qmd#def-runs-in-time).
 The [PCP theorem](pcp-theorem.qmd#thm-pcp) needs both few reads and few random bits.

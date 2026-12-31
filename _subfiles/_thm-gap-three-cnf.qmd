@@ -23,7 +23,7 @@ and the proof here is adapted from @arora2009computational [chapter 11].
 The [PCP theorem](pcp-theorem.qmd#thm-pcp) and @thm-pcp-constraints give constants $q$ and $\rho_0$, with $\rho_0 < 1$,
 for which the [$q$-constraint systems](#def-constraint-system) have an [NP-hard gap](#def-np-hard-gap) below $\rho_0$.
 We can take $q \ge 3$.
-Each constraint can name at least one of the [bits](@itds:def-bit).
+A constraint that depends on no [bits](@itds:def-bit) can be read as one that depends on a single bit.
 Turn each constraint of such a system into short clauses, in two steps:
 
 1. For each of the at most $2^q$ settings of its bits that make the constraint false,
