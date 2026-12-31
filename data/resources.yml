@@ -208,6 +208,12 @@ resources:
           [randomized algorithms](randomized-computation.qmd#def-probabilistic-turing-machine) that are fast on average,
           and the links to [one-way functions](cryptography.qmd#def-one-way-function)
           and [hardness amplification](hardness-amplification.qmd#thm-yao-xor).
+      random-csps:
+        locator: section 8.1
+        covers: >-
+          [random formulas](random-csps.qmd#def-random-three-cnf),
+          [algorithms that refute them](random-csps.qmd#def-refutation-algorithm),
+          and [Feige's hypothesis](random-csps.qmd#def-feige-hypothesis).
 
   - title: "CS154: Introduction to the Theory of Computation"
     url: https://theory.stanford.edu/~liyang/teaching/computability.html

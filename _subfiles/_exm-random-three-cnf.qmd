@@ -1,0 +1,57 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-random-three-cnf}
+#### Each clause removes about one eighth of the solutions
+
+A [solution](#def-formula-solution) of a [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) makes every clause true.
+A clause such as "$x_1$ or not $x_4$ or $x_7$" is false for one of the eight choices of its three values.
+So it removes the assignments with that choice.
+@fig-random-three-cnf adds the clauses of a [random 3-CNF formula](#def-random-three-cnf) one at a time.
+
+```{r}
+#| label: fig-random-three-cnf
+#| fig-height: 3
+#| fig-cap: >-
+#|   Solutions left after each clause,
+#|   for three random formulas on 16 variables.
+#|   A line ends where no solution is left.
+#| fig-alt: >-
+#|   Three lines start near 57 thousand solutions.
+#|   On a logarithmic axis they fall together,
+#|   almost straight at first.
+#|   They spread out below about 1000 solutions
+#|   and end at different numbers of clauses.
+
+set.seed(3)
+
+solutions_left <- function(variables, clauses) {
+  alive <- seq_len(2^variables) - 1L
+  counts <- integer(clauses)
+  for (j in seq_len(clauses)) {
+    positions <- 2^(sample.int(variables, 3) - 1)
+    mask <- sum(positions)
+    forbidden <- sum(positions * sample(0:1, 3, replace = TRUE))
+    alive <- alive[bitwAnd(alive, mask) != forbidden]
+    counts[j] <- length(alive)
+  }
+  counts
+}
+
+runs <- tidyr::expand_grid(
+  run = c("1", "2", "3"), clauses = seq_len(130)
+)
+runs$solutions <- c(replicate(3, solutions_left(16, 130)))
+
+ggplot2::ggplot(
+  dplyr::filter(runs, solutions > 0),
+  ggplot2::aes(clauses, solutions, color = run, linetype = run)
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "number of clauses", y = "solutions left", color = "formula",
+    linetype = "formula"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

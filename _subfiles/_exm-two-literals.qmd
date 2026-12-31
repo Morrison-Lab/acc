@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-two-literals}
+#### One trial fails and the other succeeds
+
+Take this [formula](reductions.qmd#def-sat) with three clauses:
+
+$$
+(x_1 \OR x_2) \text{ AND } (\text{NOT } x_1 \OR x_3) \text{ AND } (\text{NOT } x_1 \OR \text{NOT } x_3)
+$$ {#eq-exm-two-literals}
+
+- The trial of $x_1$ removes the first clause.
+  The second clause has only $x_3$ left,
+  so $x_3$ is set to true.
+  Then the third clause has no [literal](hardness-of-approximation.qmd#def-three-cnf-formula) left,
+  and the trial fails.
+- The trial of NOT $x_1$ removes the last two clauses.
+  The first clause has only $x_2$ left,
+  so $x_2$ is set to true,
+  and no clause remains.
+
+The [algorithm](@mcs:def-algorithm) of @thm-two-literals keeps the second trial and accepts.
+The formula is true
+when $x_1$ is false and $x_2$ is true,
+whatever the value of $x_3$.
+
+<!-- no-figure: the example follows two short trials in words -->
+
+:::

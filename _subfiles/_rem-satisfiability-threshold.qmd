@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#rem-satisfiability-threshold}
+#### The threshold for three literals is still open
+
+@tbl-satisfiability-threshold lists what is known about the [satisfiability threshold](#def-satisfiability-threshold).
+
+::: {#tbl-satisfiability-threshold}
+
+| Clauses per variable | What is known |
+|:------------------|:------------------------------------------------|
+| below $3.52$ | Almost surely, a solution exists. The proof studies a greedy [algorithm](@mcs:def-algorithm) [@kaporis2006greedy]. |
+| near $4.267$ | A method from physics predicts this number, without a proof [@mertens2006threshold]. |
+| above $4.49$ | Almost surely, no solution exists [@diaz2009satisfiability]. |
+
+Results for [random 3-CNF formulas](#def-random-three-cnf).
+
+:::
+
+@friedgut1999sharp proved that the drop gets arbitrarily steep,
+but the proof does not show that it settles at one place.
+For clauses with $k$ [literals](hardness-of-approximation.qmd#def-three-cnf-formula) and a large enough $k$, @ding2022satisfiability proved that the threshold exists.
+
+:::

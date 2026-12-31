@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-random-linear-system}
+#### Random linear system of bits
+
+Let $m$ and $n$ be [positive integers](@mcs:def-positive-integer).
+A **random linear system** is a list of $m$ equations in $n$ unknown [bits](@itds:def-bit) $x_1, \dots, x_n$.
+Equation $i$ sets an [exclusive or](circuits.qmd#exm-xor-circuit) of some unknowns to a bit:
+
+$$
+\genent{i}{1} x_1 \oplus \dots \oplus \genent{i}{n} x_n = b_i.
+$$ {#eq-random-linear-system}
+
+The bits $\genent{i}{j}$ and $b_i$ are [independent](@pds:def-indpt) fair coins.
+
+:::

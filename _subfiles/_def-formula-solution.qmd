@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-formula-solution}
+#### Solution of a formula
+
+Let $\phi$ be a [formula](reductions.qmd#def-sat) with the variables $x_1, \dots, x_n$.
+The value $1$ stands for true,
+and $0$ stands for false.
+A **solution of a formula** $\phi$ is an assignment $u$ in $\set{0, 1}^n$ of values to its variables
+that makes $\phi$ true:
+
+$$
+\phi(u) = 1.
+$$ {#eq-formula-solution}
+
+<!-- no-graph: the input is a list of bits, so there is no axis to plot it on; the example lists every input in a table -->
+
+:::

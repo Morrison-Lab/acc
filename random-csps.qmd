@@ -1,0 +1,164 @@
+---
+title: "Random constraint satisfaction problems"
+format:
+  html: default
+  revealjs:
+    output-file: random-csps-slides.html
+  pdf:
+    output-file: random-csps-handout.pdf
+  docx:
+    output-file: random-csps.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Draw the clauses of a [formula](reductions.qmd#def-sat) at random.
+With few clauses it almost surely has a solution, and with many it almost surely has none.
+The change happens near [the satisfiability threshold](#def-satisfiability-threshold).
+Not far above it, [proving that a formula has no solution](#def-refutation-algorithm) seems to be hard,
+and [that hardness limits how well problems can be approximated](#thm-feige-approximation).
+
+# Random formulas {#sec-random-formulas}
+
+<!-- No slidebreak here: the heading shares its slide with the def-formula-solution div. -->
+
+{{< include acc/_subfiles/_def-formula-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-formula-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-random-three-cnf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-random-three-cnf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-first-moment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-first-moment.qmd >}}
+
+# The satisfiability threshold {#sec-satisfiability-threshold}
+
+<!-- No slidebreak here: the heading shares its slide with the def-satisfiability-threshold div. -->
+
+{{< include acc/_subfiles/_def-satisfiability-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-satisfiability-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-satisfiability-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-mean-misleads.qmd >}}
+
+# A threshold with a proof {#sec-linear-threshold}
+
+<!-- No slidebreak here: the heading shares its slide with the def-random-linear-system div. -->
+
+{{< include acc/_subfiles/_def-random-linear-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-random-linear-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-linear-threshold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-linear-threshold.qmd >}}
+
+# Proofs that no solution exists {#sec-refutation}
+
+<!-- No slidebreak here: the heading shares its slide with the def-refutation-algorithm div. -->
+
+{{< include acc/_subfiles/_def-refutation-algorithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-refutation-algorithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-two-literals.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-two-literals.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-refute-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-refute-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-refutation-gap.qmd >}}
+
+# Random formulas and approximation {#sec-feige-hypothesis}
+
+<!-- No slidebreak here: the heading shares its slide with the prp-random-value div. -->
+
+{{< include acc/_subfiles/_prp-random-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-random-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_def-feige-hypothesis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-feige-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-feige-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-feige-uses.qmd >}}
+
+# Exercises {#sec-random-csps-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-long-clauses div. -->
+
+{{< include acc/_subfiles/_exr-long-clauses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-long-clauses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_cor-long-clauses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-long-clauses.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-random-csps.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

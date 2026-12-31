@@ -1,0 +1,54 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-linear-threshold}
+#### The step is already sharp for forty unknowns
+
+@fig-linear-threshold shows the exact [probability](@pds:def-probability) that a [random linear system](#def-random-linear-system) has a solution.
+The computation adds the equations one at a time.
+If the earlier equations fix the left side of the new one,
+the new one contradicts them with probability $1/2$.
+Otherwise the system stays solvable.
+
+```{r}
+#| label: fig-linear-threshold
+#| fig-height: 3
+#| fig-cap: >-
+#|   Exact probability that a random linear system has a solution.
+#| fig-alt: >-
+#|   Three falling curves, for 5, 10, and 40 unknowns,
+#|   over 0 to 2 equations per unknown.
+#|   All pass 0.6 at one equation per unknown.
+#|   The curve for 40 unknowns is almost a vertical step there,
+#|   and the curve for 5 unknowns falls gradually.
+
+solvable_share <- function(unknowns) {
+  # entry r + 1 is the probability of a solvable system of rank r
+  by_rank <- c(1, rep(0, unknowns))
+  already_fixed <- 2^(seq(0, unknowns) - unknowns)
+  shares <- numeric(2 * unknowns)
+  for (j in seq_along(shares)) {
+    raised <- c(0, (by_rank * (1 - already_fixed))[seq_len(unknowns)])
+    by_rank <- by_rank * already_fixed / 2 + raised
+    shares[j] <- sum(by_rank)
+  }
+  tibble::tibble(
+    ratio = seq(0, 2 * unknowns) / unknowns,
+    share = c(1, shares),
+    unknowns = factor(unknowns)
+  )
+}
+
+linear_shares <- purrr::map(c(5, 10, 40), solvable_share) |>
+  dplyr::bind_rows()
+
+ggplot2::ggplot(
+  linear_shares,
+  ggplot2::aes(ratio, share, color = unknowns, linetype = unknowns)
+) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "equations per unknown", y = "probability of a solution"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

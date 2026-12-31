@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-formula-solution}
+#### Half of the assignments solve a formula with two clauses
+
+@tbl-formula-solution lists the assignments of this [formula](reductions.qmd#def-sat) with three variables:
+
+$$
+\phi = (x_1 \OR x_2) \text{ AND } (\text{NOT } x_1 \OR x_3)
+$$ {#eq-exm-formula-solution}
+
+::: {#tbl-formula-solution}
+
+| $x_1$ | $x_2$ | $x_3$ | First clause | Second clause | Solution |
+|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+| $0$ | $0$ | $0$ | false | true | no |
+| $0$ | $0$ | $1$ | false | true | no |
+| $0$ | $1$ | $0$ | true | true | yes |
+| $0$ | $1$ | $1$ | true | true | yes |
+| $1$ | $0$ | $0$ | true | false | no |
+| $1$ | $0$ | $1$ | true | true | yes |
+| $1$ | $1$ | $0$ | true | false | no |
+| $1$ | $1$ | $1$ | true | true | yes |
+
+The eight assignments of the [formula](reductions.qmd#def-sat) in @eq-exm-formula-solution, of which four are [solutions](#def-formula-solution).
+
+:::
+
+<!-- no-figure: the table lists every assignment -->
+
+:::

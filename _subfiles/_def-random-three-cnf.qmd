@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-random-three-cnf}
+#### Random 3-CNF formula
+
+Let $m$ and $n$ be [positive integers](@mcs:def-positive-integer), with $n$ at least $3$.
+A **random 3-CNF formula** $F_{n, m}$ is an AND of $m$ clauses on $n$ variables,
+drawn [independently](@pds:def-indpt).
+Each clause is [uniform](@pds:def-random-choice) on the clauses with three different variables:
+
+$$
+\Prf{\text{a clause is } c} = \frac{1}{8 \binomial{n}{3}}
+\quad \text{for each such clause } c
+$$ {#eq-random-three-cnf}
+
+[adapted from @bogdanov2006average, section 8.1].
+
+:::

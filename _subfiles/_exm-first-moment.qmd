@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-first-moment}
+#### One hundred variables
+
+<!-- no-figure: two numbers from a formula that the theorem shows -->
+
+Let $n = 100$.
+A [random 3-CNF formula](#def-random-three-cnf) with $600$ clauses rarely has a [solution](#def-formula-solution):
+
+$$
+\Prf{N \ge 1} \le 2^{100} \paren{\frac{7}{8}}^{600}.
+$$ {#eq-first-moment-example}
+
+The bound is about $0.00002$.
+With $500$ clauses, the same expression gives about $13$.
+A bound above $1$ says nothing about a [probability](@pds:def-probability).
+
+:::
