@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:24:22 (PST)
+Last modified: 2026-12-31 06:30:39 (PST)
 
 A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-generator) needs a function that small [circuits](circuits.llms.md#def-boolean-circuit) compute hardly better than a coin toss does. An argument that a function is hard may say much less: that every small circuit [is wrong on some of its inputs](#def-hard-on-share), and maybe on only a few. Hardness amplification turns the weaker property into the stronger one. The main tool is the [exclusive or of many copies](#def-xor-power) of the function. [Yao’s XOR lemma](#thm-yao-xor) shows that it works, and the proof finds [a part of the inputs](#lem-hardcore) on which the original function already looks like a coin toss.
 

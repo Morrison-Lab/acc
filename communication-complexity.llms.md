@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:24:22 (PST)
+Last modified: 2026-12-31 06:30:39 (PST)
 
 Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the [distinct items](streaming.llms.md#def-distinct-count) exactly.
 
@@ -500,7 +500,176 @@ Two parties each hold half of an input, and they must compute a function of the 
 >
 > The proof on this page also shows a general method. Alice runs a [one-pass algorithm](streaming.llms.md#def-streaming-algorithm) on her half of the stream, and sends its memory to Bob. So a lower bound on [communication](#def-communication-complexity) gives a lower bound on memory.
 
-# 5 Exercises
+# 5 Statistics of a split data set
+
+Large data sets are often stored on several machines, and sending records between machines can take longer than computing on them. This section takes two machines, in the roles of Alice and Bob.
+
+> **NOTE:**
+>
+> **Definition 12 (Split data set)** Let $m$ and $b$ be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer). In a **split data set** with $m$ records of $b$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) on each side, Alice holds a list of $m$ [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of length $b$, and so does Bob. Each string is one record. Joining Alice’s strings gives an input $x$, and joining Bob’s gives an input $y$:
+>
+> $$x = x_1 x_2 \cdots x_m,
+> \qquad
+> y = y_1 y_2 \cdots y_m,
+> \qquad
+> x_i, y_i \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^b.
+> \tag{26}$$
+>
+> Each input has $n = mb$ bits.
+
+> **NOTE:**
+>
+> **Example 11 (Diamond prices on two machines)** R’s [`diamonds`](https://ggplot2.tidyverse.org/reference/diamonds.html) data list the prices of 53,940 diamonds in dollars. Suppose that one machine holds the first half of the list and another holds the second half, so $m = 26{,}970$. Every price is a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) below $2^{15} = 32{,}768$, so $b = 15$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) are enough for a record. The list is not in order of price. The largest price, 18,823 dollars, is at diamond 27,750, and every diamond after it costs at most 2,757 dollars. The prices are then a [split data set](#def-split-data-set), and each machine holds $26{,}970 \cdot 15 = 404{,}550$ bits.
+>
+> Show code
+>
+> ``` downlit
+> half <- nrow(ggplot2::diamonds) / 2
+> split_prices <- tibble::tibble(
+>   price = ggplot2::diamonds$price,
+>   machine = rep(c("first machine", "second machine"), each = half)
+> )
+>
+> ggplot2::ggplot(split_prices, ggplot2::aes(price)) +
+>   ggplot2::geom_histogram(binwidth = 1000, boundary = 0) +
+>   ggplot2::facet_wrap(ggplot2::vars(machine)) +
+>   ggplot2::labs(x = "price (dollars)", y = "number of diamonds") +
+>   ggplot2::theme_minimal()
+>
+> prices_by_machine <- split(split_prices$price, split_prices$machine)
+> # The rows of diamonds are not sorted by price:
+> # the prices drop back after row 27,750, so most of the second half is cheap.
+> second <- prices_by_machine[["second machine"]]
+> stopifnot(
+>   which.max(split_prices$price) == 27750,
+>   split_prices$price[27750] == 18823,
+>   max(split_prices$price[27751:53940]) == 2757,
+>   round(mean(second < 3000), 2) == 0.97,
+>   second[second >= 3000] >= 17000
+> )
+> ```
+>
+> [![Two histograms side by side. On the first machine, a group of prices below 1,000 dollars is on the left, and the bars then peak between 4,000 and 5,000 dollars and fall off slowly up to 18,000 dollars. On the second machine, 97 percent of the prices are below 3,000 dollars, and the others are all between 17,000 and 19,000 dollars.](communication-complexity_files/figure-html/fig-split-diamonds-1.png)](communication-complexity_files/figure-html/fig-split-diamonds-1.png "Figure 3: Prices of the diamonds on each machine, in bars 1,000 dollars wide.")
+>
+> Figure 3: Prices of the diamonds on each machine, in bars 1,000 dollars wide.
+>
+> The bin width of 1,000 dollars is chosen because it keeps the group of cheap diamonds on the first machine apart from the rest and still leaves 19 bars for the whole range. Neither half in [Figure 3](#fig-split-diamonds) looks like the whole data set, so one machine cannot answer a question about all prices alone.
+
+> **NOTE:**
+>
+> **Theorem 7 (Comparing a sum over all records with a threshold needs at most as many bits as sending the sum of one side, and one more)** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^b$ to ${\mathopen{}\left\{0, 1, \dots, M\right\}\mathclose{}}$, where $b$ and $M$ are [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer), and let $t$ be a number. For a [split data set](#def-split-data-set) with $m$ records of $b$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) on each side, let $f(x, y)$ be $1$ if
+>
+> $$\sum_{i=1}^{m} g(x_i) + \sum_{i=1}^{m} g(y_i) \ge t,
+> \tag{27}$$
+>
+> and $0$ otherwise. The [communication complexity](#def-communication-complexity) of $f$ is at most the number of bits of one side’s largest sum, and one more:
+>
+> $$D(f) \le {\mathopen{}\left\lceil\log_2 (mM + 1)\right\rceil\mathclose{}} + 1.
+> \tag{28}$$
+
+> **NOTE:**
+>
+> *Proof*. Alice’s sum is one of the $mM + 1$ integers from $0$ to $mM$. So she can send it with ${\mathopen{}\left\lceil\log_2 (mM + 1)\right\rceil\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Bob adds his own sum, compares the total with $t$, and sends the result. That result is one bit. The output is Bob’s bit. This [protocol computes](#def-protocol-computes) $f$, and its [cost](#def-protocol-cost) is the right side of [Equation 28](#eq-sum-communication).
+
+> **NOTE:**
+>
+> **Example 12 (Comparing the mean or a middle price with a threshold needs a few bytes)**  
+>
+> Take the [diamond prices](#exm-split-diamonds), with half of them on each machine.
+>
+> - *Is the mean price at least 4,000 dollars?* The mean of all $2m = 53{,}940$ prices is at least $4{,}000$ if their sum is at least $t = 4{,}000 \cdot 53{,}940$. Let $g$ map a record to the integer that it encodes, so $M = 2^{15} - 1$. Then 31 [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) are enough, as [Theorem 7](#thm-sum-communication) shows.
+> - *Do at least half of the diamonds have a price of 2,500 dollars or more?* The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) of an even number of prices is the average of the two middle ones, and this question compares the larger of those two with 2,500 dollars. Let $g$ be $1$ for a price of at least 2,500 dollars and $0$ for any other price, so $M = 1$ and $t = 26{,}970$. Then 16 bits are enough.
+>
+> Sending every price of one machine takes 404,550 bits. The answer to both questions is no: the mean price is 3,933 dollars, and 26,400 prices are at least 2,500 dollars.
+
+> **NOTE:**
+>
+> **Theorem 8 (Counting distinct records exactly needs at least one bit for every record on a side, when at least twice as many different records are possible)** Let $m$ and $b$ be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer), where the number of possible records $2^b$ is at least $2m$, twice the number on a side. Take a [split data set](#def-split-data-set) with $m$ records of $b$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) on each side, and let each record stand for one of the items $1, \dots, 2^b$. Let $f(x, y)$ be $1$ if the two lists together have at most $m$ [distinct items](streaming.llms.md#def-distinct-count), and $0$ otherwise. The [communication complexity](#def-communication-complexity) of $f$ is at least one bit for every record on a side, and one more:
+>
+> $$D(f) \ge m + 1.
+> \tag{29}$$
+
+> **NOTE:**
+>
+> *Proof*. Take any [protocol](#def-communication-protocol) that [computes](#def-protocol-computes) $f$. We use it to test two [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $u, v \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^m$ for [equality](#def-equality-function).
+>
+> Alice turns $u$ into the list $L(u)$ of the $m$ numbers $2i - 1 + u_i$, for $i = 1, \dots, m$. Bob turns $v$ into $L(v)$ in the same way. The numbers are in ${\mathopen{}\left\{1, \dots, 2m\right\}\mathclose{}}$, so each one is an item. By [Equation 24](#eq-distinct-count-equality), the two lists together have $m$ [distinct items](streaming.llms.md#def-distinct-count) if $u = v$, and more than $m$ if $u \ne v$. So $f$ is $1$ on the two lists if $u = v$, and $0$ if $u \ne v$.
+>
+> Alice and Bob build their lists without sending any [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit). Running the protocol for $f$ on the lists therefore computes $\mathrm{EQ}_m$ with no more bits than the protocol for $f$ sends:
+>
+> $$\begin{aligned}
+> D(f)
+> &\ge D(\mathrm{EQ}_m) \\
+> &= m + 1.
+> \end{aligned}
+> \tag{30}$$
+>
+> The last row is [Theorem 4](#thm-equality-communication).
+
+> **NOTE:**
+>
+> **Example 13 (Two web servers need far fewer bits for the mean than for the number of visitors)** Two web servers log $m$ visits each. For every visit they record the visitor’s IPv4 address and the number of bytes sent. Each of the two is a number of 32 [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). [Figure 4](#fig-split-statistics) shows how many bits three tasks take:
+>
+> - *Send one server’s list of addresses.* This takes $32 m$ bits.
+> - *Count the distinct visitors exactly.* Any [protocol](#def-communication-protocol) that does so for every pair of lists needs at least $m + 1$ bits, as [Theorem 8](#thm-split-distinct) shows for $m \le 2^{31}$.
+> - *Compare the mean number of bytes with a threshold.* This takes at most ${\mathopen{}\left\lceil\log_2 (m (2^{32} - 1) + 1)\right\rceil\mathclose{}} + 1$ bits, as [Theorem 7](#thm-sum-communication) shows.
+>
+> Show code
+>
+> ``` downlit
+> records <- 10^seq(2, log10(4e6), length.out = 200)
+> bits <- tibble::tibble(
+>   visits = rep(records, 3),
+>   exchanged = c(
+>     32 * records,
+>     records + 1,
+>     ceiling(log2(records * (2^32 - 1) + 1)) + 1
+>   ),
+>   task = rep(
+>     c(
+>       "send all addresses",
+>       "count distinct visitors",
+>       "compare the mean"
+>     ),
+>     each = 200
+>   )
+> )
+> bits$task <- factor(bits$task, levels = unique(bits$task))
+>
+> ggplot2::ggplot(
+>   bits,
+>   ggplot2::aes(visits, exchanged, linetype = task)
+> ) +
+>   ggplot2::geom_line() +
+>   ggplot2::scale_linetype_manual(
+>     values = c("solid", "dotted", "dashed")
+>   ) +
+>   ggplot2::scale_x_log10(labels = scales::label_comma()) +
+>   ggplot2::scale_y_log10(labels = scales::label_comma()) +
+>   ggplot2::labs(
+>     x = "number of visits on each server m",
+>     y = "number of bits exchanged",
+>     linetype = NULL
+>   ) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> [![The solid and the dotted line are straight and parallel. Both rise by a factor of ten for each factor of ten in m, and the solid line is about 32 times higher. The dashed curve stays almost flat: it goes from 40 bits at 100 visits to 55 bits at 4 million.](communication-complexity_files/figure-html/fig-split-statistics-1.png)](communication-complexity_files/figure-html/fig-split-statistics-1.png "Figure 4: Bits that two servers with m visits each exchange: to send all addresses of one server (solid), the lower bound for an exact count of distinct visitors (dotted), and the upper bound for comparing the mean with a threshold (dashed). Both axes are logarithmic.")
+>
+> Figure 4: Bits that two servers with m visits each exchange: to send all addresses of one server (solid), the lower bound for an exact [count of distinct visitors](streaming.llms.md#def-distinct-count) (dotted), and the upper bound for comparing the mean with a threshold (dashed). Both axes are logarithmic.
+>
+> With a million visits on each server, the comparison of the mean takes at most 53 bits, and the exact count of visitors at least 1,000,001.
+
+> **NOTE:**
+>
+> *Remark 3* (Many statistics of a split data set are sums over the records). [Theorem 7](#thm-sum-communication) is about a yes-or-no question, but the [protocol](#def-communication-protocol) in its proof sends a whole sum. So two machines can compute any statistic that depends on the data through a few sums. One example is a [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) fit: every entry of the matrix and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) in the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) is a sum over the records. With $D$ coefficients, the matrix is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), so it has $D(D + 1)/2$ different entries. The vector has $D$ more. The number of sums does not depend on the number of records.
+
+> **NOTE:**
+>
+> *Remark 4* (An estimate of the number of distinct items needs few bits). [Theorem 8](#thm-split-distinct) is about [protocols](#def-communication-protocol) that are always right. An estimate needs much less. Each machine can compute the [k-minimum-values sketch](streaming.llms.md#def-kmv) of its own list with the same [random hash function](streaming.llms.md#def-random-line-hash). Alice draws that function and sends its two coefficients with her [sketch](streaming.llms.md#def-kmv). Let $p$ be the [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) modulus of the function. When the sketch is full, her message has $k + 2$ numbers below $p$, so it has $(k + 2) {\mathopen{}\left\lceil\log_2 p\right\rceil\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Bob then computes the sketch of the joined list. The $k$ smallest different values in the two sketches together are the sketch of the joined list, because each of them is among the $k$ smallest on its own machine.
+
+# 6 Exercises
 
 > **NOTE:**
 >
@@ -528,12 +697,12 @@ Two parties each hold half of an input, and they must compute a function of the 
 > &= \log_2 2^n \\
 > &= n.
 > \end{aligned}
-> \tag{26}$$
+> \tag{31}$$
 >
 > The [communication complexity](#def-communication-complexity) is an integer greater than $n$, so it is at least $n + 1$. By [Theorem 1](#thm-communication-upper-bound), it is at most $n + 1$. So it is exactly $n + 1$:
 >
 > $$D(\mathrm{DISJ}_n) = n + 1.
-> \tag{27}$$
+> \tag{32}$$
 >
 > The fooling set is from Arora and Barak ([2009, sec. 13.2.1](#ref-arora2009computational)).
 

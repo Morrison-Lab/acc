@@ -617,6 +617,16 @@
    "position": 7
   },
   {
+   "id": "acc/communication-complexity#def-split-data-set",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "def-split-data-set",
+   "kind": "def",
+   "title": "Split data set",
+   "external": false,
+   "position": 17
+  },
+  {
    "id": "acc/communication-complexity#def-transcript",
    "site": "acc",
    "page": "communication-complexity",
@@ -685,6 +695,26 @@
    "title": "The input pairs with the same transcript are a monochromatic rectangle",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "acc/communication-complexity#thm-split-distinct",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-split-distinct",
+   "kind": "thm",
+   "title": "Counting distinct records exactly needs at least one bit for every record on a side, when at least twice as many different records are possible",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "acc/communication-complexity#thm-sum-communication",
+   "site": "acc",
+   "page": "communication-complexity",
+   "div": "thm-sum-communication",
+   "kind": "thm",
+   "title": "Comparing a sum over all records with a threshold needs at most as many bits as sending the sum of one side, and one more",
+   "external": false,
+   "position": 18
   },
   {
    "id": "acc/computability#def-decidable",
@@ -3189,6 +3219,50 @@
   [
    "acc/communication-complexity#thm-protocol-rectangles",
    "acc/communication-complexity#def-transcript"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/communication-complexity#def-equality-function"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/communication-complexity#def-split-data-set"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/communication-complexity#thm-equality-communication"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "acc/streaming#def-distinct-count"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "acc/communication-complexity#def-communication-complexity"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "acc/communication-complexity#def-protocol-computes"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "acc/communication-complexity#def-protocol-cost"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "acc/communication-complexity#def-split-data-set"
   ],
   [
    "acc/computability#def-decidable",
