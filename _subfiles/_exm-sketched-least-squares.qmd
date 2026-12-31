@@ -1,0 +1,56 @@
+:::{#exm-sketched-least-squares}
+#### Lines fitted to 50 compressed rows of the diamonds data
+
+Fit the log price of a diamond by a line in its log weight,
+with $n = `r format(n_diamonds, big.mark = ",")`$ diamonds and $D = 2$ coefficients.
+@fig-sketched-least-squares compares the line through all the rows
+with 20 [sketched least squares solutions](#def-sketched-least-squares),
+each from its own [sparse embedding matrix](#def-sparse-embedding) with $m = 50$ rows.
+
+```{r}
+#| label: fig-sketched-least-squares
+#| fig-cap: >-
+#|   Log price against log weight for 2,000 of the diamonds,
+#|   with the least squares line through all the diamonds (black)
+#|   and 20 lines from sketched data with 50 rows (orange).
+#| fig-alt: >-
+#|   Cloud of points that rises from the lower left to the upper right.
+#|   Twenty orange lines and one black line run through its middle.
+#|   The orange lines have slightly different slopes,
+#|   and the black line lies among them.
+
+set.seed(203)
+full_data <- cbind(1, carat, price)
+fit_rows <- function(rows) qr.coef(qr(rows[, 1:2]), rows[, 3])
+full_fit <- fit_rows(full_data)
+sketched_fits <- replicate(20, fit_rows(sparse_embed(full_data, 50)))
+sketched_lines <- tibble::tibble(
+  intercept = sketched_fits[1, ],
+  slope = sketched_fits[2, ]
+)
+shown <- sample(n_diamonds, 2000)
+
+ggplot2::ggplot(
+  tibble::tibble(carat = carat[shown], price = price[shown]),
+  ggplot2::aes(carat, price)
+) +
+  ggplot2::geom_point(alpha = 0.15, size = 0.6) +
+  ggplot2::geom_abline(
+    ggplot2::aes(intercept = intercept, slope = slope),
+    data = sketched_lines, color = "#D55E00", alpha = 0.5
+  ) +
+  ggplot2::geom_abline(intercept = full_fit[1], slope = full_fit[2]) +
+  ggplot2::labs(
+    x = "log weight (log carats)",
+    y = "log price (log dollars)"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+The slope through all the rows is `r round(full_fit[2], 3)`.
+Each of the 20 other lines uses fewer rows than one for every 1,000 diamonds,
+and their slopes are between `r round(min(sketched_lines$slope), 3)` and `r round(max(sketched_lines$slope), 3)`.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the example introduces each letter or takes it from the definition it links -->

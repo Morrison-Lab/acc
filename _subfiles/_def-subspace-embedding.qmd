@@ -1,0 +1,20 @@
+:::{#def-subspace-embedding}
+#### Subspace embedding
+
+Let $V$ be a [subspace](@lads:def-subspace) of $\reals^n$,
+and let $\eps \in (0, 1)$.
+An $m \times n$ matrix $\matr{S}$ is an **$\eps$-embedding** of $V$
+if multiplying by $\matr{S}$ changes the square of the [length](@lads:def-euclidean-norm) of each [vector](@lads:def-column-vector) in $V$
+by at most the fraction $\eps$:
+
+$$
+\normsq{\matr{S} \vv} \in
+\sb{(1 - \eps) \normsq{\vv}, \; (1 + \eps) \normsq{\vv}}
+\quad \text{for every } \vv \in V
+$$ {#eq-subspace-embedding}
+
+[adapted from @woodruff2014sketching, definition 1].
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the definition introduces each letter -->

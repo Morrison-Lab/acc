@@ -1,0 +1,82 @@
+:::{#exm-subspace-embedding}
+#### One random matrix nearly keeps every length in a plane
+
+The function `sparse_embed()` draws the entries of a [sparse embedding matrix](#def-sparse-embedding)
+and multiplies it by a matrix without storing the zeros.
+The last line compresses a matrix of two columns to 4 rows.
+Its first column is all ones,
+and its second has the log weights of the diamonds in the `diamonds` data of the R package ggplot2.
+
+```{r}
+#| label: subspace-embedding-setup
+#| code-fold: show
+
+carat <- log(ggplot2::diamonds$carat)
+price <- log(ggplot2::diamonds$price)
+n_diamonds <- length(price)
+
+# Multiply a random sparse embedding matrix with m rows by the matrix a
+sparse_embed <- function(a, m) {
+  row <- sample(m, nrow(a), replace = TRUE)
+  sign <- sample(c(-1, 1), nrow(a), replace = TRUE)
+  rowsum(sign * a, factor(row, levels = seq_len(m)))
+}
+
+set.seed(200)
+sparse_embed(cbind(1, carat), 4)
+```
+
+Take the plane $V$ in $\reals^n$ that contains the [vector](@lads:def-column-vector) of ones
+and the vector of log weights of the $n = `r format(n_diamonds, big.mark = ",")`$ diamonds.
+Every vector in $V$ is a multiple of $\cos(\theta) \, \vu_1 + \sin(\theta) \, \vu_2$ for some angle $\theta$,
+where $\vu_1$ and $\vu_2$ form an [orthonormal basis](@lads:def-orthonormal-basis) of $V$.
+A multiple does not change the ratio $\normsq{\matr{S} \vv} / \normsq{\vv}$,
+so the ratios at all angles describe the whole plane.
+
+```{r}
+#| label: fig-subspace-embedding
+#| fig-cap: >-
+#|   Ratio of the squared length after compression to the squared length before,
+#|   for each direction in the plane,
+#|   with one random sparse embedding matrix of 500 rows.
+#|   The dashed lines are the smallest and the largest ratio.
+#| fig-alt: >-
+#|   A smooth wave over angles from 0 to 180 degrees.
+#|   It has one highest point and one lowest point,
+#|   which touch two dashed horizontal lines, both within 0.1 of 1.
+
+set.seed(201)
+plane_basis <- qr.Q(qr(cbind(1, carat)))
+compressed <- sparse_embed(plane_basis, 500)
+angles <- seq(0, 180, length.out = 361)
+directions <- rbind(cos(angles * pi / 180), sin(angles * pi / 180))
+ratios <- colSums((compressed %*% directions)^2)
+stopifnot(abs(ratios - 1) < 0.1)
+
+ggplot2::ggplot(
+  tibble::tibble(angle = angles, ratio = ratios),
+  ggplot2::aes(angle, ratio)
+) +
+  ggplot2::geom_hline(yintercept = range(ratios), linetype = "dashed") +
+  ggplot2::geom_line() +
+  # eighths of a turn
+  ggplot2::scale_x_continuous(
+    breaks = seq(0, 180, by = 45) # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(
+    x = "angle in the plane (degrees)",
+    y = "ratio of squared lengths"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+In @fig-subspace-embedding, every ratio is between `r round(min(ratios), 3)` and `r round(max(ratios), 3)`.
+The largest difference between a ratio and $1$ is about `r round(max(abs(ratios - 1)), 3)`,
+so this matrix is an [$\eps$-embedding](#def-subspace-embedding) of the plane
+for each $\eps < 1$ that is at least that difference.
+It has only 500 rows,
+fewer than one for every 100 diamonds.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the example introduces each letter or takes it from the definition it links -->

@@ -78,8 +78,10 @@ website:
           - hardness-of-approximation.qmd
           - average-case-complexity.qmd
           - random-csps.qmd
-      - text: "Streaming"
-        href: streaming.qmd
+      - text: "Sketching"
+        menu:
+          - streaming.qmd
+          - sketched-least-squares.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
       - text: "Communication"
@@ -127,8 +129,10 @@ website:
           - hardness-of-approximation.qmd
           - average-case-complexity.qmd
           - random-csps.qmd
-      - text: "Streaming"
-        href: streaming.qmd
+      - section: "Sketching"
+        contents:
+          - streaming.qmd
+          - sketched-least-squares.qmd
       - text: "Compression"
         href: kolmogorov-complexity.qmd
       - text: "Communication"

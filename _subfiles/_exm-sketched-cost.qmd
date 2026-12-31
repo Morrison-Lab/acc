@@ -1,0 +1,68 @@
+:::{#exm-sketched-cost}
+#### Sketching takes fewer operations when there are many more observations than sketched rows
+
+```{r}
+#| label: sketched-cost-setup
+#| include: false
+
+n_coef <- 20
+sketch_rows <- 2 * (n_coef + 1)^2 / (0.1 * 0.5^2)
+form_cost <- function(n) n_coef * (n_coef + 1) * (2 * n - 1)
+sketch_cost <- function(n) 2 * n * (n_coef + 1) + form_cost(sketch_rows)
+million_ratio <- form_cost(1e7) / sketch_cost(1e7)
+```
+
+Take $D = 20$ coefficients, $\eps = 1/2$, and $\delta = 1/10$.
+@cor-sketched-least-squares then asks for
+$2 \cdot 21^2 / (0.1 \cdot 0.25)$ rows,
+which is $m = `r format(sketch_rows, big.mark = ",")`$.
+
+[Forming the normal equations](matrix-operations.qmd#exm-least-squares-cost) takes $D (D + 1) (2n - 1)$ operations for all $n$ rows.
+The compressed problem takes [at most $2 n (D + 1)$ operations](#exm-sparse-embedding-cost) to compress $\mX$ and $\vy$,
+and then $D (D + 1) (2m - 1)$ to form its own normal equations.
+Both methods end with a system of $D$ equations,
+which costs the same for both and is left out here.
+
+```{r}
+#| label: fig-sketched-cost
+#| fig-cap: >-
+#|   Operations before the last step of least squares with 20 coefficients,
+#|   for all the rows (solid)
+#|   and for a [sketched problem](#def-sketched-least-squares)
+#|   with 35,280 rows (dashed).
+#|   Both axes are logarithmic.
+#| fig-alt: >-
+#|   The solid line is straight and rises with slope 1.
+#|   The dashed curve is flat on the left,
+#|   crosses the solid line a little above 35,280 observations,
+#|   and stays below it from there on.
+#|   At ten million observations the dashed curve has turned upward
+#|   and is more than ten times lower than the solid line.
+
+observations <- 10^seq(4, 7, length.out = 200)
+costs <- tibble::tibble(
+  n = rep(observations, 2),
+  operations = c(form_cost(observations), sketch_cost(observations)),
+  method = rep(c("all rows", "sketch"), each = 200)
+)
+
+ggplot2::ggplot(costs, ggplot2::aes(n, operations, linetype = method)) +
+  ggplot2::geom_line() +
+  ggplot2::scale_x_log10(labels = scales::label_comma()) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "number of observations n",
+    y = "number of operations"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+In @fig-sketched-cost, the [sketched problem](#def-sketched-least-squares) costs less once $n$ is a little larger than $m$.
+With ten million observations it takes about `r round(million_ratio)` times fewer operations.
+As $n$ grows with the other numbers fixed,
+the ratio of the two counts approaches $D$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the example introduces each letter or takes it from the results it cites -->

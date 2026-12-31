@@ -1,0 +1,112 @@
+:::{#thm-sparse-embedding}
+#### A sparse embedding matrix with enough rows keeps the lengths in a subspace
+
+Let $V$ be a [subspace](@lads:def-subspace) of $\reals^n$ with [dimension](@lads:def-dimension) $d \ge 1$,
+let $\eps \in (0, 1)$,
+and let $\matr{S}$ be an $m \times n$ [sparse embedding matrix](#def-sparse-embedding).
+The matrix fails to be an [$\eps$-embedding](#def-subspace-embedding) of $V$
+with [probability](@pds:def-probability) at most $2 d^2 / (m \eps^2)$:
+
+$$
+\Prf{\matr{S} \text{ is an } \eps\text{-embedding of } V} \ge 1 - \frac{2 d^2}{m \eps^2}.
+$$ {#eq-sparse-embedding-probability}
+
+The number of rows that this bound asks for depends on $d$ and not on $n$
+[adapted from @nelson2013osnap, theorem 3].
+
+:::
+
+::: {.proof}
+Let $\matr{U}$ be an $n \times d$ matrix whose columns are an [orthonormal basis](@lads:def-orthonormal-basis) of $V$,
+and let $\tp{\vu_i}$ be its row $i$.
+Let $\matr{E}$ be the $d \times d$ matrix
+
+$$
+\matr{E} \eqdef \tprod{(\matr{S} \matr{U})}{(\matr{S} \matr{U})} - \idmat.
+$$ {#eq-sparse-embedding-error}
+
+*A small error matrix is enough.*
+Take a [vector](@lads:def-column-vector) in $V$,
+and write it as $\vv = \matr{U} \vz$ with $\vz \in \reals^d$.
+The columns of $\matr{U}$ are [orthonormal](@lads:def-orthonormal-vectors),
+so $\vv$ and $\vz$ have the same length.
+The change in the squared length is
+
+$$
+\begin{aligned}
+\normsq{\matr{S} \vv} - \normsq{\vv}
+&= \qform{\tprod{(\matr{S} \matr{U})}{(\matr{S} \matr{U})}}{\vz} - \tprod{\vz}{\vz} &&\text{since } \vv = \matr{U} \vz \\
+&= \qform{\matr{E}}{\vz} &&\text{by the definition of } \matr{E}.
+\end{aligned}
+$$ {#eq-sparse-embedding-change}
+
+The [Cauchy--Schwarz inequality](@lads:thm-cauchy-schwarz) bounds it twice,
+first for the vectors $\vz$ and $\matr{E} \vz$,
+and then for $\vz$ and each row of $\matr{E}$:
+
+$$
+\begin{aligned}
+\abs{\qform{\matr{E}}{\vz}}
+&\le \norm{\vz} \norm{\matr{E} \vz} \\
+&\le \normF{\matr{E}} \normsq{\vz},
+\end{aligned}
+$$ {#eq-sparse-embedding-frobenius}
+
+where $\normF{\matr{E}}$ is the [Frobenius norm](@lads:def-frobenius-norm).
+So $\matr{S}$ is an [$\eps$-embedding](#def-subspace-embedding) of $V$
+whenever $\normF{\matr{E}} \le \eps$.
+
+*The error matrix is a sum over pairs of rows.*
+Row $k$ of $\matr{S} \matr{U}$ adds up the rows $i$ of $\matr{U}$ with $h(i) = k$,
+each multiplied by its sign $\sigma_i$.
+So $\tprod{(\matr{S} \matr{U})}{(\matr{S} \matr{U})}$ is a sum over pairs of rows of $\matr{U}$ with the same value of $h$.
+The sign of a row paired with itself is squared,
+so those terms add up to $\tprod{\matr{U}}{\matr{U}}$,
+which is the identity matrix.
+The pairs of different rows are left.
+Their sum is $\matr{E}$:
+
+$$
+\matr{E} = \sum_{i < j} \sigma_i \sigma_j \, \indicp{h(i) = h(j)} \, \matr{G}_{ij},
+\qquad
+\matr{G}_{ij} \eqdef \oprod{\vu_i}{\vu_j} + \oprod{\vu_j}{\vu_i}.
+$$ {#eq-sparse-embedding-pairs}
+
+*The mean of its squared norm is small.*
+Expand $\normFsq{\matr{E}}$ into products of two terms of this sum.
+For two different pairs, some row number occurs in only one of them,
+and its sign has mean $0$ and is [independent](@pds:def-indpt) of the rest,
+so the product has mean $0$.
+Only the squares of the terms remain.
+Two different rows of $\matr{U}$ go to the same row of $\matr{S} \matr{U}$ with [probability](@pds:def-probability) $1/m$:
+
+$$
+\begin{aligned}
+\E{\normFsq{\matr{E}}}
+&= \frac{1}{m} \sum_{i < j} \normFsq{\matr{G}_{ij}} &&\text{by the last two facts} \\
+&\le \frac{1}{m} \sum_{i < j} 4 \normsq{\vu_i} \normsq{\vu_j} &&\text{by the Cauchy--Schwarz inequality} \\
+&\le \frac{2}{m} \paren{\sumn{i} \normsq{\vu_i}}^2 &&\text{since the square has each pair twice} \\
+&= \frac{2 d^2}{m} &&\text{since the } d \text{ columns of } \matr{U} \text{ have length } 1.
+\end{aligned}
+$$ {#eq-sparse-embedding-mean}
+
+The second row uses $\normFsq{\matr{G}_{ij}} = 2 \normsq{\vu_i} \normsq{\vu_j} + 2 \paren{\tprod{\vu_i}{\vu_j}}^2$.
+
+*A large error is rare.*
+[Markov's inequality](@pds:thm-markov) gives
+
+$$
+\begin{aligned}
+\Prf{\normFsq{\matr{E}} \ge \eps^2}
+&\le \frac{\E{\normFsq{\matr{E}}}}{\eps^2} \\
+&\le \frac{2 d^2}{m \eps^2}.
+\end{aligned}
+$$ {#eq-sparse-embedding-markov}
+
+When this [event](@pds:def-event) does not occur,
+the Frobenius norm of $\matr{E}$ is less than $\eps$,
+and $\matr{S}$ is an $\eps$-embedding of $V$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the theorem and its proof introduce each letter, or take it from the definition of a sparse embedding matrix -->

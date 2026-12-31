@@ -1,0 +1,25 @@
+:::{#exm-sparse-embedding-cost}
+#### Compressing a matrix takes at most two operations per entry
+
+Let $\matr{S}$ be an $m \times n$ [sparse embedding matrix](#def-sparse-embedding),
+and let $\matr{A}$ be an $n \times d$ matrix.
+To compute $\matr{S} \matr{A}$,
+start with an $m \times d$ matrix of zeros.
+For each row $i$ of $\matr{A}$,
+multiply the row by the sign $\sigma_i$,
+and add the result to row $h(i)$ of the new matrix.
+Each of the $nd$ entries of $\matr{A}$ takes one multiplication and one addition,
+so the product takes at most $2nd$ operations,
+which is $\asymub{nd}$.
+
+[Computing the same product by inner products](matrix-operations.qmd#exm-matrix-product-cost)
+takes $m d (2n - 1)$ operations,
+which grows with $m$ too.
+The sparse product costs less,
+because $\matr{S}$ has only $n$ entries that are not $0$.
+
+<!-- no-figure: a count of two operations per entry; there is no data to plot -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the example introduces each letter or takes it from the definition it links -->

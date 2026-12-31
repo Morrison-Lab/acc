@@ -1,0 +1,38 @@
+:::{#thm-sketched-least-squares}
+#### An embedding makes the sketched solution fit almost as well as the best one
+
+Let $\mX$ be an $n \times D$ matrix, let $\vy \in \reals^n$,
+and let $V$ be the [span](@lads:def-span) of the columns of $\mX$ together with $\vy$.
+Let $\evb$ be a [least squares solution](@lads:def-least-squares) for $\mX$ and $\vy$.
+If $\matr{S}$ is an [$\eps$-embedding](#def-subspace-embedding) of $V$
+for some $\eps \in (0, 1)$,
+then every [sketched least squares solution](#def-sketched-least-squares) $\vb_{\matr{S}}$
+has a residual sum of squares that is at most $(1 + \eps) / (1 - \eps)$ times the smallest possible one:
+
+$$
+\normsq{\mX \vb_{\matr{S}} - \vy} \le \frac{1 + \eps}{1 - \eps} \normsq{\mX \evb - \vy}
+$$ {#eq-sketched-residual}
+
+[adapted from @woodruff2014sketching, section 2.5].
+
+:::
+
+::: {.proof}
+Both $\mX \vb_{\matr{S}} - \vy$ and $\mX \evb - \vy$ are in $V$,
+so @eq-subspace-embedding applies to each of the two [vectors](@lads:def-column-vector):
+
+$$
+\begin{aligned}
+(1 - \eps) \normsq{\mX \vb_{\matr{S}} - \vy}
+&\le \normsq{\matr{S} (\mX \vb_{\matr{S}} - \vy)} &&\text{by the embedding} \\
+&\le \normsq{\matr{S} (\mX \evb - \vy)} &&\text{since } \vb_{\matr{S}} \text{ minimizes the sketched sum} \\
+&\le (1 + \eps) \normsq{\mX \evb - \vy} &&\text{by the embedding}.
+\end{aligned}
+$$ {#eq-sketched-residual-proof}
+
+The number $1 - \eps$ is positive,
+and dividing by it gives @eq-sketched-residual.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the theorem introduces each letter -->

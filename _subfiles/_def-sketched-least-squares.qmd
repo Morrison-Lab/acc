@@ -1,0 +1,18 @@
+:::{#def-sketched-least-squares}
+#### Sketched least squares solution
+
+Let $\mX$ be an $n \times D$ matrix,
+let $\vy \in \reals^n$,
+and let $\matr{S}$ be an $m \times n$ matrix.
+A **sketched least squares solution** is a [vector](@lads:def-column-vector) $\vb_{\matr{S}}$
+that is a [least squares solution](@lads:def-least-squares) for the $m$ rows of $\matr{S} \mX$ and $\matr{S} \vy$:
+
+$$
+\vb_{\matr{S}} \in \argmin_{\vb \in \reals^D} \normsq{\matr{S} \mX \vb - \matr{S} \vy}
+$$ {#eq-sketched-least-squares}
+
+[adapted from @woodruff2014sketching, section 2.5].
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the definition introduces each letter -->

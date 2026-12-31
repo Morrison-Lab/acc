@@ -1,0 +1,12 @@
+:::{#rem-sketched-coefficients}
+#### The guarantee is about the fit and not about the coefficients
+
+@cor-sketched-least-squares compares two residual sums of squares.
+When the columns of $\mX$ are close to being [linearly dependent](@lads:def-linearly-independent),
+very different coefficient [vectors](@lads:def-column-vector) have nearly the same residual sum of squares.
+A [sketched solution](#def-sketched-least-squares) can then fit almost as well as $\evb$
+and still be far from it.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: the remark takes each letter from the corollary it cites -->
