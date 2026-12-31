@@ -28,7 +28,7 @@ On three variables there are eight clauses, one for each choice of negations,
 and every assignment fails exactly one of the eight.
 @fig-read-one-clause repeats the check.
 With $1000$ clauses it can take $`r rounds_needed(1000)`$ rounds to reject half the time,
-which is a large part of the proof.
+which is $3 \cd `r rounds_needed(1000)` = `r 3 * rounds_needed(1000)`$ reads.
 
 ```{r}
 #| label: fig-read-one-clause

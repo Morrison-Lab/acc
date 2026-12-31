@@ -60,7 +60,12 @@ All draws are [uniform](@pds:def-random-choice) and [independent](@pds:def-indpt
    and reject if it is not $b$.
 
 The round reads $6 + 4 + 2 = 12$ bits.
-Its number of draws is polynomial in $n$ and $m$.
+It draws $4 n^2 + 4 n + m$ bits:
+$2 n + 2 n^2$ for check 1,
+$2 n + n^2$ for check 2,
+and $m + n^2$ for check 3.
+Both $n$ and $m$ are at most a polynomial in the length of the input of $L$,
+because the reduction [runs in polynomial time](p-and-np.qmd#def-runs-in-time).
 
 **A true statement.**
 The proof made from a solution $u$ passes every check.
