@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:46:28 (PST)
+Last modified: 2026-12-31 03:14:47 (PST)
 
 A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-generator) needs a function that small [circuits](circuits.llms.md#def-boolean-circuit) compute hardly better than a coin toss does. An argument that a function is hard may say much less: that every small circuit [is wrong on some of its inputs](#def-hard-on-share), and maybe on only a few. Hardness amplification turns the weaker property into the stronger one. The main tool is the [exclusive or of many copies](#def-xor-power) of the function. [Yao’s XOR lemma](#thm-yao-xor) shows that it works, and the proof finds [a part of the inputs](#lem-hardcore) on which the original function already looks like a coin toss.
 
@@ -496,7 +496,58 @@ A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-gene
 >
 > Figure 7: Probability of a right exclusive or against the number of copies $k$, for $\delta = 0.01$: the largest value that Yao’s lemma allows, $1/2 + 2 (1 - \delta / 2)^k$ (dashed), and the value for independent guesses (solid). The dotted line is $0.51$.
 
-# 5 Exercises
+# 5 Functions that are hard on one input
+
+> **NOTE:**
+>
+> **Example 8 (Yao’s lemma asks for too many copies when one input is hard)** Let $f$ be a function from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$. Suppose we know only that every [circuit](circuits.llms.md#def-boolean-circuit) of [size](circuits.llms.md#def-circuit-size) at most $S$ is wrong about $f$ on at least one [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string). That string is one of $2^n$, so $f$ is $2^{-n}$-hard for size $S$.
+>
+> For $n = 20$ and $\varepsilon= 0.01$, [Equation 16](#eq-yao-copies) holds only from about 11.1 million copies on. There are only about 1.0 million strings of 20 [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). So the input of the $k$-fold exclusive or is longer than a list of all the values of $f$. [Figure 8](#fig-one-hard-input) shows the same for every $n$ up to 20.
+>
+> Show code
+>
+> ``` downlit
+> copies_long <- tidyr::pivot_longer(
+>   hard_input,
+>   cols = c("copies", "strings"),
+>   names_to = "count"
+> )
+> copies_shown <- dplyr::mutate(
+>   copies_long,
+>   count = ifelse(count == "copies", "copies needed", "strings of length n")
+> )
+>
+> ggplot2::ggplot(
+>   copies_shown,
+>   ggplot2::aes(x = bits, y = value, color = count, shape = count)
+> ) +
+>   ggplot2::geom_point(size = 2) +
+>   ggplot2::scale_y_log10(labels = scales::label_comma()) +
+>   ggplot2::labs(
+>     x = "string length n (bits)",
+>     y = "number of copies or strings",
+>     color = NULL,
+>     shape = NULL
+>   ) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> [![Two rows of points against n from 1 to 20, on a logarithmic vertical axis. Both rise in nearly straight lines. The copies stay about ten times higher than the strings.](hardness-amplification_files/figure-html/fig-one-hard-input-1.png)](hardness-amplification_files/figure-html/fig-one-hard-input-1.png "Figure 8: Copies that Yao’s lemma needs for \varepsilon= 0.01 when f is 2^{-n}-hard, and the number 2^n of strings of length n. The vertical axis is logarithmic.")
+>
+> Figure 8: Copies that Yao’s lemma needs for $\varepsilon= 0.01$ when $f$ is $2^{-n}$-hard, and the number $2^n$ of strings of length $n$. The vertical axis is logarithmic.
+
+> **NOTE:**
+>
+> *Remark 4* (Error-correcting codes make one hard input into many). Another step has to come before [Theorem 2](#thm-yao-xor). It turns a function $f$ that is hard on one input into a function $g$ that is hard on a fixed share of its inputs, and it uses an [error-correcting code](https://morrison-lab.github.io/itds/error-correcting-codes.html#def-block-code) ([Arora and Barak 2009, sec. 19.2](#ref-arora2009computational) to 19.4):
+>
+> - The message is the list of the values of $f$ on all $2^n$ [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of length $n$.
+> - The codeword is the list of the values of $g$, on strings whose length is a constant multiple of $n$.
+> - Any two codewords differ in many places. So a list that agrees with the codeword in nearly all places still determines the message.
+>
+> Suppose that a small [circuit](circuits.llms.md#def-boolean-circuit) computes $g$ on nearly all strings. Its answers are the codeword with a few errors, and decoding them gives the values of $f$. A small circuit cannot read the whole list, so the code needs a decoder that finds one value of $f$ from a few places of the list. With such a decoder, a small circuit for $g$ gives a small circuit that computes $f$ on every string. No small circuit does that when $f$ is hard on one input, so $g$ is mildly hard.
+
+# 6 Exercises
 
 > **NOTE:**
 >
@@ -516,7 +567,7 @@ A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-gene
 > \end{aligned}
 > \tag{22}$$
 >
-> This share is less than $\delta$, so $g$ is not $\delta$-hard for size $nk + 1$. [Figure 8](#fig-and-of-copies) shows the contrast with [exclusive or](circuits.llms.md#exm-xor-circuit): more copies make the AND easier on average.
+> This share is less than $\delta$, so $g$ is not $\delta$-hard for size $nk + 1$. [Figure 9](#fig-and-of-copies) shows the contrast with [exclusive or](circuits.llms.md#exm-xor-circuit): more copies make the AND easier on average.
 >
 > Show code
 >
@@ -551,9 +602,9 @@ A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-gene
 >   ggplot2::theme(legend.position = "bottom")
 > ```
 >
-> [![Two sets of points against k from 1 to 10, both starting at one half. The points for AND fall to near zero. The points for exclusive or stay at one half.](hardness-amplification_files/figure-html/fig-and-of-copies-1.png)](hardness-amplification_files/figure-html/fig-and-of-copies-1.png "Figure 8: Share of inputs on which an answer of 0 is wrong, for the AND and for the exclusive or of k bits that are each 1 with probability 1/2.")
+> [![Two sets of points against k from 1 to 10, both starting at one half. The points for AND fall to near zero. The points for exclusive or stay at one half.](hardness-amplification_files/figure-html/fig-and-of-copies-1.png)](hardness-amplification_files/figure-html/fig-and-of-copies-1.png "Figure 9: Share of inputs on which an answer of 0 is wrong, for the AND and for the exclusive or of k bits that are each 1 with probability 1/2.")
 >
-> Figure 8: Share of inputs on which an answer of $0$ is wrong, for the AND and for the exclusive or of $k$ bits that are each $1$ with probability $1/2$.
+> Figure 9: Share of inputs on which an answer of $0$ is wrong, for the AND and for the exclusive or of $k$ bits that are each $1$ with probability $1/2$.
 
 > **NOTE:**
 >
@@ -568,7 +619,7 @@ A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-gene
 > $$k \ge \frac{{\ln\mathopen{}\left(0.02\right)\mathclose{}}}{{\ln\mathopen{}\left(0.9\right)\mathclose{}}} \approx 37.13,
 > \tag{23}$$
 >
-> so the smallest such $k$ is 38. [Figure 9](#fig-enough-guesses) shows the crossing.
+> so the smallest such $k$ is 38. [Figure 10](#fig-enough-guesses) shows the crossing.
 >
 > Show code
 >
@@ -594,15 +645,15 @@ A [pseudorandom generator](pseudorandom-generators.llms.md#def-pseudorandom-gene
 >   ggplot2::theme(legend.position = "none")
 > ```
 >
-> [![Points fall against k from 20 to 50. They cross the dashed line at 0.51 between k equal to 37 and 38. The points from 38 on are filled.](hardness-amplification_files/figure-html/fig-enough-guesses-1.png)](hardness-amplification_files/figure-html/fig-enough-guesses-1.png "Figure 9: Probability that the exclusive or of k guesses is right, when each guess is wrong with probability 0.05. The dashed line is 0.51, and the filled points are at most 0.51.")
+> [![Points fall against k from 20 to 50. They cross the dashed line at 0.51 between k equal to 37 and 38. The points from 38 on are filled.](hardness-amplification_files/figure-html/fig-enough-guesses-1.png)](hardness-amplification_files/figure-html/fig-enough-guesses-1.png "Figure 10: Probability that the exclusive or of k guesses is right, when each guess is wrong with probability 0.05. The dashed line is 0.51, and the filled points are at most 0.51.")
 >
-> Figure 9: Probability that the exclusive or of $k$ guesses is right, when each guess is wrong with probability $0.05$. The dashed line is $0.51$, and the filled points are at most $0.51$.
+> Figure 10: Probability that the exclusive or of $k$ guesses is right, when each guess is wrong with probability $0.05$. The dashed line is $0.51$, and the filled points are at most $0.51$.
 
 # Further reading
 
 > **NOTE:**
 >
-> - Arora and Barak ([2009, sec. 19.1](#ref-arora2009computational)): [Yao’s XOR lemma](hardness-amplification.llms.md#thm-yao-xor) and [Impagliazzo’s hardcore lemma](hardness-amplification.llms.md#lem-hardcore). A free draft is on [the authors’ book page](https://theory.cs.princeton.edu/complexity/).
+> - Arora and Barak ([2009, sec. 19.1](#ref-arora2009computational) to 19.4): [Yao’s XOR lemma](hardness-amplification.llms.md#thm-yao-xor), [Impagliazzo’s hardcore lemma](hardness-amplification.llms.md#lem-hardcore), and the [error-correcting codes that make one hard input into many](hardness-amplification.llms.md#rem-codes-amplify). A free draft is on [the authors’ book page](https://theory.cs.princeton.edu/complexity/).
 
 # References
 

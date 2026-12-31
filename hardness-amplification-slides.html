@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:46:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 03:14:47 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./pseudorandom-generators.html#def-pseudorandom-generator">pseudorandom generator</a> needs a function that small <a href="./circuits.html#def-boolean-circuit">circuits</a> compute hardly better than a coin toss does. An argument that a function is hard may say much less: that every small circuit <a href="#/def-hard-on-share">is wrong on some of its inputs</a>, and maybe on only a few. Hardness amplification turns the weaker property into the stronger one. The main tool is the <a href="#/def-xor-power">exclusive or of many copies</a> of the function. <a href="#/thm-yao-xor">Yao’s XOR lemma</a> shows that it works, and the proof finds <a href="#/lem-hardcore">a part of the inputs</a> on which the original function already looks like a coin toss.</p>
 </section><section><section id="sec-hard-on-share" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Functions that are hard on part of their inputs</h1>
@@ -800,8 +800,61 @@ Figure&nbsp;7: Probability of a right exclusive or against the number of copies 
 </div>
 </div>
 </div>
-</section></section><section><section id="sec-hardness-amplification-exercises" class="title-slide slide level1 center" data-number="5"><h1>
-<span class="header-section-number">5</span> Exercises</h1>
+</section></section><section><section id="sec-one-hard-input" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Functions that are hard on one input</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the exm-one-hard-input div. --><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-one-hard-input" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Yao’s lemma asks for too many copies when one input is hard)</strong></span> Let <span class="math inline">\(f\)</span> be a function from <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> to <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>. Suppose we know only that every <a href="./circuits.html#def-boolean-circuit">circuit</a> of <a href="./circuits.html#def-circuit-size">size</a> at most <span class="math inline">\(S\)</span> is wrong about <span class="math inline">\(f\)</span> on at least one <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string" class="cross-site-xref">string</a>. That string is one of <span class="math inline">\(2^n\)</span>, so <span class="math inline">\(f\)</span> is <a href="#/def-hard-on-share"><span class="math inline">\(2^{-n}\)</span>-hard</a> for size <span class="math inline">\(S\)</span>.</p>
+<p>For <span class="math inline">\(n = 20\)</span> and <span class="math inline">\(\varepsilon= 0.01\)</span>, <a href="#/eq-yao-copies" class="quarto-xref">Equation&nbsp;16</a> holds only from about 11.1 million copies on. There are only about 1.0 million strings of 20 <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>. So the input of the <a href="#/def-xor-power"><span class="math inline">\(k\)</span>-fold exclusive or</a> is longer than a list of all the values of <span class="math inline">\(f\)</span>. <a href="#/fig-one-hard-input" class="quarto-xref">Figure&nbsp;8</a> shows the same for every <span class="math inline">\(n\)</span> up to 20.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>copies_long <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb8-2"><a aria-label="2"></a>  hard_input,</span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">"copies"</span>, <span class="st">"strings"</span>),</span>
+<span id="cb8-4"><a aria-label="4"></a>  <span class="at">names_to =</span> <span class="st">"count"</span></span>
+<span id="cb8-5"><a aria-label="5"></a>)</span>
+<span id="cb8-6"><a aria-label="6"></a>copies_shown <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-7"><a aria-label="7"></a>  copies_long,</span>
+<span id="cb8-8"><a aria-label="8"></a>  <span class="at">count =</span> <span class="fu">ifelse</span>(count <span class="sc">==</span> <span class="st">"copies"</span>, <span class="st">"copies needed"</span>, <span class="st">"strings of length n"</span>)</span>
+<span id="cb8-9"><a aria-label="9"></a>)</span>
+<span id="cb8-10"><a aria-label="10"></a></span>
+<span id="cb8-11"><a aria-label="11"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
+<span id="cb8-12"><a aria-label="12"></a>  copies_shown,</span>
+<span id="cb8-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> bits, <span class="at">y =</span> value, <span class="at">color =</span> count, <span class="at">shape =</span> count)</span>
+<span id="cb8-14"><a aria-label="14"></a>) <span class="sc">+</span></span>
+<span id="cb8-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb8-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"string length n (bits)"</span>,</span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"number of copies or strings"</span>,</span>
+<span id="cb8-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-21"><a aria-label="21"></a>    <span class="at">shape =</span> <span class="cn">NULL</span></span>
+<span id="cb8-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-one-hard-input" class="quarto-float quarto-figure quarto-figure-center" alt="Two rows of points against n from 1 to 20, on a logarithmic vertical axis. Both rise in nearly straight lines. The copies stay about ten times higher than the strings.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-one-hard-input-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Copies that Yao’s lemma needs for <span class="math inline">\(\varepsilon= 0.01\)</span> when <span class="math inline">\(f\)</span> is <span class="math inline">\(2^{-n}\)</span>-hard, and the number <span class="math inline">\(2^n\)</span> of strings of length <span class="math inline">\(n\)</span>. The vertical axis is logarithmic.
+</figcaption><div aria-describedby="fig-one-hard-input-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="hardness-amplification_files/figure-html/fig-one-hard-input-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Copies that Yao’s lemma needs for \varepsilon= 0.01 when f is 2^{-n}-hard, and the number 2^n of strings of length n. The vertical axis is logarithmic."><img data-src="hardness-amplification_files/figure-html/fig-one-hard-input-1.png" alt="Two rows of points against n from 1 to 20, on a logarithmic vertical axis. Both rise in nearly straight lines. The copies stay about ten times higher than the strings." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="rem-codes-amplify" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Error-correcting codes make one hard input into many). </span>Another step has to come before <a href="#/thm-yao-xor" class="quarto-xref">Theorem&nbsp;2</a>. It turns a function <span class="math inline">\(f\)</span> that is hard on one input into a function <span class="math inline">\(g\)</span> that is hard on a fixed share of its inputs, and it uses an <a href="https://morrison-lab.github.io/itds/error-correcting-codes.html#def-block-code" class="cross-site-xref">error-correcting code</a> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 19.2</a> to 19.4)</span>:</p>
+<ul>
+<li>The message is the list of the values of <span class="math inline">\(f\)</span> on all <span class="math inline">\(2^n\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string" class="cross-site-xref">strings</a> of length <span class="math inline">\(n\)</span>.</li>
+<li>The codeword is the list of the values of <span class="math inline">\(g\)</span>, on strings whose length is a constant multiple of <span class="math inline">\(n\)</span>.</li>
+<li>Any two codewords differ in many places. So a list that agrees with the codeword in nearly all places still determines the message.</li>
+</ul>
+<p>Suppose that a small <a href="./circuits.html#def-boolean-circuit">circuit</a> computes <span class="math inline">\(g\)</span> on nearly all strings. Its answers are the codeword with a few errors, and decoding them gives the values of <span class="math inline">\(f\)</span>. A small circuit cannot read the whole list, so the code needs a decoder that finds one value of <span class="math inline">\(f\)</span> from a few places of the list. With such a decoder, a small circuit for <span class="math inline">\(g\)</span> gives a small circuit that computes <span class="math inline">\(f\)</span> on every string. No small circuit does that when <span class="math inline">\(f\)</span> is hard on one input, so <span class="math inline">\(g\)</span> is mildly hard.</p>
+<!-- one-point-remark-ok: every sentence describes the one construction that the title names -->
+</div>
+</section></section><section><section id="sec-hardness-amplification-exercises" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Exercises</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the exr-and-of-copies div. --><!-- check-literal-math-letters: ignore-file: letters name strings, bits, functions, circuits, and counts of them, and delta, gamma and eps are shares and probabilities --><div id="exr-and-of-copies" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (AND in place of exclusive or)</strong></span> <a href="#/thm-yao-xor" class="quarto-xref">Theorem&nbsp;2</a> combines copies of a function with <a href="./circuits.html#exm-xor-circuit">exclusive or</a>. This exercise combines them with AND. Let <span class="math inline">\(f\)</span> be a function from <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> to <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span> that equals <span class="math inline">\(1\)</span> on exactly half of its inputs, let <span class="math inline">\(k\)</span> be a positive integer, and let <span class="math inline">\(g(x_1, \dots, x_k)\)</span> be the AND of the <span class="math inline">\(k\)</span> bits <span class="math inline">\(f(x_1), \dots, f(x_k)\)</span>.</p>
@@ -816,42 +869,42 @@ Figure&nbsp;7: Probability of a right exclusive or against the number of copies 
 &amp;= 2^{-k}.
 \end{aligned}
 \tag{22}\]</span></span></p>
-<p>This share is less than <span class="math inline">\(\delta\)</span>, so <span class="math inline">\(g\)</span> is not <span class="math inline">\(\delta\)</span>-hard for size <span class="math inline">\(nk + 1\)</span>. <a href="#/fig-and-of-copies" class="quarto-xref">Figure&nbsp;8</a> shows the contrast with <a href="./circuits.html#exm-xor-circuit">exclusive or</a>: more copies make the AND easier on average.</p>
+<p>This share is less than <span class="math inline">\(\delta\)</span>, so <span class="math inline">\(g\)</span> is not <span class="math inline">\(\delta\)</span>-hard for size <span class="math inline">\(nk + 1\)</span>. <a href="#/fig-and-of-copies" class="quarto-xref">Figure&nbsp;9</a> shows the contrast with <a href="./circuits.html#exm-xor-circuit">exclusive or</a>: more copies make the AND easier on average.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>copy_counts <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">copies =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>combined_grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb8-3"><a aria-label="3"></a>  copy_counts,</span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="at">combination =</span> <span class="fu">c</span>(<span class="st">"AND"</span>, <span class="st">"exclusive or"</span>)</span>
-<span id="cb8-5"><a aria-label="5"></a>)</span>
-<span id="cb8-6"><a aria-label="6"></a>combined_wrong <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb8-7"><a aria-label="7"></a>  combined_grid,</span>
-<span id="cb8-8"><a aria-label="8"></a>  <span class="at">wrong =</span> <span class="fu">ifelse</span>(combination <span class="sc">==</span> <span class="st">"AND"</span>, <span class="dv">2</span><span class="sc">^</span>(<span class="sc">-</span>copies), <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb8-9"><a aria-label="9"></a>)</span>
-<span id="cb8-10"><a aria-label="10"></a></span>
-<span id="cb8-11"><a aria-label="11"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
-<span id="cb8-12"><a aria-label="12"></a>  combined_wrong,</span>
-<span id="cb8-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb8-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="fu">factor</span>(copies),</span>
-<span id="cb8-15"><a aria-label="15"></a>    <span class="at">y =</span> wrong,</span>
-<span id="cb8-16"><a aria-label="16"></a>    <span class="at">color =</span> combination,</span>
-<span id="cb8-17"><a aria-label="17"></a>    <span class="at">shape =</span> combination</span>
-<span id="cb8-18"><a aria-label="18"></a>  )</span>
-<span id="cb8-19"><a aria-label="19"></a>) <span class="sc">+</span></span>
-<span id="cb8-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb8-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb8-22"><a aria-label="22"></a>    <span class="at">x =</span> <span class="st">"number of copies k"</span>,</span>
-<span id="cb8-23"><a aria-label="23"></a>    <span class="at">y =</span> <span class="st">"share of wrong answers"</span>,</span>
-<span id="cb8-24"><a aria-label="24"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
-<span id="cb8-25"><a aria-label="25"></a>    <span class="at">shape =</span> <span class="cn">NULL</span></span>
-<span id="cb8-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb8-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>copy_counts <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">copies =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>combined_grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb9-3"><a aria-label="3"></a>  copy_counts,</span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="at">combination =</span> <span class="fu">c</span>(<span class="st">"AND"</span>, <span class="st">"exclusive or"</span>)</span>
+<span id="cb9-5"><a aria-label="5"></a>)</span>
+<span id="cb9-6"><a aria-label="6"></a>combined_wrong <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb9-7"><a aria-label="7"></a>  combined_grid,</span>
+<span id="cb9-8"><a aria-label="8"></a>  <span class="at">wrong =</span> <span class="fu">ifelse</span>(combination <span class="sc">==</span> <span class="st">"AND"</span>, <span class="dv">2</span><span class="sc">^</span>(<span class="sc">-</span>copies), <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb9-9"><a aria-label="9"></a>)</span>
+<span id="cb9-10"><a aria-label="10"></a></span>
+<span id="cb9-11"><a aria-label="11"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
+<span id="cb9-12"><a aria-label="12"></a>  combined_wrong,</span>
+<span id="cb9-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="fu">factor</span>(copies),</span>
+<span id="cb9-15"><a aria-label="15"></a>    <span class="at">y =</span> wrong,</span>
+<span id="cb9-16"><a aria-label="16"></a>    <span class="at">color =</span> combination,</span>
+<span id="cb9-17"><a aria-label="17"></a>    <span class="at">shape =</span> combination</span>
+<span id="cb9-18"><a aria-label="18"></a>  )</span>
+<span id="cb9-19"><a aria-label="19"></a>) <span class="sc">+</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb9-22"><a aria-label="22"></a>    <span class="at">x =</span> <span class="st">"number of copies k"</span>,</span>
+<span id="cb9-23"><a aria-label="23"></a>    <span class="at">y =</span> <span class="st">"share of wrong answers"</span>,</span>
+<span id="cb9-24"><a aria-label="24"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb9-25"><a aria-label="25"></a>    <span class="at">shape =</span> <span class="cn">NULL</span></span>
+<span id="cb9-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-and-of-copies" class="quarto-float quarto-figure quarto-figure-center" alt="Two sets of points against k from 1 to 10, both starting at one half. The points for AND fall to near zero. The points for exclusive or stay at one half.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-and-of-copies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Share of inputs on which an answer of <span class="math inline">\(0\)</span> is wrong, for the AND and for the exclusive or of <span class="math inline">\(k\)</span> bits that are each <span class="math inline">\(1\)</span> with probability <span class="math inline">\(1/2\)</span>.
+Figure&nbsp;9: Share of inputs on which an answer of <span class="math inline">\(0\)</span> is wrong, for the AND and for the exclusive or of <span class="math inline">\(k\)</span> bits that are each <span class="math inline">\(1\)</span> with probability <span class="math inline">\(1/2\)</span>.
 </figcaption><div aria-describedby="fig-and-of-copies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="hardness-amplification_files/figure-html/fig-and-of-copies-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Share of inputs on which an answer of 0 is wrong, for the AND and for the exclusive or of k bits that are each 1 with probability 1/2."><img data-src="hardness-amplification_files/figure-html/fig-and-of-copies-1.png" alt="Two sets of points against k from 1 to 10, both starting at one half. The points for AND fall to near zero. The points for exclusive or stay at one half." width="672"></a>
+<a href="hardness-amplification_files/figure-html/fig-and-of-copies-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Share of inputs on which an answer of 0 is wrong, for the AND and for the exclusive or of k bits that are each 1 with probability 1/2."><img data-src="hardness-amplification_files/figure-html/fig-and-of-copies-1.png" alt="Two sets of points against k from 1 to 10, both starting at one half. The points for AND fall to near zero. The points for exclusive or stay at one half." width="672"></a>
 </div>
 </figure>
 </div>
@@ -868,33 +921,33 @@ Figure&nbsp;8: Share of inputs on which an answer of <span class="math inline">\
 <p><span id="eq-enough-guesses"><span class="math display">\[
 k \ge \frac{{\ln\mathopen{}\left(0.02\right)\mathclose{}}}{{\ln\mathopen{}\left(0.9\right)\mathclose{}}} \approx 37.13,
 \tag{23}\]</span></span></p>
-<p>so the smallest such <span class="math inline">\(k\)</span> is 38. <a href="#/fig-enough-guesses" class="quarto-xref">Figure&nbsp;9</a> shows the crossing.</p>
+<p>so the smallest such <span class="math inline">\(k\)</span> is 38. <a href="#/fig-enough-guesses" class="quarto-xref">Figure&nbsp;10</a> shows the crossing.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>enough_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb9-2"><a aria-label="2"></a>  <span class="at">copies =</span> <span class="dv">20</span><span class="sc">:</span><span class="dv">50</span>,</span>
-<span id="cb9-3"><a aria-label="3"></a>  <span class="at">right =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.9</span><span class="sc">^</span>copies <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb9-4"><a aria-label="4"></a>  <span class="at">enough =</span> right <span class="sc">&lt;=</span> <span class="fl">0.51</span></span>
-<span id="cb9-5"><a aria-label="5"></a>)</span>
-<span id="cb9-6"><a aria-label="6"></a></span>
-<span id="cb9-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
-<span id="cb9-8"><a aria-label="8"></a>  enough_points,</span>
-<span id="cb9-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> copies, <span class="at">y =</span> right, <span class="at">shape =</span> enough)</span>
-<span id="cb9-10"><a aria-label="10"></a>) <span class="sc">+</span></span>
-<span id="cb9-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.51</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb9-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb9-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">16</span>)) <span class="sc">+</span></span>
-<span id="cb9-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb9-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">"number of guesses k"</span>,</span>
-<span id="cb9-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">"probability of a right exclusive or"</span></span>
-<span id="cb9-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>enough_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb10-2"><a aria-label="2"></a>  <span class="at">copies =</span> <span class="dv">20</span><span class="sc">:</span><span class="dv">50</span>,</span>
+<span id="cb10-3"><a aria-label="3"></a>  <span class="at">right =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.9</span><span class="sc">^</span>copies <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb10-4"><a aria-label="4"></a>  <span class="at">enough =</span> right <span class="sc">&lt;=</span> <span class="fl">0.51</span></span>
+<span id="cb10-5"><a aria-label="5"></a>)</span>
+<span id="cb10-6"><a aria-label="6"></a></span>
+<span id="cb10-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
+<span id="cb10-8"><a aria-label="8"></a>  enough_points,</span>
+<span id="cb10-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> copies, <span class="at">y =</span> right, <span class="at">shape =</span> enough)</span>
+<span id="cb10-10"><a aria-label="10"></a>) <span class="sc">+</span></span>
+<span id="cb10-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.51</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb10-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb10-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">16</span>)) <span class="sc">+</span></span>
+<span id="cb10-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb10-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">"number of guesses k"</span>,</span>
+<span id="cb10-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">"probability of a right exclusive or"</span></span>
+<span id="cb10-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb10-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-enough-guesses" class="quarto-float quarto-figure quarto-figure-center" alt="Points fall against k from 20 to 50. They cross the dashed line at 0.51 between k equal to 37 and 38. The points from 38 on are filled.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-enough-guesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Probability that the exclusive or of <span class="math inline">\(k\)</span> guesses is right, when each guess is wrong with probability <span class="math inline">\(0.05\)</span>. The dashed line is <span class="math inline">\(0.51\)</span>, and the filled points are at most <span class="math inline">\(0.51\)</span>.
+Figure&nbsp;10: Probability that the exclusive or of <span class="math inline">\(k\)</span> guesses is right, when each guess is wrong with probability <span class="math inline">\(0.05\)</span>. The dashed line is <span class="math inline">\(0.51\)</span>, and the filled points are at most <span class="math inline">\(0.51\)</span>.
 </figcaption><div aria-describedby="fig-enough-guesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="hardness-amplification_files/figure-html/fig-enough-guesses-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Probability that the exclusive or of k guesses is right, when each guess is wrong with probability 0.05. The dashed line is 0.51, and the filled points are at most 0.51."><img data-src="hardness-amplification_files/figure-html/fig-enough-guesses-1.png" alt="Points fall against k from 20 to 50. They cross the dashed line at 0.51 between k equal to 37 and 38. The points from 38 on are filled." width="672"></a>
+<a href="hardness-amplification_files/figure-html/fig-enough-guesses-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Probability that the exclusive or of k guesses is right, when each guess is wrong with probability 0.05. The dashed line is 0.51, and the filled points are at most 0.51."><img data-src="hardness-amplification_files/figure-html/fig-enough-guesses-1.png" alt="Points fall against k from 20 to 50. They cross the dashed line at 0.51 between k equal to 37 and 38. The points from 38 on are filled." width="672"></a>
 </div>
 </figure>
 </div>
@@ -907,7 +960,7 @@ Figure&nbsp;9: Probability that the exclusive or of <span class="math inline">\(
 </section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#/references" role="doc-biblioref" onclick="">2009, sec. 19.1</a>)</span>: <a href="./hardness-amplification.html#thm-yao-xor">Yao’s XOR lemma</a> and <a href="./hardness-amplification.html#lem-hardcore">Impagliazzo’s hardcore lemma</a>. A free draft is on <a href="https://theory.cs.princeton.edu/complexity/">the authors’ book page</a>.</li>
+<span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#/references" role="doc-biblioref" onclick="">2009, sec. 19.1</a> to 19.4)</span>: <a href="./hardness-amplification.html#thm-yao-xor">Yao’s XOR lemma</a>, <a href="./hardness-amplification.html#lem-hardcore">Impagliazzo’s hardcore lemma</a>, and the <a href="./hardness-amplification.html#rem-codes-amplify">error-correcting codes that make one hard input into many</a>. A free draft is on <a href="https://theory.cs.princeton.edu/complexity/">the authors’ book page</a>.</li>
 </ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
