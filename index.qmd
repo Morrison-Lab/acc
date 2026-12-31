@@ -79,6 +79,9 @@ The pages written so far are:
 - [Randomness extractors](extractors.qmd): <!-- check-title-references: allow -->
   how to turn [biased and dependent bits](extractors.qmd#def-weak-source) into nearly uniform ones
   with the help of [a short seed](extractors.qmd#def-extractor)
+- [One-way functions and cryptography](cryptography.qmd): <!-- check-title-references: allow -->
+  functions that are [fast to compute and hard to invert](cryptography.qmd#def-one-way-function),
+  and how they give [a cipher with a short key](cryptography.qmd#thm-stream-cipher-hides)
 - [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,

@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+::: {#sol-one-way-with-copy}
+
+A [Turing machine](models-of-computation.qmd#def-turing-machine) computes $h$ in [polynomial time](p-and-np.qmd#def-runs-in-time),
+because one computes $f$.
+Let $A$ be a [probabilistic Turing machine](randomized-computation.qmd#def-probabilistic-turing-machine) that tries to invert $h$ in polynomial time.
+Build a machine $B$ that tries to invert $f$.
+On the input $(1^n, y)$, it does these steps:
+
+- Draw $Z$ [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$.
+- Run $A$ on $(1^{2 n}, y Z)$.
+- Output the first half of the answer.
+
+If $y = f(X_n)$ for a uniform $X_n$,
+then $y Z$ is $h$ of a uniform [string](@mcs:def-string) of $2 n$ [bits](@itds:def-bit).
+If the answer $x' z'$ of $A$ is a [preimage](@mcs:def-preimage) of $y Z$ under $h$,
+then $f(x') z' = y Z$.
+The last $n$ bits agree,
+so $z' = Z$ and $f(x') = y$.
+So $B$ succeeds
+whenever $A$ does:
+
+$$
+\eps_A(2 n) \le \eps_B(n).
+$$ {#eq-one-way-with-copy}
+
+The right side is [negligible](#def-negligible)
+because $f$ is [one-way](#def-one-way-function).
+For every positive integer $c$ and every large enough $n$,
+it is below $n^{-2 c}$,
+which is at most $(2 n)^{-c}$
+when $n \ge 2$.
+So $\eps_A$ is negligible on even lengths.
+Hence $h$ is one-way there.
+<!-- no-figure: the solution compares two probabilities -->
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::

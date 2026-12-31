@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+::: {#sol-shifted-logarithm}
+
+Since $7 \cd 2^4 = 10 \cd 11 + 2$,
+the shifted number is $Z = 2$.
+The [algorithm](@mcs:def-algorithm) $A$ knows its [discrete logarithm](#def-discrete-logarithm), $a = 1$.
+Then $a - R = -3$, whose [remainder](@mcs:def-remainder) after division by $10$ is $7$.
+So the answer is
+
+$$
+\log_2 7 = 7.
+$$ {#eq-shifted-logarithm}
+
+Check: $2^7 = 11 \cd 11 + 7$.
+<!-- no-figure: the solution is a short computation -->
+<!-- restated-ok: the answer is one number, and no later page uses it -->
+
+:::

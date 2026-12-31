@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#exm-bitwise-inversion}
+#### Finding a preimage one bit at a time
+
+Let $f$ map a [string](@mcs:def-string) of three [bits](@itds:def-bit) to its number of ones, in binary.
+Invert $y = 10$,
+which stands for two ones,
+as in the proof of @thm-one-way-implies-p-is-not-np:
+
+- Some string that starts with $0$ has two ones, namely $011$,
+  so $u = 0$.
+- No string that starts with $00$ has two ones,
+  so $u = 01$.
+- The string $010$ does not have two ones,
+  so $u = 011$.
+
+The result $011$ is a [preimage](@mcs:def-preimage) of $10$.
+<!-- no-figure: the example follows three steps on strings of three bits -->
+
+:::

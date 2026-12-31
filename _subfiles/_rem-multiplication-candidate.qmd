@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+::: {#rem-multiplication-candidate}
+#### Multiplication is another candidate
+
+The product of two [primes](@mcs:def-prime) of $n$ [bits](@itds:def-bit) takes time polynomial in $n$.
+To go back is to factor the product,
+for which no [polynomial-time](p-and-np.qmd#def-runs-in-time) [algorithm](@mcs:def-algorithm) is known [@arora2009computational, chapter 9].
+Nobody has proved that either candidate is [one-way](#def-one-way-function),
+and @thm-one-way-implies-p-is-not-np shows why such a proof is out of reach today.
+
+:::

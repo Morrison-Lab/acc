@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#def-stream-cipher}
+#### Stream cipher
+
+Let $G$ be a [cryptographic pseudorandom generator](#def-cryptographic-generator),
+and let the key $K$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$.
+The **stream cipher** of $G$ is the cipher with this ciphertext for a message $x$ of $m(n)$ [bits](@itds:def-bit):
+
+$$
+C = G(K) \oplus x,
+$$ {#eq-stream-cipher}
+
+where $\oplus$ is the [exclusive or](circuits.qmd#exm-xor-circuit), bit by bit
+[@wiktionary_stream_cipher;
+adapted from @arora2009computational, chapter 9].
+A second exclusive or with $G(K)$ gives the message back.
+
+:::

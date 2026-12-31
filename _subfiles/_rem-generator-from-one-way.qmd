@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+::: {#rem-generator-from-one-way}
+#### Every one-way function gives a generator
+
+The converse of @thm-generator-is-one-way holds too,
+and its proof is much longer:
+from any [one-way function](#def-one-way-function) one can build a [cryptographic pseudorandom generator](#def-cryptographic-generator) [@hastad1999pseudorandom].
+So one-way functions are enough for the ciphers below.
+
+:::

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#exm-guess-the-seed}
+#### An inverter that guesses the seed
+
+Let $A$ ignore $w$ and output a uniform [string](@mcs:def-string) of $n$ [bits](@itds:def-bit).
+It finds the seed with [probability](@pds:def-probability) $2^{-n}$,
+so $\eps_A(n) \ge 2^{-n}$ for every $G$.
+For a $G$ that maps different seeds to different outputs, $\eps_A(n) = 2^{-n}$,
+which agrees with @eq-generator-is-one-way.
+<!-- no-figure: the example compares two formulas -->
+
+:::

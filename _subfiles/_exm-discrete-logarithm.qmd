@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#exm-discrete-logarithm}
+#### Discrete logarithms modulo 11
+
+@tbl-powers-modulo-eleven lists the powers of $2$ modulo the [prime](@mcs:def-prime) $11$.
+
+::: {#tbl-powers-modulo-eleven}
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| $2^x$ | 1 | 2 | 4 | 8 | 5 | 10 | 9 | 7 | 3 | 6 |
+
+Powers of $2$ modulo $11$.
+
+:::
+
+All ten numbers in the second row are different,
+so $2$ is a primitive root of $11$.
+The [discrete logarithm](#def-discrete-logarithm) of $9$ is $6$,
+because $2^6 = 5 \cd 11 + 9$.
+In @fig-modular-powers, for the prime $101$, a discrete logarithm is the $x$ of the point at a given height.
+<!-- no-figure: the figure of powers of two modulo 101 shows the same function -->
+
+:::

@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#exm-negligible-sum}
+#### Two small chances of a break
+
+An attack succeeds if it guesses the key, with [probability](@pds:def-probability) $2^{-n}$,
+or if it finds a flaw, with probability $n^{-\log_2 n}$.
+Its probability of success is at most the sum of the two,
+which is [negligible](#def-negligible) by @prp-negligible-sum.
+For $n = 256$ the sum is about $2^{-64}$,
+because $256^{-8} = 2^{-64}$ is far larger than $2^{-256}$.
+<!-- no-figure: the example adds two numbers -->
+
+:::

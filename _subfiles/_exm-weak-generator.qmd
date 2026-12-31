@@ -1,0 +1,51 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#exm-weak-generator}
+#### A generator that a short test sees through
+
+```{r}
+#| label: weak-generator-step
+#| include: false
+
+next_block <- function(seed) (5 * seed + 3) %% 256
+```
+
+Read a [string](@mcs:def-string) of $n$ [bits](@itds:def-bit) as a number $s$ between $0$ and $2^n - 1$.
+Let $G(s)$ be $s$ followed by the [remainder](@mcs:def-remainder) of $5 s + 3$ after division by $2^n$.
+So $G$ doubles the length,
+and its output for $s = 100$ with $n = 8$ is $100$ followed by $`r next_block(100)`$.
+
+Let $D$ output $1$
+if the second half of its input is the remainder of five times the first half plus $3$.
+On an output of $G$ it always answers $1$.
+On $2 n$ uniform bits it answers $1$ with [probability](@pds:def-probability) $2^{-n}$.
+Its advantage is therefore $1 - 2^{-n}$,
+which is not [negligible](#def-negligible),
+and $G$ is not a [cryptographic pseudorandom generator](#def-cryptographic-generator).
+@fig-weak-generator shows what $D$ tests.
+
+```{r}
+#| label: fig-weak-generator
+#| fig-cap: >-
+#|   Second half of the output of $G$ against the first half, for $n = 8$.
+#|   Uniform bits would fall anywhere in the square.
+#| fig-alt: >-
+#|   The points form five steep parallel line segments
+#|   that together cross the square from 0 to 255 in both directions.
+#|   The rest of the square is empty.
+
+weak_outputs <- tibble::tibble(
+  first_half = 0:255,
+  second_half = next_block(first_half)
+)
+
+ggplot2::ggplot(
+  weak_outputs,
+  ggplot2::aes(x = first_half, y = second_half)
+) +
+  ggplot2::geom_point(size = 1) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "first half", y = "second half") +
+  ggplot2::theme_minimal()
+```
+
+:::

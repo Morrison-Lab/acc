@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+::: {#rem-hard-almost-everywhere}
+#### Discrete logarithms are hard almost everywhere or nowhere
+
+Read @thm-discrete-logarithm-self-reduction backward.
+If some [discrete logarithms](#def-discrete-logarithm) modulo $p$ are hard to find,
+then every fast [algorithm](@mcs:def-algorithm) fails on almost all of them.
+A [one-way function](#def-one-way-function) needs this kind of hardness,
+because it must be hard to invert on a random input.
+An [NP-complete problem](reductions.qmd#def-np-complete) is only known to be hard on its worst inputs, if P is not NP.
+
+:::

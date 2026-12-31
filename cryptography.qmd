@@ -1,0 +1,154 @@
+---
+title: "One-way functions and cryptography"
+format:
+  html: default
+  revealjs:
+    output-file: cryptography-slides.html
+  pdf:
+    output-file: cryptography-handout.pdf
+  docx:
+    output-file: cryptography.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A cipher with [perfect secrecy](@itds:def-perfect-secrecy) needs [a key as long as the message](@itds:thm-perfect-secrecy-key-entropy).
+Ciphers in daily use have short keys,
+so they are safe only from an attacker whose computing time is limited.
+[One-way functions](#def-one-way-function) are fast to compute and hard to invert.
+Nobody has proved that they exist,
+because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np).
+If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
+
+# Negligible probabilities {#sec-negligible}
+
+<!-- No slidebreak here: the heading shares its slide with the def-negligible div. -->
+
+{{< include acc/_subfiles/_def-negligible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-negligible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_prp-negligible-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-negligible-sum.qmd >}}
+
+# Functions that are hard to invert {#sec-one-way}
+
+<!-- No slidebreak here: the heading shares its slide with the def-one-way-function div. -->
+
+{{< include acc/_subfiles/_def-one-way-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-modular-powers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-multiplication-candidate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-one-way-implies-p-is-not-np.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-bitwise-inversion.qmd >}}
+
+# Discrete logarithms {#sec-discrete-logarithms}
+
+<!-- No slidebreak here: the heading shares its slide with the def-discrete-logarithm div. -->
+
+{{< include acc/_subfiles/_def-discrete-logarithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-discrete-logarithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-discrete-logarithm-self-reduction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-discrete-logarithm-self-reduction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-hard-almost-everywhere.qmd >}}
+
+# Generators for ciphers {#sec-cryptographic-generators}
+
+<!-- No slidebreak here: the heading shares its slide with the def-cryptographic-generator div. -->
+
+{{< include acc/_subfiles/_def-cryptographic-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-weak-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-two-kinds-of-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-generator-is-one-way.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-guess-the-seed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_rem-generator-from-one-way.qmd >}}
+
+# Encryption with a short key {#sec-stream-ciphers}
+
+<!-- No slidebreak here: the heading shares its slide with the def-stream-cipher div. -->
+
+{{< include acc/_subfiles/_def-stream-cipher.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-key-used-twice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_thm-stream-cipher-hides.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-short-key.qmd >}}
+
+# Exercises {#sec-cryptography-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-one-way-with-copy div. -->
+
+{{< include acc/_subfiles/_exr-one-way-with-copy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-one-way-with-copy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exr-shifted-logarithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_sol-shifted-logarithm.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include acc/_subfiles/_read-cryptography.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

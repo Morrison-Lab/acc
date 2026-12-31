@@ -1,0 +1,60 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#exm-negligible}
+#### Two negligible functions and one that is not
+
+Express a function as $\eps(n) = n^{-\kappa(n)}$.
+Then $\eps$ is [negligible](#def-negligible)
+exactly
+when the exponent $\kappa(n)$ grows beyond every number.
+@fig-negligible shows the exponent for three functions:
+
+- For $2^{-n}$ it is $n / \log_2 n$,
+  which grows beyond every number.
+- For $n^{-\log_2 n}$ it is $\log_2 n$,
+  which does too,
+  but slowly.
+- For $n^{-10}$ it is always $10$,
+  so this function is not negligible.
+
+```{r}
+#| label: fig-negligible
+#| fig-cap: >-
+#|   The exponent of three functions, written as powers of $1/n$.
+#|   A function is negligible when its exponent grows beyond every number.
+#| fig-alt: >-
+#|   Three curves against n on a logarithmic axis from 2 to 100000.
+#|   One is flat at 10.
+#|   One is a straight line that passes 10 near n = 1000 and reaches about 17.
+#|   One leaves the top of the plot, at 20, before n = 200.
+
+exponent_grid <- tidyr::expand_grid(
+  size = exp(seq(log(2), log(1e5), length.out = 200)),
+  rule = c("2^(-n)", "n^(-log2(n))", "n^(-10)")
+)
+exponent_values <- dplyr::mutate(
+  exponent_grid,
+  exponent = dplyr::case_when(
+    rule == "2^(-n)" ~ size / log2(size),
+    rule == "n^(-log2(n))" ~ log2(size),
+    .default = 10
+  )
+)
+
+ggplot2::ggplot(
+  exponent_values,
+  ggplot2::aes(x = size, y = exponent, color = rule, linetype = rule)
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_x_log10() +
+  ggplot2::coord_cartesian(ylim = c(0, 20)) +
+  ggplot2::labs(
+    x = "length of the input, n",
+    y = "exponent",
+    color = "function",
+    linetype = "function"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

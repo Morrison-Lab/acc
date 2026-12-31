@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+:::{#def-negligible}
+#### Negligible function
+
+Let $\eps$ be a function from the [positive integers](@mcs:def-positive-integer) to $[0, 1]$.
+It is **negligible**
+if it falls below the inverse of every polynomial:
+
+$$
+\eps(n) < n^{-c}
+\quad \text{for every positive integer } c \text{ and every large enough } n
+$$ {#eq-negligible}
+
+[adapted from @arora2009computational, chapter 9].
+
+:::

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+::: {#rem-two-kinds-of-generator}
+#### This generator is faster than its adversary
+
+The [generators that replace coins](pseudorandom-generators.qmd#def-pseudorandom-generator) fool only [circuits](circuits.qmd#def-boolean-circuit) of one fixed size,
+and they may run longer than those circuits do.
+A cipher cannot allow that,
+because its users have ordinary computers and its attacker may have a much larger one.
+So a [cryptographic generator](#def-cryptographic-generator) runs in one fixed [polynomial time](p-and-np.qmd#def-runs-in-time),
+and it must fool machines that run in every polynomial time.
+
+:::
