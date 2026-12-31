@@ -1,0 +1,69 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-weak-source}
+#### Three sources on a hundred bits
+
+```{r}
+#| label: weak-source-numbers
+#| include: false
+
+coin_rate <- -log2(0.75)
+```
+
+- A [string](@mcs:def-string) chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^{100}$ is a $(100, 100)$-[source](#def-weak-source).
+- Let $50$ of the [bits](@itds:def-bit) be [independent](@pds:def-indpt) fair coin flips,
+  and let each of the other bits copy one of them.
+  Each possible string has [probability](@pds:def-probability) $2^{-50}$,
+  so the string is a $(100, 50)$-source.
+- Let the bits be $100$ independent flips of a coin that shows $1$ with probability $3/4$.
+  The most likely string is all ones, with probability $(3/4)^{100}$.
+  So the string is a $(100, `r round(100 * coin_rate, 1)`)$-source.
+
+@fig-weak-source compares the [min-entropy](@itds:def-min-entropy) of one flip with its [entropy](@pds:def-entropy).
+
+```{r}
+#| label: fig-weak-source
+#| fig-cap: >-
+#|   Entropy and min-entropy of one flip of a coin
+#|   against its probability of heads.
+#|   The min-entropy is never larger.
+#| fig-alt: >-
+#|   Two curves that rise from 0 to 1 bit at probability one half
+#|   and fall back to 0.
+#|   The curve for entropy is round,
+#|   and the curve for min-entropy lies below it with a sharp peak.
+
+flip_bits <- function(heads) {
+  parts <- ifelse(heads %in% c(0, 1), 0, heads * log2(heads))
+  rest <- 1 - heads
+  other <- ifelse(rest %in% c(0, 1), 0, rest * log2(rest))
+  -parts - other
+}
+flip_grid <- tidyr::expand_grid(
+  heads = seq(0, 1, by = 0.005),
+  measure = c("entropy", "min-entropy")
+)
+flip_values <- dplyr::mutate(
+  flip_grid,
+  size = ifelse(
+    measure == "entropy",
+    flip_bits(heads),
+    -log2(pmax(heads, 1 - heads))
+  )
+)
+
+ggplot2::ggplot(
+  flip_values,
+  ggplot2::aes(x = heads, y = size, color = measure, linetype = measure)
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "probability of heads",
+    y = "bits in one flip",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

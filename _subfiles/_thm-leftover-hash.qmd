@@ -1,0 +1,83 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#thm-leftover-hash}
+#### A universal hash family turns a weak source into nearly uniform bits
+<!-- check-example-placement: allow: the example follows the corollary, which it uses -->
+
+Let $h_s$ for $s \in \set{0, 1}^d$ be a [universal hash family](#def-universal-hash)
+from $\set{0, 1}^n$ to $\set{0, 1}^m$,
+and let $X$ be an $(n, k)$-[source](#def-weak-source).
+Let $S$ be uniform on $\set{0, 1}^d$ and [independent](@pds:def-indpt) of $X$,
+and let $U_{d + m}$ be uniform on $\set{0, 1}^{d + m}$.
+Then the seed followed by the hash value is close to uniform in [statistical distance](@pds:def-tv-distance),
+if $m$ is well below $k$:
+
+$$
+\tvdistf{(S, h_S(X))}{U_{d + m}} \le \frac{1}{2} \sqrt{2^{m - k}}
+$$ {#eq-leftover-hash}
+
+[the leftover hash lemma, @impagliazzo1989pseudo;
+adapted from @arora2009computational, chapter 21].
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+**Collisions.**
+Let $W = (S, h_S(X))$,
+and let $W' = (S', h_{S'}(X'))$ be an [independent](@pds:def-indpt) copy of $W$.
+The two seeds agree with [probability](@pds:def-probability) $2^{-d}$.
+Given equal seeds, the two hash values agree in one of two cases:
+
+- The two source [strings](@mcs:def-string) are equal.
+- The two source strings differ, but they get the same hash value,
+  which has probability at most $2^{-m}$ by @eq-universal-hash.
+
+Add the probabilities of the two cases:
+
+$$
+\Prf{W = W'} \le 2^{-d} \paren{\Prf{X = X'} + 2^{-m}}.
+$$ {#eq-leftover-collision}
+
+The [collision probability](@itds:def-collision-probability) of $X$ is small, by @eq-weak-source:
+
+$$
+\begin{aligned}
+\Prf{X = X'} &= \sum_{x} \sqf{\Prf{X = x}} && \text{(copies)} \\
+&\le 2^{-k} \sum_{x} \Prf{X = x} && \text{(source)} \\
+&= 2^{-k}. && \text{(sum to 1)}
+\end{aligned}
+$$ {#eq-leftover-source-collision}
+
+**Squared differences.**
+Let $N = 2^{d + m}$ be the number of values that $W$ can take.
+Expand the [square](@mds:def-square),
+and use that the probabilities $\Prf{W = w}$ sum to $1$:
+
+$$
+\begin{aligned}
+\sum_{w} \sqf{\Prf{W = w} - \frac{1}{N}}
+&= \Prf{W = W'} - \frac{1}{N} \\
+&\le 2^{-d - k}.
+\end{aligned}
+$$ {#eq-leftover-squares}
+
+The last step uses @eq-leftover-collision and @eq-leftover-source-collision,
+whose terms $2^{-d - m}$ and $1/N$ are equal.
+
+**Absolute differences.**
+The [statistical distance](@pds:thm-tv-distance-half-sum) is half the sum of the absolute differences.
+The [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz) bounds that sum over $N$ terms:
+
+$$
+\begin{aligned}
+\tvdistf{W}{U_{d + m}}
+&= \frac{1}{2} \sum_{w} \abs{\Prf{W = w} - \frac{1}{N}} && \text{(half sum)} \\
+&\le \frac{1}{2} \sqrt{N \sum_{w} \sqf{\Prf{W = w} - \frac{1}{N}}} && \text{(Cauchy-Schwarz)} \\
+&\le \frac{1}{2} \sqrt{2^{d + m} \cd 2^{-d - k}}. && \text{(insert)}
+\end{aligned}
+$$ {#eq-leftover-cauchy}
+
+The last line equals the right side of @eq-leftover-hash.
+
+:::

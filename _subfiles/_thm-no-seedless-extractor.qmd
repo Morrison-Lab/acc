@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#thm-no-seedless-extractor}
+#### No fixed function makes a fair bit from every weak source
+
+Let $n$ be a positive integer,
+and let $g$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$.
+Then some $(n, n - 1)$-[source](#def-weak-source) $X$ always gives the same output bit:
+
+$$
+\Prf{g(X) = b} = 1
+\quad \text{for some } b \in \set{0, 1}
+$$ {#eq-no-seedless-extractor}
+
+[adapted from @arora2009computational, chapter 21].
+
+:::
+
+::: {.proof}
+There are $2^n$ [strings](@mcs:def-string) in $\set{0, 1}^n$,
+and $g$ gives each of them one of two values.
+So some value $b$ is given to at least $2^{n - 1}$ strings.
+Let $X$ be chosen [uniformly](@pds:def-random-choice) from those strings.
+Then $g(X)$ always equals $b$,
+and each string has [probability](@pds:def-probability) at most $2^{-(n - 1)}$.
+So $X$ is an $(n, n - 1)$-[source](#def-weak-source).
+
+:::

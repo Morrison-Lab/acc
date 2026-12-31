@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-von-neumann-coin}
+#### Fair bits from a coin that shows heads three times in four
+
+```{r}
+#| label: von-neumann-numbers
+#| include: false
+
+flips_needed <- function(heads) 1 / (heads * (1 - heads))
+```
+
+Flip the coin in pairs,
+write down the first flip of each pair that differs,
+and drop the other pairs.
+With $\rho = 3/4$, a pair differs with [probability](@pds:def-probability) $2 \cd (3/4) \cd (1/4)$, which is $3/8$.
+So one fair bit takes $8/3$ pairs on average,
+or `r round(flips_needed(0.75), 1)` flips.
+@fig-von-neumann-coin shows the cost for other coins.
+
+```{r}
+#| label: fig-von-neumann-coin
+#| fig-cap: >-
+#|   Average number of coin flips for each fair bit,
+#|   when we keep the first flip of each pair that differs.
+#| fig-alt: >-
+#|   A curve shaped like a wide U against the probability of heads.
+#|   Its lowest point is 4 flips at probability one half,
+#|   and it rises to about 21 flips at probabilities 0.05 and 0.95.
+
+ggplot2::ggplot() +
+  ggplot2::geom_function(
+    fun = flips_needed,
+    xlim = c(0.05, 0.95),
+    linewidth = 1
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "probability of heads", y = "flips per fair bit") +
+  ggplot2::theme_minimal()
+```
+
+:::

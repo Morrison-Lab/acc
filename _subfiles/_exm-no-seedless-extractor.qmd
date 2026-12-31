@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#exm-no-seedless-extractor}
+#### A source that the exclusive or of all bits cannot use
+
+Let $g(x)$ be the [exclusive or](circuits.qmd#exm-xor-circuit) of the three [bits](@itds:def-bit) of $x$.
+On a uniform [string](@mcs:def-string), $g$ gives a fair bit.
+Let $X$ be uniform on the four strings with an [even](@mcs:def-even-odd) number of ones,
+the lower row of @fig-no-seedless-extractor.
+Then $X$ is a $(3, 2)$-[source](#def-weak-source),
+and $g(X)$ is always $0$.
+
+```{r}
+#| label: fig-no-seedless-extractor
+#| fig-height: 2.5
+#| fig-cap: >-
+#|   The eight strings of three bits,
+#|   sorted by the exclusive or of their bits.
+#|   A source on one row makes the exclusive or constant.
+#| fig-alt: >-
+#|   Two rows of four boxes.
+#|   The upper row, for exclusive or 1, holds 001, 010, 100 and 111.
+#|   The lower row, for exclusive or 0, holds 000, 011, 101 and 110.
+
+parity_boxes <- tibble::tibble(
+  string = c("000", "011", "101", "110", "001", "010", "100", "111"),
+  place = rep(1:4, times = 2),
+  parity = rep(c("0", "1"), each = 4)
+)
+
+ggplot2::ggplot(
+  parity_boxes,
+  ggplot2::aes(x = place, y = parity, fill = parity)
+) +
+  ggplot2::geom_tile(color = "gray40", width = 0.9, height = 0.8) +
+  ggplot2::geom_text(ggplot2::aes(label = string)) +
+  ggplot2::scale_fill_manual(values = c("lightblue", "white")) +
+  ggplot2::labs(x = NULL, y = "exclusive or of the bits") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    legend.position = "none",
+    axis.text.x = ggplot2::element_blank(),
+    panel.grid = ggplot2::element_blank()
+  )
+```
+
+:::

@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#cor-hash-extractor}
+#### A hash value slightly shorter than the min-entropy is nearly uniform
+
+Let $h_s$ for $s \in \set{0, 1}^d$ be a [universal hash family](#def-universal-hash)
+from $\set{0, 1}^n$ to $\set{0, 1}^m$,
+let $k$ be a number in $[0, n]$,
+and let $\eps$ be a number in $(0, 1/2]$.
+Then $E(x, s) = (s, h_s(x))$ is a $(k, \eps)$-[extractor](#def-extractor)
+if the hash values are short enough:
+
+$$
+m \le k - 2 \log_2 \frac{1}{2 \eps}.
+$$ {#eq-hash-extractor}
+
+:::
+
+::: {.proof}
+@eq-hash-extractor says that $2^{m - k}$ is at most $(2 \eps)^2$.
+The right side of @eq-leftover-hash is then at most $\eps$,
+so @thm-leftover-hash gives @eq-extractor.
+
+:::

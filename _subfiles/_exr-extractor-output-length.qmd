@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+::: {#exr-extractor-output-length}
+#### An extractor cannot create randomness
+
+Let $k$ be a positive integer,
+and let $E$ be a $(k, \eps)$-[extractor](#def-extractor)
+from $\set{0, 1}^n \times \set{0, 1}^d$ to $\set{0, 1}^m$,
+for a number $\eps$ in $[0, 1)$.
+
+Show that $m \le k + d + \log_2 \frac{1}{1 - \eps}$.
+
+:::

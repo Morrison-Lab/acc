@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+::: {#exr-biased-coin-source}
+#### Counting the flips of a biased coin that an extractor needs
+
+A coin shows $1$ with [probability](@pds:def-probability) $3/4$,
+and its flips are [independent](@pds:def-indpt).
+
+Find the smallest number of flips that form a [source](#def-weak-source) with [min-entropy](@itds:def-min-entropy) at least $300$ [bits](@itds:def-bit).
+
+:::

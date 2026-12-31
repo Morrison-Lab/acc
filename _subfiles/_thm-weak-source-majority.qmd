@@ -1,0 +1,52 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#thm-weak-source-majority}
+#### The majority over all seeds is rarely wrong on a weak source
+
+Let $M$ be a [probabilistic Turing machine](randomized-computation.qmd#def-probabilistic-turing-machine)
+that [decides a problem $L$ with error at most $1/4$](randomized-computation.qmd#def-bounded-error),
+let $z$ be an input,
+and let $m$ be the length of the [coin strings](randomized-computation.qmd#def-coin-string) for $z$.
+Let $E$ be a $(k, \eps)$-[extractor](#def-extractor)
+from $\set{0, 1}^n \times \set{0, 1}^d$ to $\set{0, 1}^m$,
+for a number $\eps$ in $[0, 1/4)$,
+and let $X$ be an $(n, k')$-[source](#def-weak-source),
+for a number $k'$ in $[k, n]$.
+Then the majority of the $2^d$ answers $M(z; E(X, s))$, one for each seed $s$,
+is wrong with small [probability](@pds:def-probability):
+
+$$
+\Prf{\text{at least half of the answers are wrong}} < 2^{k - k'}
+$$ {#eq-weak-source-majority}
+
+[adapted from @arora2009computational, chapter 21].
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+Call a [string](@mcs:def-string) $x$ in $\set{0, 1}^n$ *bad*
+if at least half of the answers $M(z; E(x, s))$ are wrong.
+We show that fewer than $2^k$ strings are bad.
+
+Suppose instead that at least $2^k$ strings are bad,
+and let $Y$ be chosen [uniformly](@pds:def-random-choice) from the bad strings.
+Then $Y$ is an $(n, k)$-[source](#def-weak-source).
+Let $D$ be the set of [coin strings](randomized-computation.qmd#def-coin-string) on which $M$ gives the wrong answer for $z$.
+For each bad string,
+a seed chosen uniformly gives a wrong answer with [probability](@pds:def-probability) at least $1/2$:
+
+$$
+\Prf{E(Y, U_d) \in D} \ge \frac{1}{2}.
+$$ {#eq-weak-source-bad}
+
+But a uniform coin string is in $D$ with probability at most $1/4$.
+By @eq-extractor, the output of $E$ lies in $D$ with probability at most $1/4 + \eps$,
+which is less than $1/2$.
+This contradicts @eq-weak-source-bad.
+
+So fewer than $2^k$ strings are bad.
+By @eq-weak-source, $X$ takes each of them with probability at most $2^{-k'}$,
+so $X$ is bad with probability less than $2^k \cd 2^{-k'}$.
+
+:::

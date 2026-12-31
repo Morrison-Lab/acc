@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#def-extractor}
+#### Randomness extractor
+
+Let $n$, $d$, and $m$ be positive integers,
+let $k$ be a number in $[0, n]$,
+and let $\eps$ be a number in $[0, 1]$.
+Let $U_d$ and $U_m$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^d$ and $\set{0, 1}^m$.
+A **$(k, \eps)$-extractor** is a function $E$ from $\set{0, 1}^n \times \set{0, 1}^d$ to $\set{0, 1}^m$
+whose output is within [statistical distance](@pds:def-tv-distance) $\eps$ of a uniform [string](@mcs:def-string),
+for every $(n, k)$-[source](#def-weak-source) $X$ that is [independent](@pds:def-indpt) of $U_d$:
+
+$$
+\tvdistf{E(X, U_d)}{U_m} \le \eps
+$$ {#eq-extractor}
+
+[adapted from @arora2009computational, chapter 21].
+
+:::

@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+:::{#def-universal-hash}
+#### Universal hash family
+<!-- check-example-placement: allow: the example needs the matrix family of the next result -->
+
+Let $n$, $d$, and $m$ be positive integers,
+and let $S$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^d$.
+A **universal hash family** is a list of functions $h_s$ from $\set{0, 1}^n$ to $\set{0, 1}^m$,
+one for each $s \in \set{0, 1}^d$,
+in which any two different [strings](@mcs:def-string) $x$ and $y$ in $\set{0, 1}^n$ rarely get the same value:
+
+$$
+\Prf{h_S(x) = h_S(y)} \le 2^{-m}
+$$ {#eq-universal-hash}
+
+[adapted from @cormen2009introduction, section 11.3.3].
+
+:::

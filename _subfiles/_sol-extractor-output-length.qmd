@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, seeds, functions, sets, and counts of bits, and eps is a distance -->
+::: {#sol-extractor-output-length}
+
+Let $X$ be chosen [uniformly](@pds:def-random-choice) from a set of $2^k$ [strings](@mcs:def-string),
+which is an $(n, k)$-[source](#def-weak-source).
+With $2^d$ seeds, $E(X, U_d)$ takes at most $2^{k + d}$ values.
+Let $T$ be the set of those values.
+Then $E(X, U_d)$ is always in $T$,
+and $U_m$ is in $T$ with [probability](@pds:def-probability) at most $2^{k + d - m}$.
+
+The two probabilities differ by at most the [statistical distance](@pds:def-tv-distance),
+so
+
+$$
+1 - 2^{k + d - m} \le \eps.
+$$ {#eq-extractor-output-length}
+
+Move $\eps$ to the left and the power to the right,
+and take logarithms:
+
+$$
+\log_2 (1 - \eps) \le k + d - m.
+$$ {#eq-extractor-output-length-log}
+
+Solving for $m$ gives the bound.
+<!-- no-figure: the solution compares two counts -->
+<!-- restated-ok: the exercise statement already gives the result, and no later page uses it -->
+
+:::
