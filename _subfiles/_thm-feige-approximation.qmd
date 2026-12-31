@@ -25,9 +25,9 @@ when $A$ rejects,
 and "unknown"
 when $A$ accepts.
 
-- *Never wrong.* A [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) with a [solution](#exm-random-three-cnf) has [value](hardness-of-approximation.qmd#def-constraint-system-value) $1$,
+- *Never wrong:* a [3-CNF formula](hardness-of-approximation.qmd#def-three-cnf-formula) with a [solution](#exm-random-three-cnf) has [value](hardness-of-approximation.qmd#def-constraint-system-value) $1$,
   so $A$ accepts it.
-- *Rarely silent.* By @prp-random-value, the value of a [random 3-CNF formula](#def-random-three-cnf) with $\ceil{c n}$ clauses is below $7/8 + \eps$
+- *Rarely silent:* by @prp-random-value, the value of a [random 3-CNF formula](#def-random-three-cnf) with $\ceil{c n}$ clauses is below $7/8 + \eps$
   with [probability](@pds:def-probability) tending to $1$,
   and then $A$ rejects it.
 
