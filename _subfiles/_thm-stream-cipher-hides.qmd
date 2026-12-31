@@ -21,9 +21,15 @@ $$ {#eq-stream-cipher-hides}
 ::: {.proof}
 Let $U$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^{m(n)}$.
 Consider the machine that maps $w$ to $D(w \oplus x_n)$.
-It finds $n$ from the length of $w$ by computing $m(1), m(2), \dots$ until one equals that length,
-because $m$ takes no value twice.
-Computing $m(i)$ takes one run of $G$ on $i$ [bits](@itds:def-bit),
+It finds $n$ from the length of $w$
+by computing $m(1), m(2), \dots$ until one is at least that length.
+If that value equals the length,
+its index is $n$,
+because $m$ is strictly increasing.
+Otherwise the machine outputs $0$.
+Since $m(i) \ge i$,
+the search ends within as many values as $w$ has [bits](@itds:def-bit).
+Computing $m(i)$ takes one run of $G$ on $i$ bits,
 so all of this [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time).
 By @eq-cryptographic-generator its answers on $G(K)$ and on $U$ differ by a [negligible](#def-negligible) advantage:
 

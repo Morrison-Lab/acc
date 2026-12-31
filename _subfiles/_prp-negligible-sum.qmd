@@ -2,7 +2,7 @@
 :::{#prp-negligible-sum}
 #### The sum of two negligible functions is negligible
 
-Let $\eps_1$ and $\eps_2$ be [negligible functions](#def-negligible) whose sum never exceeds $1$.
+Let $\eps_1$ and $\eps_2$ be [negligible functions](#def-negligible).
 Then their sum is [negligible](#def-negligible) too:
 
 $$

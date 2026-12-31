@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: letters name strings, functions, machines, keys, and lengths, and eps and delta are probabilities -->
+<!-- check-literal-math-letters: ignore-file: p is a prime, g is a primitive root, the other lowercase letters are remainders and exponents, and capital letters are machines and random values -->
 :::{#exm-discrete-logarithm-self-reduction}
 #### Solving one input in ten is enough
 

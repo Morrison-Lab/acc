@@ -2,7 +2,7 @@
 :::{#def-negligible}
 #### Negligible function
 
-Let $\eps$ be a function from the [positive integers](@mcs:def-positive-integer) to $[0, 1]$.
+Let $\eps$ be a function from the [positive integers](@mcs:def-positive-integer) to $[0, \infty)$.
 It is **negligible**
 if it falls below the inverse of every polynomial:
 
