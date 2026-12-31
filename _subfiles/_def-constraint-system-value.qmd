@@ -12,4 +12,6 @@ $$ {#eq-constraint-system-value}
 
 [adapted from @arora2009computational, chapter 11].
 
+<!-- local-definition-ok: the value of a function is its output at one input; the value of a constraint system is the largest share of true constraints over all inputs -->
+
 :::
