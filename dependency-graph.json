@@ -95,6 +95,10 @@
     {
      "page": "cryptography",
      "title": "One-way functions and cryptography"
+    },
+    {
+     "page": "pcp-theorem",
+     "title": "The PCP theorem"
     }
    ]
   },
@@ -1355,6 +1359,126 @@
    "title": "P is contained in NP",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "acc/pcp-theorem#def-class-pcp",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "def-class-pcp",
+   "kind": "def",
+   "title": "Class PCP",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "acc/pcp-theorem#def-linear-bit-function",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "def-linear-bit-function",
+   "kind": "def",
+   "title": "Linear function of bits",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "acc/pcp-theorem#def-pcp-verifier",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "def-pcp-verifier",
+   "kind": "def",
+   "title": "Verifier that reads a few bits",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "acc/pcp-theorem#def-quadratic-system",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "def-quadratic-system",
+   "kind": "def",
+   "title": "Quadratic equations over the bits",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "acc/pcp-theorem#prp-half-the-strings",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "prp-half-the-strings",
+   "kind": "prp",
+   "title": "Two linear functions differ on half of the strings",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "acc/pcp-theorem#prp-linear-bit-functions",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "prp-linear-bit-functions",
+   "kind": "prp",
+   "title": "Every linear function of bits is a dot product",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "acc/pcp-theorem#prp-self-correction",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "prp-self-correction",
+   "kind": "prp",
+   "title": "Two reads recover any value of a nearby linear function",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "acc/pcp-theorem#thm-linearity-test",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "thm-linearity-test",
+   "kind": "thm",
+   "title": "Three reads are enough to test whether a function is nearly linear",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "acc/pcp-theorem#thm-np-long-proofs",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "thm-np-long-proofs",
+   "kind": "thm",
+   "title": "A long proof of any NP statement can be checked by reading 168 bits",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "acc/pcp-theorem#thm-pcp",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "thm-pcp",
+   "kind": "thm",
+   "title": "PCP theorem: every NP proof can be checked by reading a constant number of bits",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "acc/pcp-theorem#thm-pcp-log-in-np",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "thm-pcp-log-in-np",
+   "kind": "thm",
+   "title": "Logarithmic randomness and constant reading stay inside NP",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "acc/pcp-theorem#thm-quadeq-np-complete",
+   "site": "acc",
+   "page": "pcp-theorem",
+   "div": "thm-quadeq-np-complete",
+   "kind": "thm",
+   "title": "QUADEQ is NP-complete",
+   "external": false,
+   "position": 10
   },
   {
    "id": "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
@@ -3105,6 +3229,146 @@
   [
    "acc/p-and-np#thm-p-subset-np",
    "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/pcp-theorem#def-class-pcp",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pcp-theorem#def-class-pcp",
+   "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "acc/randomized-computation#def-probabilistic-running-time"
+  ],
+  [
+   "acc/pcp-theorem#def-quadratic-system",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pcp-theorem#prp-half-the-strings",
+   "acc/pcp-theorem#prp-linear-bit-functions"
+  ],
+  [
+   "acc/pcp-theorem#prp-linear-bit-functions",
+   "acc/pcp-theorem#def-linear-bit-function"
+  ],
+  [
+   "acc/pcp-theorem#prp-self-correction",
+   "acc/pcp-theorem#prp-linear-bit-functions"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "acc/pcp-theorem#def-linear-bit-function"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "acc/pcp-theorem#prp-half-the-strings"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "acc/pcp-theorem#prp-linear-bit-functions"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#def-linear-bit-function"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#def-quadratic-system"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#prp-half-the-strings"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#prp-self-correction"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#thm-linearity-test"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/pcp-theorem#thm-quadeq-np-complete"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp",
+   "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp-log-in-np",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp-log-in-np",
+   "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp-log-in-np",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp-log-in-np",
+   "acc/pcp-theorem#def-class-pcp"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp-log-in-np",
+   "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "acc/p-and-np#def-class-np"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "acc/pcp-theorem#def-quadratic-system"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "acc/reductions#def-np-complete"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "acc/reductions#def-sat"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "acc/reductions#thm-cook-levin"
   ],
   [
    "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
