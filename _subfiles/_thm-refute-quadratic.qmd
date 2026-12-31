@@ -2,8 +2,6 @@
 :::{#thm-refute-quadratic}
 #### Random formulas with quadratically many clauses can be refuted
 
-<!-- check-example-placement: allow: the remark after it draws its number of clauses in a figure -->
-
 Some [refutation algorithm](#def-refutation-algorithm) $R$ handles [random 3-CNF formulas](#def-random-three-cnf) with $3 n^2$ clauses.
 It is rarely silent:
 

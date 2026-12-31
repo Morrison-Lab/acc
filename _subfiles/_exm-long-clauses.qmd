@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-long-clauses}
+#### Twelve clauses per variable with four literals each
+
+Draw clauses with $k = 4$ [literals](hardness-of-approximation.qmd#def-three-cnf-formula) each,
+twelve for each of $1000$ variables.
+The ratio of $12$ is above $2^4 \lnf{2}$,
+which is about $11.1$.
+The exponent in @cor-long-clauses is
+
+$$
+\paren{\frac{12}{16} - \lnf{2}} \cd 1000 \approx 56.9,
+$$ {#eq-exm-long-clauses}
+
+so a solution exists with [probability](@pds:def-probability) at most $\e{-56.9}$,
+which is about $10^{-25}$.
+With three literals per clause, the corollary starts at $2^3 \lnf{2}$,
+which is about $5.5$ clauses per variable.
+
+<!-- no-figure: the example is one exponent -->
+
+:::

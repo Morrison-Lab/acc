@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-square-system}
+#### Two equations in two unknowns
+
+For $n = 2$, @cor-square-system gives
+
+$$
+\Prf{N = 1} = \frac{1}{2} \cd \frac{3}{4}.
+$$ {#eq-exm-square-system}
+
+This number is $3/8$, or $6/16$.
+A count agrees:
+the first row can be any of the three rows other than $00$,
+and the second row any of the two that are neither $00$ nor the first row.
+So $6$ of the $16$ equally likely choices of the coefficients leave exactly one solution.
+
+<!-- no-figure: the example counts sixteen cases in words -->
+
+:::

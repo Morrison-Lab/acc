@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-random-value}
+#### One hundred clauses per variable
+
+Let $\eps = 0.1$ and $n = 1000$,
+and draw $n / \eps^2$ clauses,
+so that $m = 100\,000$.
+The bound in @prp-random-value is
+
+$$
+2^{1000} \e{-2 \cd 0.1^2 \cd 100\,000} = 2^{1000} \e{-2000}.
+$$ {#eq-exm-random-value}
+
+This number is about $10^{-568}$.
+So almost surely no assignment makes $97.5$ percent of the clauses true.
+A random assignment already makes [seven eighths of them true on average](hardness-of-approximation.qmd#prp-random-assignment),
+which is $87.5$ percent.
+
+<!-- no-figure: the example is one bound -->
+
+:::

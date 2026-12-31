@@ -2,8 +2,6 @@
 :::{#thm-two-literals}
 #### Formulas with two literals per clause are solved in polynomial time
 
-<!-- check-example-placement: allow: the next theorem is its use -->
-
 Let 2SAT be the set of [formulas](reductions.qmd#def-sat) that are an AND of clauses with at most two [literals](hardness-of-approximation.qmd#def-three-cnf-formula)
 and that have a [solution](#exm-random-three-cnf).
 The problem 2SAT is in [the class P](p-and-np.qmd#def-class-p):

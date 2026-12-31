@@ -2,8 +2,6 @@
 :::{#prp-random-value}
 #### Many random clauses keep the value near seven eighths
 
-<!-- check-example-placement: allow: the theorem on approximation below is its use -->
-
 Let $\eps$ be a positive number.
 The [value](hardness-of-approximation.qmd#def-constraint-system-value) of the [random 3-CNF formula](#def-random-three-cnf) $F_{n, m}$ is rarely much above seven eighths:
 

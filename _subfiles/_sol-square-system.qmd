@@ -1,7 +1,8 @@
 <!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-square-system}
 
-For the system in @exr-square-system, draw the rows one at a time.
+Let $N$ be the number of solutions of the system in @exr-square-system.
+Draw its rows one at a time.
 Suppose that the first $i$ rows are [linearly independent](@lads:def-linearly-independent).
 Their [exclusive ors](circuits.qmd#exm-xor-circuit) are $2^i$ different [strings](@mcs:def-string).
 The next row keeps this property

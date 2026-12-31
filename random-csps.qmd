@@ -88,7 +88,15 @@ and [that hardness limits how well problems can be approximated](#thm-feige-appr
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-two-literals.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_thm-refute-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-refute-quadratic.qmd >}}
 
 {{< slidebreak >}}
 
@@ -102,11 +110,19 @@ and [that hardness limits how well problems can be approximated](#thm-feige-appr
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-random-value.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_def-feige-hypothesis.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_thm-feige-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-feige-approximation.qmd >}}
 
 {{< slidebreak >}}
 
@@ -128,6 +144,10 @@ and [that hardness limits how well problems can be approximated](#thm-feige-appr
 
 {{< slidebreak >}}
 
+{{< include acc/_subfiles/_exm-long-clauses.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include acc/_subfiles/_exr-square-system.qmd >}}
 
 {{< slidebreak >}}
@@ -137,6 +157,10 @@ and [that hardness limits how well problems can be approximated](#thm-feige-appr
 {{< slidebreak >}}
 
 {{< include acc/_subfiles/_cor-square-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include acc/_subfiles/_exm-square-system.qmd >}}
 
 # Further reading {.unnumbered}
 

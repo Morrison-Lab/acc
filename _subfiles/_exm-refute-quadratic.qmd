@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-refute-quadratic}
+#### Thirty thousand clauses on one hundred variables
+
+Let $n = 100$,
+so the [random 3-CNF formula](#def-random-three-cnf) has $3 n^2 = 30\,000$ clauses.
+The [algorithm](@mcs:def-algorithm) $R$ of @thm-refute-quadratic rarely answers "unknown":
+
+$$
+\Prf{R(F_{100, 30\,000}) = \text{unknown}} \le \frac{4}{100} + \paren{\frac{27}{32}}^{100} 
+$$ {#eq-exm-refute-quadratic}
+
+This bound on the [probability](@pds:def-probability) is about $0.04$.
+The search for eight clauses in @exm-refutation-algorithm needs $n^4$ clauses,
+which is one hundred million.
+
+<!-- no-figure: the example is one bound -->
+
+:::

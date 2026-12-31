@@ -3,8 +3,6 @@
 #### A random square system has one solution with probability near 0.29
 
 Let $N$ be the number of solutions of a [random linear system](#def-random-linear-system) with $n$ equations in $n$ unknowns.
-<!-- check-example-placement: allow: the exercise it answers is its use -->
-
 The system has exactly one solution with a [probability](@pds:def-probability) $\Prf{N = 1}$ near $0.29$ for large $n$:
 
 $$
