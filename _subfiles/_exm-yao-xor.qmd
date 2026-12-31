@@ -43,7 +43,7 @@ The proof needs about five times as many copies as this ideal case.
 #|   Two falling curves against k from 0 to 1500.
 #|   The solid curve starts at 1
 #|   and is below 0.51 before k reaches 200.
-#|   The dashed curve comes down from above 1 near k equal to 280
+#|   The dashed curve starts at 1 near k equal to 280
 #|   and crosses 0.51 just after k equal to 1050.
 
 copy_grid <- tidyr::expand_grid(

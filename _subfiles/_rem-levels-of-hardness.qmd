@@ -4,12 +4,16 @@
 
 Three choices of $\delta$ in @def-hard-on-share have names of their own:
 
-- *Worst-case hardness* is the case $\delta = 2^{-n}$, as for the AND of $n$ bits.
-  Each [circuit](circuits.qmd#def-boolean-circuit) of [size](circuits.qmd#def-circuit-size) at most $S$ is wrong on at least one input,
+- *Worst-case hardness* is the case $\delta = 2^{-n}$,
+  as for the AND of $n$ bits against [circuits](circuits.qmd#def-boolean-circuit) too small to compute it.
+  Each circuit of [size](circuits.qmd#def-circuit-size) at most $S$ is wrong on at least one input,
   and maybe on only one.
 - *Mild hardness* is the case of a fixed small $\delta$, such as $0.01$.
 - *Strong hardness* is the case
-  in which $\delta$ is close to $1/2$, the largest value possible.
+  in which $\delta$ is close to $1/2$.
+  A circuit with a constant output can be right on at least half of the inputs,
+  so $\delta$ cannot exceed $1/2$
+  unless even that circuit is larger than $S$.
   A function with [average-case hardness](pseudorandom-generators.qmd#def-average-case-hardness) $H$
   is $(1/2 - 1/H)$-hard for size $H$.
 
