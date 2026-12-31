@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#def-quadratic-system}
+#### Quadratic equations over the bits
+
+An input of the [decision problem](p-and-np.qmd#def-decision-problem) **QUADEQ** is a list of $m$ equations
+in $n$ unknown [bits](@itds:def-bit) $u_1, \dots, u_n$.
+Equation $k$ has given bits $a_{k, i j}$ and $b_k$:
+
+$$
+\bigoplus_{i, j} a_{k, i j} \, u_i u_j = b_k.
+$$ {#eq-quadratic-system}
+
+The input is in QUADEQ if some $u \in \set{0, 1}^n$ solves all $m$ equations
+[adapted from @arora2009computational, chapter 11].
+
+A single $u_i$ may occur too,
+because $u_i = u_i u_i$.
+
+:::

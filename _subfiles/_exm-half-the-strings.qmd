@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#exm-half-the-strings}
+#### All linear functions of three bits
+
+@fig-half-the-strings shows the [dot products](#prp-linear-bit-functions) of all pairs of [strings](@mcs:def-string) of three [bits](@itds:def-bit).
+Each row is one [linear function](#def-linear-bit-function).
+The row of $101$, for example, holds $x_1 \oplus x_3$.
+Any two rows differ in exactly four of the eight columns,
+as @prp-half-the-strings says.
+
+```{r}
+#| label: fig-half-the-strings
+#| fig-cap: >-
+#|   Dot products modulo $2$ of the strings of three bits.
+#|   A black square is a $1$.
+#| fig-alt: >-
+#|   A grid of 8 rows and 8 columns.
+#|   The row and the column of 000 are all white.
+#|   Every other row and column has four black and four white squares.
+#| fig-height: 4
+
+string_bits <- as.matrix(expand.grid(0:1, 0:1, 0:1))[, 3:1]
+string_names <- apply(string_bits, 1, paste, collapse = "")
+dot_products <- tibble::tibble(
+  u = rep(string_names, each = 8),
+  x = rep(string_names, times = 8),
+  value = as.vector(string_bits %*% t(string_bits)) %% 2
+)
+
+ggplot2::ggplot(dot_products, ggplot2::aes(x, u)) +
+  ggplot2::geom_tile(ggplot2::aes(fill = factor(value)), color = "gray") +
+  ggplot2::scale_fill_manual(values = c("white", "black")) +
+  ggplot2::scale_y_discrete(limits = rev) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = "input string, x", y = "linear function, u", fill = "value"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::

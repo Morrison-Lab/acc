@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#thm-pcp-log-in-np}
+#### Logarithmic randomness and constant reading stay inside NP
+
+Every [decision problem](p-and-np.qmd#def-decision-problem) in [PCP](#def-class-pcp)$(\log_2 n, 1)$ is in [NP](p-and-np.qmd#def-class-np):
+
+$$
+\text{PCP}(\log_2 n, 1) \subseteq \classNP
+$$ {#eq-pcp-log-in-np}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+
+Let $V$ be the [verifier](#def-pcp-verifier) of a problem $L$,
+which draws at most $c \log_2 n$ [bits](@itds:def-bit) and reads at most $c$ bits.
+Its number $N$ of different draws is then at most a polynomial:
+
+$$
+\begin{aligned}
+N &\le 2^{c \log_2 n} \\
+&= n^c.
+\end{aligned}
+$$ {#eq-pcp-draws}
+
+Over all of them it reads at most $c n^c$ positions of the proof.
+Let the [certificate](p-and-np.qmd#def-class-np) list the bits at those positions.
+A checker runs $V$ on every draw, with the listed bits,
+and accepts if $V$ accepts every time.
+It takes [polynomial time](p-and-np.qmd#def-runs-in-time).
+
+- If $x \in L$, then some proof is always accepted,
+  and its bits form a certificate.
+- If $x \notin L$,
+  fill the other positions of any list with $0$.
+  At least half of the draws reject that proof,
+  so the checker rejects the list.
+
+:::

@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#exm-linear-bit-function}
+#### AND of two bits is not linear
+
+@tbl-linear-bit-function lists the four [linear functions](#def-linear-bit-function) of two [bits](@itds:def-bit), and one other function.
+
+::: {#tbl-linear-bit-function}
+
+| input $x$ | 00 | 01 | 10 | 11 |
+|:--|--:|--:|--:|--:|
+| zero | 0 | 0 | 0 | 0 |
+| $x_1$ | 0 | 0 | 1 | 1 |
+| $x_2$ | 0 | 1 | 0 | 1 |
+| $x_1 \oplus x_2$ | 0 | 1 | 1 | 0 |
+| $x_1$ AND $x_2$ | 0 | 0 | 0 | 1 |
+
+Values of five functions of $x = x_1 x_2$.
+
+:::
+
+The last one breaks @eq-linear-bit-function at $x = 01$ and $y = 10$:
+its value at $x \oplus y = 11$ is $1$,
+and its values at $x$ and $y$ are both $0$.
+
+<!-- no-figure: the table lists every value of the functions -->
+
+:::

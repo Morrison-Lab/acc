@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#rem-linear-functions-code}
+#### The values of a linear function form a codeword
+
+The list of all $2^n$ values $\dprod{u}{x}$ is the [Hadamard codeword](@itds:def-hadamard-code) of $u$.
+So a [verifier](#def-pcp-verifier) that receives a list of $2^n$ [bits](@itds:def-bit) can ask whether it is close to a codeword,
+and which $u$ it encodes.
+The next results answer both questions with a few reads.
+
+:::

@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#def-pcp-verifier}
+#### Verifier that reads a few bits
+
+Let $L$ be a [decision problem](p-and-np.qmd#def-decision-problem),
+and let $r$ and $q$ be functions from the [positive integers](@mcs:def-positive-integer) to the nonnegative real numbers.
+An **$(r, q)$-verifier** for $L$ is an [algorithm](@mcs:def-algorithm) $V$ that [runs in polynomial time](randomized-computation.qmd#def-probabilistic-running-time).
+It gets an input $x$ of $n$ [bits](@itds:def-bit) and a [string](@mcs:def-string) $\pi$, the *proof*:
+
+- It draws at most $r(n)$ bits [uniformly](@pds:def-random-choice).
+- From $x$ and those bits, it computes at most $q(n)$ positions.
+- It reads the bits of $\pi$ at those positions, and accepts or rejects.
+
+Let $V^{\pi}(x) = 1$ denote that it accepts.
+An input in $L$ has a proof that is always accepted,
+and an input outside $L$ has none that is accepted more than half the time:
+
+$$
+\begin{aligned}
+\Prf{V^{\pi}(x) = 1} &= 1 &&\text{for some } \pi, \text{ if } x \in L, \\
+\Prf{V^{\pi}(x) = 1} &\le \frac{1}{2} &&\text{for every } \pi, \text{ if } x \notin L
+\end{aligned}
+$$ {#eq-pcp-verifier}
+
+[@wikipedia_pcp; adapted from @arora2009computational, chapter 11].
+
+A position past the end of $\pi$ holds a $0$.
+
+:::

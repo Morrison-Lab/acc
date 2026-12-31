@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#prp-self-correction}
+#### Two reads recover any value of a nearby linear function
+
+Let $f$ differ from the [linear function](#prp-linear-bit-functions) $x \mapsto \dprod{u}{x}$ on at most a share $\delta$ of $\set{0, 1}^n$,
+and let $Z$ be [uniform](@pds:def-random-choice) on $\set{0, 1}^n$.
+For every $x \in \set{0, 1}^n$, two reads of $f$ give the value at $x$ with high [probability](@pds:def-probability):
+
+$$
+\Prf{f(Z) \oplus f(Z \oplus x) = \dprod{u}{x}} \ge 1 - 2 \delta
+$$ {#eq-self-correction}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+
+Both $Z$ and $Z \oplus x$ are uniform on $\set{0, 1}^n$.
+So each of the two reads differs from the [linear function](#prp-linear-bit-functions) with [probability](@pds:def-probability) at most $\delta$,
+and both agree with it with probability at least $1 - 2 \delta$.
+Then the two reads add up to
+$\dprod{u}{Z} \oplus \dprod{u}{(Z \oplus x)} = \dprod{u}{x}$.
+
+:::

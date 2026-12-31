@@ -82,6 +82,9 @@ The pages written so far are:
 - [One-way functions and cryptography](cryptography.qmd): <!-- check-title-references: allow -->
   functions that are [fast to compute and hard to invert](cryptography.qmd#def-one-way-function),
   and how they give [a cipher with a short key](cryptography.qmd#thm-stream-cipher-hides)
+- [The PCP theorem](pcp-theorem.qmd): <!-- check-title-references: allow -->
+  proofs that a [verifier](pcp-theorem.qmd#def-pcp-verifier) checks by reading a few [bits](@itds:def-bit),
+  and [a test for linear functions](pcp-theorem.qmd#thm-linearity-test)
 - [Streaming algorithms](streaming.qmd): <!-- check-title-references: allow -->
   what a program can compute about [data that it reads once](streaming.qmd#def-streaming-algorithm),
   why an exact [count of distinct items](streaming.qmd#def-distinct-count) needs a lot of memory,

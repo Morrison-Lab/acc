@@ -1,0 +1,73 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#exm-long-proof}
+#### A solution written out as two long lists
+
+Take the solution $u = 101$ of the [two equations](#exm-quadratic-system).
+Let $u \otimes u$ be the [string](@mcs:def-string) of the $n^2 = 9$ products $u_i u_j$:
+
+$$
+u \otimes u = 101 \; 000 \; 101.
+$$ {#eq-exm-long-proof}
+
+The proof for the [verifier](#def-pcp-verifier) below has two parts:
+
+- the $2^3 = 8$ values of the [linear function](#prp-linear-bit-functions) $x \mapsto \dprod{u}{x}$;
+- the $2^9 = 512$ values of the linear function $z \mapsto \dprod{(u \otimes u)}{z}$.
+
+@fig-long-proof shows all $520$ [bits](@itds:def-bit).
+Each equation is a question about one bit of the second part.
+The first equation, for example, asks whether $\dprod{(u \otimes u)}{z} = 1$ for $z = 010 \; 000 \; 001$.
+
+```{r}
+#| label: long-proof-bits
+#| include: false
+
+digits <- function(value, width) {
+  bitwAnd(bitwShiftR(value, (width - 1):0), 1L)
+}
+solution <- c(1, 0, 1)
+products_of_solution <- as.vector(t(outer(solution, solution)))
+stopifnot(products_of_solution == c(1, 0, 1, 0, 0, 0, 1, 0, 1))
+dot_with <- function(code) {
+  function(value) sum(code * digits(value, length(code))) %% 2
+}
+first_part <- vapply(0:7, dot_with(solution), numeric(1))
+second_part <- vapply(0:511, dot_with(products_of_solution), numeric(1))
+first_question <- c(0, 1, 0, 0, 0, 0, 0, 0, 1)
+stopifnot(sum(first_question * products_of_solution) %% 2 == 1)
+proof_bits <- tibble::tibble(
+  part = rep(c("first part", "second part"), times = c(8, 512)),
+  across = c(1:8, rep(1:64, times = 8)),
+  down = c(rep(1, 8), rep(1:8, each = 64)),
+  bit = factor(c(first_part, second_part))
+)
+```
+
+```{r}
+#| label: fig-long-proof
+#| fig-cap: >-
+#|   The proof that $101$ solves the system.
+#|   Each square is one bit, in the order of the inputs.
+#| fig-alt: >-
+#|   Two blocks of small black and white squares.
+#|   The first part is a single row of 8 squares, 4 of them black.
+#|   The second part has 8 rows of 64 squares
+#|   in a regular pattern that is half black.
+#| fig-height: 3
+
+ggplot2::ggplot(proof_bits, ggplot2::aes(across, -down, fill = bit)) +
+  ggplot2::geom_tile(color = "gray70") +
+  ggplot2::scale_fill_manual(values = c("white", "black")) +
+  ggplot2::facet_wrap(
+    ggplot2::vars(part), ncol = 1, scales = "free_y", space = "free_y"
+  ) +
+  ggplot2::theme_void() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    strip.text = ggplot2::element_text(
+      margin = ggplot2::margin(6, 0, 4, 0)
+    )
+  )
+```
+
+:::

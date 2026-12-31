@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#thm-quadeq-np-complete}
+#### QUADEQ is NP-complete
+
+The problem [QUADEQ](#def-quadratic-system) is [NP-complete](reductions.qmd#def-np-complete):
+
+$$
+\text{QUADEQ} \in \classNP
+\quad \text{and} \quad
+\text{SAT} \le_p \text{QUADEQ}
+$$ {#eq-quadeq-np-complete}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+
+A solution $u$ is a [certificate](p-and-np.qmd#def-class-np),
+so [QUADEQ](#def-quadratic-system) is in [NP](p-and-np.qmd#def-class-np).
+
+[SAT](reductions.qmd#def-sat) is [NP-complete](reductions.qmd#def-np-complete) by the [Cook--Levin theorem](reductions.qmd#thm-cook-levin).
+Let us [reduce](reductions.qmd#def-reduction) it to QUADEQ.
+Give each variable of the [formula](reductions.qmd#def-sat) an unknown [bit](@itds:def-bit),
+and give each AND, OR and NOT in it an unknown bit $z$ for its value.
+If its inputs have the bits $x$ and $y$, or only $x$,
+add an equation:
+
+$$
+\begin{aligned}
+z \oplus x y &= 0 &&\text{for AND}, \\
+z \oplus x \oplus y \oplus x y &= 0 &&\text{for OR}, \\
+z \oplus x &= 1 &&\text{for NOT}.
+\end{aligned}
+$$ {#eq-quadeq-gates}
+
+Add one more equation: the bit of the whole formula is $1$.
+An assignment that makes the formula true gives a solution,
+and a solution gives such an assignment.
+
+:::

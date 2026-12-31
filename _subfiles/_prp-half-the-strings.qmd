@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#prp-half-the-strings}
+#### Two linear functions differ on half of the strings
+
+Let $u$ and $v$ be different [strings](@mcs:def-string) in $\set{0, 1}^n$,
+and let $X$ be chosen [uniformly](@pds:def-random-choice) from $\set{0, 1}^n$.
+Then the [dot products](#prp-linear-bit-functions) with $u$ and with $v$ differ with [probability](@pds:def-probability) one half:
+
+$$
+\Prf{\dprod{u}{X} \ne \dprod{v}{X}} = \frac{1}{2}
+$$ {#eq-half-the-strings}
+
+[adapted from @arora2009computational, chapter 11].
+
+:::
+
+::: {.proof}
+
+Let $w = u \oplus v$.
+The [exclusive or](circuits.qmd#exm-xor-circuit) of the two dot products is $\dprod{w}{X}$.
+So they differ on the [strings](@mcs:def-string) whose dot product with $w$ is $1$.
+The string $w$ has a $1$ in some place $i$.
+Let $e_i$ be the string whose only $1$ is in place $i$,
+and pair each string $x$ with $x \oplus e_i$:
+
+$$
+\dprod{w}{(x \oplus e_i)} = \dprod{w}{x} \oplus 1.
+$$ {#eq-half-the-strings-pair}
+
+So exactly one string of each pair has dot product $1$ with $w$.
+
+:::

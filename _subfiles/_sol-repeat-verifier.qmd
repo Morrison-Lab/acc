@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#sol-repeat-verifier}
+
+Run the [verifier](#def-pcp-verifier) $k$ times on the same proof $\pi$, with [independent](@pds:def-indpt) draws,
+and accept if every run accepts.
+
+- If $x \in L$,
+  some proof is accepted by every run.
+- If $x \notin L$,
+  each run accepts with [probability](@pds:def-probability) at most $1/2$, whatever $\pi$ is.
+
+The runs are independent,
+so in the second case the probabilities multiply:
+
+$$
+\Prf{\text{every run accepts}} \le 2^{-k}.
+$$ {#eq-sol-repeat-verifier}
+
+It draws at most $k \cd r(n)$ [bits](@itds:def-bit) and reads at most $k \cd q(n)$ bits.
+With $k = 10$, for example, a false statement passes less than once in a thousand times.
+
+:::

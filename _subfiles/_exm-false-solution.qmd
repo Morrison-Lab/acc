@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#exm-false-solution}
+#### A dishonest proof that all unknown bits are zero
+
+The [string](@mcs:def-string) $u = 000$ solves neither of the [two equations](#exm-quadratic-system).
+Someone claims that it does, and sends a proof in which every [bit](@itds:def-bit) is $0$.
+
+- Checks 1 and 2 of the [verifier](#thm-np-long-proofs) always pass,
+  because both parts are [linear](#def-linear-bit-function)
+  and the second one holds the products.
+- Check 3 adds up a random choice of the two equations.
+  The left side is always $0$.
+  The right side is $1$ if exactly one equation is chosen,
+  which has [probability](@pds:def-probability) $1/2$.
+
+So each round rejects with probability $1/2$,
+and the proof passes $14$ rounds with probability $2^{-14}$, less than one in ten thousand.
+
+<!-- no-figure: the example follows one proof through three checks -->
+
+:::

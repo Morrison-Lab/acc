@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#thm-linearity-test}
+#### Three reads are enough to test whether a function is nearly linear
+
+Let $f$ be a function from $\set{0, 1}^n$ to $\set{0, 1}$ that differs from every [linear function](#def-linear-bit-function)
+on at least a share $\delta$ of the [strings](@mcs:def-string).
+Let $X$ and $Y$ be [independent](@pds:def-indpt) and [uniform](@pds:def-random-choice) on $\set{0, 1}^n$.
+Then the test of @eq-linear-bit-function at $X$ and $Y$ fails with [probability](@pds:def-probability) at least $\delta$:
+
+$$
+\Prf{f(X) \oplus f(Y) \ne f(X \oplus Y)} \ge \delta
+$$ {#eq-linearity-test}
+
+[@blum1993self; @bellare1996linearity].
+
+:::
+
+::: {.proof}
+
+**Signs.**
+Let $F(x) = (-1)^{f(x)}$, and let $s_u(x) = (-1)^{\dprod{u}{x}}$ for each $u \in \set{0, 1}^n$.
+An [exclusive or](circuits.qmd#exm-xor-circuit) of [bits](@itds:def-bit) becomes a product of signs.
+In particular, $s_u(x) \, s_v(x) = s_{u \oplus v}(x)$.
+
+**Averages of products of signs.**
+If $u \ne v$,
+then $s_{u \oplus v}(X)$ is $1$ or $-1$ with equal [probability](@pds:def-probability), by @prp-half-the-strings.
+So the [expectation](@pds:def-expectation) of $s_u(X) \, s_v(X)$ is $1$ if $u = v$, and $0$ otherwise.
+With $\E{g(X) h(X)}$ as the [inner product](@lads:def-inner-product) of two functions $g$ and $h$,
+the $2^n$ functions $s_u$ are [orthonormal](@lads:def-orthonormal-vectors).
+The real functions on $\set{0, 1}^n$ form a [vector space](@lads:def-vector-space) with $2^n$ [dimensions](@lads:def-dimension),
+so the $s_u$ are a [basis](@lads:def-basis) of it:
+
+$$
+F(x) = \sumover{u} a_u s_u(x),
+\quad \text{where } a_u = \E{F(X) s_u(X)}.
+$$ {#eq-linearity-test-expansion}
+
+**Two facts about the coefficients.**
+The product $F(X) s_u(X)$ is $-1$ where $f$ differs from the [linear function](#prp-linear-bit-functions) of $u$, and $1$ elsewhere.
+So its expectation is
+
+
+$$
+\begin{aligned}
+a_u &= 1 - 2 \Prf{f(X) \ne \dprod{u}{X}} \\
+&\le 1 - 2 \delta.
+\end{aligned}
+$$ {#eq-linearity-test-coefficient}
+
+And $F(X)^2$ is always $1$.
+Its expectation is the sum of the squared coefficients,
+because the $s_u$ are orthonormal:
+
+$$
+\sumover{u} a_u^2 = 1.
+$$ {#eq-linearity-test-squares}
+
+**The test.**
+$F(X) F(Y) F(X \oplus Y)$ is $1$ if the test passes and $-1$ if it fails.
+Expand each factor by @eq-linearity-test-expansion.
+Each term is a coefficient times $s_u(X) \, s_v(Y) \, s_w(X \oplus Y)$,
+which equals $s_{u \oplus w}(X) \, s_{v \oplus w}(Y)$.
+Its expectation is $1$ if $u$, $v$, and $w$ are all equal, and $0$ otherwise.
+So only the cubes remain:
+
+$$
+\begin{aligned}
+1 - 2 \Prf{\text{fails}}
+&= \E{F(X) F(Y) F(X \oplus Y)} &&\text{(signs)} \\
+&= \sumover{u} a_u^3 &&\text{(expand)} \\
+&\le (1 - 2 \delta) \sumover{u} a_u^2 &&\text{(bound)} \\
+&= 1 - 2 \delta. &&\text{(squares)}
+\end{aligned}
+$$ {#eq-linearity-test-cubes}
+
+The bound uses @eq-linearity-test-coefficient, and the last row uses @eq-linearity-test-squares.
+Solve for the probability of failure.
+
+:::

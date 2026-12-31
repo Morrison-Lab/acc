@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#exm-pcp-log-in-np}
+#### A checker that tries every draw
+
+Take a [verifier](#def-pcp-verifier) that draws $3 \log_2 n$ [bits](@itds:def-bit) and reads $5$.
+For an input of $n = 1000$ bits, it has $1000^3 = 10^9$ possible draws,
+so the [certificate](p-and-np.qmd#def-class-np) lists at most $5 \cd 10^9$ bits.
+A computer can run the verifier on every draw.
+If it drew $n$ bits instead,
+there would be $2^{1000}$ draws, far too many to try.
+
+<!-- no-figure: the example counts draws for one input length -->
+
+:::

@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#exm-quadratic-system}
+#### Two equations in three unknown bits
+
+These two equations are an input of [QUADEQ](#def-quadratic-system) with $n = 3$ and $m = 2$:
+
+$$
+\begin{aligned}
+u_1 u_2 \oplus u_3 &= 1, \\
+u_1 u_3 \oplus u_2 &= 1.
+\end{aligned}
+$$ {#eq-exm-quadratic-system}
+
+The [string](@mcs:def-string) $u = 101$ solves both:
+$0 \oplus 1 = 1$ in the first,
+and $1 \oplus 0 = 1$ in the second.
+So the input is in QUADEQ.
+
+<!-- no-figure: the example checks two equations by hand -->
+
+:::

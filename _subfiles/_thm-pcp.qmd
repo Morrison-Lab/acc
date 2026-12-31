@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: letters name strings, functions, verifiers, and counts, and delta is a share -->
+:::{#thm-pcp}
+#### PCP theorem: every NP proof can be checked by reading a constant number of bits
+
+The problems in [NP](p-and-np.qmd#def-class-np) are exactly those with a [verifier](#def-pcp-verifier)
+that draws $\asymub{\log n}$ [bits](@itds:def-bit) and reads a constant number of bits of the proof:
+
+$$
+\classNP = \text{PCP}(\log_2 n, 1)
+$$ {#eq-pcp-theorem}
+
+[@arora1998probabilistic; @arora1998proof].
+
+:::
