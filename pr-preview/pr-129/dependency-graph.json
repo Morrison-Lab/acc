@@ -3284,6 +3284,10 @@
   ],
   [
    "acc/pcp-theorem#thm-np-long-proofs",
+   "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
    "acc/pcp-theorem#def-linear-bit-function"
   ],
   [

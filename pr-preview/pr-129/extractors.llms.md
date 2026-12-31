@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:07:39 (PST)
+Last modified: 2026-12-30 23:32:54 (PST)
 
 A [probabilistic algorithm](randomized-computation.llms.md#def-probabilistic-turing-machine) assumes fair and [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) coin flips, but physical sources of randomness are biased, and their [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) depend on each other. [Min-entropy](#def-weak-source) measures how much randomness such a source holds. [No fixed function](#thm-no-seedless-extractor) turns every weak source into even one fair bit. An [extractor](#def-extractor) succeeds with the help of a seed of uniform bits, and [hashing](#thm-leftover-hash) is one way to build it. When the seed is short, [a vote over all seeds](#thm-weak-source-majority) removes the need for uniform bits.
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:07:39 (PST)
+Last modified: 2026-12-30 23:32:54 (PST)
 
 When all messages of one length are equally likely, a cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy) needs [a key as long as the message](https://morrison-lab.github.io/itds/perfect-secrecy.html#thm-perfect-secrecy-key-entropy). Ciphers in daily use have short keys, so they are safe only from an attacker whose computing time is limited. [One-way functions](#def-one-way-function) are fast to compute and hard to invert. Nobody has proved that they exist, because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np). If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
 

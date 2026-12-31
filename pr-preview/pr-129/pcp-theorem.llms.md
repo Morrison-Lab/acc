@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:07:39 (PST)
+Last modified: 2026-12-30 23:32:54 (PST)
 
 A reader usually checks a proof line by line, because one wrong line can hide anywhere. The [PCP theorem](#thm-pcp) says that proofs of [NP](p-and-np.llms.md#def-class-np) statements can be written in another way: a [verifier](#def-pcp-verifier) that tosses a few coins and reads a constant number of [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) finds a false proof at least half the time. This page states the theorem, and proves [a version with very long proofs](#thm-np-long-proofs) from [a test for linear functions](#thm-linearity-test).
 
@@ -22,7 +22,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 
 > **NOTE:**
 >
-> **Definition 1 (Verifier that reads a few bits)** Let $L$ be a [decision problem](p-and-np.llms.md#def-decision-problem), and let $r$ and $q$ be functions from the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) to the nonnegative real numbers. An $(r, q)$-verifier for $L$ is an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) $V$ that [runs in polynomial time](randomized-computation.llms.md#def-probabilistic-running-time). It gets an input $x$ of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $\pi$, the *proof*:
+> **Definition 1 (Verifier that reads a few bits)** Let $L$ be a [decision problem](p-and-np.llms.md#def-decision-problem), and let $r$ and $q$ be functions from the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) to the nonnegative real numbers. An $(r, q)$-verifier for $L$ is an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) $V$ that gets an input $x$ of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and can look up single bits of a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $\pi$, the *proof*. Its [running time](randomized-computation.llms.md#def-probabilistic-running-time) is at most a polynomial in $n$, however long $\pi$ is:
 >
 > - It draws at most $r(n)$ bits [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
 > - From $x$ and those bits, it computes at most $q(n)$ positions.
@@ -47,7 +47,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > - If the formula can be made true, some $\pi$ is always accepted.
 > - If not, every $\pi$ fails at least one clause, so the verifier rejects with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1/m$.
 >
-> No better bound holds. On three variables there are eight clauses, one for each choice of negations, and every assignment fails exactly one of the eight. [Figure 1](#fig-read-one-clause) repeats the check. With $1000$ clauses it can take $693$ rounds to reject half the time, which is a large part of the proof.
+> No better bound holds. On three variables there are eight clauses, one for each choice of negations, and every assignment fails exactly one of the eight. [Figure 1](#fig-read-one-clause) repeats the check. With $1000$ clauses it can take $693$ rounds to reject half the time, which is $3 \cdot 693 = 2079$ reads.
 >
 > Show code
 >
@@ -133,27 +133,15 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 
 > **NOTE:**
 >
-> **Exercise 1 (Repeating a check makes errors rare)** Let $L$ have an $(r, q)$-[verifier](#def-pcp-verifier), and let $k$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer).
+> **Example 4 (A formula a thousand times longer needs no more reads)** [SAT](reductions.llms.md#def-sat) is in [NP](p-and-np.llms.md#def-class-np), so [Theorem 2](#thm-pcp) gives it a [verifier](#def-pcp-verifier). For some constants $c$ and $q$, it draws at most $c \log_2 n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and reads at most $q$ bits, where $n$ is the length of the [formula](reductions.llms.md#def-sat). Compare a formula of length $10^3$ with one of length $10^6$:
 >
-> Find a verifier for $L$ that accepts every proof of an input outside $L$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2^{-k}$, and count the [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) that it draws and reads.
+> - The bound on the reads is $q$ for both.
+> - The bound on the draws only doubles, because $\log_2 10^6 = 2 \log_2 10^3$.
+> - The usual [certificate](p-and-np.llms.md#def-class-np) is a value for every variable. A checker of that certificate reads all the values, and a longer formula can have a thousand times as many.
 
 > **NOTE:**
 >
-> *Solution 1*. Run the [verifier](#def-pcp-verifier) $k$ times on the same proof $\pi$, with [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws, and accept if every run accepts.
->
-> - If $x \in L$, some proof is accepted by every run.
-> - If $x \notin L$, each run accepts with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $1/2$, whatever $\pi$ is.
->
-> The runs are independent, so in the second case the probabilities multiply:
->
-> $${\Pr\mathopen{}\left(\text{every run accepts}\right)\mathclose{}} \le 2^{-k}.
-> \tag{6}$$
->
-> It draws at most $k \cdot r(n)$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and reads at most $k \cdot q(n)$ bits. With $k = 10$, for example, a false statement passes less than once in a thousand times.
-
-> **NOTE:**
->
-> *Remark 1* (Proofs can be rewritten to spread out every error). One direction of [Theorem 2](#thm-pcp) is [Theorem 1](#thm-pcp-log-in-np). The other direction says that every [certificate](p-and-np.llms.md#def-class-np) can be rewritten as a proof of polynomial length, in which [reading one clause at a time](#exm-read-one-clause) is no longer the best check. A false statement then leaves a mistake wherever the [verifier](#def-pcp-verifier) looks, however the proof is written. Dinur ([2007](#ref-dinur2007pcp)) gives a short proof of this direction, which this page leaves out. [A later section](#sec-long-proofs) proves a weaker result with a very long proof.
+> *Remark 1* (Proofs can be rewritten to spread out every error). One direction of [Theorem 2](#thm-pcp) is [Theorem 1](#thm-pcp-log-in-np). The other direction says that every [certificate](p-and-np.llms.md#def-class-np) can be rewritten as a proof of polynomial length, in which [reading one clause at a time](#exm-read-one-clause) is no longer the best check. However someone writes a proof of a false statement, at least half of the [verifier](#def-pcp-verifier)’s draws then find a mistake. Dinur ([2007](#ref-dinur2007pcp)) gives a short proof of this direction, which this page leaves out. [A later section](#sec-long-proofs) proves a weaker result with a very long proof.
 
 # 2 Linear functions of bits
 
@@ -163,13 +151,13 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 >
 > $$f(x \oplus y) = f(x) \oplus f(y)
 > \quad \text{for all } x, y \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
-> \tag{7}$$
+> \tag{6}$$
 >
 > (adapted from [Arora and Barak 2009, chap. 11](#ref-arora2009computational)).
 
 > **NOTE:**
 >
-> **Example 4 (AND of two bits is not linear)** [Table 1](#tbl-linear-bit-function) lists the four [linear functions](#def-linear-bit-function) of two [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and one other function.
+> **Example 5 (AND of two bits is not linear)** [Table 1](#tbl-linear-bit-function) lists the four [linear functions](#def-linear-bit-function) of two [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and one other function.
 >
 > | input $x$        |  00 |  01 |  10 |  11 |
 > |:-----------------|----:|----:|----:|----:|
@@ -181,7 +169,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 >
 > Table 1: Values of five functions of $x = x_1 x_2$.
 >
-> The last one breaks [Equation 7](#eq-linear-bit-function) at $x = 01$ and $y = 10$: its value at $x \oplus y = 11$ is $1$, and its values at $x$ and $y$ are both $0$.
+> The last one breaks [Equation 6](#eq-linear-bit-function) at $x = 01$ and $y = 10$: its value at $x \oplus y = 11$ is $1$, and its values at $x$ and $y$ are both $0$.
 
 > **NOTE:**
 >
@@ -194,7 +182,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > &= u_1 x_1 \oplus \cdots \oplus u_n x_n
 > \quad \text{for all } x \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n
 > \end{aligned}
-> \tag{8}$$
+> \tag{7}$$
 >
 > (adapted from [Arora and Barak 2009, chap. 11](#ref-arora2009computational)).
 
@@ -202,7 +190,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 >
 > *Proof*. A dot product is linear, because $u_i (x_i \oplus y_i) = u_i x_i \oplus u_i y_i$ for each $i$.
 >
-> Now let $f$ be linear. Let $e_i$ be the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) whose only $1$ is in place $i$, and let $u_i = f(e_i)$. Each $x$ is the [exclusive or](circuits.llms.md#exm-xor-circuit) of the $e_i$ with $x_i = 1$. Apply [Equation 7](#eq-linear-bit-function) once for each of them: $f(x)$ is the exclusive or of the $u_i$ with $x_i = 1$, which is $u \cdot x$.
+> Now let $f$ be linear. Let $e_i$ be the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) whose only $1$ is in place $i$, and let $u_i = f(e_i)$. Each $x$ is the [exclusive or](circuits.llms.md#exm-xor-circuit) of the $e_i$ with $x_i = 1$. Apply [Equation 6](#eq-linear-bit-function) once for each of them: $f(x)$ is the exclusive or of the $u_i$ with $x_i = 1$, which is $u \cdot x$.
 
 > **NOTE:**
 >
@@ -213,7 +201,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > **Proposition 2 (Two linear functions differ on half of the strings)** Let $u$ and $v$ be different [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) in ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$, and let $X$ be chosen [uniformly](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$. Then the [dot products](#prp-linear-bit-functions) with $u$ and with $v$ differ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one half:
 >
 > $${\Pr\mathopen{}\left(u \cdot X \ne v \cdot X\right)\mathclose{}} = \frac{1}{2}
-> \tag{9}$$
+> \tag{8}$$
 >
 > (adapted from [Arora and Barak 2009, chap. 11](#ref-arora2009computational)).
 
@@ -222,13 +210,13 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > *Proof*. Let $w = u \oplus v$. The [exclusive or](circuits.llms.md#exm-xor-circuit) of the two dot products is $w \cdot X$. So they differ on the [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) whose dot product with $w$ is $1$. The string $w$ has a $1$ in some place $i$. Let $e_i$ be the string whose only $1$ is in place $i$, and pair each string $x$ with $x \oplus e_i$:
 >
 > $$w \cdot (x \oplus e_i) = w \cdot x \oplus 1.
-> \tag{10}$$
+> \tag{9}$$
 >
 > So exactly one string of each pair has dot product $1$ with $w$.
 
 > **NOTE:**
 >
-> **Example 5 (All linear functions of three bits)** [Figure 2](#fig-half-the-strings) shows the [dot products](#prp-linear-bit-functions) of all pairs of [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of three [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Each row is one [linear function](#def-linear-bit-function). The row of $101$, for example, holds $x_1 \oplus x_3$. Any two rows differ in exactly four of the eight columns, as [Proposition 2](#prp-half-the-strings) says.
+> **Example 6 (All linear functions of three bits)** [Figure 2](#fig-half-the-strings) shows the [dot products](#prp-linear-bit-functions) of all pairs of [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of three [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Each row is one [linear function](#def-linear-bit-function). The row of $101$, for example, holds $x_1 \oplus x_3$. Any two rows differ in exactly four of the eight columns, as [Proposition 2](#prp-half-the-strings) says.
 >
 > Show code
 >
@@ -258,22 +246,22 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 
 > **NOTE:**
 >
-> **Theorem 3 (Three reads are enough to test whether a function is nearly linear)** Let $f$ be a function from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ that differs from every [linear function](#def-linear-bit-function) on at least a share $\delta$ of the [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string). Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [uniform](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$. Then the test of [Equation 7](#eq-linear-bit-function) at $X$ and $Y$ fails with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $\delta$:
+> **Theorem 3 (Three reads are enough to test whether a function is nearly linear)** Let $f$ be a function from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ to ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ that differs from every [linear function](#def-linear-bit-function) on at least a share $\delta$ of the [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string). Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [uniform](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$. Then the test of [Equation 6](#eq-linear-bit-function) at $X$ and $Y$ fails with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $\delta$:
 >
 > $${\Pr\mathopen{}\left(f(X) \oplus f(Y) \ne f(X \oplus Y)\right)\mathclose{}} \ge \delta
-> \tag{11}$$
+> \tag{10}$$
 >
 > ([Blum et al. 1993](#ref-blum1993self); [Bellare et al. 1996](#ref-bellare1996linearity)).
 
 > **NOTE:**
 >
-> *Proof*. **Signs.** Let $F(x) = (-1)^{f(x)}$, and let $s_u(x) = (-1)^{u \cdot x}$ for each $u \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$. An [exclusive or](circuits.llms.md#exm-xor-circuit) of [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) becomes a product of signs. In particular, $s_u(x) \, s_v(x) = s_{u \oplus v}(x)$.
+> *Proof*. **Signs.** Let $F(x) = (-1)^{f(x)}$. For each $u \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$, let $s_u(x) = (-1)^{u \cdot x}$. An [exclusive or](circuits.llms.md#exm-xor-circuit) of [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) becomes a product of signs. In particular, $s_u(x) \, s_v(x) = s_{u \oplus v}(x)$.
 >
 > **Averages of products of signs.** If $u \ne v$, then $s_{u \oplus v}(X)$ is $1$ or $-1$ with equal [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), by [Proposition 2](#prp-half-the-strings). So the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $s_u(X) \, s_v(X)$ is $1$ if $u = v$, and $0$ otherwise. With ${\mathbb{E}\mathopen{}\left[g(X) h(X)\right]\mathclose{}}$ as the [inner product](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product) of two functions $g$ and $h$, the $2^n$ functions $s_u$ are [orthonormal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors). The real functions on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ form a [vector space](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-vector-space) with $2^n$ [dimensions](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension), so the $s_u$ are a [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) of it:
 >
 > $$F(x) = \sum_{u} a_u s_u(x),
 > \quad \text{where } a_u = {\mathbb{E}\mathopen{}\left[F(X) s_u(X)\right]\mathclose{}}.
-> \tag{12}$$
+> \tag{11}$$
 >
 > **Two facts about the coefficients.** The product $F(X) s_u(X)$ is $-1$ where $f$ differs from the [linear function](#prp-linear-bit-functions) of $u$, and $1$ elsewhere. So its expectation is
 >
@@ -281,14 +269,14 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > a_u &= 1 - 2 {\Pr\mathopen{}\left(f(X) \ne u \cdot X\right)\mathclose{}} \\
 > &\le 1 - 2 \delta.
 > \end{aligned}
-> \tag{13}$$
+> \tag{12}$$
 >
 > And $F(X)^2$ is always $1$. Its expectation is the sum of the squared coefficients, because the $s_u$ are orthonormal:
 >
 > $$\sum_{u} a_u^2 = 1.
-> \tag{14}$$
+> \tag{13}$$
 >
-> **The test.** $F(X) F(Y) F(X \oplus Y)$ is $1$ if the test passes and $-1$ if it fails. Expand each factor by [Equation 12](#eq-linearity-test-expansion). Each term is a coefficient times $s_u(X) \, s_v(Y) \, s_w(X \oplus Y)$, which equals $s_{u \oplus w}(X) \, s_{v \oplus w}(Y)$. Its expectation is $1$ if $u$, $v$, and $w$ are all equal, and $0$ otherwise. So only the cubes remain:
+> **The test.** The product $F(X) F(Y) F(X \oplus Y)$ is $1$ if the test passes, and $-1$ if it fails. Expand each factor by [Equation 11](#eq-linearity-test-expansion). Each term is a coefficient times $s_u(X) \, s_v(Y) \, s_w(X \oplus Y)$, which equals $s_{u \oplus w}(X) \, s_{v \oplus w}(Y)$. Its expectation is $1$ if $u$, $v$, and $w$ are all equal, and $0$ otherwise. So only the cubes remain:
 >
 > $$\begin{aligned}
 > 1 - 2 {\Pr\mathopen{}\left(\text{fails}\right)\mathclose{}}
@@ -297,13 +285,13 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > &\le (1 - 2 \delta) \sum_{u} a_u^2 &&\text{(bound)} \\
 > &= 1 - 2 \delta. &&\text{(squares)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{14}$$
 >
-> The bound uses [Equation 13](#eq-linearity-test-coefficient), and the last row uses [Equation 14](#eq-linearity-test-squares). Solve for the probability of failure.
+> The bound uses [Equation 12](#eq-linearity-test-coefficient), and the last row uses [Equation 13](#eq-linearity-test-squares). Solve for the probability of failure.
 
 > **NOTE:**
 >
-> **Example 6 (Spoiling a linear function bit by bit)** Start from a [linear function](#def-linear-bit-function) of six [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and flip its $64$ values one after another, in a random order, until $40$ are flipped. [Figure 3](#fig-linearity-test) shows each function on the way. Every point is on or above the line, as [Theorem 3](#thm-linearity-test) says. While few values are flipped, the test fails about three times as often as the bound says, because it reads three values.
+> **Example 7 (Spoiling a linear function bit by bit)** Start from a [linear function](#def-linear-bit-function) of six [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and flip its $64$ values one after another, in a random order, until $40$ are flipped. [Figure 3](#fig-linearity-test) shows each function on the way. Every point is on or above the line, as [Theorem 3](#thm-linearity-test) says. While few values are flipped, the test fails about three times as often as the bound says, because it reads three values.
 >
 > Show code
 >
@@ -328,7 +316,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > **Proposition 3 (Two reads recover any value of a nearby linear function)** Let $f$ differ from the [linear function](#prp-linear-bit-functions) $x \mapsto u \cdot x$ on at most a share $\delta$ of ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$, and let $Z$ be [uniform](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$. For every $x \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$, two reads of $f$ give the value at $x$ with high [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $${\Pr\mathopen{}\left(f(Z) \oplus f(Z \oplus x) = u \cdot x\right)\mathclose{}} \ge 1 - 2 \delta
-> \tag{16}$$
+> \tag{15}$$
 >
 > (adapted from [Arora and Barak 2009, chap. 11](#ref-arora2009computational)).
 
@@ -338,10 +326,10 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 
 > **NOTE:**
 >
-> **Example 7 (Repairing one wrong value)** Take the [linear function](#def-linear-bit-function) of $u = 101$ on three [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and let $f$ have the wrong value at $x = 111$ only, so $\delta = 1/8$. Two reads at $Z$ and $Z \oplus 111$ recover the right value unless one of the two places is $111$ itself. Only $Z = 111$ and $Z = 000$ read that place. So the reads are right for $6$ of the $8$ choices of $Z$. The bound in [Proposition 3](#prp-self-correction) is the same share:
+> **Example 8 (Repairing one wrong value)** Take the [linear function](#def-linear-bit-function) of $u = 101$ on three [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), and let $f$ have the wrong value at $x = 111$ only, so $\delta = 1/8$. Two reads at $Z$ and $Z \oplus 111$ recover the right value unless one of the two places is $111$ itself. Only $Z = 111$ and $Z = 000$ read that place. So the reads are right for $6$ of the $8$ choices of $Z$. The bound in [Proposition 3](#prp-self-correction) is the same share:
 >
 > $$1 - 2 \cdot\frac{1}{8} = \frac{6}{8}.
-> \tag{17}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -354,7 +342,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > **Definition 4 (Quadratic equations over the bits)** An input of the [decision problem](p-and-np.llms.md#def-decision-problem) **QUADEQ** is a list of $m$ equations in $n$ unknown [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) $u_1, \dots, u_n$. Equation $k$ has given bits $a_{k, i j}$, for $i$ and $j$ from $1$ to $n$, and $b_k$:
 >
 > $$\bigoplus_{i, j} a_{k, i j} \, u_i u_j = b_k.
-> \tag{18}$$
+> \tag{17}$$
 >
 > The input is in QUADEQ if some $u \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ solves all $m$ equations. This definition is adapted from Arora and Barak ([2009, chap. 11](#ref-arora2009computational)).
 >
@@ -362,13 +350,13 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 
 > **NOTE:**
 >
-> **Example 8 (Two equations in three unknown bits)** These two equations are an input of [QUADEQ](#def-quadratic-system) with $n = 3$ and $m = 2$:
+> **Example 9 (Two equations in three unknown bits)** These two equations are an input of [QUADEQ](#def-quadratic-system) with $n = 3$ and $m = 2$:
 >
 > $$\begin{aligned}
 > u_1 u_2 \oplus u_3 &= 1, \\
 > u_1 u_3 \oplus u_2 &= 1.
 > \end{aligned}
-> \tag{19}$$
+> \tag{18}$$
 >
 > The [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $u = 101$ solves both: $0 \oplus 1 = 1$ in the first, and $1 \oplus 0 = 1$ in the second. So the input is in QUADEQ.
 
@@ -379,7 +367,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > $$\text{QUADEQ} \in \mathrm{NP}
 > \quad \text{and} \quad
 > \text{SAT} \le_p \text{QUADEQ}
-> \tag{20}$$
+> \tag{19}$$
 >
 > (adapted from [Arora and Barak 2009, chap. 11](#ref-arora2009computational)).
 
@@ -394,13 +382,27 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > z \oplus x \oplus y \oplus x y &= 0 &&\text{for OR}, \\
 > z \oplus x &= 1 &&\text{for NOT}.
 > \end{aligned}
-> \tag{21}$$
+> \tag{20}$$
 >
 > Add one more equation: the bit of the whole formula is $1$. An assignment that makes the formula true gives a solution, and a solution gives such an assignment.
 
 > **NOTE:**
 >
-> **Example 9 (A solution written out as two long lists)** Take the solution $u = 101$ of the [two equations](#exm-quadratic-system). Let $u \otimes u$ be the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of the $n^2 = 9$ products $u_i u_j$:
+> **Example 10 (A formula with three gates becomes four equations)** Take the [formula](reductions.llms.md#def-sat) $(x \lor y) \land \lnot y$. Let $z_1$ be the [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) of $x \lor y$, let $z_2$ be the bit of $\lnot y$, and let $z_3$ be the bit of the whole formula. The [reduction](#thm-quadeq-np-complete) gives an input of [QUADEQ](#def-quadratic-system) with $5$ unknown bits and $4$ equations:
+>
+> $$\begin{aligned}
+> z_1 \oplus x \oplus y \oplus x y &= 0, \\
+> z_2 \oplus y &= 1, \\
+> z_3 \oplus z_1 z_2 &= 0, \\
+> z_3 &= 1.
+> \end{aligned}
+> \tag{21}$$
+>
+> The formula is true only for $x = 1$ and $y = 0$. Those values make $z_1$, $z_2$, and $z_3$ all equal to $1$, which is the only solution of the four equations.
+
+> **NOTE:**
+>
+> **Example 11 (A solution written out as two long lists)** Take the solution $u = 101$ of the [two equations](#exm-quadratic-system). Let $u \otimes u$ be the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of the $n^2 = 9$ products $u_i u_j$:
 >
 > $$u \otimes u = 101 \; 000 \; 101.
 > \tag{22}$$
@@ -449,7 +451,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 >
 > *Proof*. [QUADEQ](#def-quadratic-system) is [NP-complete](#thm-quadeq-np-complete), so $L$ [reduces to it](reductions.llms.md#def-reduction). A [verifier](#def-pcp-verifier) for $L$ can first compute the [reduction](reductions.llms.md#def-reduction), so it is enough to find a verifier for QUADEQ.
 >
-> **The proof.** It has two parts: a list of values of a function $f$ on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$, and a list of values of a function $g$ on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{n^2}$. For a solution $u$, let $f(x) = u \cdot x$ and $g(z) = (u \otimes u) \cdot z$, where $u \otimes u$ is the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of all products $u_i u_j$.
+> **The proof.** It has two parts: a list of values of a function $f$ on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$, and a list of values of a function $g$ on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^{n^2}$. For a solution $u$, let $f(x) = u \cdot x$. Let $u \otimes u$ be the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of all products $u_i u_j$, and let $g(z) = (u \otimes u) \cdot z$.
 >
 > **One round.** All draws are [uniform](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) and [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt):
 >
@@ -457,18 +459,18 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > 2.  *Does* $g$ hold the products? Draw $R$ and $R'$ from ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$. Read $f(R)$ and $f(R')$, and recover the value of $g$ at $R \otimes R'$ with [two reads](#prp-self-correction). Reject if $f(R) f(R')$ is not that value. This takes $4$ reads.
 > 3.  *Are the equations true?* Draw a [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) $S_k$ for each equation, and add up the equations with $S_k = 1$. Their sum is one equation, with coefficients $z_{ij}$ and right side $b$. Recover the value of $g$ at $z$ with two reads, and reject if it is not $b$.
 >
-> The round reads $6 + 4 + 2 = 12$ bits. Its number of draws is polynomial in $n$ and $m$.
+> The round reads $6 + 4 + 2 = 12$ bits. It draws $4 n^2 + 4 n + m$ bits: $2 n + 2 n^2$ for check 1, $2 n + n^2$ for check 2, and $m + n^2$ for check 3. Both $n$ and $m$ are at most a polynomial in the length of the input of $L$, because the reduction [runs in polynomial time](p-and-np.llms.md#def-runs-in-time).
 >
 > **A true statement.** The proof made from a solution $u$ passes every check. For the second one,
 >
 > $$(u \otimes u) \cdot (R \otimes R') = (u \cdot R) (u \cdot R').
 > \tag{24}$$
 >
-> **A false statement.** Suppose that no $u$ solves the system, and take any $f$ and $g$. Two functions are *close* here if they differ on less than $1/20$ of the inputs. Each round rejects with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1/20$, in one of three ways.
+> **A false statement.** Suppose that no $u$ solves the system, and take any $f$ and $g$. Each round rejects with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1/20$, in one of three ways.
 >
 > - $f$ or $g$ differs from every [linear function](#def-linear-bit-function) on at least $1/20$ of its inputs. Then check 1 rejects with probability at least $1/20$, by [Theorem 3](#thm-linearity-test).
-> - $f$ is close to $u \cdot x$ for some $u$, and $g$ is close to $w \cdot z$ for a $w$ that is not $u \otimes u$. Let $D$ be the table of the bits $w_{ij} \oplus u_i u_j$. Some row of $D$ is not zero. Its dot product with $R'$ is $1$ [with probability](#prp-half-the-strings) $1/2$. Given that, the string of all rows’ dot products with $R'$ is not zero, so its dot product with $R$ is $1$ with probability $1/2$. Then $w \cdot (R \otimes R')$ differs from $(u \cdot R) (u \cdot R')$ with probability at least $1/4$. Each of the $4$ reads is wrong with probability at most $1/20$, so check 2 rejects with probability at least $1/4 - 4/20 = 1/20$.
-> - $f$ is close to $u \cdot x$ for some $u$, and $g$ is close to $(u \otimes u) \cdot z$. Some equation is false for $u$. The random sum of equations is then false [with probability](#prp-half-the-strings) $1/2$. Each of the $2$ reads is wrong with probability at most $1/20$, so check 3 rejects with probability at least $1/2 - 2/20 = 2/5$.
+> - $f$ differs from $u \cdot x$ on less than $1/20$ of its inputs, and $g$ differs from $w \cdot z$ on less than $1/20$ of its inputs, for some $u$ and some $w$ other than $u \otimes u$. Let $D$ be the table of the bits $w_{ij} \oplus u_i u_j$. Some row of $D$ is not zero. Its dot product with $R'$ is $1$ [with probability](#prp-half-the-strings) $1/2$. Given that, the string of all rows’ dot products with $R'$ is not zero, so its dot product with $R$ is $1$ with probability $1/2$. Then $w \cdot (R \otimes R')$ differs from $(u \cdot R) (u \cdot R')$ with probability at least $1/4$. Each of the $4$ reads is wrong with probability at most $1/20$, so check 2 rejects with probability at least $1/4 - 4/20 = 1/20$.
+> - $f$ differs from $u \cdot x$ on less than $1/20$ of its inputs, and $g$ differs from $(u \otimes u) \cdot z$ on less than $1/20$ of its inputs, for some $u$. Some equation is false for $u$. The random sum of equations is then false [with probability](#prp-half-the-strings) $1/2$. Each of the $2$ reads is wrong with probability at most $1/20$, so check 3 rejects with probability at least $1/2 - 2/20 = 2/5$.
 >
 > **Repeat.** Let the verifier run $14$ independent rounds. A false statement passes them all with a probability below one half:
 >
@@ -482,7 +484,7 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 
 > **NOTE:**
 >
-> **Example 10 (A dishonest proof that all unknown bits are zero)** The [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $u = 000$ solves neither of the [two equations](#exm-quadratic-system). Someone claims that it does, and sends a proof in which every [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) is $0$.
+> **Example 12 (A dishonest proof that all unknown bits are zero)** The [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $u = 000$ solves neither of the [two equations](#exm-quadratic-system). Someone claims that it does, and sends a proof in which every [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) is $0$.
 >
 > - Checks 1 and 2 of the [verifier](#thm-np-long-proofs) always pass, because both parts are [linear](#def-linear-bit-function) and the second one holds the products.
 > - Check 3 adds up a random choice of the two equations. The left side is always $0$. The right side is $1$ if exactly one equation is chosen, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
@@ -492,34 +494,6 @@ A reader usually checks a proof line by line, because one wrong line can hide an
 > **NOTE:**
 >
 > *Remark 4* (The proof is far longer than the statement). The proof has $2^n + 2^{n^2}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Already for $n = 10$ unknown bits, that is more than $10^{30}$. The [verifier](#def-pcp-verifier) never reads it all, because it needs only $n^2$ bits to name a position. [Theorem 2](#thm-pcp) is much stronger: its proofs have polynomial length. Its proof uses the verifier of [Theorem 5](#thm-np-long-proofs) on small pieces of the statement, where a proof of exponential length is still short. Arora and Barak ([2009, chap. 22](#ref-arora2009computational)) and Dinur ([2007](#ref-dinur2007pcp)) give the whole proof.
-
-# 4 Exercises
-
-> **NOTE:**
->
-> **Exercise 2 (Testing the AND of two bits)** Let $f(x) = x_1$ AND $x_2$ for $x \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^2$, as in [Example 4](#exm-linear-bit-function).
->
-> Compare the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $f$ fails the test in [Theorem 3](#thm-linearity-test) with the bound $\delta$.
-
-> **NOTE:**
->
-> *Solution 2*. **The bound.** By [Table 1](#tbl-linear-bit-function), $f$ differs from the zero function at one of the four inputs, and from each other [linear function](#def-linear-bit-function) at one or three of them. So $\delta = 1/4$.
->
-> **The test.** Expand the product:
->
-> $$(x_1 \oplus y_1)(x_2 \oplus y_2)
-> = x_1 x_2 \oplus x_1 y_2 \oplus y_1 x_2 \oplus y_1 y_2.
-> \tag{26}$$
->
-> The test compares this product with $x_1 x_2 \oplus y_1 y_2$. So it fails if the two middle products, $x_1 y_2$ and $y_1 x_2$, differ. They use different [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), so they are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and each is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$. Hence
->
-> $$\begin{aligned}
-> {\Pr\mathopen{}\left(\text{fails}\right)\mathclose{}} &= 2 \cdot\frac{1}{4} \cdot\frac{3}{4} \\
-> &= \frac{3}{8}.
-> \end{aligned}
-> \tag{27}$$
->
-> This probability is more than the bound $\delta = 1/4$.
 
 # Further reading
 
