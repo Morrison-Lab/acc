@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:27:41 (PST)
+Last modified: 2026-12-31 21:47:25 (PST)
 
 [Solving a least squares problem](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) by the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) takes [time proportional to the number of observations](matrix-operations.llms.md#exm-least-squares-cost) and to the square of the number of coefficients. When there are many observations, a [sparse embedding matrix](#def-sparse-embedding) can first compress them at random to a much smaller number of rows. With a high [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the [solution of the compressed problem](#def-sketched-least-squares) [fits the full data almost as well as the best coefficients do](#cor-sketched-least-squares).
 
