@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:31:26 (PST)
+Last modified: 2027-01-01 02:11:01 (PST)
 
 Draw the clauses of a [formula](reductions.llms.md#def-sat) at random. With few clauses it almost surely has a solution, and with many it almost surely has none. The change happens near [the satisfiability threshold](#def-satisfiability-threshold). Not far above it, [proving that a formula has no solution](#def-refutation-algorithm) seems to be hard, and [that hardness limits how well problems can be approximated](#thm-feige-approximation).
 
