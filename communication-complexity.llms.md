@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:11:23 (PST)
+Last modified: 2027-01-01 01:31:26 (PST)
 
 Two parties each hold half of an input, and they must compute a function of the whole input. [Communication complexity](#def-communication-complexity) counts the bits they must send each other, and ignores the time that each one spends computing. This count can often be bounded from below by a short proof, and such a bound also limits other kinds of computation: the section [Memory for data streams](#sec-streaming-memory) uses one to show that an algorithm that reads a data stream once needs a lot of memory to count the [distinct items](streaming.llms.md#def-distinct-count) exactly.
 
@@ -667,7 +667,7 @@ Large data sets are often stored on several machines, and sending records betwee
 
 > **NOTE:**
 >
-> *Remark 4* (An estimate of the number of distinct items needs few bits). [Theorem 8](#thm-split-distinct) is about [protocols](#def-communication-protocol) that are always right. An estimate needs much less. Each machine can compute the [k-minimum-values sketch](streaming.llms.md#def-kmv) of its own list with the same [random hash function](streaming.llms.md#def-random-line-hash). Alice draws that function and sends its two coefficients with her [sketch](streaming.llms.md#def-kmv). Let $p$ be the [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) modulus of the function. When the sketch is full, her message has $k + 2$ numbers below $p$, so it has $(k + 2) {\mathopen{}\left\lceil\log_2 p\right\rceil\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Bob then computes the sketch of the joined list. The $k$ smallest different values in the two sketches together are the sketch of the joined list, because each of them is among the $k$ smallest on its own machine.
+> *Remark 4* (An estimate of the number of distinct items needs few bits). [Theorem 8](#thm-split-distinct) is about [protocols](#def-communication-protocol) that are always right. An estimate needs much less. Each machine can compute the [k-minimum-values sketch](streaming.llms.md#def-kmv) of its own list with the same [random hash function](streaming.llms.md#def-random-line-hash). Alice draws that function and sends its two coefficients with her [sketch](streaming.llms.md#def-kmv). Let $p$ be the [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) modulus of the function. When the sketch is full, her message has $k + 2$ numbers below $p$, so it has $(k + 2) {\mathopen{}\left\lceil\log_2 p\right\rceil\mathclose{}}$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Bob then computes the sketch of the joined list. The $k$ smallest different values in the two sketches together are the sketch of the joined list, because each of them is among the $k$ smallest on its own machine.
 
 # 6 Exercises
 

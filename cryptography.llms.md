@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:11:23 (PST)
+Last modified: 2027-01-01 01:31:26 (PST)
 
 When all messages of one length are equally likely, a cipher with [perfect secrecy](https://morrison-lab.github.io/itds/perfect-secrecy.html#def-perfect-secrecy) needs [a key as long as the message](https://morrison-lab.github.io/itds/perfect-secrecy.html#thm-perfect-secrecy-key-entropy). Ciphers in daily use have short keys, so they are safe only from an attacker whose computing time is limited. [One-way functions](#def-one-way-function) are fast to compute and hard to invert. Nobody has proved that they exist, because [such a proof would show that P is not NP](#thm-one-way-implies-p-is-not-np). If they do exist, then [stretching a short key into a long pad](#thm-stream-cipher-hides) is safe.
 
@@ -113,7 +113,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 > - $2^{16}$ has the remainder of $54^2$, which is $88$.
 > - $2^{24}$ has the remainder of $54 \cdot 88$, which is $5$.
 >
-> Going back is harder. [Figure 2](#fig-modular-powers) shows no pattern that leads from a height to its $x$. For a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) with hundreds of digits in place of $101$, no [polynomial-time](p-and-np.llms.md#def-runs-in-time) [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) for the way back is known ([Arora and Barak 2009, chap. 9](#ref-arora2009computational)).
+> Going back is harder. [Figure 2](#fig-modular-powers) shows no pattern that leads from a height to its $x$. For a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) with hundreds of digits in place of $101$, no [polynomial-time](p-and-np.llms.md#def-runs-in-time) [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) for the way back is known ([Arora and Barak 2009, chap. 9](#ref-arora2009computational)).
 >
 > Show code
 >
@@ -135,7 +135,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 
 > **NOTE:**
 >
-> *Remark 1* (Multiplication is another candidate). The product of two [primes](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) takes time polynomial in $n$. To go back is to factor the product, for which no [polynomial-time](p-and-np.llms.md#def-runs-in-time) [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) is known ([Arora and Barak 2009, chap. 9](#ref-arora2009computational)). Nobody has proved that either candidate is [one-way](#def-one-way-function), and [Theorem 1](#thm-one-way-implies-p-is-not-np) shows why such a proof is out of reach today.
+> *Remark 1* (Multiplication is another candidate). The product of two [primes](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) of $n$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) takes time polynomial in $n$. To go back is to factor the product, for which no [polynomial-time](p-and-np.llms.md#def-runs-in-time) [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) is known ([Arora and Barak 2009, chap. 9](#ref-arora2009computational)). Nobody has proved that either candidate is [one-way](#def-one-way-function), and [Theorem 1](#thm-one-way-implies-p-is-not-np) shows why such a proof is out of reach today.
 
 > **NOTE:**
 >
@@ -173,7 +173,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 
 > **NOTE:**
 >
-> **Definition 3 (Discrete logarithm)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime), and let $g$ be a *primitive root* of $p$: an integer that $p$ does not divide, and whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder) after division by $p$. The **discrete logarithm** of $y \in {\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}$ is the exponent $x \in {\mathopen{}\left\{0, \dots, p - 2\right\}\mathclose{}}$ whose power is [congruent](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-congruence) to $y$:
+> **Definition 3 (Discrete logarithm)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime), and let $g$ be a *primitive root* of $p$: an integer that $p$ does not divide, and whose powers $g^0, g^1, \dots, g^{p - 2}$ have $p - 1$ different [remainders](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder) after division by $p$. The **discrete logarithm** of $y \in {\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}$ is the exponent $x \in {\mathopen{}\left\{0, \dots, p - 2\right\}\mathclose{}}$ whose power is [congruent](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-congruence) to $y$:
 >
 > $$x = \log_g y
 > \quad \text{if and only if} \quad
@@ -184,7 +184,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 
 > **NOTE:**
 >
-> **Example 5 (Discrete logarithms modulo 11)** [Table 1](#tbl-powers-modulo-eleven) lists the powers of $2$ modulo the [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) $11$.
+> **Example 5 (Discrete logarithms modulo 11)** [Table 1](#tbl-powers-modulo-eleven) lists the powers of $2$ modulo the [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) $11$.
 >
 > | $x$   |   0 |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |
 > |:------|----:|----:|----:|----:|----:|----:|----:|----:|----:|----:|
@@ -196,7 +196,7 @@ When all messages of one length are equally likely, a cipher with [perfect secre
 
 > **NOTE:**
 >
-> **Theorem 2 (An algorithm for some discrete logarithms gives one for all of them)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) with a primitive root $g$, and let $\delta \in (0, 1]$ and $\varepsilon\in (0, 1)$. Let $A$ be an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) that finds the [discrete logarithm](#def-discrete-logarithm) of at least a share $\delta$ of the numbers in ${\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}$. Let $t = {\mathopen{}\left\lceil\frac{1}{\delta} {\ln\mathopen{}\left(\frac{1}{\varepsilon}\right)\mathclose{}}\right\rceil\mathclose{}}$. Then an algorithm $B$ that makes random choices and runs $A$ at most $t$ times finds the discrete logarithm of every number in that set with high [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+> **Theorem 2 (An algorithm for some discrete logarithms gives one for all of them)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) with a primitive root $g$, and let $\delta \in (0, 1]$ and $\varepsilon\in (0, 1)$. Let $A$ be an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) that finds the [discrete logarithm](#def-discrete-logarithm) of at least a share $\delta$ of the numbers in ${\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}$. Let $t = {\mathopen{}\left\lceil\frac{1}{\delta} {\ln\mathopen{}\left(\frac{1}{\varepsilon}\right)\mathclose{}}\right\rceil\mathclose{}}$. Then an algorithm $B$ that makes random choices and runs $A$ at most $t$ times finds the discrete logarithm of every number in that set with high [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $${\Pr\mathopen{}\left(B(y) = \log_g y\right)\mathclose{}} \ge 1 - \varepsilon
 > \quad \text{for every } y \in {\mathopen{}\left\{1, \dots, p - 1\right\}\mathclose{}}

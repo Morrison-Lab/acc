@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:11:23 (PST)
+Last modified: 2027-01-01 01:31:26 (PST)
 
 Some data sets are too large to store, and others arrive one item at a time and are never stored. A [one-pass streaming algorithm](#def-streaming-algorithm) reads such data once and keeps only a small summary in memory. Some statistics, such as the sample mean, need very little memory in that setting. Others, such as the exact [number of distinct items](#def-distinct-count), need [one bit for every item that could occur](#thm-exact-distinct). An algorithm that uses random numbers and gives an approximate answer can estimate them with far less.
 
@@ -159,7 +159,7 @@ Some data sets are too large to store, and others arrive one item at a time and 
 
 > **NOTE:**
 >
-> **Definition 4 (Random line hash function)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime). A **random line hash function** modulo $p$ is the random function
+> **Definition 4 (Random line hash function)** Let $p$ be a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime). A **random line hash function** modulo $p$ is the random function
 >
 > $$h(x) \stackrel{\text{def}}{=}(\alpha x + \beta) \bmod p,
 > \quad x \in {\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}},
@@ -173,7 +173,7 @@ Some data sets are too large to store, and others arrive one item at a time and 
 
 > **NOTE:**
 >
-> **Lemma 1 (A random line modulo a prime is equally likely to give each pair of different values)** Let $h$ be a [random line hash function](#def-random-line-hash) modulo a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) $p$. For two different integers $x$ and $y$ in ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$, the pair $(h(x), h(y))$ is uniformly distributed on the $p (p - 1)$ ordered pairs of different elements of ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$:
+> **Lemma 1 (A random line modulo a prime is equally likely to give each pair of different values)** Let $h$ be a [random line hash function](#def-random-line-hash) modulo a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) $p$. For two different integers $x$ and $y$ in ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$, the pair $(h(x), h(y))$ is uniformly distributed on the $p (p - 1)$ ordered pairs of different elements of ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$:
 >
 > $${\Pr\mathopen{}\left(h(x) = u, h(y) = v\right)\mathclose{}} = \frac{1}{p (p - 1)}
 > \quad \text{whenever } u \ne v
@@ -210,7 +210,7 @@ Some data sets are too large to store, and others arrive one item at a time and 
 
 > **NOTE:**
 >
-> **Definition 5 (The k-minimum-values sketch)** Let the items be integers in ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$ for a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) $p$, and let $k$ be a positive integer. The **k-minimum-values sketch** is the randomized [streaming algorithm](#def-streaming-algorithm) that chooses a [random line hash function](#def-random-line-hash) $h$ modulo $p$ before the [stream](#def-stream) starts, and then keeps the $k$ smallest different values among $h(a_1), h(a_2), \dots$, or all of them while there are fewer than $k$.
+> **Definition 5 (The k-minimum-values sketch)** Let the items be integers in ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$ for a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) $p$, and let $k$ be a positive integer. The **k-minimum-values sketch** is the randomized [streaming algorithm](#def-streaming-algorithm) that chooses a [random line hash function](#def-random-line-hash) $h$ modulo $p$ before the [stream](#def-stream) starts, and then keeps the $k$ smallest different values among $h(a_1), h(a_2), \dots$, or all of them while there are fewer than $k$.
 >
 > Let $W$ be the largest value it holds at the end. Its output is the estimate
 >
@@ -333,7 +333,7 @@ Some data sets are too large to store, and others arrive one item at a time and 
 > p <- 32749 # the largest prime below 2^15
 > ```
 >
-> The prices are integers from 326 to 18,823, and 11,602 of them are different. Take $p = 32{,}749$, the largest [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) below $2^{15}$, so that every price is less than $p$ and a value takes 15 bits. Counting the distinct prices exactly with one bit for each integer below $p$ takes 32,749 bits, as in the proof of [Theorem 1](#thm-exact-distinct). The [k-minimum-values sketch](#def-kmv) with $k = 400$ holds 400 values of 15 bits each, two more numbers of 15 bits for $\alpha$ and $\beta$, and a 9-bit count, which is 6,039 bits.
+> The prices are integers from 326 to 18,823, and 11,602 of them are different. Take $p = 32{,}749$, the largest [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) below $2^{15}$, so that every price is less than $p$ and a value takes 15 bits. Counting the distinct prices exactly with one bit for each integer below $p$ takes 32,749 bits, as in the proof of [Theorem 1](#thm-exact-distinct). The [k-minimum-values sketch](#def-kmv) with $k = 400$ holds 400 values of 15 bits each, two more numbers of 15 bits for $\alpha$ and $\beta$, and a 9-bit count, which is 6,039 bits.
 >
 > The error bound in [Theorem 2](#thm-kmv) depends on $k$ and not on the number of items. Setting its bound $2 / (k \varepsilon^2)$ to $1/3$ gives $\varepsilon^2 = 6 / k$, so the relative error is at most $\sqrt{6 / k}$ with probability at least $2/3$. For $k = 400$, the limit is about 0.12.
 >
@@ -371,7 +371,7 @@ Some data sets are too large to store, and others arrive one item at a time and 
 
 > **NOTE:**
 >
-> **Definition 6 (The Count-Min sketch)** Let the items be integers in ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$ for a [prime](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-prime) $p$, and let $w$ and $d$ be positive integers. The **Count-Min sketch** is the randomized [streaming algorithm](#def-streaming-algorithm) that keeps a table of counters $C_{i, j}$ with $d$ rows and $w$ columns, all starting at $0$. Before the [stream](#def-stream) starts, it chooses $d$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random line hash functions](#def-random-line-hash) $h_1, \dots, h_d$ modulo $p$. When an item $a$ arrives, it adds $1$ to one counter in each row $i$, the one in column $h_i(a) \bmod w$.
+> **Definition 6 (The Count-Min sketch)** Let the items be integers in ${\mathopen{}\left\{0, \dots, p - 1\right\}\mathclose{}}$ for a [prime](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime) $p$, and let $w$ and $d$ be positive integers. The **Count-Min sketch** is the randomized [streaming algorithm](#def-streaming-algorithm) that keeps a table of counters $C_{i, j}$ with $d$ rows and $w$ columns, all starting at $0$. Before the [stream](#def-stream) starts, it chooses $d$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random line hash functions](#def-random-line-hash) $h_1, \dots, h_d$ modulo $p$. When an item $a$ arrives, it adds $1$ to one counter in each row $i$, the one in column $h_i(a) \bmod w$.
 >
 > Its estimate of the number of times that item $x$ occurred is the smallest of the $d$ counters for $x$:
 >
