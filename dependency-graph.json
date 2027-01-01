@@ -2578,14 +2578,134 @@
    "position": 7
   },
   {
+   "id": "dsc/coloring-matchings#def-coloring",
+   "site": "dsc",
+   "page": "coloring-matchings",
+   "div": "def-coloring",
+   "kind": "def",
+   "title": "Coloring",
+   "external": true,
+   "url": "https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-coloring"
+  },
+  {
+   "id": "dsc/coloring-matchings#def-matching",
+   "site": "dsc",
+   "page": "coloring-matchings",
+   "div": "def-matching",
+   "kind": "def",
+   "title": "Matching",
+   "external": true,
+   "url": "https://morrison-lab.github.io/dsc/chapters/coloring-matchings.html#def-matching"
+  },
+  {
+   "id": "dsc/graphs#def-graph-vertices-edges",
+   "site": "dsc",
+   "page": "graphs",
+   "div": "def-graph-vertices-edges",
+   "kind": "def",
+   "title": "Graph",
+   "external": true,
+   "url": "https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges"
+  },
+  {
+   "id": "dsc/graphs#def-simple-graph",
+   "site": "dsc",
+   "page": "graphs",
+   "div": "def-simple-graph",
+   "kind": "def",
+   "title": "Simple graph",
+   "external": true,
+   "url": "https://morrison-lab.github.io/dsc/chapters/graphs.html#def-simple-graph"
+  },
+  {
+   "id": "itds/chain-rules#def-conditional-mutual-information",
+   "site": "itds",
+   "page": "chain-rules",
+   "div": "def-conditional-mutual-information",
+   "kind": "def",
+   "title": "Conditional mutual information",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/chain-rules.html#def-conditional-mutual-information"
+  },
+  {
+   "id": "itds/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "site": "itds",
+   "page": "chain-rules",
+   "div": "thm-conditional-mutual-information-nonnegative",
+   "kind": "thm",
+   "title": "Conditional mutual information is nonnegative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/chain-rules.html#thm-conditional-mutual-information-nonnegative"
+  },
+  {
+   "id": "itds/chain-rules#thm-mutual-information-chain-rule",
+   "site": "itds",
+   "page": "chain-rules",
+   "div": "thm-mutual-information-chain-rule",
+   "kind": "thm",
+   "title": "Chain rule for mutual information",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/chain-rules.html#thm-mutual-information-chain-rule"
+  },
+  {
+   "id": "itds/entropy#def-bit",
+   "site": "itds",
+   "page": "entropy",
+   "div": "def-bit",
+   "kind": "def",
+   "title": "Bit (shannon)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/entropy.html#def-bit"
+  },
+  {
    "id": "itds/entropy#thm-entropy-chain-rule",
    "site": "itds",
    "page": "entropy",
    "div": "thm-entropy-chain-rule",
    "kind": "thm",
-   "title": "entropy chain rule",
+   "title": "Chain rule for entropy",
    "external": true,
    "url": "https://morrison-lab.github.io/itds/entropy.html#thm-entropy-chain-rule"
+  },
+  {
+   "id": "itds/min-entropy#def-min-entropy",
+   "site": "itds",
+   "page": "min-entropy",
+   "div": "def-min-entropy",
+   "kind": "def",
+   "title": "Min-entropy",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/min-entropy.html#def-min-entropy"
+  },
+  {
+   "id": "itds/mutual-information#def-mutual-information",
+   "site": "itds",
+   "page": "mutual-information",
+   "div": "def-mutual-information",
+   "kind": "def",
+   "title": "Mutual information",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/mutual-information.html#def-mutual-information"
+  },
+  {
+   "id": "itds/mutual-information#thm-entropy-at-most-log-values",
+   "site": "itds",
+   "page": "mutual-information",
+   "div": "thm-entropy-at-most-log-values",
+   "kind": "thm",
+   "title": "Entropy is at most the logarithm of the number of values",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/mutual-information.html#thm-entropy-at-most-log-values"
+  },
+  {
+   "id": "itds/mutual-information#thm-mutual-information-nonnegative",
+   "site": "itds",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-nonnegative",
+   "kind": "thm",
+   "title": "Mutual information is nonnegative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/mutual-information.html#thm-mutual-information-nonnegative"
   },
   {
    "id": "itds/source-coding#def-expected-length",
@@ -2593,7 +2713,7 @@
    "page": "source-coding",
    "div": "def-expected-length",
    "kind": "def",
-   "title": "expected length",
+   "title": "Expected length",
    "external": true,
    "url": "https://morrison-lab.github.io/itds/source-coding.html#def-expected-length"
   },
@@ -2603,7 +2723,7 @@
    "page": "source-coding",
    "div": "def-uniquely-decodable",
    "kind": "def",
-   "title": "uniquely decodable",
+   "title": "Uniquely decodable code",
    "external": true,
    "url": "https://morrison-lab.github.io/itds/source-coding.html#def-uniquely-decodable"
   },
@@ -2613,9 +2733,129 @@
    "page": "source-coding",
    "div": "thm-source-coding",
    "kind": "thm",
-   "title": "source coding",
+   "title": "Source coding theorem",
    "external": true,
    "url": "https://morrison-lab.github.io/itds/source-coding.html#thm-source-coding"
+  },
+  {
+   "id": "lads/linear-algebra-bases#def-basis",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-basis",
+   "kind": "def",
+   "title": "Basis",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis"
+  },
+  {
+   "id": "lads/linear-algebra-bases#def-dimension",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
+   "kind": "def",
+   "title": "Dimension",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-cholesky#thm-cholesky",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "thm-cholesky",
+   "kind": "thm",
+   "title": "Cholesky factorization",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky"
+  },
+  {
+   "id": "lads/linear-algebra-column-null-space#def-gram-matrix",
+   "site": "lads",
+   "page": "linear-algebra-column-null-space",
+   "div": "def-gram-matrix",
+   "kind": "def",
+   "title": "Gram matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvalue",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvalue",
+   "kind": "def",
+   "title": "Eigenvalue",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvector",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvector",
+   "kind": "def",
+   "title": "Eigenvector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#thm-spectral",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "thm-spectral",
+   "kind": "thm",
+   "title": "Spectral theorem for symmetric matrices",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#thm-spectral"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "Positive definite matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-gram-properties",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-gram-properties",
+   "kind": "thm",
+   "title": "Entries and symmetry of a Gram matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-gram-properties"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#def-inner-product",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "def-inner-product",
+   "kind": "def",
+   "title": "Inner product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz",
+   "kind": "thm",
+   "title": "Cauchy-Schwarz inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
+  },
+  {
+   "id": "lads/linear-algebra-least-squares#def-least-squares",
+   "site": "lads",
+   "page": "linear-algebra-least-squares",
+   "div": "def-least-squares",
+   "kind": "def",
+   "title": "Least squares solution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares"
   },
   {
    "id": "lads/linear-algebra-least-squares#def-lu",
@@ -2623,9 +2863,59 @@
    "page": "linear-algebra-least-squares",
    "div": "def-lu",
    "kind": "def",
-   "title": "lu",
+   "title": "LU factorization",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-distance",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-distance",
+   "kind": "def",
+   "title": "Euclidean distance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-norm",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-norm",
+   "kind": "def",
+   "title": "euclidean norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-orthonormal-vectors",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-orthonormal-vectors",
+   "kind": "def",
+   "title": "Orthonormal vectors",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-unit-vector",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-unit-vector",
+   "kind": "def",
+   "title": "Unit vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector"
+  },
+  {
+   "id": "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis",
+   "site": "lads",
+   "page": "linear-algebra-orthonormal-bases",
+   "div": "def-orthonormal-basis",
+   "kind": "def",
+   "title": "Orthonormal basis",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-orthonormal-basis"
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-invertible-matrix",
@@ -2633,9 +2923,279 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-invertible-matrix",
    "kind": "def",
-   "title": "invertible matrix",
+   "title": "Invertible matrix, non-singular matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-symmetric-matrix",
+   "kind": "def",
+   "title": "Symmetric matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-span",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-span",
+   "kind": "def",
+   "title": "Span",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-span"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-subspace",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-subspace",
+   "kind": "def",
+   "title": "Subspace, linear subspace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-subspace"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-vector-space",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-vector-space",
+   "kind": "def",
+   "title": "Real vector space, vector space, linear space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-vector-space"
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-frobenius-norm",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-frobenius-norm",
+   "kind": "def",
+   "title": "Frobenius norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-frobenius-norm"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "Column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-big-o",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-o",
+   "kind": "def",
+   "title": "Big-O",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o"
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-big-theta",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-theta",
+   "kind": "def",
+   "title": "Big-Theta",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta"
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-little-o",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-little-o",
+   "kind": "def",
+   "title": "Little-o (dominates)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-little-o"
+  },
+  {
+   "id": "mcs/cardinality#def-cardinality",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-cardinality",
+   "kind": "def",
+   "title": "Cardinality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-cardinality"
+  },
+  {
+   "id": "mcs/cartesian-products#def-cartesian-product",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-cartesian-product",
+   "kind": "def",
+   "title": "Cartesian product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product"
+  },
+  {
+   "id": "mcs/counting#thm-pigeonhole",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-pigeonhole",
+   "kind": "thm",
+   "title": "Pigeonhole principle: two different elements of a larger finite set have the same image under a function to a smaller set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/counting.html#thm-pigeonhole"
+  },
+  {
+   "id": "mcs/divisibility#def-congruence",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-congruence",
+   "kind": "def",
+   "title": "congruence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-congruence"
+  },
+  {
+   "id": "mcs/divisibility#def-prime",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-prime",
+   "kind": "def",
+   "title": "Prime number",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-prime"
+  },
+  {
+   "id": "mcs/divisibility#def-remainder",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-remainder",
+   "kind": "def",
+   "title": "remainder",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-remainder"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-algorithm",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-algorithm",
+   "kind": "def",
+   "title": "Algorithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm"
+  },
+  {
+   "id": "mcs/functions#def-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-function",
+   "kind": "def",
+   "title": "Function, map, mapping, transformation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-function"
+  },
+  {
+   "id": "mcs/functions#def-preimage",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-preimage",
+   "kind": "def",
+   "title": "Preimage, inverse image",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-preimage"
+  },
+  {
+   "id": "mcs/recurrences-growth#def-running-time",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-running-time",
+   "kind": "def",
+   "title": "Running time",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time"
+  },
+  {
+   "id": "mcs/recursion#def-modular-inverse",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-modular-inverse",
+   "kind": "def",
+   "title": "modular inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/recursion.html#def-modular-inverse"
+  },
+  {
+   "id": "mcs/recursion#def-string",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-string",
+   "kind": "def",
+   "title": "String",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string"
+  },
+  {
+   "id": "mcs/set-operations#def-complement",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-complement",
+   "kind": "def",
+   "title": "Complement",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement"
+  },
+  {
+   "id": "mcs/sets#def-even-odd",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-even-odd",
+   "kind": "def",
+   "title": "Even integer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-even-odd"
+  },
+  {
+   "id": "mcs/sets#def-positive-integer",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-positive-integer",
+   "kind": "def",
+   "title": "Positive integers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer"
+  },
+  {
+   "id": "mds/algebra-basics#def-minimum",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-minimum",
+   "kind": "def",
+   "title": "Minimum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
+  },
+  {
+   "id": "pds/covariance#def-cov",
+   "site": "pds",
+   "page": "covariance",
+   "div": "def-cov",
+   "kind": "def",
+   "title": "Covariance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/covariance.html#def-cov"
+  },
+  {
+   "id": "pds/divergences#def-tv-distance",
+   "site": "pds",
+   "page": "divergences",
+   "div": "def-tv-distance",
+   "kind": "def",
+   "title": "Total variation distance, statistical distance, variational distance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/divergences.html#def-tv-distance"
   },
   {
    "id": "pds/entropy#def-entropy",
@@ -2643,9 +3203,169 @@
    "page": "entropy",
    "div": "def-entropy",
    "kind": "def",
-   "title": "entropy",
+   "title": "Entropy (differential entropy, for continuous random variables)",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/entropy.html#def-entropy"
+  },
+  {
+   "id": "pds/expectation#def-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-expectation",
+   "kind": "def",
+   "title": "Expectation, expected value, population mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
+  },
+  {
+   "id": "pds/expectation#thm-linearity-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-linearity-expectation",
+   "kind": "thm",
+   "title": "Linearity of expectation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation"
+  },
+  {
+   "id": "pds/independence#def-iid",
+   "site": "pds",
+   "page": "independence",
+   "div": "def-iid",
+   "kind": "def",
+   "title": "Independent and identically distributed",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#def-iid"
+  },
+  {
+   "id": "pds/independence#def-indpt",
+   "site": "pds",
+   "page": "independence",
+   "div": "def-indpt",
+   "kind": "def",
+   "title": "Statistical independence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
+  },
+  {
+   "id": "pds/limit-theorems#cor-hoeffding-two-sided",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "cor-hoeffding-two-sided",
+   "kind": "cor",
+   "title": "Hoeffding\u2019s inequality, two-sided",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided"
+  },
+  {
+   "id": "pds/limit-theorems#thm-chebyshev",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-chebyshev",
+   "kind": "thm",
+   "title": "chebyshev",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-chebyshev"
+  },
+  {
+   "id": "pds/limit-theorems#thm-hoeffding",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-hoeffding",
+   "kind": "thm",
+   "title": "Hoeffding\u2019s inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-hoeffding"
+  },
+  {
+   "id": "pds/limit-theorems#thm-markov",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-markov",
+   "kind": "thm",
+   "title": "Markov\u2019s inequality: a nonnegative random variable is at least a threshold with probability at most its expectation over the threshold",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-markov"
+  },
+  {
+   "id": "pds/probability-basics#def-conditional-prob",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-conditional-prob",
+   "kind": "def",
+   "title": "Conditional probability",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob"
+  },
+  {
+   "id": "pds/probability-basics#def-event",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-event",
+   "kind": "def",
+   "title": "Event",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-event"
+  },
+  {
+   "id": "pds/probability-basics#def-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-probability",
+   "kind": "def",
+   "title": "Probability measure (probability function)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
+  },
+  {
+   "id": "pds/probability-basics#def-random-choice",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-random-choice",
+   "kind": "def",
+   "title": "Choosing at random",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice"
+  },
+  {
+   "id": "pds/random-variables#def-distribution",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-distribution",
+   "kind": "def",
+   "title": "Distribution, probability distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
+  },
+  {
+   "id": "pds/random-variables#def-random-variable",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-random-variable",
+   "kind": "def",
+   "title": "Random variable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-random-variable"
+  },
+  {
+   "id": "pds/variance-covariance#def-variance",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-variance",
+   "kind": "def",
+   "title": "Variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-gradient-descent",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-gradient-descent",
+   "kind": "def",
+   "title": "Gradient descent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent"
   }
  ],
  "edges": [
@@ -2658,12 +3378,20 @@
    "acc/reductions#def-vertex-cover"
   ],
   [
+   "acc/approximation-algorithms#def-maximal-matching",
+   "dsc/coloring-matchings#def-matching"
+  ],
+  [
    "acc/approximation-algorithms#def-vertex-cover-number",
    "acc/reductions#def-vertex-cover"
   ],
   [
    "acc/approximation-algorithms#def-vertex-cover-relaxation",
    "acc/reductions#def-vertex-cover"
+  ],
+  [
+   "acc/approximation-algorithms#def-vertex-cover-relaxation",
+   "mds/algebra-basics#def-minimum"
   ],
   [
    "acc/approximation-algorithms#thm-greedy-no-constant-ratio",
@@ -2702,6 +3430,10 @@
    "acc/reductions#def-vertex-cover"
   ],
   [
+   "acc/approximation-algorithms#thm-matching-lower-bound",
+   "dsc/coloring-matchings#def-matching"
+  ],
+  [
    "acc/approximation-algorithms#thm-relaxation-lower-bound",
    "acc/approximation-algorithms#def-vertex-cover-number"
   ],
@@ -2730,12 +3462,20 @@
    "acc/average-case-complexity#prp-mean-of-power"
   ],
   [
+   "acc/average-case-complexity#cor-power-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
    "acc/average-case-complexity#def-average-polynomial-time",
    "acc/average-case-complexity#def-distributional-problem"
   ],
   [
    "acc/average-case-complexity#def-average-polynomial-time",
    "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/average-case-complexity#def-average-polynomial-time",
+   "mcs/expressions-algorithms#def-algorithm"
   ],
   [
    "acc/average-case-complexity#def-average-reduction",
@@ -2746,6 +3486,14 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/average-case-complexity#def-average-reduction",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/average-case-complexity#def-average-reduction",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "acc/average-case-complexity#def-bounded-halting",
    "acc/models-of-computation#def-tm-description"
   ],
@@ -2754,8 +3502,32 @@
    "acc/models-of-computation#def-turing-machine"
   ],
   [
+   "acc/average-case-complexity#def-bounded-halting",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/average-case-complexity#def-bounded-halting",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/average-case-complexity#def-bounded-halting",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/average-case-complexity#def-computable-distribution",
    "acc/average-case-complexity#def-distributional-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-computable-distribution",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/average-case-complexity#def-computable-distribution",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/average-case-complexity#def-computable-distribution",
+   "pds/random-variables#def-distribution"
   ],
   [
    "acc/average-case-complexity#def-dist-np",
@@ -2774,8 +3546,24 @@
    "acc/p-and-np#def-decision-problem"
   ],
   [
+   "acc/average-case-complexity#def-dist-np",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "acc/average-case-complexity#def-distributional-problem",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/average-case-complexity#def-distributional-problem",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/average-case-complexity#def-distributional-problem",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/average-case-complexity#def-distributional-problem",
+   "pds/random-variables#def-distribution"
   ],
   [
    "acc/average-case-complexity#prp-levin-definition",
@@ -2794,12 +3582,44 @@
    "acc/models-of-computation#def-tm-computes"
   ],
   [
+   "acc/average-case-complexity#prp-levin-definition",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/average-case-complexity#prp-levin-definition",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "acc/average-case-complexity#prp-likely-strings-short",
    "acc/average-case-complexity#def-computable-distribution"
   ],
   [
    "acc/average-case-complexity#prp-likely-strings-short",
    "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/average-case-complexity#prp-likely-strings-short",
+   "pds/random-variables#def-distribution"
   ],
   [
    "acc/average-case-complexity#prp-mean-of-power",
@@ -2814,8 +3634,32 @@
    "acc/models-of-computation#def-tm-computes"
   ],
   [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "acc/average-case-complexity#prp-mean-of-power",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/average-case-complexity#prp-slower-machine",
    "acc/average-case-complexity#def-average-polynomial-time"
+  ],
+  [
+   "acc/average-case-complexity#prp-slower-machine",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/average-case-complexity#prp-slower-machine",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/average-case-complexity#thm-average-reduction",
@@ -2828,6 +3672,18 @@
   [
    "acc/average-case-complexity#thm-average-reduction",
    "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/average-case-complexity#thm-average-reduction",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/average-case-complexity#thm-average-reduction",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/average-case-complexity#thm-average-reduction",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/average-case-complexity#thm-bounded-halting-complete",
@@ -2870,12 +3726,56 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/average-case-complexity#thm-bounded-halting-complete",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "acc/average-case-complexity#thm-random-three-coloring",
    "acc/average-case-complexity#def-distributional-problem"
   ],
   [
    "acc/average-case-complexity#thm-random-three-coloring",
    "acc/models-of-computation#def-tm-computes"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "dsc/coloring-matchings#def-coloring"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "dsc/graphs#def-simple-graph"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "mcs/divisibility#def-remainder"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "mcs/sets#def-even-odd"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/average-case-complexity#thm-random-three-coloring",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/circuits#def-circuit-computes",
@@ -2932,6 +3832,10 @@
   [
    "acc/circuits#def-size-class",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/circuits#def-size-class",
+   "mcs/asymptotic-notation#def-big-o"
   ],
   [
    "acc/circuits#thm-every-function-has-circuit",
@@ -3050,12 +3954,40 @@
    "acc/communication-complexity#def-protocol-cost"
   ],
   [
+   "acc/communication-complexity#def-communication-complexity",
+   "mcs/functions#def-function"
+  ],
+  [
+   "acc/communication-complexity#def-communication-protocol",
+   "mcs/functions#def-function"
+  ],
+  [
+   "acc/communication-complexity#def-communication-protocol",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/communication-complexity#def-equality-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "acc/communication-complexity#def-fooling-set",
+   "mcs/functions#def-function"
+  ],
+  [
    "acc/communication-complexity#def-monochromatic-rectangle",
    "acc/communication-complexity#def-rectangle"
   ],
   [
+   "acc/communication-complexity#def-monochromatic-rectangle",
+   "mcs/functions#def-function"
+  ],
+  [
    "acc/communication-complexity#def-protocol-computes",
    "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-protocol-computes",
+   "mcs/functions#def-function"
   ],
   [
    "acc/communication-complexity#def-protocol-cost",
@@ -3074,6 +4006,14 @@
    "acc/communication-complexity#def-public-coin-protocol"
   ],
   [
+   "acc/communication-complexity#def-public-coin-error",
+   "mcs/functions#def-function"
+  ],
+  [
+   "acc/communication-complexity#def-public-coin-error",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/communication-complexity#def-public-coin-protocol",
    "acc/communication-complexity#def-communication-protocol"
   ],
@@ -3082,8 +4022,28 @@
    "acc/communication-complexity#def-protocol-cost"
   ],
   [
+   "acc/communication-complexity#def-rectangle",
+   "mcs/cartesian-products#def-cartesian-product"
+  ],
+  [
+   "acc/communication-complexity#def-split-data-set",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/communication-complexity#def-split-data-set",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/communication-complexity#def-split-data-set",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "acc/communication-complexity#def-transcript",
    "acc/communication-complexity#def-communication-protocol"
+  ],
+  [
+   "acc/communication-complexity#def-transcript",
+   "mcs/recursion#def-string"
   ],
   [
    "acc/communication-complexity#thm-communication-upper-bound",
@@ -3250,6 +4210,18 @@
    "acc/streaming#def-distinct-count"
   ],
   [
+   "acc/communication-complexity#thm-split-distinct",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/communication-complexity#thm-split-distinct",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "acc/communication-complexity#thm-sum-communication",
    "acc/communication-complexity#def-communication-complexity"
   ],
@@ -3264,6 +4236,18 @@
   [
    "acc/communication-complexity#thm-sum-communication",
    "acc/communication-complexity#def-split-data-set"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "mcs/functions#def-function"
+  ],
+  [
+   "acc/communication-complexity#thm-sum-communication",
+   "mcs/sets#def-positive-integer"
   ],
   [
    "acc/computability#def-decidable",
@@ -3304,6 +4288,10 @@
   [
    "acc/computability#def-dtime",
    "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/computability#def-dtime",
+   "mcs/asymptotic-notation#def-big-o"
   ],
   [
    "acc/computability#def-halting-problem",
@@ -3382,6 +4370,10 @@
    "acc/models-of-computation#def-time-constructible"
   ],
   [
+   "acc/computability#thm-time-hierarchy-general",
+   "mcs/asymptotic-notation#def-little-o"
+  ],
+  [
    "acc/computability#thm-uc-undecidable",
    "acc/computability#def-decidable"
   ],
@@ -3418,6 +4410,38 @@
    "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
+   "acc/cryptography#def-cryptographic-generator",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/cryptography#def-cryptographic-generator",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "acc/cryptography#def-discrete-logarithm",
+   "mcs/divisibility#def-congruence"
+  ],
+  [
+   "acc/cryptography#def-discrete-logarithm",
+   "mcs/divisibility#def-prime"
+  ],
+  [
+   "acc/cryptography#def-discrete-logarithm",
+   "mcs/divisibility#def-remainder"
+  ],
+  [
+   "acc/cryptography#def-negligible",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "acc/cryptography#def-one-way-function",
    "acc/cryptography#def-negligible"
   ],
@@ -3434,8 +4458,32 @@
    "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
+   "acc/cryptography#def-one-way-function",
+   "mcs/functions#def-preimage"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/cryptography#def-one-way-function",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/cryptography#def-stream-cipher",
    "acc/cryptography#def-cryptographic-generator"
+  ],
+  [
+   "acc/cryptography#def-stream-cipher",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/cryptography#def-stream-cipher",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/cryptography#prp-negligible-sum",
@@ -3444,6 +4492,18 @@
   [
    "acc/cryptography#thm-discrete-logarithm-self-reduction",
    "acc/cryptography#def-discrete-logarithm"
+  ],
+  [
+   "acc/cryptography#thm-discrete-logarithm-self-reduction",
+   "mcs/divisibility#def-prime"
+  ],
+  [
+   "acc/cryptography#thm-discrete-logarithm-self-reduction",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/cryptography#thm-discrete-logarithm-self-reduction",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/cryptography#thm-generator-is-one-way",
@@ -3468,6 +4528,22 @@
   [
    "acc/cryptography#thm-generator-is-one-way",
    "acc/randomized-computation#def-probabilistic-turing-machine"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "mcs/functions#def-preimage"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/cryptography#thm-generator-is-one-way",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/cryptography#thm-one-way-implies-p-is-not-np",
@@ -3490,6 +4566,22 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "mcs/functions#def-preimage"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/cryptography#thm-one-way-implies-p-is-not-np",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/cryptography#thm-stream-cipher-hides",
    "acc/cryptography#def-cryptographic-generator"
   ],
@@ -3518,6 +4610,22 @@
    "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/cryptography#thm-stream-cipher-hides",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/extractors#cor-hash-extractor",
    "acc/extractors#def-extractor"
   ],
@@ -3530,14 +4638,82 @@
    "acc/extractors#thm-leftover-hash"
   ],
   [
+   "acc/extractors#cor-hash-extractor",
+   "itds/entropy#def-bit"
+  ],
+  [
    "acc/extractors#def-extractor",
    "acc/extractors#def-weak-source"
+  ],
+  [
+   "acc/extractors#def-extractor",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/extractors#def-extractor",
+   "pds/divergences#def-tv-distance"
+  ],
+  [
+   "acc/extractors#def-extractor",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/extractors#def-extractor",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "acc/extractors#def-universal-hash",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/extractors#def-universal-hash",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "acc/extractors#def-weak-source",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/extractors#def-weak-source",
+   "itds/min-entropy#def-min-entropy"
+  ],
+  [
+   "acc/extractors#def-weak-source",
+   "mcs/recursion#def-string"
   ],
   [
    "acc/extractors#prp-matrix-hash",
    "acc/extractors#def-universal-hash"
   ],
   [
+   "acc/extractors#prp-matrix-hash",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/extractors#prp-matrix-hash",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/extractors#prp-matrix-hash",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/extractors#prp-matrix-hash",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/extractors#prp-von-neumann-coin",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/extractors#prp-von-neumann-coin",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "acc/extractors#prp-von-neumann-coin",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/extractors#thm-leftover-hash",
    "acc/extractors#def-universal-hash"
   ],
@@ -3546,8 +4722,28 @@
    "acc/extractors#def-weak-source"
   ],
   [
+   "acc/extractors#thm-leftover-hash",
+   "pds/divergences#def-tv-distance"
+  ],
+  [
+   "acc/extractors#thm-leftover-hash",
+   "pds/independence#def-indpt"
+  ],
+  [
    "acc/extractors#thm-no-seedless-extractor",
    "acc/extractors#def-weak-source"
+  ],
+  [
+   "acc/extractors#thm-no-seedless-extractor",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/extractors#thm-no-seedless-extractor",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/extractors#thm-no-seedless-extractor",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/extractors#thm-weak-source-majority",
@@ -3570,16 +4766,36 @@
    "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
+   "acc/extractors#thm-weak-source-majority",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/hard-fitting-problems#def-exact-cover",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/hard-fitting-problems#def-linear-threshold-function",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "acc/hard-fitting-problems#def-linear-threshold-function",
+   "mcs/functions#def-function"
   ],
   [
    "acc/hard-fitting-problems#def-sparse-regression",
    "acc/p-and-np#def-decision-problem"
   ],
   [
+   "acc/hard-fitting-problems#def-sparse-regression",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
    "acc/hard-fitting-problems#def-three-node-network",
    "acc/hard-fitting-problems#def-linear-threshold-function"
+  ],
+  [
+   "acc/hard-fitting-problems#def-three-node-network",
+   "mcs/functions#def-function"
   ],
   [
    "acc/hard-fitting-problems#thm-exact-cover-np-complete",
@@ -3596,6 +4812,10 @@
   [
    "acc/hard-fitting-problems#thm-exact-cover-np-complete",
    "acc/reductions#def-reduction"
+  ],
+  [
+   "acc/hard-fitting-problems#thm-fixed-size-subsets",
+   "mcs/asymptotic-notation#def-big-o"
   ],
   [
    "acc/hard-fitting-problems#thm-sparse-regression-hard",
@@ -3634,12 +4854,28 @@
    "acc/hard-fitting-problems#def-linear-threshold-function"
   ],
   [
+   "acc/hardness-amplification#def-distribution-density",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/hardness-amplification#def-distribution-density",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "acc/hardness-amplification#def-hard-on-share",
    "acc/circuits#def-boolean-circuit"
   ],
   [
    "acc/hardness-amplification#def-hard-on-share",
    "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/hardness-amplification#def-hard-on-share",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "acc/hardness-amplification#def-xor-power",
+   "mcs/recursion#def-string"
   ],
   [
    "acc/hardness-amplification#lem-hardcore",
@@ -3658,6 +4894,34 @@
    "acc/hardness-amplification#def-hard-on-share"
   ],
   [
+   "acc/hardness-amplification#lem-hardcore",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/hardness-amplification#lem-hardcore",
+   "mcs/sets#def-even-odd"
+  ],
+  [
+   "acc/hardness-amplification#lem-hardcore",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "acc/hardness-amplification#prp-xor-of-guesses",
+   "mcs/sets#def-even-odd"
+  ],
+  [
+   "acc/hardness-amplification#prp-xor-of-guesses",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/hardness-amplification#prp-xor-of-guesses",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/hardness-amplification#thm-minimax",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/hardness-amplification#thm-yao-xor",
    "acc/circuits#def-boolean-circuit"
   ],
@@ -3674,6 +4938,14 @@
    "acc/hardness-amplification#def-xor-power"
   ],
   [
+   "acc/hardness-amplification#thm-yao-xor",
+   "mcs/sets#def-even-odd"
+  ],
+  [
+   "acc/hardness-amplification#thm-yao-xor",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/hardness-of-approximation#cor-fix-variables",
    "acc/hardness-of-approximation#def-three-cnf-formula"
   ],
@@ -3684,6 +4956,10 @@
   [
    "acc/hardness-of-approximation#cor-fix-variables",
    "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-fix-variables",
+   "mcs/expressions-algorithms#def-algorithm"
   ],
   [
    "acc/hardness-of-approximation#cor-independent-set-hard",
@@ -3714,8 +4990,32 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "dsc/graphs#def-simple-graph"
+  ],
+  [
+   "acc/hardness-of-approximation#cor-independent-set-hard",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/hardness-of-approximation#def-constraint-system",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/hardness-of-approximation#def-constraint-system",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "acc/hardness-of-approximation#def-constraint-system-value",
    "acc/hardness-of-approximation#def-constraint-system"
+  ],
+  [
+   "acc/hardness-of-approximation#def-constraint-system-value",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/hardness-of-approximation#def-constraint-system-value",
+   "mcs/recursion#def-string"
   ],
   [
    "acc/hardness-of-approximation#def-maximization-approximation",
@@ -3728,6 +5028,14 @@
   [
    "acc/hardness-of-approximation#def-maximization-approximation",
    "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#def-maximization-approximation",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/hardness-of-approximation#def-maximization-approximation",
+   "mcs/recursion#def-string"
   ],
   [
    "acc/hardness-of-approximation#def-np-hard-gap",
@@ -3786,8 +5094,28 @@
    "acc/p-and-np#def-runs-in-time"
   ],
   [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-gap-rules-out-approximation",
+   "mcs/recursion#def-string"
+  ],
+  [
    "acc/hardness-of-approximation#prp-random-assignment",
    "acc/hardness-of-approximation#def-three-cnf-formula"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-random-assignment",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-random-assignment",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/hardness-of-approximation#prp-random-assignment",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/hardness-of-approximation#prp-split-clause",
@@ -3808,6 +5136,10 @@
   [
    "acc/hardness-of-approximation#thm-clauses-to-independent-set",
    "acc/p-and-np#def-runs-in-time"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-clauses-to-independent-set",
+   "dsc/graphs#def-simple-graph"
   ],
   [
    "acc/hardness-of-approximation#thm-gap-three-cnf",
@@ -3844,6 +5176,14 @@
   [
    "acc/hardness-of-approximation#thm-gap-three-cnf",
    "acc/pcp-theorem#thm-pcp"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-gap-three-cnf",
+   "mcs/recursion#def-string"
   ],
   [
    "acc/hardness-of-approximation#thm-pcp-constraints",
@@ -3890,6 +5230,22 @@
    "acc/reductions#thm-cook-levin"
   ],
   [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/hardness-of-approximation#thm-pcp-constraints",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/information-complexity#cor-communication-copies",
    "acc/information-complexity#def-information-complexity"
   ],
@@ -3922,12 +5278,20 @@
    "acc/information-complexity#def-private-coin-protocol"
   ],
   [
+   "acc/information-complexity#def-external-information-cost",
+   "itds/mutual-information#def-mutual-information"
+  ],
+  [
    "acc/information-complexity#def-information-complexity",
    "acc/information-complexity#def-internal-information-cost"
   ],
   [
    "acc/information-complexity#def-information-complexity",
    "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#def-information-complexity",
+   "mcs/functions#def-function"
   ],
   [
    "acc/information-complexity#def-internal-information-cost",
@@ -3938,12 +5302,36 @@
    "acc/information-complexity#def-private-coin-protocol"
   ],
   [
+   "acc/information-complexity#def-internal-information-cost",
+   "itds/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "acc/information-complexity#def-k-fold-version",
+   "mcs/functions#def-function"
+  ],
+  [
    "acc/information-complexity#def-private-coin-protocol",
    "acc/communication-complexity#def-communication-protocol"
   ],
   [
+   "acc/information-complexity#def-private-coin-protocol",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/information-complexity#def-private-coin-protocol",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "acc/information-complexity#lem-sender-learns-nothing",
    "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#lem-sender-learns-nothing",
+   "itds/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "acc/information-complexity#lem-sender-learns-nothing",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/information-complexity#thm-external-information-communication",
@@ -3960,6 +5348,10 @@
   [
    "acc/information-complexity#thm-external-information-communication",
    "acc/information-complexity#def-private-coin-protocol"
+  ],
+  [
+   "acc/information-complexity#thm-external-information-communication",
+   "itds/mutual-information#thm-entropy-at-most-log-values"
   ],
   [
    "acc/information-complexity#thm-information-copies",
@@ -3982,6 +5374,14 @@
    "acc/information-complexity#def-private-coin-protocol"
   ],
   [
+   "acc/information-complexity#thm-information-copies",
+   "itds/chain-rules#thm-conditional-mutual-information-nonnegative"
+  ],
+  [
+   "acc/information-complexity#thm-information-copies",
+   "itds/chain-rules#thm-mutual-information-chain-rule"
+  ],
+  [
    "acc/information-complexity#thm-internal-external-information",
    "acc/communication-complexity#def-transcript"
   ],
@@ -4000,6 +5400,14 @@
   [
    "acc/information-complexity#thm-internal-external-information",
    "acc/information-complexity#lem-sender-learns-nothing"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "itds/chain-rules#thm-mutual-information-chain-rule"
+  ],
+  [
+   "acc/information-complexity#thm-internal-external-information",
+   "itds/mutual-information#thm-mutual-information-nonnegative"
   ],
   [
    "acc/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
@@ -4050,6 +5458,42 @@
    "acc/models-of-computation#def-turing-machine"
   ],
   [
+   "acc/matrix-operations#def-power-iteration",
+   "lads/linear-algebra-column-null-space#def-gram-matrix"
+  ],
+  [
+   "acc/matrix-operations#def-power-iteration",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "acc/matrix-operations#def-power-iteration",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "acc/matrix-operations#def-power-iteration",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/matrix-operations#thm-cholesky-cost",
+   "lads/linear-algebra-cholesky#thm-cholesky"
+  ],
+  [
+   "acc/matrix-operations#thm-cholesky-cost",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "acc/matrix-operations#thm-cholesky-cost",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "acc/matrix-operations#thm-gradient-descent-steps",
+   "lads/linear-algebra-column-null-space#def-gram-matrix"
+  ],
+  [
+   "acc/matrix-operations#thm-gradient-descent-steps",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
    "acc/matrix-operations#thm-linear-system-cost",
    "lads/linear-algebra-least-squares#def-lu"
   ],
@@ -4062,8 +5506,40 @@
    "acc/matrix-operations#def-power-iteration"
   ],
   [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-column-null-space#def-gram-matrix"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-definite-matrices#thm-gram-properties"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "acc/matrix-operations#thm-power-iteration-rate",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
    "acc/matrix-operations#thm-power-step-cost",
    "acc/matrix-operations#def-power-iteration"
+  ],
+  [
+   "acc/matrix-operations#thm-power-step-cost",
+   "lads/linear-algebra-column-null-space#def-gram-matrix"
   ],
   [
    "acc/models-of-computation#def-time-constructible",
@@ -4110,8 +5586,16 @@
    "acc/models-of-computation#def-turing-machine"
   ],
   [
+   "acc/nearest-neighbors#def-nearest-neighbor",
+   "lads/linear-algebra-orthogonality#def-euclidean-distance"
+  ],
+  [
    "acc/nearest-neighbors#thm-exhaustive-neighbor-search",
    "acc/nearest-neighbors#def-nearest-neighbor"
+  ],
+  [
+   "acc/nearest-neighbors#thm-exhaustive-neighbor-search",
+   "mcs/asymptotic-notation#def-big-theta"
   ],
   [
    "acc/nearest-neighbors#thm-neighbor-search-lower-bound",
@@ -4158,6 +5642,14 @@
    "acc/models-of-computation#def-turing-machine"
   ],
   [
+   "acc/p-and-np#def-runs-in-time",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "acc/p-and-np#def-runs-in-time",
+   "mcs/recurrences-growth#def-running-time"
+  ],
+  [
    "acc/p-and-np#thm-p-subset-np",
    "acc/p-and-np#def-class-np"
   ],
@@ -4186,12 +5678,48 @@
    "acc/pcp-theorem#thm-pcp"
   ],
   [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/pcp-theorem#cor-repeat-verifier",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/pcp-theorem#def-class-pcp",
    "acc/p-and-np#def-decision-problem"
   ],
   [
    "acc/pcp-theorem#def-class-pcp",
    "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#def-class-pcp",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/pcp-theorem#def-class-pcp",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/pcp-theorem#def-linear-bit-function",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/pcp-theorem#def-linear-bit-function",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/pcp-theorem#def-linear-bit-function",
+   "mcs/sets#def-positive-integer"
   ],
   [
    "acc/pcp-theorem#def-pcp-verifier",
@@ -4202,20 +5730,68 @@
    "acc/randomized-computation#def-probabilistic-running-time"
   ],
   [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/pcp-theorem#def-pcp-verifier",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/pcp-theorem#def-quadratic-system",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/pcp-theorem#def-quadratic-system",
+   "itds/entropy#def-bit"
   ],
   [
    "acc/pcp-theorem#prp-half-the-strings",
    "acc/pcp-theorem#prp-linear-bit-functions"
   ],
   [
+   "acc/pcp-theorem#prp-half-the-strings",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/pcp-theorem#prp-half-the-strings",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/pcp-theorem#prp-half-the-strings",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/pcp-theorem#prp-linear-bit-functions",
    "acc/pcp-theorem#def-linear-bit-function"
   ],
   [
+   "acc/pcp-theorem#prp-linear-bit-functions",
+   "mcs/recursion#def-string"
+  ],
+  [
    "acc/pcp-theorem#prp-self-correction",
    "acc/pcp-theorem#prp-linear-bit-functions"
+  ],
+  [
+   "acc/pcp-theorem#prp-self-correction",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/pcp-theorem#prp-self-correction",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/pcp-theorem#thm-linearity-test",
@@ -4228,6 +5804,50 @@
   [
    "acc/pcp-theorem#thm-linearity-test",
    "acc/pcp-theorem#prp-linear-bit-functions"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "lads/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "lads/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/pcp-theorem#thm-linearity-test",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/pcp-theorem#thm-np-long-proofs",
@@ -4274,12 +5894,36 @@
    "acc/reductions#def-reduction"
   ],
   [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/pcp-theorem#thm-np-long-proofs",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/pcp-theorem#thm-pcp",
    "acc/p-and-np#def-class-np"
   ],
   [
    "acc/pcp-theorem#thm-pcp",
    "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp",
+   "itds/entropy#def-bit"
   ],
   [
    "acc/pcp-theorem#thm-pcp-log-in-np",
@@ -4300,6 +5944,10 @@
   [
    "acc/pcp-theorem#thm-pcp-log-in-np",
    "acc/pcp-theorem#def-pcp-verifier"
+  ],
+  [
+   "acc/pcp-theorem#thm-pcp-log-in-np",
+   "itds/entropy#def-bit"
   ],
   [
    "acc/pcp-theorem#thm-quadeq-np-complete",
@@ -4324,6 +5972,10 @@
   [
    "acc/pcp-theorem#thm-quadeq-np-complete",
    "acc/reductions#thm-cook-levin"
+  ],
+  [
+   "acc/pcp-theorem#thm-quadeq-np-complete",
+   "itds/entropy#def-bit"
   ],
   [
    "acc/pseudorandom-generators#cor-strong-generator-bpp-is-p",
@@ -4358,12 +6010,20 @@
    "acc/circuits#def-circuit-size"
   ],
   [
+   "acc/pseudorandom-generators#def-average-case-hardness",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/pseudorandom-generators#def-pseudorandom-distribution",
    "acc/circuits#def-boolean-circuit"
   ],
   [
    "acc/pseudorandom-generators#def-pseudorandom-distribution",
    "acc/circuits#def-circuit-size"
+  ],
+  [
+   "acc/pseudorandom-generators#def-pseudorandom-distribution",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/pseudorandom-generators#def-pseudorandom-generator",
@@ -4378,6 +6038,10 @@
    "acc/pseudorandom-generators#def-pseudorandom-distribution"
   ],
   [
+   "acc/pseudorandom-generators#def-pseudorandom-generator",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/pseudorandom-generators#prp-short-seed-distinguished",
    "acc/circuits#def-boolean-circuit"
   ],
@@ -4388,6 +6052,10 @@
   [
    "acc/pseudorandom-generators#prp-short-seed-distinguished",
    "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/pseudorandom-generators#prp-short-seed-distinguished",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/pseudorandom-generators#thm-generator-derandomizes",
@@ -4498,6 +6166,14 @@
    "acc/pseudorandom-generators#def-pseudorandom-distribution"
   ],
   [
+   "acc/pseudorandom-generators#thm-one-hard-bit",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-one-hard-bit",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
    "acc/circuits#def-boolean-circuit"
   ],
@@ -4508,6 +6184,18 @@
   [
    "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
    "acc/pseudorandom-generators#def-pseudorandom-distribution"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "pds/limit-theorems#cor-hoeffding-two-sided"
+  ],
+  [
+   "acc/pseudorandom-generators#thm-pseudorandom-strings-exist",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/random-csps#cor-long-clauses",
@@ -4522,6 +6210,14 @@
    "acc/reductions#def-sat"
   ],
   [
+   "acc/random-csps#cor-long-clauses",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#cor-long-clauses",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/random-csps#cor-square-system",
    "acc/random-csps#def-random-linear-system"
   ],
@@ -4530,12 +6226,40 @@
    "acc/random-csps#thm-linear-threshold"
   ],
   [
+   "acc/random-csps#cor-square-system",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/random-csps#def-feige-hypothesis",
    "acc/random-csps#def-refutation-algorithm"
   ],
   [
    "acc/random-csps#def-formula-solution",
    "acc/reductions#def-sat"
+  ],
+  [
+   "acc/random-csps#def-random-linear-system",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/random-csps#def-random-linear-system",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/random-csps#def-random-linear-system",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#def-random-three-cnf",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/random-csps#def-random-three-cnf",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#def-random-three-cnf",
+   "pds/probability-basics#def-random-choice"
   ],
   [
    "acc/random-csps#def-refutation-algorithm",
@@ -4554,6 +6278,10 @@
    "acc/random-csps#def-random-three-cnf"
   ],
   [
+   "acc/random-csps#def-refutation-algorithm",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
    "acc/random-csps#def-satisfiability-threshold",
    "acc/random-csps#def-formula-solution"
   ],
@@ -4568,6 +6296,18 @@
   [
    "acc/random-csps#prp-random-value",
    "acc/random-csps#def-random-three-cnf"
+  ],
+  [
+   "acc/random-csps#prp-random-value",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#prp-random-value",
+   "pds/limit-theorems#thm-hoeffding"
+  ],
+  [
+   "acc/random-csps#prp-random-value",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/random-csps#thm-feige-approximation",
@@ -4602,6 +6342,14 @@
    "acc/random-csps#prp-random-value"
   ],
   [
+   "acc/random-csps#thm-feige-approximation",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/random-csps#thm-feige-approximation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/random-csps#thm-first-moment",
    "acc/random-csps#def-formula-solution"
   ],
@@ -4610,8 +6358,52 @@
    "acc/random-csps#def-random-three-cnf"
   ],
   [
+   "acc/random-csps#thm-first-moment",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "acc/random-csps#thm-first-moment",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "acc/random-csps#thm-first-moment",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#thm-first-moment",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "acc/random-csps#thm-first-moment",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "acc/random-csps#thm-linear-threshold",
    "acc/random-csps#def-random-linear-system"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "itds/entropy#def-bit"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "pds/limit-theorems#thm-chebyshev"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/random-csps#thm-linear-threshold",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "acc/random-csps#thm-refute-quadratic",
@@ -4642,6 +6434,34 @@
    "acc/reductions#def-sat"
   ],
   [
+   "acc/random-csps#thm-refute-quadratic",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "pds/limit-theorems#thm-chebyshev"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "acc/random-csps#thm-refute-quadratic",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
    "acc/random-csps#thm-two-literals",
    "acc/hardness-of-approximation#def-three-cnf-formula"
   ],
@@ -4660,6 +6480,10 @@
   [
    "acc/random-csps#thm-two-literals",
    "acc/reductions#def-sat"
+  ],
+  [
+   "acc/random-csps#thm-two-literals",
+   "mcs/expressions-algorithms#def-algorithm"
   ],
   [
    "acc/randomized-computation#cor-bpp-tiny-error",
@@ -4722,6 +6546,10 @@
    "acc/randomized-computation#def-class-rp"
   ],
   [
+   "acc/randomized-computation#def-class-corp",
+   "mcs/set-operations#def-complement"
+  ],
+  [
    "acc/randomized-computation#def-class-rp",
    "acc/p-and-np#def-decision-problem"
   ],
@@ -4758,8 +6586,16 @@
    "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
+   "acc/randomized-computation#def-probabilistic-running-time",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
    "acc/randomized-computation#def-probabilistic-turing-machine",
    "acc/models-of-computation#def-turing-machine"
+  ],
+  [
+   "acc/randomized-computation#def-probabilistic-turing-machine",
+   "pds/independence#def-indpt"
   ],
   [
    "acc/randomized-computation#thm-bpp-between-p-and-exp",
@@ -4812,6 +6648,14 @@
   [
    "acc/randomized-computation#thm-bpp-error-reduction",
    "acc/randomized-computation#def-majority-machine"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-error-reduction",
+   "pds/independence#def-iid"
+  ],
+  [
+   "acc/randomized-computation#thm-bpp-error-reduction",
+   "pds/limit-theorems#thm-hoeffding"
   ],
   [
    "acc/randomized-computation#thm-bpp-in-p-poly",
@@ -4886,6 +6730,14 @@
    "acc/randomized-computation#def-probabilistic-turing-machine"
   ],
   [
+   "acc/randomized-computation#thm-coin-string-probability",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/randomized-computation#thm-freivalds",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
    "acc/randomized-computation#thm-rp-in-bpp-and-np",
    "acc/p-and-np#def-class-np"
   ],
@@ -4928,6 +6780,14 @@
   [
    "acc/reductions#def-clique",
    "acc/p-and-np#def-decision-problem"
+  ],
+  [
+   "acc/reductions#def-clique",
+   "dsc/graphs#def-graph-vertices-edges"
+  ],
+  [
+   "acc/reductions#def-complement-graph",
+   "dsc/graphs#def-graph-vertices-edges"
   ],
   [
    "acc/reductions#def-np-complete",
@@ -4988,6 +6848,10 @@
   [
    "acc/reductions#thm-clique-np-complete",
    "acc/reductions#thm-np-complete-by-reduction"
+  ],
+  [
+   "acc/reductions#thm-clique-np-complete",
+   "dsc/graphs#def-graph-vertices-edges"
   ],
   [
    "acc/reductions#thm-cook-levin",
@@ -5078,6 +6942,54 @@
    "acc/sketched-least-squares#thm-sparse-embedding"
   ],
   [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "lads/linear-algebra-least-squares#def-least-squares"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "acc/sketched-least-squares#cor-sketched-least-squares",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "acc/sketched-least-squares#def-sketched-least-squares",
+   "lads/linear-algebra-least-squares#def-least-squares"
+  ],
+  [
+   "acc/sketched-least-squares#def-sketched-least-squares",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "acc/sketched-least-squares#def-sparse-embedding",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "acc/sketched-least-squares#def-sparse-embedding",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/sketched-least-squares#def-sparse-embedding",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "acc/sketched-least-squares#def-subspace-embedding",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "acc/sketched-least-squares#def-subspace-embedding",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "acc/sketched-least-squares#def-subspace-embedding",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "acc/sketched-least-squares#thm-sketched-least-squares",
    "acc/sketched-least-squares#def-sketched-least-squares"
   ],
@@ -5086,12 +6998,68 @@
    "acc/sketched-least-squares#def-subspace-embedding"
   ],
   [
+   "acc/sketched-least-squares#thm-sketched-least-squares",
+   "lads/linear-algebra-least-squares#def-least-squares"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sketched-least-squares",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sketched-least-squares",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "acc/sketched-least-squares#thm-sparse-embedding",
    "acc/sketched-least-squares#def-sparse-embedding"
   ],
   [
    "acc/sketched-least-squares#thm-sparse-embedding",
    "acc/sketched-least-squares#def-subspace-embedding"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-trace#def-frobenius-norm"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "acc/sketched-least-squares#thm-sparse-embedding",
+   "pds/probability-basics#def-probability"
   ],
   [
    "acc/space-complexity#cor-l-p-pspace",
@@ -5168,6 +7136,10 @@
   [
    "acc/space-complexity#def-dspace",
    "acc/space-complexity#def-runs-in-space"
+  ],
+  [
+   "acc/space-complexity#def-dspace",
+   "mcs/asymptotic-notation#def-big-o"
   ],
   [
    "acc/space-complexity#def-runs-in-space",
@@ -5254,8 +7226,20 @@
    "acc/streaming#def-streaming-algorithm"
   ],
   [
+   "acc/streaming#def-count-min",
+   "mcs/divisibility#def-prime"
+  ],
+  [
+   "acc/streaming#def-count-min",
+   "pds/independence#def-indpt"
+  ],
+  [
    "acc/streaming#def-distinct-count",
    "acc/streaming#def-stream"
+  ],
+  [
+   "acc/streaming#def-distinct-count",
+   "mcs/cardinality#def-cardinality"
   ],
   [
    "acc/streaming#def-kmv",
@@ -5270,12 +7254,36 @@
    "acc/streaming#def-streaming-algorithm"
   ],
   [
+   "acc/streaming#def-kmv",
+   "mcs/divisibility#def-prime"
+  ],
+  [
+   "acc/streaming#def-random-line-hash",
+   "mcs/divisibility#def-prime"
+  ],
+  [
+   "acc/streaming#def-random-line-hash",
+   "pds/independence#def-indpt"
+  ],
+  [
    "acc/streaming#def-streaming-algorithm",
    "acc/streaming#def-stream"
   ],
   [
    "acc/streaming#lem-random-line-hash",
    "acc/streaming#def-random-line-hash"
+  ],
+  [
+   "acc/streaming#lem-random-line-hash",
+   "mcs/divisibility#def-congruence"
+  ],
+  [
+   "acc/streaming#lem-random-line-hash",
+   "mcs/divisibility#def-prime"
+  ],
+  [
+   "acc/streaming#lem-random-line-hash",
+   "mcs/recursion#def-modular-inverse"
   ],
   [
    "acc/streaming#thm-count-min",
@@ -5294,6 +7302,18 @@
    "acc/streaming#lem-random-line-hash"
   ],
   [
+   "acc/streaming#thm-count-min",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "acc/streaming#thm-count-min",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
    "acc/streaming#thm-exact-distinct",
    "acc/streaming#def-distinct-count"
   ],
@@ -5304,6 +7324,10 @@
   [
    "acc/streaming#thm-exact-distinct",
    "acc/streaming#def-streaming-algorithm"
+  ],
+  [
+   "acc/streaming#thm-exact-distinct",
+   "mcs/counting#thm-pigeonhole"
   ],
   [
    "acc/streaming#thm-kmv",
@@ -5324,6 +7348,26 @@
   [
    "acc/streaming#thm-kmv",
    "acc/streaming#lem-random-line-hash"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "pds/limit-theorems#thm-chebyshev"
+  ],
+  [
+   "acc/streaming#thm-kmv",
+   "pds/variance-covariance#def-variance"
   ]
  ],
  "cycles": [],
