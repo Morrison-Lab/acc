@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:35:38 (PST)
+Last modified: 2027-01-01 00:11:23 (PST)
 
 A reader usually checks a proof line by line, because one wrong line can hide anywhere. The [PCP theorem](#thm-pcp) says that proofs of [NP](p-and-np.llms.md#def-class-np) statements can be written in another way: a [verifier](#def-pcp-verifier) that tosses a few coins and reads a constant number of [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) finds a false proof at least half the time. This page states the theorem, and proves [a version with very long proofs](#thm-np-long-proofs) from [a test for linear functions](#thm-linearity-test).
 
