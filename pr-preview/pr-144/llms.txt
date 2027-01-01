@@ -1,0 +1,32 @@
+# Algorithmic Computability and Complexity
+
+> Algorithmic computability and complexity for computer science and data science courses
+
+## Pages
+
+- [Streaming algorithms](https://morrison-lab.github.io/acc/streaming.llms.md)
+- [Sketched least squares](https://morrison-lab.github.io/acc/sketched-least-squares.llms.md)
+- [Randomized computation](https://morrison-lab.github.io/acc/randomized-computation.llms.md)
+- [Pseudorandom generators](https://morrison-lab.github.io/acc/pseudorandom-generators.llms.md)
+- [P and NP](https://morrison-lab.github.io/acc/p-and-np.llms.md)
+- [Models of computation](https://morrison-lab.github.io/acc/models-of-computation.llms.md)
+- [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.llms.md)
+- [Algorithmic Computability and Complexity](https://morrison-lab.github.io/acc/index.llms.md)
+- [Hardness amplification](https://morrison-lab.github.io/acc/hardness-amplification.llms.md)
+- [Randomness extractors](https://morrison-lab.github.io/acc/extractors.llms.md)
+- [Computability](https://morrison-lab.github.io/acc/computability.llms.md)
+- [Boolean circuits](https://morrison-lab.github.io/acc/circuits.llms.md)
+- [Asymptotic notation](https://morrison-lab.github.io/acc/asymptotic-notation.llms.md)
+- [Approximation algorithms](https://morrison-lab.github.io/acc/approximation-algorithms.llms.md)
+- [Average-case complexity](https://morrison-lab.github.io/acc/average-case-complexity.llms.md)
+- [Communication complexity](https://morrison-lab.github.io/acc/communication-complexity.llms.md)
+- [One-way functions and cryptography](https://morrison-lab.github.io/acc/cryptography.llms.md)
+- [Hard fitting problems](https://morrison-lab.github.io/acc/hard-fitting-problems.llms.md)
+- [Hardness of approximation](https://morrison-lab.github.io/acc/hardness-of-approximation.llms.md)
+- [Information complexity](https://morrison-lab.github.io/acc/information-complexity.llms.md)
+- [The cost of matrix operations](https://morrison-lab.github.io/acc/matrix-operations.llms.md)
+- [Searching for nearest neighbors](https://morrison-lab.github.io/acc/nearest-neighbors.llms.md)
+- [The PCP theorem](https://morrison-lab.github.io/acc/pcp-theorem.llms.md)
+- [Random constraint satisfaction problems](https://morrison-lab.github.io/acc/random-csps.llms.md)
+- [Reductions and NP-completeness](https://morrison-lab.github.io/acc/reductions.llms.md)
+- [Space complexity](https://morrison-lab.github.io/acc/space-complexity.llms.md)
