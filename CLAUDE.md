@@ -42,8 +42,8 @@ Authoritative style guides:
   (the directory, or a file under it) collapses onto the exact same absolute
   path as the real file it aliases and silently excludes that real file too
   --- there is no exclusions-list syntax that can single out the symlinked
-  duplicate without also matching the original. `lint-project.yaml` and
-  `lint-changed-files.yaml` instead `rm -f acc` right after checkout, before
+  duplicate without also matching the original.
+  `lint-project.yaml` instead runs `rm -f acc` right after checkout, before
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;

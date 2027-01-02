@@ -37,7 +37,7 @@ exclusions <- list(
   # so it silently excludes the real file too, not just the symlinked
   # duplicate. There is no exclusions-list syntax that can single out the
   # duplicate without also matching the original. The actual fix lives in
-  # the CI workflows (lint-project.yaml, lint-changed-files.yaml), which
-  # remove the `acc` symlink from the checkout before invoking lintr at all,
+  # the CI workflow (lint-project.yaml), which
+  # removes the `acc` symlink from the checkout before invoking lintr at all,
   # so lintr's own directory walk never sees it and no exclusion is needed.
 )
